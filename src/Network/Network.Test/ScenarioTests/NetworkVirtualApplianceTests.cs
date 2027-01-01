@@ -27,18 +27,66 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
+        [Trait(Category.Owner, NrpTeamAlias.nvadev)]
+        public void TestNetworkVirtualApplianceLoadBalancerConfigurationHub()
+        {
+            TestRunner.RunTestScript("Test-NetworkVirtualApplianceLoadBalancerConfigurationHub");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.nvadev)]
+        public void TestNetworkVirtualApplianceSourceIPLoadBalancerConfigurationVnet()
+        {
+            TestRunner.RunTestScript("Test-NetworkVirtualApplianceSourceIPLoadBalancerConfigurationVnet");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.nvadev)]
         public void TestNetworkVirtualApplianceCRUD()
         {
             TestRunner.RunTestScript(string.Format("Test-NetworkVirtualApplianceCRUD"));
         }
 
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.nvadev)]
+        public void TestSaasNetworkVirtualApplianceGet()
+        {
+            TestRunner.RunTestScript(string.Format("Test-SaasNetworkVirtualApplianceGet"));
+        }
+
         [Fact(Skip = "A bug is being fixed by Nfv-Rp team")]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
+        [Trait(Category.Owner, NrpTeamAlias.nvadev)]
         public void TestVirtualApplianceSiteCRUD()
         {
             TestRunner.RunTestScript("Test-VirtualApplianceSiteCRUD");
         }
-    }
+
+			[Fact]
+			[Trait(Category.AcceptanceType, Category.CheckIn)]
+			[Trait(Category.Owner, NrpTeamAlias.nvadev)]
+			public void TestNVAInVNetCRUD()
+			{
+				TestRunner.RunTestScript("Test-NVAInVnetCRUD");
+			}
+
+			[Fact]
+			[Trait(Category.AcceptanceType, Category.CheckIn)]
+			[Trait(Category.Owner, NrpTeamAlias.nvadev)]
+			public void TestNetworkVirtualApplianceDualStackHub()
+			{
+				TestRunner.RunTestScript("Test-NetworkVirtualApplianceDualStackHub");
+			}
+
+			[Fact]
+			[Trait(Category.AcceptanceType, Category.CheckIn)]
+			[Trait(Category.Owner, NrpTeamAlias.nvadev)]
+			public void TestNetworkVirtualApplianceDualStackVnet()
+			{
+				TestRunner.RunTestScript("Test-NetworkVirtualApplianceDualStackVnet");
+			}
+	}
 }

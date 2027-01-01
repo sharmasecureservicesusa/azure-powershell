@@ -1,0 +1,47 @@
+{
+  "Get-AzCdnSubscriptionResourceUsage+[NoContext]+List+$POST+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/providers/Microsoft.Cdn/checkResourceUsage?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/providers/Microsoft.Cdn/checkResourceUsage?api-version=2026-10-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "1" ],
+        "x-ms-client-request-id": [ "cfa08d35-2e46-430a-a510-d05767af6096" ],
+        "CommandName": [ "Get-AzCdnSubscriptionResourceUsage" ],
+        "FullCommandName": [ "Get-AzCdnSubscriptionResourceUsage_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "350492fd-f6ee-48e0-9d14-6a56e8ecf694" ],
+        "x-ms-client-request-id": [ "cfa08d35-2e46-430a-a510-d05767af6096" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/southeastasia/1ea748c5-6fe7-4aea-a5e8-1ceb58ae3a7c" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "039b6cec-4687-4cb9-b627-1b02d7fa0f8a" ],
+        "x-ms-routing-request-id": [ "SOUTHEASTASIA:20261104T075309Z:039b6cec-4687-4cb9-b627-1b02d7fa0f8a" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 902067BA95AE4776A55CC07E1B20C1B4 Ref B: SG2AA1070301029 Ref C: 2026-11-04T07:53:08Z" ],
+        "Date": [ "Wed, 04 Nov 2026 07:53:08 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "158" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"value\":[{\"resourceType\":\"profile\",\"unit\":\"count\",\"currentValue\":32,\"limit\":200},{\"resourceType\":\"afdprofile\",\"unit\":\"count\",\"currentValue\":31,\"limit\":500}]}",
+      "isContentBase64": false
+    }
+  }
+}

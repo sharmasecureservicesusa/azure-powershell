@@ -24,7 +24,7 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
     using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels.Deployments;
     using Microsoft.Azure.Commands.ResourceManager.Common;
     using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
-    using Microsoft.Azure.Management.ResourceManager.Models;
+    using Microsoft.Azure.Management.Resources.Models;
     using Microsoft.WindowsAzure.Commands.Utilities.Common;
 
     /// <summary>
@@ -61,17 +61,17 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
         [ValidateChangeTypes]
         public string[] WhatIfExcludeChangeType { get; set; }
 
+        [Parameter(Mandatory = false, HelpMessage = "Do not ask for confirmation if there is no changes in the What-If result. Applicable when the -Confirm switch is set.")]
+        public SwitchParameter ProceedIfNoChange { get; set; }
+
         [Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
         public SwitchParameter AsJob { get; set; }
-
-        [Parameter(Mandatory = false, HelpMessage = "The query string (for example, a SAS token) to be used with the TemplateUri parameter. Would be used in case of linked templates")]
-        public string QueryString { get; set; }
 
         protected override ConfirmImpact ConfirmImpact => ((CmdletAttribute)Attribute.GetCustomAttribute(
             typeof(NewAzureTenantDeploymentCmdlet),
             typeof(CmdletAttribute))).ConfirmImpact;
 
-        protected override PSDeploymentCmdletParameters DeploymentParameters => new PSDeploymentCmdletParameters()
+        protected override PSDeploymentCmdletParameters BuildDeploymentParameters() => new PSDeploymentCmdletParameters()
         {
             ScopeType = DeploymentScopeType.Tenant,
             Location = this.Location,
@@ -80,13 +80,15 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             QueryString = this.QueryString,
             TemplateFile = this.TemplateUri ?? this.TryResolvePath(this.TemplateFile),
             TemplateObject = this.TemplateObject,
-            TemplateParameterObject = this.GetTemplateParameterObject(this.TemplateParameterObject),
+            TemplateSpecId = this.TemplateSpecId,
+            TemplateParameterObject = this.GetTemplateParameterObject(),
             ParameterUri = this.TemplateParameterUri,
             DeploymentDebugLogLevel = GetDeploymentDebugLogLevel(this.DeploymentDebugLogLevel),
-            Tags = TagsHelper.ConvertToTagsDictionary(this.Tag)
+            Tags = TagsHelper.ConvertToTagsDictionary(this.Tag),
+            ValidationLevel = this.ValidationLevel
         };
 
-        protected override PSDeploymentWhatIfCmdletParameters WhatIfParameters => new PSDeploymentWhatIfCmdletParameters(
+        protected override PSDeploymentWhatIfCmdletParameters BuildWhatIfParameters() => new PSDeploymentWhatIfCmdletParameters(
             DeploymentScopeType.Tenant,
             deploymentName : this.Name,
             location : this.Location,
@@ -94,10 +96,14 @@ namespace Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation
             queryString: this.QueryString,
             templateUri : TemplateUri ?? this.TryResolvePath(TemplateFile),
             templateObject : this.TemplateObject,
+            templateSpecId: TemplateSpecId,
             templateParametersUri : this.TemplateParameterUri,
-            templateParametersObject : GetTemplateParameterObject(this.TemplateParameterObject),
+            templateParametersObject : GetTemplateParameterObject(),
             resultFormat : this.WhatIfResultFormat,
-            excludeChangeTypes: this.WhatIfExcludeChangeType
+            excludeChangeTypes: this.WhatIfExcludeChangeType,
+            validationLevel: this.ValidationLevel
         );
+
+        protected override bool ShouldSkipConfirmationIfNoChange() => this.ProceedIfNoChange;
     }
 }

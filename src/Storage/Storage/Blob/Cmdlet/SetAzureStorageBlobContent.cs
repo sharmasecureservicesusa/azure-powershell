@@ -36,6 +36,7 @@ using Azure.Storage;
 using Azure.Storage.Blobs.Specialized;
 using Azure;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Microsoft.WindowsAzure.Commands.Storage.Blob
 {
@@ -60,21 +61,6 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
         /// container pipeline
         /// </summary>
         private const string ContainerParameterSet = "ContainerPipeline";
-
-        /// <summary>
-        /// block blob type
-        /// </summary>
-        private const string BlockBlobType = "Block";
-
-        /// <summary>
-        /// page blob type
-        /// </summary>
-        private const string PageBlobType = "Page";
-
-        /// <summary>
-        /// append blob type
-        /// </summary>
-        private const string AppendBlobType = "Append";
 
         [Alias("FullName")]
         [Parameter(Position = 0, Mandatory = true, HelpMessage = "file Path.",
@@ -162,6 +148,22 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
 
         private Hashtable BlobMetadata = null;
 
+        [Parameter(HelpMessage = "Blob Tags", Mandatory = false)]
+        [ValidateNotNullOrEmpty]
+        public Hashtable Tag
+        {
+            get
+            {
+                return BlobTag;
+            }
+
+            set
+            {
+                BlobTag = value;
+            }
+        }
+        private Hashtable BlobTag = null;
+
         [Parameter(HelpMessage = "Premium Page Blob Tier", Mandatory = false)]
         public PremiumPageBlobTier PremiumPageBlobTier
         {
@@ -178,29 +180,31 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
 
         private PremiumPageBlobTier? pageBlobTier = null;
 
-        [Parameter(HelpMessage = "Block Blob Tier, valid values are Hot/Cool/Archive. See detail in https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-storage-tiers", Mandatory = false)]
-        [PSArgumentCompleter("Hot", "Cool", "Archive")]
-        [ValidateSet("Hot", "Cool", "Archive", IgnoreCase = true)]
+        [Parameter(HelpMessage = "Block Blob Tier, valid values are Hot/Cool/Archive/Cold. See detail in https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-storage-tiers", Mandatory = false)]
+        [ValidateNotNullOrEmpty]
+        [PSArgumentCompleter("Hot", "Cool", "Archive", "Cold")]
         public string StandardBlobTier
         {
             get
             {
-                return standardBlobTier is null ? null : standardBlobTier.Value.ToString();
+                return accesstier?.ToString();
             }
 
             set
             {
                 if (value != null)
                 {
-                    standardBlobTier = ((StandardBlobTier)Enum.Parse(typeof(StandardBlobTier), value, true));
+                    accesstier = new AccessTier(value);
+                    isBlockBlobAccessTier = true;
                 }
                 else
                 {
-                    standardBlobTier = null;
+                    accesstier = null;
                 }
             }
         }
-        private StandardBlobTier? standardBlobTier = null;
+        private bool? isBlockBlobAccessTier = null;
+        private AccessTier? accesstier = null;
 
         [Parameter(HelpMessage = "Encryption scope to be used when making requests to the blob.",
             Mandatory = false)]
@@ -211,7 +215,15 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
 
         protected override bool UseTrack2Sdk()
         {
+            if (this.BlobTag != null)
+            {
+                return true;
+            }
             if (!string.IsNullOrEmpty(EncryptionScope))
+            {
+                return true;
+            }
+            if (accesstier != null && accesstier.Value != AccessTier.Archive && accesstier.Value != AccessTier.Cool && accesstier.Value != AccessTier.Hot)
             {
                 return true;
             }
@@ -239,6 +251,7 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
         /// upload file to azure blob
         /// </summary>
         /// <param name="taskId">Task id</param>
+        /// <param name="localChannel">IStorageBlobManagement channel object</param>
         /// <param name="filePath">local file path</param>
         /// <param name="blob">destination azure blob object</param>
         internal virtual async Task Upload2Blob(long taskId, IStorageBlobManagement localChannel, string filePath, StorageBlob.CloudBlob blob)
@@ -280,9 +293,9 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                 data.Record,
                 this.OutputStream).ConfigureAwait(false);
 
-            if (this.pageBlobTier != null || this.standardBlobTier != null)
+            if (this.pageBlobTier != null || this.accesstier != null)
             {
-                await this.SetBlobTier(localChannel, blob, pageBlobTier, standardBlobTier).ConfigureAwait(false);
+                await this.SetBlobTier(localChannel, blob, pageBlobTier, accesstier).ConfigureAwait(false);
             }
 
             try
@@ -325,7 +338,6 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
         /// set azure blob content
         /// </summary>
         /// <param name="fileName">local file path</param>
-        /// <param name="containerName">container name</param>
         /// <param name="blobName">blob name</param>
         /// <returns>null if user cancel the overwrite operation, otherwise return destination blob object</returns>
         internal void SetAzureBlobContent(string fileName, string blobName)
@@ -401,12 +413,13 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
         /// <summary>
         /// set blob AccessTier
         /// </summary>
-        /// <param name="azureBlob">CloudBlob object</param>
-        /// <param name="blockBlobTier">Block Blob Tier</param>
+        /// <param name="localChannel">IStorageBlobManagement channel object</param>
+        /// <param name="blob">CloudBlob object</param>
         /// <param name="pageBlobTier">Page Blob Tier</param>
-        private async Task SetBlobTier(IStorageBlobManagement localChannel, StorageBlob.CloudBlob blob, PremiumPageBlobTier? pageBlobTier = null, StandardBlobTier? standardBlobTier = null)
+        /// <param name="accessTier">Access condition to source if it's file/blob in azure.</param>
+        private async Task SetBlobTier(IStorageBlobManagement localChannel, StorageBlob.CloudBlob blob, PremiumPageBlobTier? pageBlobTier = null, AccessTier? accessTier = null)
         {
-            if (pageBlobTier == null && standardBlobTier == null)
+            if (pageBlobTier == null && accessTier == null)
             {
                 return;
             }
@@ -418,10 +431,9 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
             {
                 await Channel.SetPageBlobTierAsync((CloudPageBlob)blob, pageBlobTier.Value, requestOptions, OperationContext, CmdletCancellationToken).ConfigureAwait(false);
             }
-            if (standardBlobTier != null)
+            if (accessTier != null)
             {
-                AccessCondition accessCondition = null;
-                await Channel.SetStandardBlobTierAsync((CloudBlockBlob)blob, accessCondition, standardBlobTier.Value, null, requestOptions, OperationContext, CmdletCancellationToken).ConfigureAwait(false);
+                AzureStorageBlob.GetTrack2BlobClient(blob, localChannel.StorageContext, ClientOptions).SetAccessTier(accesstier.Value, cancellationToken: this.CmdletCancellationToken);
             }
         }
 
@@ -433,10 +445,7 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
             BlobClientOptions options = this.ClientOptions;
             if (!string.IsNullOrEmpty(this.EncryptionScope))
             {
-                options = new BlobClientOptions()
-                {
-                    EncryptionScope = this.EncryptionScope,
-                };
+                options = SetClientOptionsWithEncryptionScope(this.EncryptionScope);
             }
 
             if (this.Force.IsPresent
@@ -447,7 +456,11 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                 BlobHttpHeaders blobHttpHeaders = CreateBlobHttpHeaders(BlobProperties);
                 IDictionary<string, string> metadata = new Dictionary<string, string>();
                 SetBlobMeta_Track2(metadata, this.Metadata);
-                AccessTier? accesstier = GetAccessTier_Track2(this.standardBlobTier, this.pageBlobTier);
+                AccessTier? accesstierToSet = this.accesstier;
+                if (accesstierToSet == null)
+                {
+                    accesstierToSet = Util.ConvertAccessTier_Track1ToTrack2(this.pageBlobTier);
+                }
 
                 //Prepare progress handler
                 long fileSize = new FileInfo(ResolvedFileName).Length;
@@ -459,9 +472,8 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                     if (pr != null)
                     {
                         // Size of the source file might be 0, when it is, directly treat the progress as 100 percent.
-                        pr.PercentComplete = 0 == fileSize ? 100 : (int)(finishedBytes * 100 / fileSize);
+                        pr.PercentComplete = 0 == fileSize ? 100 : (int)(finishedBytes * 100 / fileSize % 101);
                         pr.StatusDescription = string.Format(CultureInfo.CurrentCulture, Resources.FileTransmitStatus, pr.PercentComplete);
-                        Console.WriteLine(finishedBytes);
                         this.OutputStream.WriteProgress(pr);
                     }
                 });
@@ -476,10 +488,14 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                         outputBlobClient = blobClient;
                         StorageTransferOptions trasnferOption = new StorageTransferOptions() { MaximumConcurrency = this.GetCmdletConcurrency() };
                         BlobUploadOptions uploadOptions = new BlobUploadOptions();
+                        if (this.BlobTag != null)
+                        {
+                            uploadOptions.Tags = this.BlobTag.Cast<DictionaryEntry>().ToDictionary(d => (string)d.Key, d => (string)d.Value);
+                        }
                         uploadOptions.Metadata = metadata;
                         uploadOptions.HttpHeaders = blobHttpHeaders;
                         uploadOptions.Conditions = this.BlobRequestConditions;
-                        uploadOptions.AccessTier = accesstier;
+                        uploadOptions.AccessTier = accesstierToSet;
                         uploadOptions.ProgressHandler = progressHandler;
                         uploadOptions.TransferOptions = trasnferOption;
 
@@ -502,6 +518,10 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                             pageblobClient = GetTrack2PageBlobClient(blob, localChannel.StorageContext, options);
                             outputBlobClient = pageblobClient;
                             PageBlobCreateOptions createOptions = new PageBlobCreateOptions();
+                            if (this.BlobTag != null)
+                            {
+                                createOptions.Tags = this.BlobTag.Cast<DictionaryEntry>().ToDictionary(d => (string)d.Key, d => (string)d.Value);
+                            }
                             createOptions.Metadata = metadata;
                             createOptions.HttpHeaders = blobHttpHeaders;
                             createOptions.Conditions = this.PageBlobRequestConditions;
@@ -512,6 +532,10 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                             appendblobClient = GetTrack2AppendBlobClient(blob, localChannel.StorageContext, options);
                             outputBlobClient = appendblobClient;
                             AppendBlobCreateOptions createOptions = new AppendBlobCreateOptions();
+                            if (this.BlobTag != null)
+                            {
+                                createOptions.Tags = this.BlobTag.Cast<DictionaryEntry>().ToDictionary(d => (string)d.Key, d => (string)d.Value);
+                            }
                             createOptions.Metadata = metadata;
                             createOptions.HttpHeaders = blobHttpHeaders;
                             createOptions.Conditions = this.AppendBlobRequestConditions;
@@ -566,9 +590,9 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                             offset += readoutcount;
                             progressHandler.Report(offset);
                         }
-                        if (string.Equals(blobType, PageBlobType, StringComparison.InvariantCultureIgnoreCase) && accesstier != null)
+                        if (string.Equals(blobType, PageBlobType, StringComparison.InvariantCultureIgnoreCase) && accesstierToSet != null)
                         {
-                            await pageblobClient.SetAccessTierAsync(accesstier.Value, cancellationToken: CmdletCancellationToken).ConfigureAwait(false);
+                            await pageblobClient.SetAccessTierAsync(accesstierToSet.Value, cancellationToken: CmdletCancellationToken).ConfigureAwait(false);
                         }
                     }
                     else
@@ -599,9 +623,9 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                 AccessCondition accessCondition = null;
                 StorageBlob.BlobRequestOptions requestOptions = RequestOptions;
 
-                if (this.pageBlobTier != null || this.standardBlobTier != null)
+                if (this.pageBlobTier != null || this.accesstier != null)
                 {
-                    this.SetBlobTier(localChannel, blob, pageBlobTier, standardBlobTier).Wait();
+                    this.SetBlobTier(localChannel, blob, pageBlobTier, accesstier).Wait();
                 }
 
                 try
@@ -669,15 +693,14 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
             {
                 type = StorageBlob.BlobType.Unspecified;
             }
-            ValidateBlobTier(type, pageBlobTier, standardBlobTier);
+            ValidateBlobTier(type, pageBlobTier, this.isBlockBlobAccessTier);
 
             if (BlobProperties != null)
             {
                 ValidateBlobProperties(BlobProperties);
             }
 
-            // if FIPS policy is enabled, must use native MD5
-            if (fipsEnabled)
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {
                 CloudStorageAccount.UseV1MD5 = false;
             }
@@ -701,7 +724,7 @@ namespace Microsoft.WindowsAzure.Commands.Storage.Blob
                     {
                         if (CloudBlob is InvalidCloudBlob)
                         {
-                            throw new InvalidOperationException("This cmdlet is not supportted on a blob version.");
+                            throw new InvalidOperationException("This cmdlet is not supported on a blob version.");
                         }
                         SetAzureBlobContent(ResolvedFileName, CloudBlob.Name);
                         containerName = CloudBlob.Container.Name;

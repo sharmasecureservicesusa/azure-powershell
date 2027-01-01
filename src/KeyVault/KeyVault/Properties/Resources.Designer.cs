@@ -19,7 +19,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -115,7 +115,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please make sure you have sufficient permissions in AD Graph to get and list graph objects for validation to work. Otherwise skip witch `-BypassObjectIdValidation`..
+        ///   Looks up a localized string similar to Please make sure you have sufficient permissions in Microsoft Graph to get and list directory objects for validation to work. Otherwise skip with `-BypassObjectIdValidation`..
         /// </summary>
         internal static string ADGraphPermissionWarning {
             get {
@@ -135,7 +135,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Retrieving object ID from Azure Active Directory failed. {0}
         ///
-        ///Please provide object ID for the user or service principle to set a vault access policy.
+        ///Please provide object ID for the user or service principal to set a vault access policy.
         ///You can find the object ID using Azure Active Directory Module for Windows PowerShell..
         /// </summary>
         internal static string ADObjectIDRetrievalFailed {
@@ -361,6 +361,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cannot find deleted managed HSM &apos;{0}&apos; in location &apos;{1}&apos;.
+        /// </summary>
+        internal static string DeletedManagedHsmNotFound {
+            get {
+                return ResourceManager.GetString("DeletedManagedHsmNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cannot find deleted vault &apos;{0}&apos; in location &apos;{1}&apos;.
         /// </summary>
         internal static string DeletedVaultNotFound {
@@ -397,7 +406,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to download security domain backup data..
+        ///   Looks up a localized string similar to Failed to export security domain data..
         /// </summary>
         internal static string DownloadSecurityDomainFail {
             get {
@@ -420,6 +429,24 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string EcButNoCurveName {
             get {
                 return ResourceManager.GetString("EcButNoCurveName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fetch default CVM Policy failed, {0}.
+        /// </summary>
+        internal static string FetchDefaultCVMPolicyFailedWithErrorMessage {
+            get {
+                return ResourceManager.GetString("FetchDefaultCVMPolicyFailedWithErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can not find file &apos;{0}&apos;..
+        /// </summary>
+        internal static string FileNotFound {
+            get {
+                return ResourceManager.GetString("FileNotFound", resourceCulture);
             }
         }
         
@@ -640,7 +667,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid key vault managed storage acccount name..
+        ///   Looks up a localized string similar to Invalid key vault managed storage account name..
         /// </summary>
         internal static string InvalidManagedStorageAccountName {
             get {
@@ -672,6 +699,24 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string InvalidObjectIdSyntax {
             get {
                 return ResourceManager.GetString("InvalidObjectIdSyntax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value must be between 1 and int.MaxValue..
+        /// </summary>
+        internal static string InvalidRangeDaysBeforeExpiry {
+            get {
+                return ResourceManager.GetString("InvalidRangeDaysBeforeExpiry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;Value must be between 0 and 99.&quot;.
+        /// </summary>
+        internal static string InvalidRangePercentageLifetime {
+            get {
+                return ResourceManager.GetString("InvalidRangePercentageLifetime", resourceCulture);
             }
         }
         
@@ -766,11 +811,29 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid vault uri &apos;{0}&apos;. Vault uri must contain valid dns host name with domain suffix &apos;{1}&apos;..
+        ///   Looks up a localized string similar to The vault URI is not valid. Expected format: &apos;https://&lt;vault-name&gt;.&lt;dns-suffix&gt;&apos;..
         /// </summary>
         internal static string InvalidVaultUri {
             get {
                 return ResourceManager.GetString("InvalidVaultUri", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The vault URI must use HTTPS and match the DNS suffix &apos;{0}&apos; of the active Azure environment..
+        /// </summary>
+        internal static string VaultUriEnvironmentMismatch {
+            get {
+                return ResourceManager.GetString("VaultUriEnvironmentMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The URI specified by -Id is not an HTTPS URI for a vault in the active Azure environment. The request will be sent over HTTPS to &apos;{0}&apos;. This will be blocked in a future release. Check the URI and the Key Vault DNS suffix shown by Get-AzEnvironment..
+        /// </summary>
+        internal static string SecretIdEnvironmentMismatchWarning {
+            get {
+                return ResourceManager.GetString("SecretIdEnvironmentMismatchWarning", resourceCulture);
             }
         }
         
@@ -780,15 +843,6 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string KEKMustBeHSM {
             get {
                 return ResourceManager.GetString("KEKMustBeHSM", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Can not find key file &apos;{0}&apos;..
-        /// </summary>
-        internal static string KeyFileNotFound {
-            get {
-                return ResourceManager.GetString("KeyFileNotFound", resourceCulture);
             }
         }
         
@@ -829,6 +883,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Vault &apos;{0}&apos; does not exist in current subscription.  If this vault exists in your tenant, please switch to the correct subscription..
+        /// </summary>
+        internal static string NoVaultWithGivenNameFound {
+            get {
+                return ResourceManager.GetString("NoVaultWithGivenNameFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invalid permissions to {0}. The list contains &quot;all&quot; along with other permissions. Please remove &quot;all&quot; from the list or include only &quot;all&quot; in the list..
         /// </summary>
         internal static string PermissionSetIncludesAllPlusOthers {
@@ -847,11 +910,38 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error happens when processing certificate &apos;{0}&apos;. See detailed error: {1}.
+        /// </summary>
+        internal static string ProcessingCertError {
+            get {
+                return ResourceManager.GetString("ProcessingCertError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Public key saved at &apos;{0}&apos;..
         /// </summary>
         internal static string PublicKeySavedAt {
             get {
                 return ResourceManager.GetString("PublicKeySavedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to remove managed HSM &apos;{0}&apos; forever..
+        /// </summary>
+        internal static string PurgeManagedHsmWarning {
+            get {
+                return ResourceManager.GetString("PurgeManagedHsmWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Purge managed HSM.
+        /// </summary>
+        internal static string PurgeManagedHsmWarningWhatIf {
+            get {
+                return ResourceManager.GetString("PurgeManagedHsmWarningWhatIf", resourceCulture);
             }
         }
         
@@ -879,6 +969,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string RecoverCertificate {
             get {
                 return ResourceManager.GetString("RecoverCertificate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recover HSM?.
+        /// </summary>
+        internal static string RecoverHsm {
+            get {
+                return ResourceManager.GetString("RecoverHsm", resourceCulture);
             }
         }
         
@@ -1243,7 +1342,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to restore security domain from backup..
+        ///   Looks up a localized string similar to Failed to import security domain..
         /// </summary>
         internal static string RestoreSecurityDomainFailure {
             get {
@@ -1252,7 +1351,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There need to be at least {0} keys to decrypt security domain backup data..
+        ///   Looks up a localized string similar to There need to be at least {0} keys to decrypt exported security domain data..
         /// </summary>
         internal static string RestoreSecurityDomainNotEnoughKey {
             get {
@@ -1275,6 +1374,24 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string RoleDefinitionNotFound {
             get {
                 return ResourceManager.GetString("RoleDefinitionNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotate Key.
+        /// </summary>
+        internal static string RotateKey {
+            get {
+                return ResourceManager.GetString("RotateKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please provide a valid SasToken or use Managed Identity for authentication..
+        /// </summary>
+        internal static string SasTokenNotNull {
+            get {
+                return ResourceManager.GetString("SasTokenNotNull", resourceCulture);
             }
         }
         
@@ -1320,6 +1437,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string SetKeyAttribute {
             get {
                 return ResourceManager.GetString("SetKeyAttribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set key rotation policy.
+        /// </summary>
+        internal static string SetKeyRotationPolicy {
+            get {
+                return ResourceManager.GetString("SetKeyRotationPolicy", resourceCulture);
             }
         }
         
@@ -1405,6 +1531,15 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update vault setting.
+        /// </summary>
+        internal static string UpdateKeyVaultSetting {
+            get {
+                return ResourceManager.GetString("UpdateKeyVaultSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update vault network rule.
         /// </summary>
         internal static string UpdateNetworkRule {
@@ -1419,6 +1554,24 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         internal static string UpdateNetworkRuleWarning {
             get {
                 return ResourceManager.GetString("UpdateNetworkRuleWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter SasToken and UseUserManagedIdentity can not exist at the same time. Please choose either one as authentication method..
+        /// </summary>
+        internal static string UseManagedIdentityAndSasTokenBothExist {
+            get {
+                return ResourceManager.GetString("UseManagedIdentityAndSasTokenBothExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please choose either SasToken or UseUserManagedIdentity as authentication method..
+        /// </summary>
+        internal static string UseManagedIdentityAndSasTokenNeitherExist {
+            get {
+                return ResourceManager.GetString("UseManagedIdentityAndSasTokenNeitherExist", resourceCulture);
             }
         }
         
@@ -1441,7 +1594,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Vault &apos;{0}&apos; does not exist in current subscription.  If this vault exists in your tenant, please switch to the correct subscription in order to modifiy the Access Policies of this vault..
+        ///   Looks up a localized string similar to Vault &apos;{0}&apos; does not exist in current subscription.  If this vault exists in your tenant, please switch to the correct subscription in order to modify the Access Policies of this vault..
         /// </summary>
         internal static string VaultDoesNotExist {
             get {

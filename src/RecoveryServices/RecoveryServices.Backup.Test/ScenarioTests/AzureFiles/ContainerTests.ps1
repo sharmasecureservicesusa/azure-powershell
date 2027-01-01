@@ -12,12 +12,13 @@
 # limitations under the License.
 # ----------------------------------------------------------------------------------
 
-$location = "southeastasia"
-$resourceGroupName = "pstestrg8895"
-$vaultName = "pstestrsv8895"
+$location = "eastasia" 
+$resourceGroupName = "afs-pstest-rg" 
+$vaultName = "afs-pstest-vault" 
 $fileShareFriendlyName = "fs1"
-$fileShareName = "AzureFileShare;fs1"
-$saName = "pstestsa8895"
+$fileShareName = "azurefileshare;7f34af6cfe2f3f3204cfd4d18cd6b37f7dec2c84a2d759ffab3d1367f9e17356" 
+$saName = "afspstestsa"
+$saRgName = "afs-pstest-rg" 
 $skuName="Standard_LRS"
 $policyName = "afspolicy1"
 
@@ -53,15 +54,13 @@ function Test-AzureFSContainer
 		# VARIATION-1: Get All Containers with only mandatory parameters
 		$containers = Get-AzRecoveryServicesBackupContainer `
 			-VaultId $vault.ID `
-			-ContainerType AzureStorage `
-			-Status Registered;
+			-ContainerType AzureStorage;
 		Assert-True { $containers.FriendlyName -contains $saName }
 
 		# VARIATION-2: Get Containers with friendly name filter
 		$containers = Get-AzRecoveryServicesBackupContainer `
 			-VaultId $vault.ID `
 			-ContainerType AzureStorage `
-			-Status Registered `
 			-FriendlyName $saName;
 		Assert-True { $containers.FriendlyName -contains $saName }
 
@@ -69,7 +68,6 @@ function Test-AzureFSContainer
 		$containers = Get-AzRecoveryServicesBackupContainer `
 			-VaultId $vault.ID `
 			-ContainerType AzureStorage `
-			-Status Registered `
 			-ResourceGroupName $resourceGroupName;
 		Assert-True { $containers.FriendlyName -contains $saName }
 	
@@ -77,27 +75,39 @@ function Test-AzureFSContainer
 		$containers = Get-AzRecoveryServicesBackupContainer `
 			-VaultId $vault.ID `
 			-ContainerType AzureStorage `
-			-Status Registered `
 			-FriendlyName $saName `
 			-ResourceGroupName $resourceGroupName;
 		Assert-True { $containers.FriendlyName -contains $saName }
 	}
 	finally
 	{
-		Cleanup-Vault $vault $item $containers
+		Disable-AzRecoveryServicesBackupProtection `
+		-VaultId $vault.ID `
+		-Item $item `
+		-RemoveRecoveryPoints `
+		-Force;
+
+		# Cleanup-Vault $vault $item $containers
 	}
 }
 
 function Test-AzureFSUnregisterContainer
 {
-	$vault = Get-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName
-	$item = Enable-Protection $vault $fileShareFriendlyName $saName
+	$subId = "38304e13-357e-405e-9e9a-220351dcce8c"
+	$fileShareFriendlyName = "donotuse-powershell-fileshare"
 
+	$vault = Get-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName
+	
 	$container = Get-AzRecoveryServicesBackupContainer `
 		-VaultId $vault.ID `
 		-ContainerType AzureStorage `
-		-Status Registered `
 		-FriendlyName $saName
+
+	$item = Get-AzRecoveryServicesBackupItem `
+		-VaultId $vault.ID `
+		-Container $container `
+		-WorkloadType AzureFiles `
+		-Name $fileShareFriendlyName
 
 	# Disable Protection
 	Disable-AzRecoveryServicesBackupProtection `
@@ -107,12 +117,151 @@ function Test-AzureFSUnregisterContainer
 		-Force;
 	Unregister-AzRecoveryServicesBackupContainer `
 		-VaultId $vault.ID `
-		-Container $container
+		-Container $container `
+		-Force;
 
 	$container = Get-AzRecoveryServicesBackupContainer `
 		-VaultId $vault.ID `
 		-ContainerType AzureStorage `
-		-Status Registered `
 		-FriendlyName $saName
-	Assert-Null $container	
+	Assert-NotNull $container
+	Assert-AreEqual $container.Status "SoftDeleted"
+}
+
+function Test-AzureFSRegisterParameterValidation
+{
+	$resourceGroupName = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_RESOURCE_GROUP" `
+		-PlaybackValue "afs-msi-test-rg"
+	$vaultName = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_VAULT_NAME" `
+		-PlaybackValue "afs-msi-test-vault"
+	$vault = Get-AzRecoveryServicesVault `
+		-ResourceGroupName $resourceGroupName `
+		-Name $vaultName
+	$resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/virtualMachines/test-vm"
+	$uamiId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/afs-msi-test-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/afs-msi-test-uami"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-ResourceId $resourceId `
+			-BackupManagementType AzureStorage `
+			-WorkloadType AzureFiles `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "Azure Files registration requires -StorageAccountName"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-StorageAccountName $saName `
+			-BackupManagementType AzureWorkload `
+			-WorkloadType MSSQL `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "-StorageAccountName supports Azure Files registration only"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-StorageAccountName $saName `
+			-BackupManagementType AzureStorage `
+			-WorkloadType AzureFiles `
+			-AccessType IdentityBased `
+			-IsSystemAssignedIdentity `
+			-UserAssignedIdentityArmUrl $uamiId `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "Both -IsSystemAssignedIdentity and -UserAssignedIdentityArmUrl"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-StorageAccountName $saName `
+			-BackupManagementType AzureStorage `
+			-WorkloadType AzureFiles `
+			-IsSystemAssignedIdentity `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "An identity was specified without -AccessType"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-StorageAccountName $saName `
+			-BackupManagementType AzureStorage `
+			-WorkloadType AzureFiles `
+			-AccessType IdentityBased `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "-AccessType 'IdentityBased' requires an identity"
+
+	Assert-ThrowsContains {
+		Register-AzRecoveryServicesBackupContainer `
+			-VaultId $vault.ID `
+			-StorageAccountName $saName `
+			-BackupManagementType AzureStorage `
+			-WorkloadType AzureFiles `
+			-AccessType KeyBased `
+			-IsSystemAssignedIdentity `
+			-Confirm:$false `
+			-ErrorAction Stop
+	} "-AccessType 'KeyBased' cannot be combined with an identity"
+}
+
+function Test-AzureFSManagedIdentityRegisterAndReregister
+{
+	$resourceGroupName = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_RESOURCE_GROUP" `
+		-PlaybackValue "afs-msi-test-rg"
+	$vaultName = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_VAULT_NAME" `
+		-PlaybackValue "afs-msi-test-rsv"
+	$storageAccountName = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_REGISTER_STORAGE_ACCOUNT" `
+		-PlaybackValue "afsmsipsreg1023"
+	$uamiId = Get-AzureFSMsiTestValue `
+		-Name "AZURE_TEST_AFS_MSI_UAMI_ID" `
+		-PlaybackValue "/subscriptions/62e529e9-80b4-4271-a2a5-e9028b4530f0/resourcegroups/afs-msi-test-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/afs-msi-uami-primary"
+
+	$vault = Get-AzRecoveryServicesVault `
+		-ResourceGroupName $resourceGroupName `
+		-Name $vaultName
+
+	$uamiContainer = Register-AzRecoveryServicesBackupContainer `
+		-VaultId $vault.ID `
+		-BackupManagementType AzureStorage `
+		-WorkloadType AzureFiles `
+		-StorageAccountName $storageAccountName `
+		-AccessType IdentityBased `
+		-UserAssignedIdentityArmUrl $uamiId `
+		-Force `
+		-Confirm:$false
+	Assert-AreEqual "IdentityBased" $uamiContainer.AccessType
+	Assert-AreEqual $uamiId $uamiContainer.IdentityInfo.ManagedIdentityResourceId
+
+	$samiContainer = Register-AzRecoveryServicesBackupContainer `
+		-VaultId $vault.ID `
+		-BackupManagementType AzureStorage `
+		-WorkloadType AzureFiles `
+		-StorageAccountName $storageAccountName `
+		-AccessType IdentityBased `
+		-IsSystemAssignedIdentity `
+		-Force `
+		-Confirm:$false
+	Assert-AreEqual "IdentityBased" $samiContainer.AccessType
+	Assert-True { $samiContainer.IdentityInfo.IsSystemAssignedIdentity }
+
+	$uamiContainer = Register-AzRecoveryServicesBackupContainer `
+		-VaultId $vault.ID `
+		-BackupManagementType AzureStorage `
+		-WorkloadType AzureFiles `
+		-StorageAccountName $storageAccountName `
+		-AccessType IdentityBased `
+		-UserAssignedIdentityArmUrl $uamiId `
+		-Force `
+		-Confirm:$false
+	Assert-AreEqual "IdentityBased" $uamiContainer.AccessType
+	Assert-AreEqual $uamiId $uamiContainer.IdentityInfo.ManagedIdentityResourceId
 }

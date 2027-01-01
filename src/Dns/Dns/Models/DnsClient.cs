@@ -12,43 +12,41 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using Microsoft.Azure.Commands.Common.Authentication;
-using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
-using Microsoft.Azure.Commands.Common.Authentication.Models;
-using Microsoft.Azure.Commands.Dns.Extensions;
-using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
-using Microsoft.Azure.Management.Dns;
-using Microsoft.Azure.Management.Dns.Models;
-using Microsoft.Rest.Azure;
-using ProjectResources = Microsoft.Azure.Commands.Dns.Properties.Resources;
-using Sdk = Microsoft.Azure.Management.Dns.Models;
-
-namespace Microsoft.Azure.Commands.Dns.Models
+namespace Microsoft.Azure.Commands.Dns
 {
+    using System;
+    using System.Collections;
+    using System.Collections.Generic;
+    using System.Linq;
+    using Microsoft.Azure.Commands.Common.Authentication;
+    using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+    using Microsoft.Azure.Commands.Dns.Extensions;
+    using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
+    using Microsoft.Azure.Management.Dns;
+    using Microsoft.Azure.Management.Dns.Models;
+    using Microsoft.Rest.Azure;
+    using ProjectResources = Microsoft.Azure.Commands.Dns.Properties.Resources;
+    using Sdk = Microsoft.Azure.Management.Dns.Models;
+
     public class DnsClient
     {
         public const string DnsResourceLocation = "global";
 
-        public const int TxtRecordMaxLength = 1024;
-
-        public const int TxtRecordMinLength = 0;
-
         private Dictionary<RecordType, Type> recordTypeValidationEntries = new Dictionary<RecordType, Type>()
         {
             {RecordType.A, typeof (ARecord)},
-            {RecordType.AAAA, typeof (AaaaRecord)},
-            {RecordType.CNAME, typeof (CnameRecord)},
+            {RecordType.Aaaa, typeof (AaaaRecord)},
+            {RecordType.Cname, typeof (CnameRecord)},
             {RecordType.MX, typeof (MxRecord)},
             {RecordType.NS, typeof (NsRecord)},
             {RecordType.SOA, typeof (SoaRecord)},
             {RecordType.PTR, typeof (PtrRecord)},
             {RecordType.SRV, typeof (SrvRecord)},
             {RecordType.TXT, typeof (TxtRecord)},
-            {RecordType.CAA, typeof (CaaRecord)}
+            {RecordType.CAA, typeof (CaaRecord)},
+            {RecordType.DS, typeof (DsRecord)},
+            {RecordType.Tlsa, typeof (TlsaRecord)},
+            {RecordType.Naptr, typeof (NaptrRecord)}
         };
 
         public DnsClient(IAzureContext context)
@@ -173,9 +171,10 @@ namespace Microsoft.Azure.Commands.Dns.Models
             Hashtable tags,
             bool overwrite,
             DnsRecordBase[] resourceRecords,
-            string targetResourceId)
+            string targetResourceId,
+            string trafficManagerProfileId)
         {
-            var recordSet = ConstructRecordSetPropeties(relativeRecordSetName, recordType, ttl, tags, resourceRecords, targetResourceId);
+            var recordSet = ConstructRecordSetPropeties(relativeRecordSetName, recordType, ttl, tags, resourceRecords, targetResourceId, trafficManagerProfileId);
 
             var response = this.DnsManagementClient.RecordSets.CreateOrUpdate(
                 resourceGroupName,
@@ -195,17 +194,31 @@ namespace Microsoft.Azure.Commands.Dns.Models
             uint? ttl,
             Hashtable tags,
             DnsRecordBase[] resourceRecords,
-            string targetResourceId)
+            string targetResourceId,
+            string trafficManagerProfileId)
         {
 
             var properties = new RecordSet
             {
                 Metadata = TagsConversionHelper.CreateTagDictionary(tags, validate: true),
-                TTL = ttl
+                Ttl = ttl
             };
+
+            bool hasTargetResource = !string.IsNullOrEmpty(targetResourceId);
+            bool hasTrafficManagerProfile = !string.IsNullOrEmpty(trafficManagerProfileId);
+
+            if (hasTargetResource && hasTrafficManagerProfile)
+            {
+                throw new ArgumentException(ProjectResources.Error_RecordSetTargetResourceAndTrafficManagerProfile);
+            }
 
             if (resourceRecords != null && resourceRecords.Length != 0)
             {
+                if (hasTargetResource || hasTrafficManagerProfile)
+                {
+                    throw new ArgumentException(ProjectResources.Error_RecordSetRecordsWithLink);
+                }
+
                 var expectedTypeOfRecords = this.recordTypeValidationEntries[recordType];
                 var mismatchedRecord = resourceRecords.FirstOrDefault(x => x.GetType() != expectedTypeOfRecords);
                 if (mismatchedRecord != null)
@@ -217,11 +230,16 @@ namespace Microsoft.Azure.Commands.Dns.Models
             }
             else
             {
-                FillEmptyRecordsForType( properties, recordType);
+                FillEmptyRecordsForType(properties, recordType);
 
-                if (!string.IsNullOrEmpty(targetResourceId))
+                if (hasTargetResource)
                 {
                     properties.TargetResource = new Sdk.SubResource(targetResourceId);
+                }
+
+                if (hasTrafficManagerProfile)
+                {
+                    properties.TrafficManagementProfile = new Sdk.SubResource(trafficManagerProfileId);
                 }
             }
 
@@ -233,18 +251,18 @@ namespace Microsoft.Azure.Commands.Dns.Models
             switch (recordType)
             {
                 case RecordType.A:
-                    properties.ARecords = resourceRecords.Select(x => (Sdk.ARecord) (x as ARecord).ToMamlRecord()).ToList();
+                    properties.ARecords = resourceRecords.Select(x => (Sdk.ARecord)(x as ARecord).ToMamlRecord()).ToList();
                     break;
-                case RecordType.AAAA:
+                case RecordType.Aaaa:
                     properties.AaaaRecords = resourceRecords.Select(x => (Sdk.AaaaRecord)(x as AaaaRecord).ToMamlRecord()).ToList();
                     break;
-                case RecordType.CNAME:
+                case RecordType.Cname:
                     if (resourceRecords.Length > 1)
                     {
                         throw new ArgumentException(ProjectResources.Error_AddRecordMultipleCnames);
                     }
 
-                    properties.CnameRecord = (Sdk.CnameRecord) resourceRecords[0].ToMamlRecord();
+                    properties.CnameRecord = (Sdk.CnameRecord)resourceRecords[0].ToMamlRecord();
                     break;
                 case RecordType.MX:
                     properties.MxRecords = resourceRecords.Select(x => (Sdk.MxRecord)(x as MxRecord).ToMamlRecord()).ToList();
@@ -262,19 +280,28 @@ namespace Microsoft.Azure.Commands.Dns.Models
                     properties.TxtRecords = resourceRecords.Select(x => (Sdk.TxtRecord)(x as TxtRecord).ToMamlRecord()).ToList();
                     break;
                 case RecordType.SOA:
-                    properties.SoaRecord = (Sdk.SoaRecord) resourceRecords[0].ToMamlRecord();
+                    properties.SoaRecord = (Sdk.SoaRecord)resourceRecords[0].ToMamlRecord();
                     break;
                 case RecordType.CAA:
                     properties.CaaRecords = resourceRecords.Select(x => (Sdk.CaaRecord)(x as CaaRecord).ToMamlRecord()).ToList();
+                    break;
+                case RecordType.DS:
+                    properties.DsRecords = resourceRecords.Select(x => (Sdk.DsRecord)(x as DsRecord).ToMamlRecord()).ToList();
+                    break;
+                case RecordType.Tlsa:
+                    properties.TlsaRecords = resourceRecords.Select(x => (Sdk.TlsaRecord)(x as TlsaRecord).ToMamlRecord()).ToList();
+                    break;
+                case RecordType.Naptr:
+                    properties.NaptrRecords = resourceRecords.Select(x => (Sdk.NaptrRecord)(x as NaptrRecord).ToMamlRecord()).ToList();
                     break;
             }
         }
 
         private void FillEmptyRecordsForType(RecordSet properties, RecordType recordType)
         {
-            properties.AaaaRecords = recordType == RecordType.AAAA ? new List<Management.Dns.Models.AaaaRecord>() : null;
+            properties.AaaaRecords = recordType == RecordType.Aaaa ? new List<Management.Dns.Models.AaaaRecord>() : null;
             properties.ARecords = recordType == RecordType.A ? new List<Management.Dns.Models.ARecord>() : null;
-            properties.CnameRecord = recordType == RecordType.CNAME ? new Management.Dns.Models.CnameRecord(String.Empty) : null;
+            properties.CnameRecord = recordType == RecordType.Cname ? new Management.Dns.Models.CnameRecord(String.Empty) : null;
             properties.MxRecords = recordType == RecordType.MX ? new List<Management.Dns.Models.MxRecord>() : null;
             properties.NsRecords = recordType == RecordType.NS ? new List<Management.Dns.Models.NsRecord>() : null;
             properties.PtrRecords = recordType == RecordType.PTR ? new List<Management.Dns.Models.PtrRecord>() : null;
@@ -282,10 +309,18 @@ namespace Microsoft.Azure.Commands.Dns.Models
             properties.SrvRecords = recordType == RecordType.SRV ? new List<Management.Dns.Models.SrvRecord>() : null;
             properties.TxtRecords = recordType == RecordType.TXT ? new List<Management.Dns.Models.TxtRecord>() : null;
             properties.CaaRecords = recordType == RecordType.CAA ? new List<Management.Dns.Models.CaaRecord>() : null;
+            properties.DsRecords = recordType == RecordType.DS ? new List<Management.Dns.Models.DsRecord>() : null;
+            properties.TlsaRecords = recordType == RecordType.Tlsa ? new List<Management.Dns.Models.TlsaRecord>() : null;
+            properties.NaptrRecords = recordType == RecordType.Naptr ? new List<Management.Dns.Models.NaptrRecord>() : null;
         }
 
         public DnsRecordSet UpdateDnsRecordSet(DnsRecordSet recordSet, bool overwrite)
         {
+            if (!string.IsNullOrWhiteSpace(recordSet.TargetResourceId) && !string.IsNullOrWhiteSpace(recordSet.TrafficManagerProfileId))
+            {
+                throw new ArgumentException(ProjectResources.Error_RecordSetTargetResourceAndTrafficManagerProfile);
+            }
+
             var response = this.DnsManagementClient.RecordSets.CreateOrUpdate(
                 recordSet.ResourceGroupName,
                 recordSet.ZoneName,
@@ -293,11 +328,12 @@ namespace Microsoft.Azure.Commands.Dns.Models
                 recordSet.RecordType,
                 new RecordSet
                 {
-                    TTL = recordSet.Ttl,
+                    Ttl = recordSet.Ttl,
                     TargetResource = string.IsNullOrWhiteSpace(recordSet.TargetResourceId) ? null : new Sdk.SubResource(recordSet.TargetResourceId),
+                    TrafficManagementProfile = string.IsNullOrWhiteSpace(recordSet.TrafficManagerProfileId) ? null : new Sdk.SubResource(recordSet.TrafficManagerProfileId),
                     Metadata = TagsConversionHelper.CreateTagDictionary(recordSet.Metadata, validate: true),
                     AaaaRecords =
-                        recordSet.RecordType == RecordType.AAAA
+                        recordSet.RecordType == RecordType.Aaaa
                             ? GetMamlRecords<AaaaRecord, Management.Dns.Models.AaaaRecord>(recordSet.Records)
                             : null,
                     ARecords =
@@ -329,13 +365,26 @@ namespace Microsoft.Azure.Commands.Dns.Models
                             ? GetMamlRecords<SoaRecord, Management.Dns.Models.SoaRecord>(recordSet.Records).SingleOrDefault()
                             : null,
                     CnameRecord =
-                        recordSet.RecordType == RecordType.CNAME
+                        recordSet.RecordType == RecordType.Cname
                             ? GetMamlRecords<CnameRecord, Management.Dns.Models.CnameRecord>(recordSet.Records).SingleOrDefault()
                             : null,
                     CaaRecords =
                         recordSet.RecordType == RecordType.CAA
                             ? GetMamlRecords<CaaRecord, Management.Dns.Models.CaaRecord>(recordSet.Records)
                             : null,
+                    DsRecords =
+                        recordSet.RecordType == RecordType.DS
+                            ? GetMamlRecords<DsRecord, Management.Dns.Models.DsRecord>(recordSet.Records)
+                            : null,
+                    TlsaRecords =
+                        recordSet.RecordType == RecordType.Tlsa
+                            ? GetMamlRecords<TlsaRecord, Management.Dns.Models.TlsaRecord>(recordSet.Records)
+                            : null,
+                    NaptrRecords =
+                        recordSet.RecordType == RecordType.Naptr
+                            ? GetMamlRecords<NaptrRecord, Management.Dns.Models.NaptrRecord>(recordSet.Records)
+                            : null
+
                 },
                 ifMatch: overwrite ? "*" : recordSet.Etag,
                 ifNoneMatch: null);
@@ -433,7 +482,7 @@ namespace Microsoft.Azure.Commands.Dns.Models
             // e.g. "/subscriptions/<guid>/resourceGroups/<rg>/providers/microsoft.dns/dnszones/<zone>/A/<recordset>"
             string recordTypeAsString = mamlRecordSet.Id.Split('/').Reverse().Skip(1).First();
 
-            RecordType recordType = (RecordType) Enum.Parse(typeof (RecordType), recordTypeAsString, ignoreCase: true);
+            RecordType recordType = (RecordType)Enum.Parse(typeof(RecordType), recordTypeAsString, ignoreCase: true);
 
             return new DnsRecordSet
             {
@@ -444,9 +493,10 @@ namespace Microsoft.Azure.Commands.Dns.Models
                 Records = GetPowerShellRecords(mamlRecordSet),
                 Metadata = TagsConversionHelper.CreateTagHashtable(mamlRecordSet.Metadata),
                 ResourceGroupName = resourceGroupName,
-                Ttl = (uint) mamlRecordSet.TTL.GetValueOrDefault(),
+                Ttl = (uint)mamlRecordSet.Ttl.GetValueOrDefault(),
                 ZoneName = zoneName,
                 TargetResourceId = mamlRecordSet.TargetResource != null ? mamlRecordSet.TargetResource.Id : string.Empty,
+                TrafficManagerProfileId = mamlRecordSet.TrafficManagementProfile != null ? mamlRecordSet.TrafficManagementProfile.Id : string.Empty,
                 ProvisioningState = mamlRecordSet.ProvisioningState,
             };
         }
@@ -462,6 +512,9 @@ namespace Microsoft.Azure.Commands.Dns.Models
             result.AddRange(GetPowerShellRecords(recordSet.TxtRecords));
             result.AddRange(GetPowerShellRecords(recordSet.PtrRecords));
             result.AddRange(GetPowerShellRecords(recordSet.CaaRecords));
+            result.AddRange(GetPowerShellRecords(recordSet.DsRecords));
+            result.AddRange(GetPowerShellRecords(recordSet.TlsaRecords));
+            result.AddRange(GetPowerShellRecords(recordSet.NaptrRecords));
             if (recordSet.CnameRecord != null)
             {
                 result.Add(DnsRecordBase.FromMamlRecord(recordSet.CnameRecord));
@@ -510,6 +563,7 @@ namespace Microsoft.Azure.Commands.Dns.Models
                 ZoneType = zone.ZoneType,
                 RegistrationVirtualNetworkIds = zone.RegistrationVirtualNetworks.ToVirtualNetworkIds().ToList(),
                 ResolutionVirtualNetworkIds = zone.ResolutionVirtualNetworks.ToVirtualNetworkIds().ToList(),
+                SigningKeys = zone.SigningKeys != null ? zone.SigningKeys.ToList() : new List<SigningKey>(),
             };
         }
 

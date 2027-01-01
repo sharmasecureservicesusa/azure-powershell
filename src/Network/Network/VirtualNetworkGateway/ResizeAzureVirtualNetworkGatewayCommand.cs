@@ -35,7 +35,7 @@ namespace Microsoft.Azure.Commands.Network
         [Parameter(
             Mandatory = true,
             ValueFromPipelineByPropertyName = true,
-            HelpMessage = "The gatway Sku:- Basic/Standard/HighPerformance/VpnGw1/VpnGw2/VpnGw3")]
+            HelpMessage = "The gateway Sku:- Basic/Standard/HighPerformance/VpnGw1/VpnGw2/VpnGw3")]
         [ValidateSet(
             MNM.VirtualNetworkGatewaySkuTier.Basic,
             MNM.VirtualNetworkGatewaySkuTier.Standard,
@@ -70,6 +70,9 @@ namespace Microsoft.Azure.Commands.Network
             this.VirtualNetworkGateway.Sku = new PSVirtualNetworkGatewaySku();
             this.VirtualNetworkGateway.Sku.Tier = this.GatewaySku;
             this.VirtualNetworkGateway.Sku.Name = this.GatewaySku;
+
+            // For VPN VirtualNetworkGateway with P2SVpnClientConfiguration set, fetch Radius server secrets using new Post API and backfill before calling PUT.
+            this.BackfillRadiusServerSecrets(this.VirtualNetworkGateway);
 
             // Map to the sdk object
             var virtualnetGatewayModel = NetworkResourceManagerProfile.Mapper.Map<MNM.VirtualNetworkGateway>(this.VirtualNetworkGateway);

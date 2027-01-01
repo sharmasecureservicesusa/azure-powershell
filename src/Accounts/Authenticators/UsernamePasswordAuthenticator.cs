@@ -19,6 +19,8 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Identity;
 
+using Hyak.Common;
+
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.Common.Authentication.Properties;
@@ -46,22 +48,31 @@ namespace Microsoft.Azure.PowerShell.Authenticators
             var tokenCacheProvider = upParameters.TokenCacheProvider;
             var resource = upParameters.Environment.GetEndpoint(upParameters.ResourceId) ?? upParameters.ResourceId;
             var scopes = AuthenticationHelpers.GetScope(onPremise, resource);
-            var clientId = AuthenticationHelpers.PowerShellClientId;
+            var clientId = Constants.PowerShellClientId;
             var authority = upParameters.Environment.ActiveDirectoryAuthority;
 
-            var requestContext = new TokenRequestContext(scopes);
+            var requestContext = new TokenRequestContext(scopes, isCaeEnabled: true);
+#pragma warning disable CS0618 // SharedTokenCacheCredentialOptions is obsolete; TODO: migrate to replacement API
             UsernamePasswordCredential passwordCredential;
-
-            AzureSession.Instance.TryGetComponent(nameof(PowerShellTokenCache), out PowerShellTokenCache tokenCache);
 
             var credentialOptions = new UsernamePasswordCredentialOptions()
             {
                 AuthorityHost = new Uri(authority),
-                TokenCache = tokenCache.TokenCache
+                TokenCachePersistenceOptions = tokenCacheProvider.GetTokenCachePersistenceOptions()
             };
+            credentialOptions.DisableInstanceDiscovery = upParameters.DisableInstanceDiscovery ?? credentialOptions.DisableInstanceDiscovery;
             if (upParameters.Password != null)
             {
                 passwordCredential = new UsernamePasswordCredential(upParameters.UserId, upParameters.Password.ConvertToString(), tenantId, clientId, credentialOptions);
+#pragma warning restore CS0618
+
+                CheckTokenCachePersistanceEnabled = () =>
+                {
+                    return credentialOptions.TokenCachePersistenceOptions != null && !(credentialOptions.TokenCachePersistenceOptions is UnsafeTokenCacheOptions);
+                };
+                CollectTelemetry(passwordCredential, credentialOptions);
+
+                TracingAdapter.Information($"{DateTime.Now:T} - [UsernamePasswordAuthenticator] Calling UsernamePasswordCredential.AuthenticateAsync - TenantId:'{tenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{authority}', UserId:'{upParameters.UserId}'");
                 var authTask = passwordCredential.AuthenticateAsync(requestContext, cancellationToken);
                 return MsalAccessToken.GetAccessTokenAsync(
                     authTask,

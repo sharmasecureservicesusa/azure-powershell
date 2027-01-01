@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Batch.dll-Help.xml
 Module Name: Az.Batch
 ms.assetid: 38ED2854-23D0-400E-A5C8-239346B2AF99
-online version: https://docs.microsoft.com/en-us/powershell/module/az.batch/get-azbatchnodefile
+online version: https://learn.microsoft.com/powershell/module/az.batch/get-azbatchnodefile
 schema: 2.0.0
 ---
 
@@ -53,14 +53,22 @@ Get-AzBatchNodeFile [[-ComputeNode] <PSComputeNode>] [-Filter <String>] [-MaxCou
 ## DESCRIPTION
 The **Get-AzBatchNodeFile** cmdlet gets the properties of the Azure Batch node files of a task or compute node.
 To narrow your results, you can specify an Open Data Protocol (OData) filter.
-If you specify a task, but not a filter, this cmdlet returns properties for all node files for that task.
-If you specify a compute node, but not a filter, this cmdlet returns properties for all node files for that compute node.
+To get one file, specify its path with the *Path* parameter (see Examples 1 and 5).
+To list the node files of a task, pipe the task from Get-AzBatchTask (see Example 3).
+This lists the files in the task's folder; to include its subfolders, also specify the *Recursive* parameter (see Example 4).
+For a compute node, the cmdlet lists the entries directly in the node's root folder; to include its subfolders, also specify *Recursive* (see Examples 6 and 7).
+For each task or compute node, the list has up to 1,000 entries (files and folders) by default; a positive *MaxCount* sets a different cap, and a *MaxCount* of 0 or less removes it.
+To get the whole tree, specify `-Recursive -MaxCount 0` without *Filter*, because a filter still applies (see Example 4).
+If you specify the task with the *JobId* and *TaskId* parameters, also specify *Path* to get one file, or *Filter*, *MaxCount* or *Recursive* to get a list: with only *JobId* and *TaskId*, PowerShell can't choose a parameter set.
 
 ## EXAMPLES
 
 ### Example 1: Get the properties of a node file associated with a task
+```powershell
+Get-AzBatchNodeFile -JobId "Job-000001" -TaskId "Task26" -Path "Stdout.txt" -BatchContext $Context
 ```
-PS C:\>Get-AzBatchNodeFile -JobId "Job-000001" -TaskId "Task26" -Path "Stdout.txt" -BatchContext $Context
+
+```output
 IsDirectory Name          Properties                                      Url
 
 ----------- ----          ----------                                      ---
@@ -72,8 +80,11 @@ This command gets the properties of the StdOut.txt node file associated with the
 Use the Get-AzBatchAccountKey cmdlet to assign a context to the $Context variable.
 
 ### Example 2: Get the properties of node files associated with a task by using a filter
+```powershell
+Get-AzBatchNodeFile -JobId "Job-00002" -TaskId "Task26" -Filter "startswith(name,'St')" -BatchContext $Context
 ```
-PS C:\>Get-AzBatchNodeFile -JobId "Job-00002" -TaskId "Task26" -Filter "startswith(name,'St')" -BatchContext $Context
+
+```output
 IsDirectory Name        Properties                                      Url
 
 ----------- ----        ----------                                      ---
@@ -84,9 +95,32 @@ False       StdOut.txt  Microsoft.Azure.Commands.Batch.Models.PSFile... https://
 
 This command gets the properties of the node files whose names start with st and are associated with task that has the ID Task26 under job that has the ID Job-00002.
 
-### Example 3: Recursively get the properties of node files associated with a task
+### Example 3: Get the properties of the node files in a task's folder
+```powershell
+Get-AzBatchTask -JobId "Job-00002" -Id "Task26" -BatchContext $Context | Get-AzBatchNodeFile -BatchContext $Context
 ```
-PS C:\>Get-AzBatchTask "Job-00003" "Task31" -BatchContext $Context | Get-AzBatchNodeFile -Recursive -BatchContext $Context
+
+```output
+IsDirectory Name             Properties                                      Url
+
+----------- ----             ----------                                      ---
+
+False       ProcessEnv.cmd   Microsoft.Azure.Commands.Batch.Models.PSFile... https://cmdletexample.westus.Batch.contoso...
+False       StdErr.txt       Microsoft.Azure.Commands.Batch.Models.PSFile... https://cmdletexample.westus.Batch.contoso...
+False       StdOut.txt       Microsoft.Azure.Commands.Batch.Models.PSFile... https://cmdletexample.westus.Batch.contoso...
+True        wd                                                               https://cmdletexample.westus.Batch.contoso...
+```
+
+This command gets the properties of the node files in the folder of the task that has the ID Task26 in the job that has the ID Job-00002.
+It doesn't list the files inside subfolders such as wd, and it returns at most 1,000 entries.
+To get every file of the task, add the *Recursive* parameter and `-MaxCount 0` (see Example 4).
+
+### Example 4: Recursively get the properties of all node files associated with a task
+```powershell
+Get-AzBatchTask "Job-00003" "Task31" -BatchContext $Context | Get-AzBatchNodeFile -Recursive -MaxCount 0 -BatchContext $Context
+```
+
+```output
 IsDirectory Name             Properties                                      Url
 
 ----------- ----             ----------                                      ---
@@ -101,10 +135,14 @@ False       wd\newFile.txt   Microsoft.Azure.Commands.Batch.Models.PSFile... htt
 This command gets the properties of all files associated with the task that has the ID Task31 in job Job-00003.
 This command specifies the *Recursive* parameter.
 Therefore, the cmdlet performs a recursive file search is performed, and returns the wd\newFile.txt node file.
+It also specifies `-MaxCount 0`, so the cmdlet doesn't stop at 1,000 entries.
 
-### Example 4: Get a single file from a compute node
+### Example 5: Get a single file from a compute node
+```powershell
+Get-AzBatchNodeFile -PoolId "Pool22" -ComputeNodeId "ComputeNode01" -Path "Startup\StdOut.txt" -BatchContext $Context
 ```
-PS C:\>Get-AzBatchNodeFile -PoolId "Pool22" -ComputeNodeId "ComputeNode01" -Path "Startup\StdOut.txt" -BatchContext $Context
+
+```output
 IsDirectory Name                    Properties                                      Url
 ----------- ----                    ----------                                      ---
 False       startup\stdout.txt      Microsoft.Azure.Commands.Batch.Models.PSFile... https://cmdletexample.westus.Batch.contoso...
@@ -112,9 +150,12 @@ False       startup\stdout.txt      Microsoft.Azure.Commands.Batch.Models.PSFile
 
 This command gets the file that is named Startup\StdOut.txt from the compute node that has the ID ComputeNode01 in the pool that has the ID Pool22.
 
-### Example 5: Get all files under a folder from a compute node
+### Example 6: Recursively get the node files whose names start with "startup" from a compute node
+```powershell
+Get-AzBatchNodeFile -PoolId "Pool22" -ComputeNodeId "ComputeNode01" -Filter "startswith(name,'startup')" -Recursive -BatchContext $Context
 ```
-PS C:\>Get-AzBatchNodeFile -PoolId "Pool22" -ComputeNodeId "ComputeNode01" -Filter "startswith(name,'startup')" -Recursive -BatchContext $Context
+
+```output
 IsDirectory Name                      Properties                                      Url
 ----------- ----                      ----------                                      ---
 True        startup                                                                   https://cmdletexample.westus.Batch.contoso...
@@ -124,12 +165,16 @@ False       startup\stdout.txt        Microsoft.Azure.Commands.Batch.Models.PSFi
 True        startup\wd                                                                https://cmdletexample.westus.Batch.contoso...
 ```
 
-This command gets all the files under the startup folder from the compute node that has the ID ComputeNode01 in the pool that has the ID Pool22.
-This cmdlet specifies the *Recursive* parameter.
+This command recursively lists up to 1,000 entries whose names start with "startup" on the compute node that has the ID ComputeNode01 in the pool that has the ID Pool22.
+The filter matches a name prefix, not a folder.
+The filter can match both the `startup` folder and nested entries such as `startup\stdout.txt`.
 
-### Example 6: Get files from the root folder of a compute node
+### Example 7: Get files from the root folder of a compute node
+```powershell
+Get-AzBatchComputeNode "Pool22" -Id "ComputeNode01" -BatchContext $Context | Get-AzBatchNodeFile -BatchContext $Context
 ```
-PS C:\>Get-AzBatchComputeNode "Pool22" -Id "ComputeNode01" -BatchContext $Context | Get-AzBatchNodeFile -BatchContext $Context
+
+```output
 IsDirectory Name           Properties       Url
 ----------- ----           ----------       ---
 True        shared                          https://cmdletexample.westus.Batch.contoso...
@@ -137,13 +182,13 @@ True        startup                         https://cmdletexample.westus.Batch.c
 True        workitems                       https://cmdletexample.westus.Batch.contoso...
 ```
 
-This command gets all the files at the root folder of the compute node that has the ID ComputeNode01 in the pool that has the ID Pool22.
+This command lists up to 1,000 entries directly in the root folder of the compute node that has the ID ComputeNode01 in the pool that has the ID Pool22.
 
 ## PARAMETERS
 
 ### -BatchContext
 Specifies the **BatchAccountContext** instance that this cmdlet uses to interact with the Batch service.
-If you use the Get-AzBatchAccount cmdlet to get your BatchAccountContext, then Azure Active Directory authentication will be used when interacting with the Batch service. To use shared key authentication instead, use the Get-AzBatchAccountKey cmdlet to get a BatchAccountContext object with its access keys populated. When using shared key authentication, the primary access key is used by default. To change the key to use, set the BatchAccountContext.KeyInUse property.
+If you use the Get-AzBatchAccount cmdlet to get your BatchAccountContext, then Microsoft Entra authentication will be used when interacting with the Batch service. To use shared key authentication instead, use the Get-AzBatchAccountKey cmdlet to get a BatchAccountContext object with its access keys populated. When using shared key authentication, the primary access key is used by default. To change the key to use, set the BatchAccountContext.KeyInUse property.
 
 ```yaml
 Type: Microsoft.Azure.Commands.Batch.BatchAccountContext

@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -125,7 +125,6 @@ namespace Microsoft.Azure.Commands.Network
         [ResourceIdCompleter("Microsoft.Network/virtualNetworks")]
         public string RemoteVirtualNetworkId { get; set; }
 
-        [CmdletParameterBreakingChange("EnableInternetSecurity", OldParamaterType = typeof(SwitchParameter), NewParameterTypeName = "EnableInternetSecurityFlag")]
         [Parameter(
             Mandatory = false,
             HelpMessage = "Enable internet security for this connection")]
@@ -135,6 +134,13 @@ namespace Microsoft.Azure.Commands.Network
             Mandatory = false,
             HelpMessage = "Enable internet security for this connection")]
         public bool? EnableInternetSecurityFlag { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Enable only IPv6 peering for this connection.")]
+        [ValidateSet("Enabled", "Disabled", IgnoreCase = true)]
+        [PSArgumentCompleter("Enabled", "Disabled")]
+        public string EnableOnlyIpv6Peering { get; set; }
 
         [Parameter(
            Mandatory = false,
@@ -190,6 +196,11 @@ namespace Microsoft.Azure.Commands.Network
             if (this.RoutingConfiguration != null)
             {
                 hubVnetConnection.RoutingConfiguration = NetworkResourceManagerProfile.Mapper.Map<MNM.RoutingConfiguration>(RoutingConfiguration);
+            }
+
+            if (!string.IsNullOrWhiteSpace(this.EnableOnlyIpv6Peering))
+            {
+                hubVnetConnection.EnableOnlyIPv6Peering = this.EnableOnlyIpv6Peering.Equals("Enabled", StringComparison.OrdinalIgnoreCase);
             }
 
             List<string> resourceIds = new List<string>();

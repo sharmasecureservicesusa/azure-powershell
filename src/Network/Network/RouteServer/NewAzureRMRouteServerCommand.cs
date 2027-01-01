@@ -51,6 +51,12 @@ namespace Microsoft.Azure.Commands.Network
         public string HostedSubnet { get; set; }
 
         [Parameter(
+            Mandatory = false,
+            HelpMessage = "The public ip address of ip configuration.")]
+        [ValidateNotNullOrEmpty]
+        public PSPublicIpAddress PublicIpAddress { get; set; }
+
+        [Parameter(
             Mandatory = true,
             HelpMessage = "The location.",
             ValueFromPipelineByPropertyName = true)]
@@ -70,6 +76,27 @@ namespace Microsoft.Azure.Commands.Network
 
         [Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
         public SwitchParameter AsJob { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Routing Preference to route traffic")]
+        [ValidateSet(
+            MNM.HubRoutingPreference.ExpressRoute,
+            MNM.HubRoutingPreference.VpnGateway,
+            MNM.HubRoutingPreference.ASPath,
+            IgnoreCase = true)]
+        public string HubRoutingPreference { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Flag to allow branch to branch traffic for route server.")]
+        [PSDefaultValue(Value=false)]
+        public SwitchParameter AllowBranchToBranchTraffic { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Autoscale configuration for route server.")]
+        public PSVirtualRouterAutoScaleConfiguration VirtualRouterAutoScaleConfiguration { get; set; }
 
         public override void Execute()
         {
@@ -106,18 +133,33 @@ namespace Microsoft.Azure.Commands.Network
                 () =>
                 {
                     WriteVerbose(String.Format(Properties.Resources.CreatingLongRunningOperationMessage, this.ResourceGroupName, this.RouteServerName));
+
                     PSVirtualHub virtualHub = new PSVirtualHub
                     {
                         ResourceGroupName = this.ResourceGroupName,
                         Name = this.RouteServerName,
-                        Location = this.Location
+                        Location = this.Location,
+                        VirtualRouterAutoScaleConfiguration = this.VirtualRouterAutoScaleConfiguration
                     };
 
+                    if (string.IsNullOrWhiteSpace(this.HubRoutingPreference))
+                    {
+                        virtualHub.HubRoutingPreference = "ExpressRoute";
+                    }
+                    else
+                    {
+                        virtualHub.HubRoutingPreference = this.HubRoutingPreference;
+                    }
+
+                    virtualHub.AllowBranchToBranchTraffic = this.AllowBranchToBranchTraffic.IsPresent;
+                    
+                    var publicIpAddressModel = NetworkResourceManagerProfile.Mapper.Map<PublicIPAddress>(this.PublicIpAddress);
                     virtualHub.RouteTables = new List<PSVirtualHubRouteTable>();
                     string ipConfigName = "ipconfig1";
                     HubIpConfiguration ipconfig = new HubIpConfiguration
                     {
-                        Subnet = new Subnet() { Id = this.HostedSubnet }
+                        Subnet = new Subnet() { Id = this.HostedSubnet },
+                        PublicIPAddress = publicIpAddressModel
                     };
 
                     var virtualHubModel = NetworkResourceManagerProfile.Mapper.Map<MNM.VirtualHub>(virtualHub);
@@ -125,12 +167,12 @@ namespace Microsoft.Azure.Commands.Network
                     virtualHubModel.Sku = "Standard";
 
                     this.NetworkClient.NetworkManagementClient.VirtualHubs.CreateOrUpdate(this.ResourceGroupName, this.RouteServerName, virtualHubModel);
-                    this.NetworkClient.NetworkManagementClient.VirtualHubIpConfiguration.CreateOrUpdate(this.ResourceGroupName, this.RouteServerName, ipConfigName, ipconfig);
+                    this.NetworkClient.NetworkManagementClient.VirtualHubIPConfiguration.CreateOrUpdate(this.ResourceGroupName, this.RouteServerName, ipConfigName, ipconfig);
                     virtualHubModel = this.NetworkClient.NetworkManagementClient.VirtualHubs.Get(this.ResourceGroupName, this.RouteServerName);
 
                     virtualHub = NetworkResourceManagerProfile.Mapper.Map<PSVirtualHub>(virtualHubModel);
                     virtualHub.ResourceGroupName = this.ResourceGroupName;
-                    AddIpConfigurtaionToPSVirtualHub(virtualHub, this.ResourceGroupName, this.RouteServerName, ipConfigName);
+                    AddIpConfigurtaionToPSVirtualHub(virtualHub, this.ResourceGroupName, this.RouteServerName);
 
                     var routeServerModel = new PSRouteServer(virtualHub);
                     routeServerModel.Tag = TagsConversionHelper.CreateTagHashtable(virtualHubModel.Tags);

@@ -31,18 +31,18 @@ namespace Microsoft.Azure.Commands.Network
     public class NewAzureRmRoutingConfigurationCommand : NetworkBaseCmdlet
     {
         [Parameter(
-            Mandatory = true,
+            Mandatory = false,
             HelpMessage = "The hub route table associated with this routing configuration.")]
         [ResourceIdCompleter("Microsoft.Network/virtualHubs/hubRouteTables")]
         public string AssociatedRouteTable { get; set; }
 
         [Parameter(
-            Mandatory = true,
+            Mandatory = false,
             HelpMessage = "The list of labels for the PropagatedRouteTables property.")]
         public string[] Label { get; set; }
 
         [Parameter(
-            Mandatory = true,
+            Mandatory = false,
             HelpMessage = "The list of resource ids of all the hub route tables to advertise the routes to for the PropagatedRouteTables property.")]
         public string[] Id { get; set; }
 
@@ -51,15 +51,33 @@ namespace Microsoft.Azure.Commands.Network
             HelpMessage = "List of routes that control routing from VirtualHub into a virtual network connection.")]
         public PSStaticRoute[] StaticRoute { get; set; }
 
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Should we bypass NVA for destinations in spoke vnet? 'Contains' for no, 'Equal' for yes. Default is 'Contains'.")]
+        public string VnetLocalRouteOverrideCriteria { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The hub inbound route map in this routing configuration.")]
+        [ResourceIdCompleter("Microsoft.Network/virtualHubs/routeMaps")]
+        public string InboundRouteMap { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The hub outbound route map in this routing configuration.")]
+        [ResourceIdCompleter("Microsoft.Network/virtualHubs/routeMaps")]
+        public string OutboundRouteMap { get; set; }
+
+
         public override void Execute()
         {
             base.Execute();
 
             // Resolve the provided Associated RouteTable
-            var associatedRouteTable = ResolveRouteTableId(AssociatedRouteTable);
-            if (associatedRouteTable == null)
+            PSVHubRouteTable associatedRouteTable = null;
+            if (!string.IsNullOrWhiteSpace(AssociatedRouteTable))
             {
-                throw new PSArgumentException(Properties.Resources.VHubRouteTableNotFound);
+                associatedRouteTable = ResolveRouteTableId(AssociatedRouteTable);
             }
 
             // Resolve the Propagated RouteTable property
@@ -69,7 +87,7 @@ namespace Microsoft.Azure.Commands.Network
             };
 
             var resolvedIds = new List<PSResourceId>() { };
-            foreach (var id in Id)
+            foreach (var id in Id ?? Array.Empty<string>())
             {
                 var resolvedRouteTable = ResolveRouteTableId(id);
                 if (resolvedRouteTable == null)
@@ -86,15 +104,41 @@ namespace Microsoft.Azure.Commands.Network
 
             propagatedRouteTable.Ids = resolvedIds;
 
+            if (!string.IsNullOrEmpty(VnetLocalRouteOverrideCriteria) && VnetLocalRouteOverrideCriteria != "Equal"
+                && VnetLocalRouteOverrideCriteria != "Contains")
+            {
+                throw new PSArgumentException(Properties.Resources.InvalidVnetLocalRouteOverrideCriteriaValue);
+            }
+
+            var staticRoutesConfig = new PSStaticRoutesConfig
+            {
+                VnetLocalRouteOverrideCriteria = string.IsNullOrEmpty(VnetLocalRouteOverrideCriteria) ? "Contains" : VnetLocalRouteOverrideCriteria
+            };
+
+            // Resolve the provided Associated RouteTable
+            var inboundRouteMap = ResolveRouteMapId(InboundRouteMap);
+            var outboundRouteMap = ResolveRouteMapId(OutboundRouteMap);
+
             var routingConfig = new PSRoutingConfiguration
             {
                 PropagatedRouteTables = propagatedRouteTable,
-                AssociatedRouteTable = new PSResourceId() { Id = associatedRouteTable.Id },
+                AssociatedRouteTable = associatedRouteTable == null ? null : new PSResourceId() { Id = associatedRouteTable.Id },
                 VnetRoutes = new PSVnetRoute
                 {
-                    StaticRoutes = StaticRoute?.ToList()
+                    StaticRoutes = StaticRoute?.ToList(),
+                    StaticRoutesConfig = staticRoutesConfig
                 }
             };
+
+            // Add Inbound/outbound route map when it's not null
+            if (inboundRouteMap != null)
+            {
+                routingConfig.InboundRouteMap = new PSResourceId() { Id = inboundRouteMap.Id };
+            }
+            if (outboundRouteMap != null)
+            {
+                routingConfig.OutboundRouteMap = new PSResourceId() { Id = outboundRouteMap.Id };
+            }
 
             WriteObject(routingConfig);
         }
@@ -111,6 +155,25 @@ namespace Microsoft.Azure.Commands.Network
             var resolvedRouteTable = new VHubRouteTableBaseCmdlet()
                 .GetVHubRouteTable(parsedRouteTableId.ResourceGroupName, parsedHubName, parsedRouteTableId.ResourceName);
             return resolvedRouteTable;
+        }
+
+        private PSRouteMap ResolveRouteMapId(string routeMapId)
+        {
+            if (string.IsNullOrWhiteSpace(routeMapId))
+            {
+                return null;
+            }
+
+            var parsedRouteMapId = new ResourceIdentifier(routeMapId);
+            if (!string.Equals(parsedRouteMapId.ResourceType, "Microsoft.Network/virtualHubs/routeMaps", StringComparison.InvariantCultureIgnoreCase))
+            {
+                throw new PSArgumentException(Properties.Resources.VHubRouteMapReferenceNotFound);
+            }
+
+            var parsedHubName = parsedRouteMapId.ParentResource.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries).Last();
+            var resolvedRouteMap = new RouteMapBaseCmdlet()
+                .GetRouteMap(parsedRouteMapId.ResourceGroupName, parsedHubName, parsedRouteMapId.ResourceName);
+            return resolvedRouteMap;
         }
     }
 }

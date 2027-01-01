@@ -1,27 +1,29 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Search.dll-Help.xml
 Module Name: Az.Search
-online version: https://docs.microsoft.com/en-us/powershell/module/az.search/new-azsearchquerykey
+online version: https://learn.microsoft.com/powershell/module/az.search/new-azsearchquerykey
 schema: 2.0.0
 ---
 
 # New-AzSearchQueryKey
 
 ## SYNOPSIS
-Create a new query key for the Azure Cognitive Search service.
+Create a new query key for the Azure AI Search service.
 
 ## SYNTAX
 
 ### ResourceNameParameterSet (Default)
 ```
 New-AzSearchQueryKey [-ResourceGroupName] <String> [-ServiceName] <String> -Name <String>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ParentObjectParameterSet
 ```
 New-AzSearchQueryKey [-ParentObject] <PSSearchService> -Name <String>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ParentResourceIdParameterSet
@@ -31,20 +33,22 @@ New-AzSearchQueryKey [-ParentResourceId] <String> -Name <String> [-DefaultProfil
 ```
 
 ## DESCRIPTION
-The **New-AzSearchQueryKey** cmdlet creates a new query key for the Azure Cognitive Search service.
+The **New-AzSearchQueryKey** cmdlet creates a new query key for the Azure AI Search service.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> New-AzSearchQueryKey -ResourceGroupName "TestAzureSearchPsGroup" -ServiceName "pstestazuresearch01" -Name "NewQueryKey1" -Force
+New-AzSearchQueryKey -ResourceGroupName "TestAzureSearchPsGroup" -ServiceName "pstestazuresearch01" -Name "NewQueryKey1"
+```
 
+```output
 Name         Key                             
 ----         ---                             
 NewQueryKey1 65FBCF561228C5F0E01F8F2114C80459
 ```
 
-The example creates a new query key for the Azure Cognitive Search service.
+The example creates a new query key for the Azure AI Search service.
 
 ## PARAMETERS
 
@@ -64,7 +68,7 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-Azure Cognitive Search Service query key name.
+Azure AI Search Service query key name.
 
 ```yaml
 Type: System.String
@@ -79,7 +83,7 @@ Accept wildcard characters: False
 ```
 
 ### -ParentObject
-Azure Cognitive Search Service Input Object.
+Azure AI Search Service Input Object.
 
 ```yaml
 Type: Microsoft.Azure.Commands.Management.Search.Models.PSSearchService
@@ -94,7 +98,7 @@ Accept wildcard characters: False
 ```
 
 ### -ParentResourceId
-Azure Cognitive Search Service Resource Id.
+Azure AI Search Service Resource Id.
 
 ```yaml
 Type: System.String
@@ -124,7 +128,7 @@ Accept wildcard characters: False
 ```
 
 ### -ServiceName
-Azure Cognitive Search Service name.
+Azure AI Search Service name.
 
 ```yaml
 Type: System.String

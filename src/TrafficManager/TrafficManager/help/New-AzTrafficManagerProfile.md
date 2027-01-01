@@ -1,8 +1,8 @@
-﻿---
+---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.TrafficManager.dll-Help.xml
 Module Name: Az.TrafficManager
 ms.assetid: DE31891A-0EF7-44D7-B955-A3279D27CC21
-online version: https://docs.microsoft.com/en-us/powershell/module/az.trafficmanager/new-aztrafficmanagerprofile
+online version: https://learn.microsoft.com/powershell/module/az.trafficmanager/new-aztrafficmanagerprofile
 schema: 2.0.0
 ---
 
@@ -18,7 +18,7 @@ New-AzTrafficManagerProfile -Name <String> -ResourceGroupName <String> [-Profile
  -RelativeDnsName <String> -Ttl <UInt32> -TrafficRoutingMethod <String> -MonitorProtocol <String>
  -MonitorPort <UInt32> [-MonitorPath <String>] [-MonitorIntervalInSeconds <Int32>]
  [-MonitorTimeoutInSeconds <Int32>] [-MonitorToleratedNumberOfFailures <Int32>] [-MaxReturn <Int64>]
- [-Tag <Hashtable>]
+ [-RecordType <String>] [-Tag <Hashtable>]
  [-CustomHeader <System.Collections.Generic.List`1[Microsoft.Azure.Commands.TrafficManager.Models.TrafficManagerCustomHeader]>]
  [-ExpectedStatusCodeRange <System.Collections.Generic.List`1[Microsoft.Azure.Commands.TrafficManager.Models.TrafficManagerExpectedStatusCodeRange]>]
  [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
@@ -37,8 +37,8 @@ Alternatively, you can add endpoints by using the New-AzTrafficManagerEndpoint c
 ## EXAMPLES
 
 ### Example 1: Create a profile
-```
-PS C:\>New-AzTrafficManagerProfile -Name "ContosoProfile" -ResourceGroupName "ResourceGroup11" -ProfileStatus Enabled -TrafficRoutingMethod Performance -RelativeDnsName "contosoapp" -TTL 30 -MonitorProtocol HTTP -MonitorPort 80 -MonitorPath "/default.aspx"
+```powershell
+New-AzTrafficManagerProfile -Name "ContosoProfile" -ResourceGroupName "ResourceGroup11" -ProfileStatus Enabled -TrafficRoutingMethod Performance -RelativeDnsName "contosoapp" -TTL 30 -MonitorProtocol HTTP -MonitorPort 80 -MonitorPath "/default.aspx"
 ```
 
 This command creates an Azure Traffic Manager profile named ContosoProfile in resource group ResourceGroup11.
@@ -236,6 +236,28 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -RecordType
+When RecordType is set, the Traffic Manager profile only allows endpoints that match the specified DNS record type.
+When it is not set, the profile allows endpoints of any supported type.
+Valid values are:
+
+- A
+- AAAA
+- CNAME
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+Accepted values: A, AAAA, CNAME
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -RelativeDnsName
 Specifies the relative DNS name that this Traffic Manager profile provides.
 Traffic Manager combines this value and the DNS domain name that Azure Traffic Manager uses to form the fully qualified domain name (FQDN) of the profile.
@@ -324,7 +346,7 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
@@ -349,5 +371,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Remove-AzTrafficManagerProfile](./Remove-AzTrafficManagerProfile.md)
 
 [Set-AzTrafficManagerProfile](./Set-AzTrafficManagerProfile.md)
-
 

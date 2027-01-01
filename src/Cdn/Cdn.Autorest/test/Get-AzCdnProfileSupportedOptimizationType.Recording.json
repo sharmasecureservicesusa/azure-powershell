@@ -1,0 +1,91 @@
+{
+  "Get-AzCdnProfileSupportedOptimizationType+[NoContext]+List+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest?api-version=2026-10-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "27" ],
+        "x-ms-client-request-id": [ "afe80ebc-5b6e-4c10-9eaa-008f2135750b" ],
+        "CommandName": [ "Az.Cdn.internal\\Get-AzCdnProfile" ],
+        "FullCommandName": [ "Get-AzCdnProfile_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "cfa734c5-4f6f-4e7b-9d1a-b3c02175bd4b" ],
+        "x-ms-client-request-id": [ "afe80ebc-5b6e-4c10-9eaa-008f2135750b" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "e04efc6c-6d04-4e65-9d04-718010d1bd55" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T122943Z:e04efc6c-6d04-4e65-9d04-718010d1bd55" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 76966D2A7B9C4993B7674EF86657F644 Ref B: SG2AA1070306023 Ref C: 2026-11-04T12:29:43Z" ],
+        "Date": [ "Wed, 04 Nov 2026 12:29:43 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "815" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest\",\"type\":\"Microsoft.Cdn/profiles\",\"name\":\"zftest\",\"location\":\"Global\",\"kind\":\"cdn\",\"tags\":{\"test\":\"testKey\"},\"sku\":{\"name\":\"Standard_Microsoft\"},\"identity\":{\"type\":\"SystemAssigned, UserAssigned\",\"principalId\":\"219ec452-614e-4e36-9bef-97ba38ecd222\",\"tenantId\":\"72f988bf-86f1-41af-91ab-2d7cd011db47\",\"userAssignedIdentities\":{\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/afdx-cert-test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/AFDX-Cert-Test\":{\"principalId\":\"61cacd1e-f1a5-4434-8b45-8c02381991ca\",\"clientId\":\"a3bd4ad3-18e6-452f-a061-b4a69f8bcd8d\"}}},\"properties\":{\"extendedProperties\":{},\"resourceState\":\"Active\",\"provisioningState\":\"Succeeded\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Get-AzCdnProfileSupportedOptimizationType+[NoContext]+List+$POST+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/getSupportedOptimizationTypes?api-version=2026-10-01+2": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/getSupportedOptimizationTypes?api-version=2026-10-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "28" ],
+        "x-ms-client-request-id": [ "6c23d8ad-c1f2-42a8-979e-d158546ee361" ],
+        "CommandName": [ "Get-AzCdnProfileSupportedOptimizationType" ],
+        "FullCommandName": [ "Get-AzCdnProfileSupportedOptimizationType_List" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "7ec15473-5655-40dd-9d88-7d24c1f8170f" ],
+        "x-ms-client-request-id": [ "6c23d8ad-c1f2-42a8-979e-d158546ee361" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/499b952b-16dc-4543-906a-03839d853f1f" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "798" ],
+        "x-ms-correlation-request-id": [ "459c3759-8e4f-4fab-9254-f36070e7999d" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T122944Z:459c3759-8e4f-4fab-9254-f36070e7999d" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 55E317D1074E44D79E90E8CC9D9C9EB8 Ref B: SG2AA1070306023 Ref C: 2026-11-04T12:29:44Z" ],
+        "Date": [ "Wed, 04 Nov 2026 12:29:43 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "53" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"supportedOptimizationTypes\":[\"GeneralWebDelivery\"]}",
+      "isContentBase64": false
+    }
+  }
+}

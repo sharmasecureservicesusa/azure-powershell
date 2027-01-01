@@ -49,7 +49,7 @@ function Test-SnapshotPolicyCrud
     try
     {
         # create the resource group
-        New-AzResourceGroup -Name $resourceGroup -Location $resourceLocation
+        New-AzResourceGroup -Name $resourceGroup -Location $resourceLocation -Tags @{Owner = 'b-aubald'}
 
         # try creating an Account -               
         $newTagName = "tag1"
@@ -72,6 +72,15 @@ function Test-SnapshotPolicyCrud
         Assert-AreEqual $dailySchedule["Hour"] $getRetrievedSnapshotPolicy.DailySchedule.Hour
         Assert-AreEqual $weeklySchedule["Day"] $getRetrievedSnapshotPolicy.WeeklySchedule.Day
         Assert-AreEqual $monthlySchedule["DaysOfMonth"] $getRetrievedSnapshotPolicy.MonthlySchedule.DaysOfMonth
+
+        #update with set
+        $hourlySchedule2 = @{
+            Minute = 2
+            SnapshotsToKeep = 3
+        }
+        #Check update with set
+        $setRetrievedSnapshotPolicy = Set-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -Location $resourceLocation -AccountName $accName1 -Name $snapshotPolicyName1 -Enabled -HourlySchedule $hourlySchedule -DailySchedule $dailySchedule -WeeklySchedule $weeklySchedule -MonthlySchedule $monthlySchedule
+        Assert-AreEqual $hourlySchedule["Minute"] $setRetrievedSnapshotPolicy.HourlySchedule.Minute
 
         $hourlySchedule2 = @{
             Minute = 1
@@ -107,14 +116,14 @@ function Test-SnapshotPolicyCrud
         Remove-AzNetAppFilesSnapshotPolicy -ResourceId $retrievedSnapshotPolicy.Id
                         
         # but test the WhatIf first, should not be removed
-        Remove-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1 -Name $snapshotPolicyName1 -WhatIf
+        Remove-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1 -Name $snapshotPolicyName2 -WhatIf
         $retrievedSnapshotPolicyList = Get-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1
-        Assert-AreEqual 1 $retrievedAcc.Length
+        Assert-AreEqual 1 $retrievedSnapshotPolicyList.Length
         
         #remove by name
-        Remove-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1 -Name $snapshotPolicyName1
+        Remove-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1 -Name $snapshotPolicyName2
         $retrievedSnapshotPolicyList = Get-AzNetAppFilesSnapshotPolicy -ResourceGroupName $resourceGroup -AccountName $accName1
-        Assert-AreEqual 1 $retrievedAcc.Length
+        Assert-AreEqual 0 $retrievedSnapshotPolicyList.Length
     }
     finally
     {
@@ -161,7 +170,7 @@ function Test-SnapshotPolicyPipelines
     try
     {
         # create the resource group
-        New-AzResourceGroup -Name $resourceGroup -Location $resourceLocation
+        New-AzResourceGroup -Name $resourceGroup -Location $resourceLocation -Tags @{Owner = 'b-aubald'}
 
         New-AnfAccount -ResourceGroupName $resourceGroup -Location $resourceLocation -Name $accName1 
         # try creating an Account -               

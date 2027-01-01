@@ -15,9 +15,9 @@ namespace Microsoft.Azure.Commands.Automation.Model
         }
         public HybridRunbookWorker(Azure.Management.Automation.Models.HybridRunbookWorker worker)
         {
-            this.IpAddress = worker.Ip;
+            this.IpAddress = worker.IP;
             this.Name = worker.Name;
-            this.RegistrationTime = worker.RegistrationTime;
+            this.RegistrationTime = worker.RegisteredDateTime;
             this.LastSeenDateTime = worker.LastSeenDateTime;
         }
         public string IpAddress { get; set; }

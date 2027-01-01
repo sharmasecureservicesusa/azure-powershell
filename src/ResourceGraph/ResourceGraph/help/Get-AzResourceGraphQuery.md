@@ -1,7 +1,7 @@
 ---
-external help file:
+external help file: Az.ResourceGraph-help.xml
 Module Name: Az.ResourceGraph
-online version: https://docs.microsoft.com/en-us/powershell/module/az.resourcegraph/get-azresourcegraphquery
+online version: https://learn.microsoft.com/powershell/module/az.resourcegraph/get-azresourcegraphquery
 schema: 2.0.0
 ---
 
@@ -14,7 +14,7 @@ Get a single graph query by its resourceName.
 
 ### List (Default)
 ```
-Get-AzResourceGraphQuery -ResourceGroupName <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
+Get-AzResourceGraphQuery [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
  [<CommonParameters>]
 ```
 
@@ -22,6 +22,12 @@ Get-AzResourceGraphQuery -ResourceGroupName <String> [-SubscriptionId <String[]>
 ```
 Get-AzResourceGraphQuery -Name <String> -ResourceGroupName <String> [-SubscriptionId <String[]>]
  [-DefaultProfile <PSObject>] [<CommonParameters>]
+```
+
+### List1
+```
+Get-AzResourceGraphQuery -ResourceGroupName <String> [-SubscriptionId <String[]>] [-DefaultProfile <PSObject>]
+ [<CommonParameters>]
 ```
 
 ### GetViaIdentity
@@ -37,34 +43,40 @@ Get a single graph query by its resourceName.
 
 ### Example 1: Get all resource graph query under a resource group
 ```powershell
-PS C:\> Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test
+Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test
+```
 
+```output
 Location Name            Type
 -------- ----            ----
-     global   SharedQuery-t01 microsoft.resourcegraph/queries
+global   SharedQuery-t01 microsoft.resourcegraph/queries
 ```
 
 This command gets all resource graph query under a resource group.
 
 ### Example 2: Get a resource graph query by name
 ```powershell
-PS C:\> Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name SharedQuery-t01
+Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name SharedQuery-t01
+```
 
+```output
 Location Name            Type
 -------- ----            ----
-     global   SharedQuery-t01 microsoft.resourcegraph/queries
+global   SharedQuery-t01 microsoft.resourcegraph/queries
 ```
 
 This command gets a resource graph query by name.
 
-### Example 2: Get a resource graph query by objecy
+### Example 3: Get a resource graph query by object
 ```powershell
-PS C:\> $query = New-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t03 -Location 'global' -Query 'project id, name, type, location' -Description 'test'
-PS C:\> Get-AzResourceGraphQuery -InputObject $query
+$query = New-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t03 -Location 'global' -Query 'project id, name, type, location' -Description 'test'
+Get-AzResourceGraphQuery -InputObject $query
+```
 
+```output
 Location Name            Type
 -------- ----            ----
-     global   SharedQuery-t01 microsoft.resourcegraph/queries
+global   SharedQuery-t01 microsoft.resourcegraph/queries
 ```
 
 This command gets a resource graph query by object.
@@ -72,7 +84,8 @@ This command gets a resource graph query by object.
 ## PARAMETERS
 
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
 Type: System.Management.Automation.PSObject
@@ -88,7 +101,6 @@ Accept wildcard characters: False
 
 ### -InputObject
 Identity Parameter
-To construct, see NOTES section for INPUTOBJECT properties and create a hash table.
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.ResourceGraph.Models.IResourceGraphIdentity
@@ -119,10 +131,11 @@ Accept wildcard characters: False
 
 ### -ResourceGroupName
 The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: Get, List
+Parameter Sets: Get, List1
 Aliases:
 
 Required: True
@@ -133,11 +146,12 @@ Accept wildcard characters: False
 ```
 
 ### -SubscriptionId
-The Azure subscription Id.
+The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: Get, List
+Parameter Sets: List, Get, List1
 Aliases:
 
 Required: False
@@ -156,22 +170,8 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## OUTPUTS
 
-### Microsoft.Azure.PowerShell.Cmdlets.ResourceGraph.Models.Api20180901Preview.IGraphQueryResource
+### Microsoft.Azure.PowerShell.Cmdlets.ResourceGraph.Models.IGraphQueryResource
 
 ## NOTES
 
-ALIASES
-
-COMPLEX PARAMETER PROPERTIES
-
-To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-
-INPUTOBJECT <IResourceGraphIdentity>: Identity Parameter
-  - `[Id <String>]`: Resource identity path
-  - `[ResourceGroupName <String>]`: The name of the resource group.
-  - `[ResourceName <String>]`: The name of the Graph Query resource.
-  - `[SubscriptionId <String>]`: The Azure subscription Id.
-
 ## RELATED LINKS
-

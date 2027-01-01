@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/get-azrouteserver
+online version: https://learn.microsoft.com/powershell/module/az.network/get-azrouteserver
 schema: 2.0.0
 ---
 
@@ -14,7 +14,8 @@ Get an Azure RouteServer
 
 ### RouteServerSubscriptionIdParameterSet (Default)
 ```
-Get-AzRouteServer [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+Get-AzRouteServer [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ### RouteServerNameParameterSet
@@ -25,7 +26,8 @@ Get-AzRouteServer -ResourceGroupName <String> [-RouteServerName <String>]
 
 ### RouteServerResourceIdParameterSet
 ```
-Get-AzRouteServer -ResourceId <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+Get-AzRouteServer -ResourceId <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -43,6 +45,7 @@ Get-AzRouteServer -ResourceGroupName routeServerRG -RouteServerName routeServer
 $routeServerId = '/subscriptions/8c992d64-fce9-426d-b278-85642dfeab03/resourceGroups/routeServerRG/providers/Microsoft.Network/virtualHubs/routeServer'
 Get-AzRouteServer -ResourceId $routeServerId
 ```
+
 ## PARAMETERS
 
 ### -DefaultProfile
@@ -72,7 +75,7 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### -ResourceId
@@ -102,7 +105,7 @@ Required: False
 Position: Named
 Default value: None
 Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
+Accept wildcard characters: True
 ```
 
 ### CommonParameters

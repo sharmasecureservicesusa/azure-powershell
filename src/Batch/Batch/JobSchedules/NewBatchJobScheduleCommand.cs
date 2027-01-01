@@ -17,6 +17,7 @@ using Microsoft.Azure.Commands.Batch.Models;
 using System.Collections;
 using System.Management.Automation;
 using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
+using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
 
 namespace Microsoft.Azure.Commands.Batch
 {
@@ -36,6 +37,7 @@ namespace Microsoft.Azure.Commands.Batch
         [ValidateNotNullOrEmpty]
         public PSSchedule Schedule { get; set; }
 
+        [CmdletParameterBreakingChangeWithVersion("JobSpecification", "18.0.0", "5.0.0", ChangeDescription = "The Batch service retired task authentication tokens on 30 September 2024, so the AuthenticationTokenSettings property of PSJobManagerTask (in JobSpecification.JobManagerTask) is being deprecated.")]
         [Parameter(Mandatory = true, HelpMessage = "Specifies details of the jobs to be created on this schedule.")]
         [ValidateNotNullOrEmpty]
         public PSJobSpecification JobSpecification { get; set; }

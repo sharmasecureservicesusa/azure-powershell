@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.KeyVault.dll-Help.xml
 Module Name: Az.KeyVault
-online version: https://docs.microsoft.com/en-us/powershell/module/az.keyvault/undo-azkeyvaultsecretremoval
+online version: https://learn.microsoft.com/powershell/module/az.keyvault/undo-azkeyvaultsecretremoval
 schema: 2.0.0
 ---
 
@@ -18,10 +18,17 @@ Undo-AzKeyVaultSecretRemoval [-VaultName] <String> [-Name] <String> [-DefaultPro
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
+### BySecretUri
+```
+Undo-AzKeyVaultSecretRemoval [-Id] <String> [-DefaultProfile <IAzureContextContainer>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
 ### InputObject
 ```
 Undo-AzKeyVaultSecretRemoval [-InputObject] <PSDeletedKeyVaultSecretIdentityItem>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -33,8 +40,31 @@ Caller needs to have 'recover' permission in order to perform this operation.
 
 ### Example 1
 ```powershell
-PS C:\> Undo-AzKeyVaultSecretRemoval -VaultName 'MyKeyVault' -Name 'MySecret'
+Undo-AzKeyVaultSecretRemoval -VaultName 'MyKeyVault' -Name 'MySecret'
+```
 
+```output
+Vault Name   : MyKeyVault
+Name         : MySecret
+Version      : f622abc7b1394092812f1eb0f85dc91c
+Id           : https://mykeyvault.vault.azure.net:443/secrets/mysecret/f622abc7b1394092812f1eb0f85dc91c
+Enabled      : True
+Expires      :
+Not Before   :
+Created      : 4/19/2018 5:56:02 PM
+Updated      : 4/26/2018 7:48:40 PM
+Content Type :
+Tags         :
+```
+
+This command will recover the secret 'MySecret' that was previously deleted, into an active and usable state.
+
+### Example 2
+```powershell
+Undo-AzKeyVaultSecretRemoval -Id "https://mykeyvault.vault.azure.net:443/secrets/mysecret/"
+```
+
+```output
 Vault Name   : MyKeyVault
 Name         : MySecret
 Version      : f622abc7b1394092812f1eb0f85dc91c
@@ -62,6 +92,22 @@ Aliases: AzContext, AzureRmContext, AzureCredential
 
 Required: False
 Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+The HTTPS URI of the secret, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
+
+```yaml
+Type: System.String
+Parameter Sets: BySecretUri
+Aliases: SecretId
+
+Required: True
+Position: 0
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -162,6 +208,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 [Remove-AzKeyVaultSecret](./Remove-AzKeyVaultSecret.md)
 
-[Add-AzKeyVaultSecret](./Add-AzKeyVaultSecret.md)
+[Set-AzKeyVaultSecret](./Set-AzKeyVaultSecret.md)
 
 [Get-AzKeyVaultSecret](./Get-AzKeyVaultSecret.md)

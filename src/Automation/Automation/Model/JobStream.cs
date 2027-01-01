@@ -46,16 +46,14 @@ namespace Microsoft.Azure.Commands.Automation.Model
 
             this.StreamRecordId = jobStream.JobStreamId;
             this.Type = jobStream.StreamType;
-            this.Time = jobStream.Time;
+            this.Time = jobStream.Time.GetValueOrDefault();
             this.AutomationAccountName = automationAccountName;
             this.ResourceGroupName = resourceGroupName;
             this.JobId = jobId;
 
             if (!String.IsNullOrWhiteSpace(jobStream.Summary))
             {
-                this.Summary = jobStream.Summary.Length > Constants.JobSummaryLength ?
-                     jobStream.Summary.Substring(0, Constants.JobSummaryLength) + "..." :
-                     jobStream.Summary;
+                this.Summary = jobStream.Summary;
             }
         }
 

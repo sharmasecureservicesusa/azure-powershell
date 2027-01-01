@@ -1,0 +1,3213 @@
+{
+  "Entries": [
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Search?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Byb3ZpZGVycy9NaWNyb3NvZnQuU2VhcmNoP2FwaS12ZXJzaW9uPTIwMTYtMDktMDE=",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "2c5d3783-cd50-44cd-ab23-f3e6f99f175e"
+        ],
+        "Accept-Language": [
+          "en-US"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "86ed5997-8447-4517-a5e1-f7e3ce05863a"
+        ],
+        "x-ms-correlation-request-id": [
+          "86ed5997-8447-4517-a5e1-f7e3ce05863a"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205139Z:86ed5997-8447-4517-a5e1-f7e3ce05863a"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 8425E007575244DAAD95B7284C1163C3 Ref B: CO6AA3150217045 Ref C: 2026-11-06T20:51:39Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:51:39 GMT"
+        ],
+        "Content-Length": [
+          "7542"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Search\",\r\n  \"namespace\": \"Microsoft.Search\",\r\n  \"authorizations\": [\r\n    {\r\n      \"applicationId\": \"408992c7-2af6-4ff1-92e3-65b73d2b5092\",\r\n      \"roleDefinitionId\": \"20FA3191-87CF-4C3D-9510-74CCB594A310\"\r\n    },\r\n    {\r\n      \"applicationId\": \"880da380-985e-4198-81b9-e05b1cc53158\",\r\n      \"roleDefinitionId\": \"d2e67903-baaa-4696-926b-61ab86235aaf\"\r\n    }\r\n  ],\r\n  \"resourceTypes\": [\r\n    {\r\n      \"resourceType\": \"searchServices\",\r\n      \"locations\": [\r\n        \"Germany North\",\r\n        \"Qatar Central\",\r\n        \"Poland Central\",\r\n        \"Italy North\",\r\n        \"Israel Central\",\r\n        \"Spain Central\",\r\n        \"Taiwan North\",\r\n        \"New Zealand North\",\r\n        \"Jio India Central\",\r\n        \"Malaysia West\",\r\n        \"Chile Central\",\r\n        \"Austria East\",\r\n        \"Belgium Central\",\r\n        \"India South Central\",\r\n        \"Denmark East\",\r\n        \"Indonesia Central\",\r\n        \"Mexico Central\",\r\n        \"South India\",\r\n        \"Sweden Central\",\r\n        \"UK West\",\r\n        \"Korea South\",\r\n        \"Canada East\",\r\n        \"Jio India West\",\r\n        \"West US 3\",\r\n        \"Germany West Central\",\r\n        \"Norway East\",\r\n        \"Switzerland West\",\r\n        \"Switzerland North\",\r\n        \"West US\",\r\n        \"West US 2\",\r\n        \"East US\",\r\n        \"East US 2\",\r\n        \"North Europe\",\r\n        \"West Europe\",\r\n        \"Southeast Asia\",\r\n        \"East Asia\",\r\n        \"North Central US\",\r\n        \"South Central US\",\r\n        \"Central US\",\r\n        \"Japan West\",\r\n        \"Japan East\",\r\n        \"Korea Central\",\r\n        \"Australia East\",\r\n        \"Australia Southeast\",\r\n        \"Brazil South\",\r\n        \"Central India\",\r\n        \"West Central US\",\r\n        \"Canada Central\",\r\n        \"UK South\",\r\n        \"France Central\",\r\n        \"South Africa North\",\r\n        \"UAE North\",\r\n        \"Central US EUAP\",\r\n        \"East US 2 EUAP\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\",\r\n        \"2021-04-01-Preview\",\r\n        \"2020-08-01-Preview\",\r\n        \"2020-08-01\",\r\n        \"2020-03-13\",\r\n        \"2019-10-01-Preview\",\r\n        \"2015-08-19\",\r\n        \"2015-02-28\",\r\n        \"2014-07-31-Preview\"\r\n      ],\r\n      \"capabilities\": \"CrossResourceGroupResourceMove, CrossSubscriptionResourceMove, SystemAssignedResourceIdentity\"\r\n    },\r\n    {\r\n      \"resourceType\": \"checkServiceNameAvailability\",\r\n      \"locations\": [],\r\n      \"apiVersions\": [\r\n        \"2015-02-28\",\r\n        \"2014-07-31-Preview\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"checkNameAvailability\",\r\n      \"locations\": [],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\",\r\n        \"2021-04-01-Preview\",\r\n        \"2020-08-01-Preview\",\r\n        \"2020-08-01\",\r\n        \"2020-03-13\",\r\n        \"2019-10-01-Preview\",\r\n        \"2015-08-19\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"resourceHealthMetadata\",\r\n      \"locations\": [\r\n        \"Germany North\",\r\n        \"Qatar Central\",\r\n        \"Poland Central\",\r\n        \"Italy North\",\r\n        \"Israel Central\",\r\n        \"Spain Central\",\r\n        \"Taiwan North\",\r\n        \"New Zealand North\",\r\n        \"Jio India Central\",\r\n        \"Malaysia West\",\r\n        \"Chile Central\",\r\n        \"Austria East\",\r\n        \"Belgium Central\",\r\n        \"India South Central\",\r\n        \"Denmark East\",\r\n        \"Indonesia Central\",\r\n        \"Mexico Central\",\r\n        \"South India\",\r\n        \"Sweden Central\",\r\n        \"UK West\",\r\n        \"Korea South\",\r\n        \"Canada East\",\r\n        \"Jio India West\",\r\n        \"West US 3\",\r\n        \"Germany West Central\",\r\n        \"Norway East\",\r\n        \"Switzerland West\",\r\n        \"Switzerland North\",\r\n        \"West US\",\r\n        \"West US 2\",\r\n        \"East US\",\r\n        \"East US 2\",\r\n        \"North Europe\",\r\n        \"West Europe\",\r\n        \"Southeast Asia\",\r\n        \"East Asia\",\r\n        \"North Central US\",\r\n        \"South Central US\",\r\n        \"Central US\",\r\n        \"Japan West\",\r\n        \"Japan East\",\r\n        \"Korea Central\",\r\n        \"Australia East\",\r\n        \"Australia Southeast\",\r\n        \"Brazil South\",\r\n        \"Central India\",\r\n        \"West Central US\",\r\n        \"Canada Central\",\r\n        \"UK South\",\r\n        \"France Central\",\r\n        \"South Africa North\",\r\n        \"UAE North\",\r\n        \"Central US EUAP\",\r\n        \"East US 2 EUAP\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\",\r\n        \"2021-04-01-Preview\",\r\n        \"2020-08-01-Preview\",\r\n        \"2020-08-01\",\r\n        \"2020-03-13\",\r\n        \"2019-10-01-Preview\",\r\n        \"2015-08-19\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"operations\",\r\n      \"locations\": [],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\",\r\n        \"2021-04-01-Preview\",\r\n        \"2020-08-01-Preview\",\r\n        \"2020-08-01\",\r\n        \"2020-03-13\",\r\n        \"2019-10-01-Preview\",\r\n        \"2015-08-19\",\r\n        \"2015-02-28\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"locations\",\r\n      \"locations\": [\r\n        \"East US 2 EUAP\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"locations/notifyNetworkSecurityPerimeterUpdatesAvailable\",\r\n      \"locations\": [\r\n        \"Germany North\",\r\n        \"Central US EUAP\",\r\n        \"East US 2 EUAP\",\r\n        \"Qatar Central\",\r\n        \"Poland Central\",\r\n        \"Italy North\",\r\n        \"Sweden Central\",\r\n        \"UK West\",\r\n        \"Korea South\",\r\n        \"Canada East\",\r\n        \"Jio India West\",\r\n        \"West US 3\",\r\n        \"Germany West Central\",\r\n        \"Norway East\",\r\n        \"Switzerland West\",\r\n        \"Switzerland North\",\r\n        \"West US\",\r\n        \"West US 2\",\r\n        \"East US\",\r\n        \"East US 2\",\r\n        \"North Europe\",\r\n        \"West Europe\",\r\n        \"Southeast Asia\",\r\n        \"East Asia\",\r\n        \"North Central US\",\r\n        \"South Central US\",\r\n        \"Central US\",\r\n        \"Japan West\",\r\n        \"Japan East\",\r\n        \"Korea Central\",\r\n        \"Australia East\",\r\n        \"Australia Southeast\",\r\n        \"Brazil South\",\r\n        \"Central India\",\r\n        \"West Central US\",\r\n        \"Canada Central\",\r\n        \"UK South\",\r\n        \"France Central\",\r\n        \"South Africa North\",\r\n        \"UAE North\",\r\n        \"Austria East\",\r\n        \"Belgium Central\",\r\n        \"Chile Central\",\r\n        \"Denmark East\",\r\n        \"India South Central\",\r\n        \"Indonesia Central\",\r\n        \"Israel Central\",\r\n        \"Jio India Central\",\r\n        \"Malaysia West\",\r\n        \"Mexico Central\",\r\n        \"New Zealand North\",\r\n        \"South India\",\r\n        \"Spain Central\",\r\n        \"Taiwan North\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\",\r\n        \"2022-09-01\",\r\n        \"2021-06-06-Preview\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"locations/usages\",\r\n      \"locations\": [\r\n        \"Germany North\",\r\n        \"Qatar Central\",\r\n        \"Poland Central\",\r\n        \"Italy North\",\r\n        \"Israel Central\",\r\n        \"Spain Central\",\r\n        \"New Zealand North\",\r\n        \"Jio India Central\",\r\n        \"Malaysia West\",\r\n        \"Chile Central\",\r\n        \"Austria East\",\r\n        \"Belgium Central\",\r\n        \"India South Central\",\r\n        \"Denmark East\",\r\n        \"Indonesia Central\",\r\n        \"Mexico Central\",\r\n        \"Taiwan North\",\r\n        \"South India\",\r\n        \"Sweden Central\",\r\n        \"UK West\",\r\n        \"Korea South\",\r\n        \"Canada East\",\r\n        \"Jio India West\",\r\n        \"West US 3\",\r\n        \"Germany West Central\",\r\n        \"Norway East\",\r\n        \"Switzerland West\",\r\n        \"Switzerland North\",\r\n        \"West US\",\r\n        \"West US 2\",\r\n        \"East US\",\r\n        \"East US 2\",\r\n        \"North Europe\",\r\n        \"West Europe\",\r\n        \"Southeast Asia\",\r\n        \"East Asia\",\r\n        \"North Central US\",\r\n        \"South Central US\",\r\n        \"Central US\",\r\n        \"Japan West\",\r\n        \"Japan East\",\r\n        \"Korea Central\",\r\n        \"Australia East\",\r\n        \"Australia Southeast\",\r\n        \"Brazil South\",\r\n        \"Central India\",\r\n        \"West Central US\",\r\n        \"Canada Central\",\r\n        \"UK South\",\r\n        \"France Central\",\r\n        \"South Africa North\",\r\n        \"UAE North\",\r\n        \"Central US EUAP\",\r\n        \"East US 2 EUAP\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2023-11-01\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"locations/operationResults\",\r\n      \"locations\": [\r\n        \"Germany North\",\r\n        \"Qatar Central\",\r\n        \"Poland Central\",\r\n        \"Italy North\",\r\n        \"Israel Central\",\r\n        \"Spain Central\",\r\n        \"Taiwan North\",\r\n        \"New Zealand North\",\r\n        \"Jio India Central\",\r\n        \"Malaysia West\",\r\n        \"Chile Central\",\r\n        \"Austria East\",\r\n        \"Belgium Central\",\r\n        \"India South Central\",\r\n        \"Denmark East\",\r\n        \"Indonesia Central\",\r\n        \"Mexico Central\",\r\n        \"South India\",\r\n        \"Sweden Central\",\r\n        \"UK West\",\r\n        \"Korea South\",\r\n        \"Canada East\",\r\n        \"Jio India West\",\r\n        \"West US 3\",\r\n        \"Germany West Central\",\r\n        \"Norway East\",\r\n        \"Switzerland West\",\r\n        \"Switzerland North\",\r\n        \"West US\",\r\n        \"West US 2\",\r\n        \"East US\",\r\n        \"East US 2\",\r\n        \"North Europe\",\r\n        \"West Europe\",\r\n        \"Southeast Asia\",\r\n        \"East Asia\",\r\n        \"North Central US\",\r\n        \"South Central US\",\r\n        \"Central US\",\r\n        \"Japan West\",\r\n        \"Japan East\",\r\n        \"Korea Central\",\r\n        \"Australia East\",\r\n        \"Australia Southeast\",\r\n        \"Brazil South\",\r\n        \"Central India\",\r\n        \"West Central US\",\r\n        \"Canada Central\",\r\n        \"UK South\",\r\n        \"France Central\",\r\n        \"South Africa North\",\r\n        \"UAE North\",\r\n        \"Central US EUAP\",\r\n        \"East US 2 EUAP\"\r\n      ],\r\n      \"apiVersions\": [\r\n        \"2026-11-01\",\r\n        \"2026-09-01-Preview\",\r\n        \"2026-03-01-Preview\",\r\n        \"2025-05-01\",\r\n        \"2025-02-01-Preview\",\r\n        \"2024-06-01-Preview\",\r\n        \"2024-03-01-Preview\",\r\n        \"2021-06-06-Preview\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"offerings\",\r\n      \"locations\": [],\r\n      \"apiVersions\": [\r\n        \"2026-03-01-Preview\",\r\n        \"2025-02-01-Preview\"\r\n      ]\r\n    },\r\n    {\r\n      \"resourceType\": \"fetchOfferings\",\r\n      \"locations\": [],\r\n      \"apiVersions\": [\r\n        \"2026-09-01-Preview\"\r\n      ]\r\n    }\r\n  ],\r\n  \"registrationState\": \"Registered\"\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/ps3905?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlZ3JvdXBzL3BzMzkwNT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "PUT",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "09af834d-5432-4fb3-a70a-82adf96f6845"
+        ],
+        "Accept-Language": [
+          "en-US"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Content-Length": [
+          "36"
+        ]
+      },
+      "RequestBody": "{\r\n  \"location\": \"East US 2 EUAP\"\r\n}",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-writes": [
+          "799"
+        ],
+        "x-ms-request-id": [
+          "54c7675d-7bdd-470f-b38a-ef9cf1e28858"
+        ],
+        "x-ms-correlation-request-id": [
+          "54c7675d-7bdd-470f-b38a-ef9cf1e28858"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205140Z:54c7675d-7bdd-470f-b38a-ef9cf1e28858"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: FB4E2371C4E84EE5AC761572D8B634B3 Ref B: CO6AA3150219045 Ref C: 2026-11-06T20:51:39Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:51:39 GMT"
+        ],
+        "Content-Length": [
+          "170"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905\",\r\n  \"name\": \"ps3905\",\r\n  \"location\": \"eastus2euap\",\r\n  \"properties\": {\r\n    \"provisioningState\": \"Succeeded\"\r\n  }\r\n}",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "PUT",
+      "RequestHeaders": {
+        "Accept-Language": [
+          "en-US"
+        ],
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Content-Length": [
+          "251"
+        ]
+      },
+      "RequestBody": "{\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  },\r\n  \"properties\": {\r\n    \"hostingMode\": \"Default\",\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"disableLocalAuth\": true\r\n  },\r\n  \"location\": \"East US 2 EUAP\"\r\n}",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "8745"
+        ],
+        "x-ms-operation-identifier": [
+          "tenantId=11111111-1111-1111-1111-111111111111,objectId=22222222-2222-2222-2222-222222222222/eastus2euap/c5afc6e9-aff0-4a44-b57d-2fcb19fe3c9c"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-writes": [
+          "800"
+        ],
+        "x-ms-request-id": [
+          "54da777b-f7c8-49f9-8c23-5c20de6777fc"
+        ],
+        "x-ms-correlation-request-id": [
+          "54da777b-f7c8-49f9-8c23-5c20de6777fc"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205149Z:54da777b-f7c8-49f9-8c23-5c20de6777fc"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 580E1344589349BBA90CD7F354637B80 Ref B: MWH011020809042 Ref C: 2026-11-06T20:51:40Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:51:49 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 201
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "77"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "bc5d7614-ec6c-416d-b87d-a424edfeb75b"
+        ],
+        "x-ms-correlation-request-id": [
+          "bc5d7614-ec6c-416d-b87d-a424edfeb75b"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205220Z:bc5d7614-ec6c-416d-b87d-a424edfeb75b"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: C2030C3618C54E378A6A36404628C72B Ref B: MWH011020809042 Ref C: 2026-11-06T20:52:19Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:52:20 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "74"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "b7d30467-3bb7-4043-b476-5e3a7cd5f8a0"
+        ],
+        "x-ms-correlation-request-id": [
+          "b7d30467-3bb7-4043-b476-5e3a7cd5f8a0"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205250Z:b7d30467-3bb7-4043-b476-5e3a7cd5f8a0"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 38A203D1DA4A42B5909E5CF67ED9A4C9 Ref B: MWH011020809042 Ref C: 2026-11-06T20:52:50Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:52:50 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "82"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "f71cbde0-e251-4ea2-ac55-028314b81366"
+        ],
+        "x-ms-correlation-request-id": [
+          "f71cbde0-e251-4ea2-ac55-028314b81366"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205320Z:f71cbde0-e251-4ea2-ac55-028314b81366"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: F6E6D989ED374F7383B04424F30FB591 Ref B: MWH011020809042 Ref C: 2026-11-06T20:53:20Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:53:20 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "93"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "b3084783-9ce1-4c85-9b3d-91f84eba6c3a"
+        ],
+        "x-ms-correlation-request-id": [
+          "b3084783-9ce1-4c85-9b3d-91f84eba6c3a"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205351Z:b3084783-9ce1-4c85-9b3d-91f84eba6c3a"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: A3416EDE2A824A7AAFAAA3B368FE4ACA Ref B: MWH011020809042 Ref C: 2026-11-06T20:53:50Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:53:51 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "74"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "c9c79178-a9af-4178-86bb-21a80ee3d1ee"
+        ],
+        "x-ms-correlation-request-id": [
+          "c9c79178-a9af-4178-86bb-21a80ee3d1ee"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205421Z:c9c79178-a9af-4178-86bb-21a80ee3d1ee"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: FFD5358E3910448CACC5BB01FC5641FE Ref B: MWH011020809042 Ref C: 2026-11-06T20:54:21Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:54:21 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "337"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "73239be4-a161-4e1b-9830-3d539fe1fef5"
+        ],
+        "x-ms-correlation-request-id": [
+          "73239be4-a161-4e1b-9830-3d539fe1fef5"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205451Z:73239be4-a161-4e1b-9830-3d539fe1fef5"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 86E685DC85384EEDBBE3BD6B9A473420 Ref B: MWH011020809042 Ref C: 2026-11-06T20:54:51Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:54:51 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "78"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "37bfb6d1-b5e8-447f-8fc6-05687b2079ff"
+        ],
+        "x-ms-correlation-request-id": [
+          "37bfb6d1-b5e8-447f-8fc6-05687b2079ff"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205522Z:37bfb6d1-b5e8-447f-8fc6-05687b2079ff"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: ED98D1C0BA724FC1B2D2D3714A26DBB7 Ref B: MWH011020809042 Ref C: 2026-11-06T20:55:21Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:55:21 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "76"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "59a185a7-6039-4dc6-bd1e-777f719a3cd9"
+        ],
+        "x-ms-correlation-request-id": [
+          "59a185a7-6039-4dc6-bd1e-777f719a3cd9"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205552Z:59a185a7-6039-4dc6-bd1e-777f719a3cd9"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: DFB4D6CC79B74FAE83A2122796F7C4BA Ref B: MWH011020809042 Ref C: 2026-11-06T20:55:52Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:55:52 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "80"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "8e2e21fb-8ae3-4b20-93bb-b8bc485080e2"
+        ],
+        "x-ms-correlation-request-id": [
+          "8e2e21fb-8ae3-4b20-93bb-b8bc485080e2"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205622Z:8e2e21fb-8ae3-4b20-93bb-b8bc485080e2"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 67B758CAACBD4E609A7474DE456288BC Ref B: MWH011020809042 Ref C: 2026-11-06T20:56:22Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:56:22 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "71"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "61ae70b9-62bd-4f7d-aeaa-fccdd5011c6c"
+        ],
+        "x-ms-correlation-request-id": [
+          "61ae70b9-62bd-4f7d-aeaa-fccdd5011c6c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205652Z:61ae70b9-62bd-4f7d-aeaa-fccdd5011c6c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 6A9BA442B8514ACFBEC3776F77B0F4A2 Ref B: MWH011020809042 Ref C: 2026-11-06T20:56:52Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:56:52 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "70"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "994f6277-8ead-4e12-bb58-fc88eedd55f2"
+        ],
+        "x-ms-correlation-request-id": [
+          "994f6277-8ead-4e12-bb58-fc88eedd55f2"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205723Z:994f6277-8ead-4e12-bb58-fc88eedd55f2"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 68CEC5956CE34DDA89E48F549DFC93B6 Ref B: MWH011020809042 Ref C: 2026-11-06T20:57:22Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:57:22 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "89"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "eece63ff-dfc3-4353-9de8-fcfcd7374908"
+        ],
+        "x-ms-correlation-request-id": [
+          "eece63ff-dfc3-4353-9de8-fcfcd7374908"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205753Z:eece63ff-dfc3-4353-9de8-fcfcd7374908"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 144E0EABE46A4E359B6BED5DCC1DEC07 Ref B: MWH011020809042 Ref C: 2026-11-06T20:57:53Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:57:53 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "78"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "d24a2f9e-3f23-44b8-a07b-05ff105bb37c"
+        ],
+        "x-ms-correlation-request-id": [
+          "d24a2f9e-3f23-44b8-a07b-05ff105bb37c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205823Z:d24a2f9e-3f23-44b8-a07b-05ff105bb37c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 2BEEEF4117264E208F36669989F2FC59 Ref B: MWH011020809042 Ref C: 2026-11-06T20:58:23Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:58:23 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "76"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "5949ed42-8039-48c6-8fad-450571315d3e"
+        ],
+        "x-ms-correlation-request-id": [
+          "5949ed42-8039-48c6-8fad-450571315d3e"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205853Z:5949ed42-8039-48c6-8fad-450571315d3e"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 4F735ADBAE2042E59F6FBA5A9633CEBF Ref B: MWH011020809042 Ref C: 2026-11-06T20:58:53Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:58:53 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "110"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "a5955d06-e298-4442-911e-50240a08e74b"
+        ],
+        "x-ms-correlation-request-id": [
+          "a5955d06-e298-4442-911e-50240a08e74b"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205924Z:a5955d06-e298-4442-911e-50240a08e74b"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 36F475A37DA549F6A92B1AE51C5F7853 Ref B: MWH011020809042 Ref C: 2026-11-06T20:59:23Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:59:23 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "76"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "480d0834-1bc0-40d1-9ebb-acc79b73006d"
+        ],
+        "x-ms-correlation-request-id": [
+          "480d0834-1bc0-40d1-9ebb-acc79b73006d"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T205954Z:480d0834-1bc0-40d1-9ebb-acc79b73006d"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: F9145216F3F14481B88E3858CE831C54 Ref B: MWH011020809042 Ref C: 2026-11-06T20:59:54Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 20:59:54 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "105"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "8021d5d9-1892-44d6-9ba4-ee9cfb40442f"
+        ],
+        "x-ms-correlation-request-id": [
+          "8021d5d9-1892-44d6-9ba4-ee9cfb40442f"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210024Z:8021d5d9-1892-44d6-9ba4-ee9cfb40442f"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 69F78F766451449B94AB450A6D3C0550 Ref B: MWH011020809042 Ref C: 2026-11-06T21:00:24Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:00:24 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "71"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "aea834cf-2a9d-4218-848f-9cba22847889"
+        ],
+        "x-ms-correlation-request-id": [
+          "aea834cf-2a9d-4218-848f-9cba22847889"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210054Z:aea834cf-2a9d-4218-848f-9cba22847889"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 479DE45FC17448F8BFD28E3CABAA79C2 Ref B: MWH011020809042 Ref C: 2026-11-06T21:00:54Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:00:54 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "79"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "18e21a83-a795-40ec-a57b-d2f952c6e9bc"
+        ],
+        "x-ms-correlation-request-id": [
+          "18e21a83-a795-40ec-a57b-d2f952c6e9bc"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210125Z:18e21a83-a795-40ec-a57b-d2f952c6e9bc"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: B8EC2867D643451A80DFAC15E9CEB7EC Ref B: MWH011020809042 Ref C: 2026-11-06T21:01:24Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:01:24 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "68"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "bfde05d1-98d4-4ac0-88d3-4cb6bee5b3b6"
+        ],
+        "x-ms-correlation-request-id": [
+          "bfde05d1-98d4-4ac0-88d3-4cb6bee5b3b6"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210155Z:bfde05d1-98d4-4ac0-88d3-4cb6bee5b3b6"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 44D2443C1F62446DBF88525C11CA788D Ref B: MWH011020809042 Ref C: 2026-11-06T21:01:55Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:01:55 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "97"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "fee4e5fb-20b6-4f1d-8fba-b485cce0e5d8"
+        ],
+        "x-ms-correlation-request-id": [
+          "fee4e5fb-20b6-4f1d-8fba-b485cce0e5d8"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210225Z:fee4e5fb-20b6-4f1d-8fba-b485cce0e5d8"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 1BCB4C8BACCB400B8E85BE598C51F164 Ref B: MWH011020809042 Ref C: 2026-11-06T21:02:25Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:02:25 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "79"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "9872888d-6daa-4a59-b84f-ca84ab202346"
+        ],
+        "x-ms-correlation-request-id": [
+          "9872888d-6daa-4a59-b84f-ca84ab202346"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210255Z:9872888d-6daa-4a59-b84f-ca84ab202346"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: FCEEC7DBCE9B4328A0156BD3CE455B08 Ref B: MWH011020809042 Ref C: 2026-11-06T21:02:55Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:02:55 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "79"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "5a2d3e0b-1950-4b8d-bee2-0f8414210527"
+        ],
+        "x-ms-correlation-request-id": [
+          "5a2d3e0b-1950-4b8d-bee2-0f8414210527"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210326Z:5a2d3e0b-1950-4b8d-bee2-0f8414210527"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: C7D57FEC3F374F8796565393DC2DF439 Ref B: MWH011020809042 Ref C: 2026-11-06T21:03:25Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:03:25 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "71"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "fde3f9dd-8cde-474d-a9a2-cf57532be03c"
+        ],
+        "x-ms-correlation-request-id": [
+          "fde3f9dd-8cde-474d-a9a2-cf57532be03c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210356Z:fde3f9dd-8cde-474d-a9a2-cf57532be03c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: B083A9194B884D7DB83544E85B5CD7BF Ref B: MWH011020809042 Ref C: 2026-11-06T21:03:56Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:03:56 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "76"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "d118f11f-e081-48da-833d-3e4faf00a4d6"
+        ],
+        "x-ms-correlation-request-id": [
+          "d118f11f-e081-48da-833d-3e4faf00a4d6"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210426Z:d118f11f-e081-48da-833d-3e4faf00a4d6"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 50F09143C401432F86D5D08E48A46938 Ref B: MWH011020809042 Ref C: 2026-11-06T21:04:26Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:04:26 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "79"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "c10735ac-6d28-4601-bdf6-f7d64e0deb55"
+        ],
+        "x-ms-correlation-request-id": [
+          "c10735ac-6d28-4601-bdf6-f7d64e0deb55"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210457Z:c10735ac-6d28-4601-bdf6-f7d64e0deb55"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: C087024E47D44730A073BC577CCB3D26 Ref B: MWH011020809042 Ref C: 2026-11-06T21:04:56Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:04:56 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "71"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "70584370-10d7-486e-8d7e-5ea123ddb911"
+        ],
+        "x-ms-correlation-request-id": [
+          "70584370-10d7-486e-8d7e-5ea123ddb911"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210527Z:70584370-10d7-486e-8d7e-5ea123ddb911"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 1A94662006C84093B4C7BEF61B4BD8D5 Ref B: MWH011020809042 Ref C: 2026-11-06T21:05:27Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:05:26 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "95"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "1e994a85-d817-4a1a-beef-fe0850d0b29c"
+        ],
+        "x-ms-correlation-request-id": [
+          "1e994a85-d817-4a1a-beef-fe0850d0b29c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210557Z:1e994a85-d817-4a1a-beef-fe0850d0b29c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 220AC6A09C8C4063BA2C073AB1B79240 Ref B: MWH011020809042 Ref C: 2026-11-06T21:05:57Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:05:57 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "74"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "cb2ff6c1-3de8-481a-b3cd-e8d15d144f3c"
+        ],
+        "x-ms-correlation-request-id": [
+          "cb2ff6c1-3de8-481a-b3cd-e8d15d144f3c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210627Z:cb2ff6c1-3de8-481a-b3cd-e8d15d144f3c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: A26E65F54367436F8C4D72E2E8987603 Ref B: MWH011020809042 Ref C: 2026-11-06T21:06:27Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:06:27 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "72"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "8d47f159-29f0-4260-9865-fe5e1cf8bed4"
+        ],
+        "x-ms-correlation-request-id": [
+          "8d47f159-29f0-4260-9865-fe5e1cf8bed4"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210657Z:8d47f159-29f0-4260-9865-fe5e1cf8bed4"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 326B7EB3C9FD46F19E11B65AAC112339 Ref B: MWH011020809042 Ref C: 2026-11-06T21:06:57Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:06:57 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "72"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "99af3f94-2d57-4fb6-bb22-66f51593971f"
+        ],
+        "x-ms-correlation-request-id": [
+          "99af3f94-2d57-4fb6-bb22-66f51593971f"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210728Z:99af3f94-2d57-4fb6-bb22-66f51593971f"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 55EE5F57BF5E4191ABA92B6B3EDDE316 Ref B: MWH011020809042 Ref C: 2026-11-06T21:07:27Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:07:28 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "75"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "76492c5e-925c-42e8-acf8-4e3e8401e3be"
+        ],
+        "x-ms-correlation-request-id": [
+          "76492c5e-925c-42e8-acf8-4e3e8401e3be"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210758Z:76492c5e-925c-42e8-acf8-4e3e8401e3be"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 13868D77FFF0468586E45E6F8CF3F001 Ref B: MWH011020809042 Ref C: 2026-11-06T21:07:58Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:07:58 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "74"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "c92d22ab-ed58-48f4-9152-9b977df0565c"
+        ],
+        "x-ms-correlation-request-id": [
+          "c92d22ab-ed58-48f4-9152-9b977df0565c"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210828Z:c92d22ab-ed58-48f4-9152-9b977df0565c"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 64B76647B359497ABA943F897B4CB384 Ref B: MWH011020809042 Ref C: 2026-11-06T21:08:28Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:08:28 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "75"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "2bf72a8d-9317-4032-89ec-a4f448cc47ef"
+        ],
+        "x-ms-correlation-request-id": [
+          "2bf72a8d-9317-4032-89ec-a4f448cc47ef"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210859Z:2bf72a8d-9317-4032-89ec-a4f448cc47ef"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 6F1BD04B0B6C443BB5454A9A8147A5AD Ref B: MWH011020809042 Ref C: 2026-11-06T21:08:59Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:08:58 GMT"
+        ],
+        "Content-Length": [
+          "973"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"provisioning\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"provisioning\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service?api-version=2026-11-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlR3JvdXBzL3BzMzkwNS9wcm92aWRlcnMvTWljcm9zb2Z0LlNlYXJjaC9zZWFyY2hTZXJ2aWNlcy9wczM5MDUtc2VydmljZT9hcGktdmVyc2lvbj0yMDI2LTExLTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Search.SearchManagementClient/0.12.1"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "ETag": [
+          "W/\"datetime'2026-11-06T20%3A51%3A49.7796881Z'\""
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "request-id": [
+          "b080cfbf-6aeb-4cd8-ad08-fc5ceabea51a"
+        ],
+        "elapsed-time": [
+          "70"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "e2b4a174-6ca1-474f-be82-cd52933240e4"
+        ],
+        "x-ms-correlation-request-id": [
+          "e2b4a174-6ca1-474f-be82-cd52933240e4"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210929Z:e2b4a174-6ca1-474f-be82-cd52933240e4"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 9382F368101E4F3DB5874B4429FA1186 Ref B: MWH011020809042 Ref C: 2026-11-06T21:09:29Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:09:29 GMT"
+        ],
+        "Content-Length": [
+          "965"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "ResponseBody": "{\r\n  \"location\": \"East US 2 EUAP\",\r\n  \"tags\": {},\r\n  \"properties\": {\r\n    \"replicaCount\": 1,\r\n    \"partitionCount\": 1,\r\n    \"endpoint\": \"https://ps3905-service.search.windows.net\",\r\n    \"status\": \"running\",\r\n    \"statusDetails\": \"\",\r\n    \"provisioningState\": \"succeeded\",\r\n    \"hostingMode\": \"Default\",\r\n    \"computeType\": \"Default\",\r\n    \"publicNetworkAccess\": \"Enabled\",\r\n    \"networkRuleSet\": {\r\n      \"ipRules\": [],\r\n      \"bypass\": \"None\"\r\n    },\r\n    \"privateEndpointConnections\": [],\r\n    \"sharedPrivateLinkResources\": [],\r\n    \"encryptionWithCmk\": {\r\n      \"enforcement\": \"Unspecified\",\r\n      \"encryptionComplianceStatus\": \"Compliant\"\r\n    },\r\n    \"disableLocalAuth\": true,\r\n    \"authOptions\": null,\r\n    \"dataExfiltrationProtections\": [],\r\n    \"semanticSearch\": \"free\",\r\n    \"knowledgeRetrieval\": \"free\",\r\n    \"upgradeAvailable\": \"notAvailable\",\r\n    \"serviceUpgradedAt\": null\r\n  },\r\n  \"systemData\": {\r\n    \"createdAt\": \"2026-11-06T20:51:49.774Z\"\r\n  },\r\n  \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ps3905/providers/Microsoft.Search/searchServices/ps3905-service\",\r\n  \"name\": \"ps3905-service\",\r\n  \"type\": \"Microsoft.Search/searchServices\",\r\n  \"sku\": {\r\n    \"name\": \"basic\"\r\n  }\r\n}",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/ps3905?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL3Jlc291cmNlZ3JvdXBzL3BzMzkwNT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "DELETE",
+      "RequestHeaders": {
+        "x-ms-client-request-id": [
+          "9a41393e-7130-4e8f-9e77-1e48c79d3818"
+        ],
+        "Accept-Language": [
+          "en-US"
+        ],
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01"
+        ],
+        "Retry-After": [
+          "15"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [
+          "799"
+        ],
+        "x-ms-request-id": [
+          "21128ce0-6d38-4e08-813d-f3dc2e9c4a80"
+        ],
+        "x-ms-correlation-request-id": [
+          "21128ce0-6d38-4e08-813d-f3dc2e9c4a80"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210930Z:21128ce0-6d38-4e08-813d-f3dc2e9c4a80"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 49D46857A36F48E48B43FF4AA5D95262 Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:09:29Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:09:29 GMT"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL29wZXJhdGlvbnJlc3VsdHMvU2FuaXRpemVkT3BlcmF0aW9uMT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01"
+        ],
+        "Retry-After": [
+          "15"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "8e00a993-2899-46db-9aeb-cd70ec0ad91b"
+        ],
+        "x-ms-correlation-request-id": [
+          "8e00a993-2899-46db-9aeb-cd70ec0ad91b"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T210945Z:8e00a993-2899-46db-9aeb-cd70ec0ad91b"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: B7447D9D614048C3816744D0E0C843D2 Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:09:45Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:09:44 GMT"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL29wZXJhdGlvbnJlc3VsdHMvU2FuaXRpemVkT3BlcmF0aW9uMT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01"
+        ],
+        "Retry-After": [
+          "15"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "4e69c4e6-9a2c-4e9a-8f4e-bed73a83735f"
+        ],
+        "x-ms-correlation-request-id": [
+          "4e69c4e6-9a2c-4e9a-8f4e-bed73a83735f"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T211000Z:4e69c4e6-9a2c-4e9a-8f4e-bed73a83735f"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 51187D33309B4F80A82B8C6A8B1A17FB Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:10:00Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:10:00 GMT"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL29wZXJhdGlvbnJlc3VsdHMvU2FuaXRpemVkT3BlcmF0aW9uMT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01"
+        ],
+        "Retry-After": [
+          "15"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "2829847f-c5cc-429b-8277-64f7776b4806"
+        ],
+        "x-ms-correlation-request-id": [
+          "2829847f-c5cc-429b-8277-64f7776b4806"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T211015Z:2829847f-c5cc-429b-8277-64f7776b4806"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: BE6C00B07A2D4BB794858C423EC1E6CE Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:10:15Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:10:15 GMT"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 202
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL29wZXJhdGlvbnJlc3VsdHMvU2FuaXRpemVkT3BlcmF0aW9uMT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "c6852327-c42e-4e12-bbf2-aa1097dcb4d3"
+        ],
+        "x-ms-correlation-request-id": [
+          "c6852327-c42e-4e12-bbf2-aa1097dcb4d3"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T211031Z:c6852327-c42e-4e12-bbf2-aa1097dcb4d3"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: E59D1873EDCB448F83772E0E1FB70A06 Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:10:30Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:10:30 GMT"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 200
+    },
+    {
+      "RequestUri": "/subscriptions/00000000-0000-0000-0000-000000000000/operationresults/SanitizedOperation1?api-version=2016-09-01",
+      "EncodedRequestUri": "L3N1YnNjcmlwdGlvbnMvMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwL29wZXJhdGlvbnJlc3VsdHMvU2FuaXRpemVkT3BlcmF0aW9uMT9hcGktdmVyc2lvbj0yMDE2LTA5LTAx",
+      "RequestMethod": "GET",
+      "RequestHeaders": {
+        "User-Agent": [
+          "FxVersion/10.0.1426.52326",
+          "OSName/Windows",
+          "OSVersion/Microsoft.Windows.10.0.26300",
+          "Microsoft.Azure.Management.Internal.Resources.ResourceManagementClient/1.3.114"
+        ]
+      },
+      "RequestBody": "",
+      "ResponseHeaders": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "e61dd2bf-95de-4859-b049-2095e57f538a"
+        ],
+        "x-ms-correlation-request-id": [
+          "e61dd2bf-95de-4859-b049-2095e57f538a"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2EUAP:20261106T211031Z:e61dd2bf-95de-4859-b049-2095e57f538a"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "Ref A: 73EA2A1048CA45D0956A4BBA49BD6B8A Ref B: CO1AA3060816029 Ref C: 2026-11-06T21:10:31Z"
+        ],
+        "Date": [
+          "Fri, 06 Nov 2026 21:10:30 GMT"
+        ],
+        "Expires": [
+          "-1"
+        ],
+        "Content-Length": [
+          "0"
+        ]
+      },
+      "ResponseBody": "",
+      "StatusCode": 200
+    }
+  ],
+  "Names": {
+    "Test-NewAzSearchServiceDisableLocalAuth": [
+      "ps3905"
+    ]
+  },
+  "Variables": {
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
+  }
+}

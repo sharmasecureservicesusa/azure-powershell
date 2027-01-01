@@ -1,65 +1,85 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.dll-Help.xml
+external help file: Az.SecurityInsights-help.xml
 Module Name: Az.SecurityInsights
-online version: https://docs.microsoft.com/en-us/powershell/module/az.securityinsights/get-azsentinelincident
+online version: https://learn.microsoft.com/powershell/module/az.securityinsights/get-azsentinelincident
 schema: 2.0.0
 ---
 
 # Get-AzSentinelIncident
 
 ## SYNOPSIS
-Get an Incident.
+Gets an incident.
 
 ## SYNTAX
 
-### WorkspaceScope (Default)
+### List (Default)
 ```
-Get-AzSentinelIncident -ResourceGroupName <String> -WorkspaceName <String>
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
-```
-
-### IncidentId
-```
-Get-AzSentinelIncident -ResourceGroupName <String> -WorkspaceName <String> [-IncidentId <String>]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+Get-AzSentinelIncident -ResourceGroupName <String> [-SubscriptionId <String[]>] -WorkspaceName <String>
+ [-Filter <String>] [-Orderby <String>] [-SkipToken <String>] [-Top <Int32>] [-DefaultProfile <PSObject>]
+ [<CommonParameters>]
 ```
 
-### ResourceId
+### Get
 ```
-Get-AzSentinelIncident -ResourceId <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+Get-AzSentinelIncident -Id <String> -ResourceGroupName <String> [-SubscriptionId <String[]>]
+ -WorkspaceName <String> [-DefaultProfile <PSObject>] [<CommonParameters>]
+```
+
+### GetViaIdentity
+```
+Get-AzSentinelIncident -InputObject <ISecurityInsightsIdentity> [-DefaultProfile <PSObject>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The **Get-AzSentinelIncident** cmdlet gets an Incident from the specified workspace.
-If you specify the *IncidentId* parameter, a single **Incident** object is returned.
-If you do not specify the *IncidentId* parameter, an array containing all of the Incidents in the specified workspace are returned.
-You can use the **Incident** object to update the Incident, for example you can add Notes the **Incident**.
+Gets an incident.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: List all Incidents
 ```powershell
-PS C:\> $Incidents = Get-AzSentinelIncident -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName"
+Get-AzSentinelIncident -ResourceGroupName "myResourceGroupName" -workspaceName "myWorkspaceName"
 ```
 
-This example gets all of the **Incidents** in the specified workspace, and then stores it in the $Incidents variable.
-
-### Example 2
-```powershell
-PS C:\> $Incident = Get-AzSentinelIncident -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName" -IncidentId "MyIncidentId"
+```output
+Title        	: (Preview) TI map IP entity to AzureActivity
+Description  	: Identifies a match in AzureActivity from any IP IOC from TI
+Severity     	: Medium
+Number      	: 754
+Label        	: {}
+ProviderName  : Azure Sentinel
+Name         	: f5409f55-7dd8-4c73-9981-4627520b2db
 ```
 
-This example gets an **Incident** in the specified workspace, and then stores it in the $Incident variable.
+This command lists all Incidents under a Microsoft Sentinel workspace.
+
+### Example 2: Get an Incident
+```powershell
+Get-AzSentinelIncident -ResourceGroupName "myResourceGroupName" -workspaceName "myWorkspaceName" -Id "f5409f55-7dd8-4c73-9981-4627520b2db"
+```
+
+```output
+Title        	: (Preview) TI map IP entity to AzureActivity
+Description  	: Identifies a match in AzureActivity from any IP IOC from TI
+Severity     	: Medium
+Number      	: 754
+Label        	: {}
+ProviderName  : Azure Sentinel
+Name         	: f5409f55-7dd8-4c73-9981-4627520b2db
+```
+
+This command gets an Incident.
 
 ## PARAMETERS
 
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -68,27 +88,75 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -IncidentId
-Incident Id.
+### -Filter
+Filters the results, based on a Boolean condition.
+Optional.
 
 ```yaml
 Type: System.String
-Parameter Sets: IncidentId
+Parameter Sets: List
 Aliases:
 
 Required: False
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+Incident ID
+
+```yaml
+Type: System.String
+Parameter Sets: Get
+Aliases: IncidentId
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -InputObject
+Identity Parameter
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+Parameter Sets: GetViaIdentity
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -Orderby
+Sorts the results.
+Optional.
+
+```yaml
+Type: System.String
+Parameter Sets: List
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-Resource group name.
+The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: WorkspaceScope, IncidentId
+Parameter Sets: List, Get
 Aliases:
 
 Required: True
@@ -98,27 +166,60 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-Resource Id.
+### -SkipToken
+Skiptoken is only used if a previous operation returned a partial result.
+If a previous response contains a nextLink element, the value of the nextLink element will include a skiptoken parameter that specifies a starting point to use for subsequent calls.
+Optional.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResourceId
+Parameter Sets: List
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SubscriptionId
+The ID of the target subscription.
+
+```yaml
+Type: System.String[]
+Parameter Sets: List, Get
+Aliases:
+
+Required: False
+Position: Named
+Default value: (Get-AzContext).Subscription.Id
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Top
+Returns only the first n results.
+Optional.
+
+```yaml
+Type: System.Int32
+Parameter Sets: List
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -WorkspaceName
-Workspace Name.
+The name of the workspace.
 
 ```yaml
 Type: System.String
-Parameter Sets: WorkspaceScope, IncidentId
+Parameter Sets: List, Get
 Aliases:
 
 Required: True
@@ -133,10 +234,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.Incidents.PSSentinelIncident
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.IIncident
+
 ## NOTES
 
 ## RELATED LINKS

@@ -105,6 +105,72 @@ function Test-SqlPoolRestorePoint
 	}
 }
 
+function Test-SqlPoolGeoBackup
+{
+	# Setup
+	$testSuffix = 'ps2502'
+	$params = Get-SqlPoolBackupTestEnvironmentParameters $testSuffix
+
+	try
+	{	
+	    $SqlPoolGeoBackupGet =Get-AzSynapseSqlPoolGeoBackup -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName
+        Assert-AreEqual $params.sqlPoolName $SqlPoolGeoBackupGet[0].Name
+        Assert-Null $SqlPoolGeoBackupGet[0].ElasticPoolName
+        Assert-NotNull $SqlPoolGeoBackupGet[0].Edition
+        Assert-NotNull $SqlPoolGeoBackupGet[0].LastAvailableBackupDate
+
+        $SqlPoolGeoBackupGetByPool =Get-AzSynapseSqlPoolGeoBackup -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
+        Assert-AreEqual $params.sqlPoolName $SqlPoolGeoBackupGetByPool.Name
+        Assert-Null $SqlPoolGeoBackupGetByPool.ElasticPoolName
+        Assert-NotNull $SqlPoolGeoBackupGetByPool.Edition
+        Assert-NotNull $SqlPoolGeoBackupGetByPool.LastAvailableBackupDate
+    }
+	finally
+	{
+		# Cleanup
+		Remove-SqlPoolBackupTestEnvironment $testSuffix
+	}
+}
+
+function Test-DroppedSqlPool
+{
+	# Setup
+	$testSuffix = getAssetName
+	Create-SqlPoolBackupTestEnvironment $testSuffix
+    $params = Get-SqlPoolBackupTestEnvironmentParameters $testSuffix
+
+	try
+	{	
+        Remove-AzSynapseSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName -Force
+
+        Wait-Seconds 300
+
+	    $DroppedSqlPoolGet =Get-AzSynapseDroppedSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName
+        Assert-AreEqual $params.sqlPoolName $DroppedSqlPoolGet[0].DatabaseName
+        Assert-Null $DroppedSqlPoolGet[0].ElasticPoolName
+        Assert-NotNull $DroppedSqlPoolGet[0].Edition
+        Assert-NotNull $DroppedSqlPoolGet[0].MaxSizeBytes
+        Assert-NotNull $DroppedSqlPoolGet[0].ServiceLevelObjective
+        Assert-NotNull $DroppedSqlPoolGet[0].CreationDate
+        Assert-NotNull $DroppedSqlPoolGet[0].DeletionDate
+        Assert-NotNull $DroppedSqlPoolGet[0].EarliestRestoreDate
+        
+        $DroppedSqlPoolGetByPool= Get-AzSynapseDroppedSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
+        Assert-AreEqual $params.sqlPoolName $DroppedSqlPoolGetByPool[0].DatabaseName
+        Assert-Null $DroppedSqlPoolGetByPool[0].ElasticPoolName
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].Edition
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].MaxSizeBytes
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].ServiceLevelObjective
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].CreationDate
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].DeletionDate
+        Assert-NotNull $DroppedSqlPoolGetByPool[0].EarliestRestoreDate
+    }
+	finally
+	{
+		# Cleanup
+		Remove-SqlPoolBackupTestEnvironment $testSuffix
+	}
+}
 <#
 .SYNOPSIS
 Tests for restoring from restore point
@@ -122,12 +188,8 @@ function Test-RestoreFromRestorePoint
         $restorePointLabelToSet = 'ContosoRestorePoint'
         $restorePoint = New-AzSynapseSqlPoolRestorePoint -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName -RestorePointLabel $restorePointLabelToSet
 
-        # Transform Synapse SQL pool resource ID to SQL database ID because 
-        # currently the command only accepts the SQL databse ID
         $pool = Get-AzSynapseSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
-        $databaseId = $pool.Id -replace "Microsoft.Synapse", "Microsoft.Sql" `
-            -replace "workspaces", "servers" `
-            -replace "sqlPools", "databases"
+        $databaseId = $pool.Id 
 
         # Restore to same workspace with source SQL database
         $restoredPool = Restore-AzSynapseSqlPool -FromRestorePoint -RestorePoint $restorePoint.RestorePointCreationDate -TargetSqlPoolName $params.restoredSqlPoolName -ResourceGroupName $params.rgname `
@@ -135,6 +197,7 @@ function Test-RestoreFromRestorePoint
 
         Assert-AreEqual $params.rgname $restoredPool.ResourceGroupName
         Assert-AreEqual $params.workspaceName $restoredPool.WorkspaceName
+
         Assert-AreEqual $params.restoredSqlPoolName $restoredPool.SqlPoolName
 	}
 	finally
@@ -157,12 +220,8 @@ function Test-RestoreFromBackup
 
 	try
 	{
-        # Transform Synapse SQL pool resource ID to SQL database ID because 
-        # currently the command only accepts the SQL databse ID
-        $pool = Get-AzSynapseSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
-        $databaseId = $pool.Id -replace "Microsoft.Synapse", "Microsoft.Sql" `
-            -replace "workspaces", "servers" `
-            -replace "sqlPools", "databases"
+        $pool = Get-AzSynapseSqlPoolGeoBackup -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
+        $databaseId = $pool.Id 
 
         # Restore to same workspace with source SQL database
         $restoredPool = Restore-AzSynapseSqlPool -FromBackup -TargetSqlPoolName $params.restoredSqlPoolName -ResourceGroupName $params.rgname `
@@ -181,12 +240,55 @@ function Test-RestoreFromBackup
 
 <#
 .SYNOPSIS
+Tests for restoring from dropped sql pool
+#>
+function Test-RestoreFromDroppedSqlPool
+{
+	# Setup
+	$testSuffix = getAssetName
+	Create-SqlPoolBackupTestEnvironment $testSuffix
+	$params = Get-SqlPoolBackupTestEnvironmentParameters $testSuffix
+
+	try
+	{
+        Remove-AzSynapseSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName -Force
+
+        Wait-Seconds 300
+
+	    $pool = Get-AzSynapseDroppedSqlPool -ResourceGroupName $params.rgname -WorkspaceName $params.workspaceName -Name $params.sqlPoolName
+        # Transform Synapse Dropped SQL pool resource ID to SQL pool resource ID
+        $poolId = $pool.Id.Split(",")[0]
+        $poolId = $poolId 
+        $restoreTags = @{"RestoreSqlPoolTag" = "TestTagToRestoreCommand"}
+        $restoreStorageAccountType = "LRS"
+
+        # Restore to same workspace with source SQL database
+        $restoredPool = Restore-AzSynapseSqlPool -FromDroppedSqlPool -TargetSqlPoolName $params.restoredSqlPoolName -ResourceGroupName $params.rgname `
+            -WorkspaceName $params.workspaceName -ResourceId $poolId -DeletionDate $pool.DeletionDate -Tag $restoreTags -StorageAccountType $restoreStorageAccountType
+
+        Assert-AreEqual $params.rgname $restoredPool.ResourceGroupName
+        Assert-AreEqual $params.workspaceName $restoredPool.WorkspaceName
+        Assert-AreEqual $params.restoredSqlPoolName $restoredPool.SqlPoolName
+
+        Assert-NotNull $restoredPool.Tags
+        Assert-AreEqual $restoredPool.Tags["RestoreSqlPoolTag"] $restoreTags["RestoreSqlPoolTag"]
+        Assert-AreEqual $restoredPool.StorageAccountType $restoreStorageAccountType
+	}
+	finally
+	{
+		# Cleanup
+		Remove-SqlPoolBackupTestEnvironment $testSuffix
+	}
+}
+
+<#
+.SYNOPSIS
 Creates the test environment needed to perform the tests
 #>
 function Create-SqlPoolBackupTestEnvironment ($testSuffix)
 {
 	$params = Get-SqlPoolBackupTestEnvironmentParameters $testSuffix
-	Create-TestEnvironmentWithParams $params $params.location
+	Create-SqlTestEnvironmentWithParams $params $params.location
 }
 
 <#
@@ -201,10 +303,10 @@ function Get-SqlPoolBackupTestEnvironmentParameters ($testSuffix)
 			  storageAccountName = "sqlbkstorage" + $testSuffix;
 			  fileSystemName = "sqlbkcmdletfs" + $testSuffix;
 			  loginName = "testlogin";
-			  pwd = "testp@ssMakingIt1007Longer";
+			  pwd = Get-TestPassword;
 			  perfLevel = 'DW200c';
-              location = "westcentralus";
-              restoredSqlPoolName = "dwrestore" + $testSuffix;
+			  location = "northeurope";
+			  restoredSqlPoolName = "dwrestore" + $testSuffix;
 		}
 }
 

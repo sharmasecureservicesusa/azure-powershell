@@ -1,78 +1,274 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.dll-Help.xml
+external help file: Az.SecurityInsights-help.xml
 Module Name: Az.SecurityInsights
-online version: https://docs.microsoft.com/en-us/powershell/module/az.securityinsights/update-azsentineldataconnector
+online version: https://learn.microsoft.com/powershell/module/az.securityinsights/update-azsentineldataconnector
 schema: 2.0.0
 ---
 
 # Update-AzSentinelDataConnector
 
 ## SYNOPSIS
-Update a Data Connector.
+Updates the data connector.
 
 ## SYNTAX
 
-### DataConnectorId (Default)
+### UpdateAADAATP (Default)
 ```
-Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -DataConnectorId <String>
- [-Alerts <String>] [-SubscriptionId <String>] [-AwsRoleArn <String>] [-Logs <String>]
- [-DiscoveryLogs <String>] [-Exchange <String>] [-SharePoint <String>] [-Indicators <String>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Alerts <String>] [-DefaultProfile <PSObject>]
+ [-AzureADorAATP] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
-### InputObject
+### UpdateAmazonWebServicesCloudTrail
 ```
-Update-AzSentinelDataConnector -InputObject <PSSentinelDataConnector> [-Alerts <String>]
- [-SubscriptionId <String>] [-AwsRoleArn <String>] [-Logs <String>] [-DiscoveryLogs <String>]
- [-Exchange <String>] [-SharePoint <String>] [-Indicators <String>] [-DefaultProfile <IAzureContextContainer>]
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-AWSRoleArn <String>] [-Log <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-AWSCloudTrail] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateAmazonWebServicesS3
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-AWSRoleArn <String>] [-Log <String>] [-SQSURL <String[]>]
+ [-DetinationTable <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-AWSS3]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResourceId
+### UpdateAzureSecurityCenter
 ```
-Update-AzSentinelDataConnector -ResourceId <String> [-Alerts <String>] [-SubscriptionId <String>]
- [-AwsRoleArn <String>] [-Logs <String>] [-DiscoveryLogs <String>] [-Exchange <String>] [-SharePoint <String>]
- [-Indicators <String>] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-Alerts <String>] [-ASCSubscriptionId <String>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-AzureSecurityCenter] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### UpdateDynamics365
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-CommonDataServiceActivity <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Dynamics365] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateMicrosoftCloudAppSecurity
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Alerts <String>] [-DiscoveryLog <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-CloudAppSecurity]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateMicrosoftDefenderAdvancedThreatProtection
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Alerts <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-DefenderATP] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateMicrosoftThreatIntelligence
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-BingSafetyPhishinURL <String>]
+ [-BingSafetyPhishingUrlLookbackPeriod <String>] [-MicrosoftEmergingThreatFeed <String>]
+ [-MicrosoftEmergingThreatFeedLookbackPeriod <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-MicrosoftTI] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateMicrosoftThreatProtection
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Incident <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-MicrosoftThreatProtection] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### UpdateOffice365
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Exchange <String>] [-SharePoint <String>] [-Teams <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Office365] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateOfficeATP
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Alerts <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-OfficeATP] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateOfficeIRM
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Alerts <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-OfficeIRM] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateThreatIntelligence
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] [-Indicator <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-ThreatIntelligence] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateThreatIntelligenceTaxii
+```
+Update-AzSentinelDataConnector -ResourceGroupName <String> -WorkspaceName <String> -Id <String>
+ [-SubscriptionId <String>] [-TenantId <String>] -APIRootURL <String> [-WorkspaceId <String>]
+ [-FriendlyName <String>] [-CollectionId <String>] [-UserName <String>] [-Password <String>]
+ [-TaxiiLookbackPeriod <String>] [-PollingFrequency <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-ThreatIntelligenceTaxii] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityAmazonWebServicesCloudTrail
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-AWSRoleArn <String>] [-Log <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-AWSCloudTrail]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityAmazonWebServicesS3
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-AWSRoleArn <String>] [-Log <String>] [-SQSURL <String[]>] [-DetinationTable <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-AWSS3] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityAADAATP
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-DefaultProfile <PSObject>] [-AzureADorAATP] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityAzureSecurityCenter
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-ASCSubscriptionId <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-AzureSecurityCenter]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityDynamics365
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-CommonDataServiceActivity <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-Dynamics365]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityMicrosoftCloudAppSecurity
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-DiscoveryLog <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-CloudAppSecurity]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityMicrosoftDefenderAdvancedThreatProtection
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-DefenderATP] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityMicrosoftThreatIntelligence
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-BingSafetyPhishinURL <String>] [-BingSafetyPhishingUrlLookbackPeriod <String>]
+ [-MicrosoftEmergingThreatFeed <String>] [-MicrosoftEmergingThreatFeedLookbackPeriod <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-MicrosoftTI] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityMicrosoftThreatProtection
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-Incident <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-MicrosoftThreatProtection]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityOffice365
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-Exchange <String>] [-SharePoint <String>] [-Teams <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-Office365] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityOfficeATP
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-OfficeATP] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityOfficeIRM
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>] [-Alerts <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-OfficeIRM] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityThreatIntelligence
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-Indicator <String>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-ThreatIntelligence]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityThreatIntelligenceTaxii
+```
+Update-AzSentinelDataConnector -InputObject <ISecurityInsightsIdentity> [-TenantId <String>]
+ [-WorkspaceId <String>] [-FriendlyName <String>] [-CollectionId <String>] [-UserName <String>]
+ [-Password <String>] [-TaxiiLookbackPeriod <String>] [-PollingFrequency <String>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-ThreatIntelligenceTaxii] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### UpdateGenericUI
+```
+Update-AzSentinelDataConnector [-UiConfigTitle <String>] [-UiConfigPublisher <String>]
+ [-UiConfigDescriptionMarkdown <String>] [-UiConfigCustomImage <String>]
+ [-UiConfigGraphQueriesTableName <String>] [-UiConfigGraphQuery <GraphQueries[]>]
+ [-UiConfigSampleQuery <SampleQueries[]>] [-UiConfigDataType <LastDataReceivedDataType[]>]
+ [-UiConfigConnectivityCriterion <ConnectivityCriteria[]>] [-AvailabilityIsPreview <Boolean>]
+ [-AvailabilityStatus <Int32>] [-PermissionResourceProvider <PermissionsResourceProviderItem[]>]
+ [-PermissionCustom <PermissionsCustomsItem[]>] [-UiConfigInstructionStep <InstructionSteps[]>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### UpdateViaIdentityGenericUI
+```
+Update-AzSentinelDataConnector [-UiConfigTitle <String>] [-UiConfigPublisher <String>]
+ [-UiConfigDescriptionMarkdown <String>] [-UiConfigCustomImage <String>]
+ [-UiConfigGraphQueriesTableName <String>] [-UiConfigGraphQuery <GraphQueries[]>]
+ [-UiConfigSampleQuery <SampleQueries[]>] [-UiConfigDataType <LastDataReceivedDataType[]>]
+ [-UiConfigConnectivityCriterion <ConnectivityCriteria[]>] [-AvailabilityIsPreview <Boolean>]
+ [-AvailabilityStatus <Int32>] [-PermissionResourceProvider <PermissionsResourceProviderItem[]>]
+ [-PermissionCustom <PermissionsCustomsItem[]>] [-UiConfigInstructionStep <InstructionSteps[]>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The **Update-AzSentinelDataConnector** cmdlet updates the Data Connector in the specified workspace.
-You can pass an **DataConnector** object as a parameter or by using the pipeline operator, or alternatively you can specify the required parameters.
-You can use the *Confirm* parameter and $ConfirmPreference Windows PowerShell variable to control whether the cmdlet prompts you for confirmation.
+Updates the data connector.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: Update a Sentinel data connector
 ```powershell
-PS C:\> Update-AzSentinelDataConnector -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName" -DataConnectorId "MyDataConnectorId" -Alerts Disabled
+Update-AzSentinelDataConnector -ResourceGroupName "myResourceGroupName" -workspaceName "myWorkspaceName" -Id  3bd6c555-1412-4103-9b9d-2b0b40cda6b6 -SharePoint "Enabled"
 ```
 
-The command gets the Data Connector by *DataConnectorId* and sets the *Alerts* state to *Disabled*.  All other properties remain the same.
+This command updates a Sentinel data connector
 
 ## PARAMETERS
 
 ### -Alerts
-Data Connector Alerts
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-Accepted values: Enabled, Disabled
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AwsRoleArn
-Data Connector AWS Role Arn
-
-```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateAzureSecurityCenter, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateOfficeATP, UpdateOfficeIRM, UpdateViaIdentityAADAATP, UpdateViaIdentityAzureSecurityCenter, UpdateViaIdentityMicrosoftCloudAppSecurity, UpdateViaIdentityMicrosoftDefenderAdvancedThreatProtection, UpdateViaIdentityOfficeATP, UpdateViaIdentityOfficeIRM
 Aliases:
 
 Required: False
@@ -82,15 +278,217 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DataConnectorId
-Data Connector Id.
+### -APIRootURL
 
 ```yaml
-Type: String
-Parameter Sets: DataConnectorId
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ASCSubscriptionId
+ASC Subscription Id.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateAzureSecurityCenter, UpdateViaIdentityAzureSecurityCenter
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AsJob
+Run the command as a job
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AvailabilityIsPreview
+
+```yaml
+Type: System.Boolean
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AvailabilityStatus
+
+```yaml
+Type: System.Int32
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: 1
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AWSCloudTrail
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateAmazonWebServicesCloudTrail, UpdateViaIdentityAmazonWebServicesCloudTrail
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AWSRoleArn
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateViaIdentityAmazonWebServicesCloudTrail, UpdateViaIdentityAmazonWebServicesS3
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AWSS3
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateAmazonWebServicesS3, UpdateViaIdentityAmazonWebServicesS3
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AzureADorAATP
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateAADAATP, UpdateViaIdentityAADAATP
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AzureSecurityCenter
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateAzureSecurityCenter, UpdateViaIdentityAzureSecurityCenter
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -BingSafetyPhishingUrlLookbackPeriod
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatIntelligence
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -BingSafetyPhishinURL
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatIntelligence
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CloudAppSecurity
+[Parameter(ParameterSetName = 'UpdateGenericUI', Mandatory)]
+[Parameter(ParameterSetName = 'UpdateViaIdentityGenericUI', Mandatory)]
+[Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Category('Runtime')]
+[System.Management.Automation.SwitchParameter]
+${GenericUI},
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateMicrosoftCloudAppSecurity, UpdateViaIdentityMicrosoftCloudAppSecurity
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CollectionId
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CommonDataServiceActivity
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateDynamics365, UpdateViaIdentityDynamics365
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -101,9 +499,9 @@ Accept wildcard characters: False
 The credentials, account, tenant, and subscription used for communication with Azure.
 
 ```yaml
-Type: IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -112,16 +510,56 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DiscoveryLogs
-Data Connector Discovery Logs
+### -DefenderATP
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateViaIdentityMicrosoftDefenderAdvancedThreatProtection
 Aliases:
-Accepted values: Enabled, Disabled
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DetinationTable
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateAmazonWebServicesS3, UpdateViaIdentityAmazonWebServicesS3
+Aliases:
 
 Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DiscoveryLog
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftCloudAppSecurity, UpdateViaIdentityMicrosoftCloudAppSecurity
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Dynamics365
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateDynamics365, UpdateViaIdentityDynamics365
+Aliases:
+
+Required: True
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -129,13 +567,11 @@ Accept wildcard characters: False
 ```
 
 ### -Exchange
-Data Connector Exchange
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateOffice365, UpdateViaIdentityOffice365
 Aliases:
-Accepted values: Enabled, Disabled
 
 Required: False
 Position: Named
@@ -144,14 +580,56 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Indicators
-Data Connector Indicators
+### -FriendlyName
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
 Aliases:
-Accepted values: Enabled, Disabled
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+[Parameter(ParameterSetName = 'UpdateGenericUI', Mandatory)]
+ The Id of the Data Connector.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateAzureSecurityCenter, UpdateDynamics365, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateMicrosoftThreatIntelligence, UpdateMicrosoftThreatProtection, UpdateOffice365, UpdateOfficeATP, UpdateOfficeIRM, UpdateThreatIntelligence, UpdateThreatIntelligenceTaxii
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Incident
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftThreatProtection, UpdateViaIdentityMicrosoftThreatProtection
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Indicator
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligence, UpdateViaIdentityThreatIntelligence
+Aliases:
 
 Required: False
 Position: Named
@@ -161,11 +639,13 @@ Accept wildcard characters: False
 ```
 
 ### -InputObject
-InputObject.
+[Parameter(ParameterSetName = 'UpdateViaIdentityGenericUI', Mandatory, ValueFromPipeline)]
+ Identity Parameter
+ To construct, see NOTES section for INPUTOBJECT properties and create a hash table.
 
 ```yaml
-Type: PSSentinelDataConnector
-Parameter Sets: InputObject
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+Parameter Sets: UpdateViaIdentityAmazonWebServicesCloudTrail, UpdateViaIdentityAmazonWebServicesS3, UpdateViaIdentityAADAATP, UpdateViaIdentityAzureSecurityCenter, UpdateViaIdentityDynamics365, UpdateViaIdentityMicrosoftCloudAppSecurity, UpdateViaIdentityMicrosoftDefenderAdvancedThreatProtection, UpdateViaIdentityMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatProtection, UpdateViaIdentityOffice365, UpdateViaIdentityOfficeATP, UpdateViaIdentityOfficeIRM, UpdateViaIdentityThreatIntelligence, UpdateViaIdentityThreatIntelligenceTaxii
 Aliases:
 
 Required: True
@@ -175,14 +655,181 @@ Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
-### -Logs
-Data Connector Logs
+### -Log
 
 ```yaml
-Type: String
+Type: System.String
+Parameter Sets: UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateViaIdentityAmazonWebServicesCloudTrail, UpdateViaIdentityAmazonWebServicesS3
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MicrosoftEmergingThreatFeed
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatIntelligence
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MicrosoftEmergingThreatFeedLookbackPeriod
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatIntelligence
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MicrosoftThreatProtection
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateMicrosoftThreatProtection, UpdateViaIdentityMicrosoftThreatProtection
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MicrosoftTI
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatIntelligence
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoWait
+Run the command asynchronously
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
-Accepted values: Enabled, Disabled
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Office365
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateOffice365, UpdateViaIdentityOffice365
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OfficeATP
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateOfficeATP, UpdateViaIdentityOfficeATP
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OfficeIRM
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateOfficeIRM, UpdateViaIdentityOfficeIRM
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Password
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PermissionCustom
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.PermissionsCustomsItem[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PermissionResourceProvider
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.PermissionsResourceProviderItem[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -PollingFrequency
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
 
 Required: False
 Position: Named
@@ -192,11 +839,12 @@ Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-Resource group name.
+[Parameter(ParameterSetName = 'UpdateGenericUI', Mandatory)]
+ The Resource Group Name.
 
 ```yaml
-Type: String
-Parameter Sets: DataConnectorId
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateAzureSecurityCenter, UpdateDynamics365, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateMicrosoftThreatIntelligence, UpdateMicrosoftThreatProtection, UpdateOffice365, UpdateOfficeATP, UpdateOfficeIRM, UpdateThreatIntelligence, UpdateThreatIntelligenceTaxii
 Aliases:
 
 Required: True
@@ -206,29 +854,26 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-Resource Id.
+### -SharePoint
 
 ```yaml
-Type: String
-Parameter Sets: ResourceId
+Type: System.String
+Parameter Sets: UpdateOffice365, UpdateViaIdentityOffice365
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -SharePoint
-Data Connector SharePoint
+### -SQSURL
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: UpdateAmazonWebServicesS3, UpdateViaIdentityAmazonWebServicesS3
 Aliases:
-Accepted values: Enabled, Disabled
 
 Required: False
 Position: Named
@@ -238,11 +883,253 @@ Accept wildcard characters: False
 ```
 
 ### -SubscriptionId
-Data connector Subscription Id
+[Parameter(ParameterSetName = 'UpdateGenericUI')]
+ Gets subscription credentials which uniquely identify Microsoft Azure subscription.
+ The subscription ID forms part of the URI for every service call.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateAzureSecurityCenter, UpdateDynamics365, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateMicrosoftThreatIntelligence, UpdateMicrosoftThreatProtection, UpdateOffice365, UpdateOfficeATP, UpdateOfficeIRM, UpdateThreatIntelligence, UpdateThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: (Get-AzContext).Subscription.Id
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TaxiiLookbackPeriod
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Teams
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateOffice365, UpdateViaIdentityOffice365
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TenantId
+[Parameter(ParameterSetName = 'UpdateViaIdentityGenericUI')]
+ The TenantId.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateDynamics365, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateMicrosoftThreatIntelligence, UpdateMicrosoftThreatProtection, UpdateOffice365, UpdateOfficeATP, UpdateOfficeIRM, UpdateThreatIntelligence, UpdateThreatIntelligenceTaxii, UpdateViaIdentityAmazonWebServicesCloudTrail, UpdateViaIdentityAmazonWebServicesS3, UpdateViaIdentityAADAATP, UpdateViaIdentityAzureSecurityCenter, UpdateViaIdentityDynamics365, UpdateViaIdentityMicrosoftCloudAppSecurity, UpdateViaIdentityMicrosoftDefenderAdvancedThreatProtection, UpdateViaIdentityMicrosoftThreatIntelligence, UpdateViaIdentityMicrosoftThreatProtection, UpdateViaIdentityOffice365, UpdateViaIdentityOfficeATP, UpdateViaIdentityOfficeIRM, UpdateViaIdentityThreatIntelligence, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: (Get-AzContext).Tenant.Id
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ThreatIntelligence
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateThreatIntelligence, UpdateViaIdentityThreatIntelligence
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ThreatIntelligenceTaxii
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigConnectivityCriterion
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ConnectivityCriteria[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigCustomImage
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigDataType
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.LastDataReceivedDataType[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigDescriptionMarkdown
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigGraphQueriesTableName
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigGraphQuery
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.GraphQueries[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigInstructionStep
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.InstructionSteps[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigPublisher
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigSampleQuery
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.SampleQueries[]
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UiConfigTitle
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateGenericUI, UpdateViaIdentityGenericUI
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -UserName
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WorkspaceId
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateThreatIntelligenceTaxii, UpdateViaIdentityThreatIntelligenceTaxii
 Aliases:
 
 Required: False
@@ -253,11 +1140,12 @@ Accept wildcard characters: False
 ```
 
 ### -WorkspaceName
-Workspace Name.
+[Parameter(ParameterSetName = 'UpdateGenericUI', Mandatory)]
+ The name of the workspace.
 
 ```yaml
-Type: String
-Parameter Sets: DataConnectorId
+Type: System.String
+Parameter Sets: UpdateAADAATP, UpdateAmazonWebServicesCloudTrail, UpdateAmazonWebServicesS3, UpdateAzureSecurityCenter, UpdateDynamics365, UpdateMicrosoftCloudAppSecurity, UpdateMicrosoftDefenderAdvancedThreatProtection, UpdateMicrosoftThreatIntelligence, UpdateMicrosoftThreatProtection, UpdateOffice365, UpdateOfficeATP, UpdateOfficeIRM, UpdateThreatIntelligence, UpdateThreatIntelligenceTaxii
 Aliases:
 
 Required: True
@@ -271,7 +1159,7 @@ Accept wildcard characters: False
 Prompts you for confirmation before running the cmdlet.
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases: cf
 
@@ -287,7 +1175,7 @@ Shows what would happen if the cmdlet runs.
 The cmdlet is not run.
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases: wi
 
@@ -303,13 +1191,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.DataConnectors.PSSentinelDataConnector
-
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
 
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.DataConnectors.PSSentinelDataConnector
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.DataConnector
 
 ## NOTES
 

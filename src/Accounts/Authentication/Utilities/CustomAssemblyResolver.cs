@@ -12,52 +12,48 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Microsoft.Azure.PowerShell.AssemblyLoading;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 
 namespace Microsoft.Azure.Commands.Profile.Utilities
 {
+    /// <summary>
+    /// Handles how common dependency assemblies like Azure.Core are loaded on .NET framework.
+    /// </summary>
     public static class CustomAssemblyResolver
     {
-        private static IDictionary<string, Version> NetFxPreloadAssemblies =
-            new Dictionary<string, Version>(StringComparer.InvariantCultureIgnoreCase)
-            {
-                {"Azure.Core", new Version("1.7.0.0")},
-                {"Microsoft.Bcl.AsyncInterfaces", new Version("1.0.0.0")},
-                {"Microsoft.Identity.Client", new Version("4.21.0.0") },
-                {"Microsoft.Identity.Client.Extensions.Msal", new Version("2.16.2.0") },
-                {"Microsoft.IdentityModel.Clients.ActiveDirectory", new Version("3.19.2.6005")},
-                {"Microsoft.IdentityModel.Clients.ActiveDirectory.Platform", new Version("3.19.2.6005")},
-                {"Newtonsoft.Json", new Version("10.0.0.0")},
-                {"System.Buffers", new Version("4.0.3.0")},
-                {"System.Diagnostics.DiagnosticSource", new Version("4.0.4.0")},
-                {"System.Memory", new Version("4.0.1.1")},
-                {"System.Memory.Data", new Version("1.0.0.0")},
-                {"System.Net.Http.WinHttpHandler", new Version("4.0.2.0")},
-                {"System.Numerics.Vectors", new Version("4.1.3.0")},
-                {"System.Private.ServiceModel", new Version("4.1.2.1")},
-                {"System.Reflection.DispatchProxy", new Version("4.0.3.0")},
-                {"System.Runtime.CompilerServices.Unsafe", new Version("4.0.5.0")},
-                {"System.Security.AccessControl", new Version("4.1.1.0")},
-                {"System.Security.Cryptography.Cng", new Version("4.3.0.0")},
-                {"System.Security.Permissions", new Version("4.0.1.0")},
-                {"System.Security.Principal.Windows", new Version("4.1.1.0")},
-                {"System.ServiceModel.Primitives", new Version("4.2.0.0")},
-                {"System.Text.Encodings.Web", new Version("4.0.4.0")},
-                {"System.Text.Json", new Version("4.0.0.0")},
-                {"System.Threading.Tasks.Extensions", new Version("4.2.0.0")},
-                {"System.Xml.ReaderWriter", new Version("4.1.0.0")}
-            };
+        private static IDictionary<string, (string Path, Version Version)> NetFxPreloadAssemblies = ConditionalAssemblyProvider.GetAssemblies();
+        private static ISet<string> CrossMajorVersionRedirectionAllowList = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "System.Diagnostics.DiagnosticSource",
+            "System.Runtime.CompilerServices.Unsafe",
+            "Newtonsoft.Json",
+            "System.Memory.Data",
+            "System.Text.Json",
+            "Microsoft.Bcl.AsyncInterfaces",
+            "Microsoft.IdentityModel.Abstractions", // Azure.Identity 1.13 depends on v6, MSAL 4.82 depends on v8 (what we ship)
+            "System.Text.Encodings.Web"
+        };
 
-        private static string PreloadAssemblyFolder { get; set; }
+        /// <summary>
+        /// System.Memory is a special case on Windows PowerShell / .NET Framework. Newer
+        /// packages (e.g. System.Text.Json 10.x) are compiled against reference assemblies
+        /// that record a System.Memory reference version of 4.0.5.0, but no NuGet
+        /// System.Memory package has ever shipped a DLL with that assembly version - the
+        /// highest shipping version is 4.0.2.0 (from package 4.6.x), which is what we
+        /// carry. On .NET Framework the binder cannot satisfy the 4.0.5.0 request on its
+        /// own, so we redirect down to the 4.0.2.0 DLL we ship.
+        /// </summary>
+        private static ISet<string> LowerVersionRedirectionAllowList = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "System.Memory"
+        };
 
         public static void Initialize()
         {
             //This function is call before loading assemblies in PreloadAssemblies folder, so NewtonSoft.Json could not be used here
-            var accountFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            PreloadAssemblyFolder = Path.Combine(accountFolder, "PreloadAssemblies");
             AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
         }
 
@@ -68,14 +64,12 @@ namespace Microsoft.Azure.Commands.Profile.Utilities
         {
             try
             {
-                AssemblyName name = new AssemblyName(args.Name);
-                if (NetFxPreloadAssemblies.TryGetValue(name.Name, out Version version))
+                AssemblyName requested = new AssemblyName(args.Name);
+                if (NetFxPreloadAssemblies.TryGetValue(requested.Name, out var available))
                 {
-                    //For Newtonsoft.Json, allow to use bigger version to replace smaller version
-                    if (version >= name.Version && (version.Major == name.Version.Major || string.Equals(name.Name, "Newtonsoft.Json", StringComparison.OrdinalIgnoreCase)))
+                    if (CanProvideAssembly(requested, available.Version))
                     {
-                        string requiredAssembly = Path.Combine(PreloadAssemblyFolder, $"{name.Name}.dll");
-                        return Assembly.LoadFrom(requiredAssembly);
+                        return Assembly.LoadFrom(available.Path);
                     }
                 }
             }
@@ -83,6 +77,47 @@ namespace Microsoft.Azure.Commands.Profile.Utilities
             {
             }
             return null;
+        }
+
+        private static bool CanProvideAssembly(AssemblyName requested, Version availableVersion)
+        {
+            // Normal case: the on-disk asm is at least as new as what fusion asked for.
+            if (availableVersion >= requested.Version)
+            {
+                return availableVersion.Major == requested.Version.Major
+                    || IsCrossMajorVersionRedirectionAllowed(requested.Name);
+            }
+
+            // Special case for System.Memory: newer packages bind against a reference
+            // version (4.0.5.0) that no NuGet System.Memory package has ever shipped.
+            // .NET Framework cannot satisfy that request on its own, so we hand back the
+            // highest shipping NuGet assembly (4.0.2.0) we already carry.
+            if (IsLowerVersionRedirectionAllowed(requested.Name))
+            {
+                return requested.Version == new Version(4, 0, 5, 0);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// We allow cross major version redirection for some assemblies to avoid shipping multiple versions of the same assembly.
+        /// Cautious should be taken when adding new assemblies to the allow list - make sure the new version is backward compatible.
+        /// </summary>
+        /// <param name="assemblyName"></param>
+        /// <returns></returns>
+        private static bool IsCrossMajorVersionRedirectionAllowed(string assemblyName)
+        {
+            return CrossMajorVersionRedirectionAllowList.Contains(assemblyName);
+        }
+
+        /// <summary>
+        /// We allow downward redirection only for System.Memory, whose highest shipped
+        /// NuGet assembly version is lower than the reference version newer packages bind against.
+        /// </summary>
+        private static bool IsLowerVersionRedirectionAllowed(string assemblyName)
+        {
+            return LowerVersionRedirectionAllowList.Contains(assemblyName);
         }
     }
 }

@@ -45,14 +45,13 @@ function Get-SqlBlobAuditingTestEnvironmentParameters ($testSuffix)
 
 <#
 .SYNOPSIS
-Gets the values of the parameters used at the threat detection tests
+Gets the values of the parameters used for the Advanced Threat Protection tests
 #>
-function Get-SqlThreatDetectionTestEnvironmentParameters ($testSuffix)
+function Get-SqlAdvancedThreatProtectionTestEnvironmentParameters ($testSuffix)
 {
-	return @{ rgname = "sql-td-cmdlet-test-rg" +$testSuffix;
-			  serverName = "sql-td-cmdlet-server" +$testSuffix;
+	return @{ rgname = "sql-td-cmdlet-test-rg" + $testSuffix;
+			  serverName = "sql-td-cmdlet-server" + $testSuffix;
 			  databaseName = "sql-td-cmdlet-db" + $testSuffix;
-			  storageAccount = "tdcmdlets" +$testSuffix
 			  }
 }
 
@@ -67,6 +66,7 @@ function Get-SqlDataMaskingTestEnvironmentParameters ($testSuffix)
 			  databaseName = "sql-dm-cmdlet-db" + $testSuffix;
 			  userName = "testuser";
 			  loginName = "testlogin";
+			  <#[SuppressMessage("Microsoft.Security", "CS002:SecretInNextLine", Justification="Test passwords only valid for the duration of the test")]#>
 			  pwd = "testp@ssMakingIt1007Longer";
 			  table1="table1";
 			  column1 = "column1";
@@ -85,7 +85,7 @@ function Create-BlobAuditingTestEnvironment ($testSuffix, $location = "West Cent
 {
 	$params = Get-SqlBlobAuditingTestEnvironmentParameters $testSuffix
 	Create-TestEnvironmentWithParams $params $location $serverVersion $denyAsNetworkRuleDefaultAction
-	New-AzOperationalInsightsWorkspace -ResourceGroupName $params.rgname -Name $params.workspaceName -Sku "Standard" -Location "eastus"
+	New-AzOperationalInsightsWorkspace -ResourceGroupName $params.rgname -Name $params.workspaceName -Location "eastus"
 	New-AzEventHubNamespace -ResourceGroupName $params.rgname -NamespaceName $params.eventHubNamespace -Location $location
 }
 
@@ -111,22 +111,12 @@ function Create-BlobAuditingClassicTestEnvironment ($testSuffix, $location = "We
 
 <#
 .SYNOPSIS
-Creates the test environment needed to perform the Sql threat detecion tests
+Creates the test environment needed to perform the Sql Advanced Threat Protection tests
 #>
-function Create-ThreatDetectionTestEnvironment ($testSuffix, $location = "West Central US", $serverVersion = "12.0")
+function Create-AdvancedThreatProtectionTestEnvironment ($testSuffix, $location = "West Europe", $serverVersion = "12.0")
 {
-	$params = Get-SqlThreatDetectionTestEnvironmentParameters $testSuffix
-	Create-TestEnvironmentWithParams $params $location $serverVersion
-}
-
-<#
-.SYNOPSIS
-Creates the test environment needed to perform the Sql threat detecion tests with classic storage
-#>
-function Create-ThreatDetectionClassicTestEnvironment ($testSuffix, $location = "West Central US", $serverVersion = "12.0")
-{
-	$params = Get-SqlThreatDetectionTestEnvironmentParameters $testSuffix
-	Create-ClassicTestEnvironmentWithParams $params $location $serverVersion
+	$params = Get-SqlAdvancedThreatProtectionTestEnvironmentParameters $testSuffix
+	Create-BasicTestEnvironmentWithParams $params $location $serverVersion
 }
 
 <#
@@ -181,7 +171,77 @@ function Create-BasicTestEnvironmentWithParams ($params, $location, $serverVersi
 	$serverPassword = "t357ingP@s5w0rd!Sec"
 	$credentials = new-object System.Management.Automation.PSCredential($serverLogin, ($serverPassword | ConvertTo-SecureString -asPlainText -Force))
 	New-AzSqlServer -ResourceGroupName $params.rgname -ServerName $params.serverName -Location $location -ServerVersion $serverVersion -SqlAdministratorCredentials $credentials
+	New-AzSqlDatabase -DatabaseName $params.databaseName -ResourceGroupName $params.rgname -ServerName $params.serverName -Edition Basic -Force
+}
+
+<#
+.SYNOPSIS
+Gets the values of the parameters used for ledger digest upload tests
+#>
+function Get-LedgerTestEnvironmentParameters ($testSuffix)
+{
+	return @{ subscriptionId = (Get-AzContext).Subscription.Id;
+			  rgname = "ledger-cmdlet-test-rg" + $testSuffix;
+			  serverName = "ledger-cmdlet-server" + $testSuffix;
+			  databaseName = "ledger-cmdlet-db" + $testSuffix;
+		}
+}
+
+<#
+.SYNOPSIS
+Creates the basic test environment used for the ledger tests - creates resource group, server, and database
+#>
+function Create-LedgerTestEnvironment ($params)
+{
+	$location = "westeurope"
+	$serverVersion = "12.0"
+	New-AzResourceGroup -Name $params.rgname -Location $location
+	$serverName = $params.serverName
+	$serverLogin = "testusername"
+	<#[SuppressMessage("Microsoft.Security", "CS002:SecretInNextLine", Justification="Test passwords only valid for the duration of the test")]#>
+	$serverPassword = "t357ingP@s5w0rd!ledger"
+	$credentials = new-object System.Management.Automation.PSCredential($serverLogin, ($serverPassword | ConvertTo-SecureString -asPlainText -Force))
+	New-AzSqlServer -ResourceGroupName $params.rgname -ServerName $params.serverName -Location $location -ServerVersion $serverVersion -SqlAdministratorCredentials $credentials
 	New-AzSqlDatabase -DatabaseName $params.databaseName -ResourceGroupName $params.rgname -ServerName $params.serverName -Edition Basic
+}
+
+<#
+.SYNOPSIS
+Removes the test environment that was needed to perform the ledger digest upload tests
+#>
+function Remove-LedgerTestEnvironment ($testSuffix)
+{
+	$params = Get-LedgerTestEnvironmentParameters $testSuffix
+	Remove-AzResourceGroup -Name $params.rgname -Force
+}
+
+<#
+.SYNOPSIS
+Creates the basic test environment used for the ledger tests - creates resource group, server, and database
+#>
+function Create-ManagedInstanceLedgerTestEnvironment ()
+{
+	$dbSuffix = getAssetName
+	$collation = "SQL_Latin1_General_CP1_CI_AS"
+	$dbName = "ledger-cmdlet-mi-db" + $dbSuffix
+	$rg = Create-ResourceGroupForTest
+	$managedInstance = Create-ManagedInstanceForTest $rg
+	$db = New-AzSqlInstanceDatabase -ResourceGroupName $managedInstance.ResourceGroupName -InstanceName $managedInstance.ManagedInstanceName -Name $dbName -Collation $collation
+
+	return @{
+		serverName = $managedInstance.ManagedInstanceName;
+		databaseName = $dbName;
+		rgName = $managedInstance.ResourceGroupName
+	}
+}
+
+<#
+.SYNOPSIS
+Removes the test environment that was needed to perform the ledger digest upload tests
+#>
+function Remove-LedgerTestEnvironmentForMi ($rg)
+{
+	Remove-AzResourceGroup -Name $rg -Force
 }
 
 <#
@@ -190,25 +250,17 @@ Creates the basic test environment needed to perform the Sql data security tests
 #>
 function Create-BasicManagedTestEnvironmentWithParams ($params, $location)
 {
-	New-AzureRmResourceGroup -Name $params.rgname -Location $location
-
-	# Setup VNET
-	$vnetName = "cl_initial"
-	$subnetName = "Cool"
-	$virtualNetwork1 = CreateAndGetVirtualNetworkForManagedInstance $vnetName $subnetName
-	$subnetId = $virtualNetwork1.Subnets.where({ $_.Name -eq $subnetName })[0].Id
-	$credentials = Get-ServerCredential
- 	$licenseType = "BasePrice"
-  	$storageSizeInGB = 32
- 	$vCore = 16
- 	$skuName = "GP_Gen5"
 	$collation = "SQL_Latin1_General_CP1_CI_AS"
+	$temp1 = Get-DatabaseName
+	$dbName = "sql-va-cmdlet-db" + $temp1
+	$rg = New-AzResourceGroup -Name $params.rgname -Location $location
+	$managedInstance = Create-ManagedInstanceForTest $rg
+	$db = New-AzSqlInstanceDatabase -ResourceGroupName $rg.ResourceGroupName -InstanceName $managedInstance.Name -Name $dbName -Collation $collation
 
-	$managedInstance = New-AzureRmSqlInstance -ResourceGroupName $params.rgname -Name $params.serverName `
- 			-Location $location -AdministratorCredential $credentials -SubnetId $subnetId `
-  			-Vcore $vCore -SkuName $skuName
-
-	New-AzureRmSqlInstanceDatabase -ResourceGroupName $params.rgname -InstanceName $params.serverName -Name $params.databaseName -Collation $collation
+	return @{
+		serverName = $managedInstance.Name;
+		databaseName = $dbName;
+	}
 }
 
 <#
@@ -224,7 +276,7 @@ function Create-DataMaskingTestEnvironment ($testSuffix)
 	New-AzResourceGroup -Name $params.rgname -Location "West Central US"
     New-AzSqlServer -ResourceGroupName  $params.rgname -ServerName $params.serverName -ServerVersion "12.0" -Location "West Central US" -SqlAdministratorCredentials $credentials
 	New-AzSqlServerFirewallRule -ResourceGroupName  $params.rgname -ServerName $params.serverName -StartIpAddress 0.0.0.0 -EndIpAddress 255.255.255.255 -FirewallRuleName "ddmRule"
-	New-AzSqlDatabase -ResourceGroupName $params.rgname -ServerName $params.serverName -DatabaseName $params.databaseName
+	New-AzSqlDatabase -ResourceGroupName $params.rgname -ServerName $params.serverName -DatabaseName $params.databaseName -Force
 
 	if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -eq "Record")
 	{
@@ -296,10 +348,10 @@ Creates the basic test environment needed to perform the Elastic Job agent tests
 #>
 function Create-ElasticJobAgentTestEnvironment ()
 {
-	$location = Get-Location "Microsoft.Sql" "operations" "West US 2"
-	$rg1 = Create-ResourceGroupForTest
+	$location = Get-Location "Microsoft.Sql" "operations" "West US 3"
+	$rg1 = Create-ResourceGroupForTest $location
 	$s1 = Create-ServerForTest $rg1 $location
-	$s1fw = $s1 | New-AzSqlServerFirewallRule -AllowAllAzureIPs # allow azure ips
+	$s1fw = $s1 | New-AzSqlServerFirewallRule -AllowAllAzureIPs
 	$db1 = Create-DatabaseForTest $s1
 	$agent = Create-AgentForTest $db1
 	return $agent
@@ -337,6 +389,65 @@ function Get-SqlServerKeyVaultKeyTestEnvironmentParameters ()
 
 <#
 .SYNOPSIS
+Creates a test Environment for the TDE with AKV tests for server level TDE and returns the parameters of the created environment
+It creates a new server, with the current user as entra admin on the server, then creates a new key vault and a key in it, and grants the server access to the key vault. 
+Finally, it returns all the necessary parameters to perform the tests.
+#>
+function SetupDynamicTestEnvironmentForServerTDEScenariosAndReturnParameters ($location = "eastus2euap")
+{
+	$rg = Create-ResourceGroupForTest
+	$entraAdmin="pstestumi" # DEVNOTE: This is a new managed identity(UMI) created for testing purpose. Please create a new UMI in case you need to re record the test, and update the client id and object id below.
+	$umiClientId = "a3cea2f0-4c2d-4bad-917f-9f6534b5ee0a"
+	$umiObjectId = "89cdfc0e-3f82-4e08-86d4-d0092eb4cd6e"
+	$serverName = Get-ServerName
+	$server = New-AzSqlServer -ResourceGroupName $rg.ResourceGroupName -Location $location -ServerName $serverName -ServerVersion "12.0" -ExternalAdminName $entraAdmin -ExternalAdminSID $umiClientId -EnableActiveDirectoryOnlyAuthentication -AssignIdentity
+	$keyNameInAKV = 'testkey1'
+	$keyVault = Create-AzureKeyVaultForTest $rg.ResourceGroupName $location
+
+	Set-AzKeyVaultAccessPolicy -VaultName $keyVault.VaultName -ObjectId $server.Identity.PrincipalId -PermissionsToKeys get,wrapKey,unwrapKey -BypassObjectIdValidation
+
+	$akvKey = Add-AzKeyVaultKey -VaultName $keyVault.VaultName -Name $keyNameInAKV -Destination Software
+
+	return @{ rg = $rg;
+			  server = $server;
+			  keyVault = $keyVault;
+			  keyNameInAKV = $keyNameInAKV;
+			  akvKey = $akvKey;
+			  }
+}
+
+<#
+.SYNOPSIS
+Creates a test Environment for the TDE with AKV tests for database level TDE and returns the parameters of the created environment
+It creates a new server, with the current user as entra admin on the server, then creates a new key vault and a key in it. 
+Finally, it returns all the necessary parameters to perform the tests.
+#>
+function SetupDynamicTestEnvironmentForDatabaseLevelTDECMKScenariosAndReturnParameters ($location = "eastus2euap")
+{
+	$rg = Create-ResourceGroupForTest
+	$entraAdmin="pstestumi" # DEVNOTE: This is a new managed identity(UMI) created for testing purpose. Please create a new UMI in case you need to re record the test, and update the client id and object id below.
+	$umiClientId = "a3cea2f0-4c2d-4bad-917f-9f6534b5ee0a"
+	$umiObjectId = "89cdfc0e-3f82-4e08-86d4-d0092eb4cd6e"
+	$serverName = Get-ServerName
+	$server = New-AzSqlServer -ResourceGroupName $rg.ResourceGroupName -Location $location -ServerName $serverName -ServerVersion "12.0" -ExternalAdminSID $umiClientId -ExternalAdminName $entraAdmin -EnableActiveDirectoryOnlyAuthentication -AssignIdentity
+		
+	$keyNameInAKV = 'testkey1'
+	$keyVault = Create-AzureKeyVaultForTest $rg.ResourceGroupName $location
+	$akvKey = Add-AzKeyVaultKey -VaultName $keyVault.VaultName -Name $keyNameInAKV -Destination Software
+	Assert-NotNull $akvKey
+
+	Set-AzKeyVaultAccessPolicy -VaultName $keyVault.VaultName -ObjectId $umiObjectId -PermissionsToKeys all -BypassObjectIdValidation
+
+	return @{ rg = $rg;
+			  server = $server;
+			  keyVault = $keyVault;
+			  keyNameInAKV = $keyNameInAKV;
+			  akvKey = $akvKey;
+			  }
+}
+
+<#
+.SYNOPSIS
 Creates the test environment needed to perform the Server Key Vault Key tests
 #>
 function Create-ServerKeyVaultKeyTestEnvironment ($params)
@@ -353,7 +464,7 @@ function Create-ServerKeyVaultKeyTestEnvironment ($params)
 	Assert-AreEqual $server.ServerName $params.serverName
 
 	# Create database
-	$db = New-AzSqlDatabase -ResourceGroupName $rg.ResourceGroupName -ServerName $server.ServerName -DatabaseName $params.databaseName
+	$db = New-AzSqlDatabase -ResourceGroupName $rg.ResourceGroupName -ServerName $server.ServerName -DatabaseName $params.databaseName -Force
 	Assert-AreEqual $db.DatabaseName $params.databaseName
 
 	#Set permissions on key Vault
@@ -471,6 +582,15 @@ function Get-JobName
 Gets valid job step name
 #>
 function Get-JobStepName
+{
+	return getAssetName
+}
+
+<#
+.SYNOPSIS
+Gets valid job private endpoint name
+#>
+function Get-JobPrivateEndpointName
 {
 	return getAssetName
 }
@@ -694,7 +814,7 @@ function Remove-ServerForTest ($server)
 function Create-DatabaseForTest ($server)
 {
 	$dbName = Get-DatabaseName
-	$db = New-AzSqlDatabase -ResourceGroupName $server.ResourceGroupName -ServerName $server.ServerName -DatabaseName $dbName -Edition Standard -MaxSizeBytes 250GB -RequestedServiceObjectiveName S0
+	$db = New-AzSqlDatabase -ResourceGroupName $server.ResourceGroupName -ServerName $server.ServerName -DatabaseName $dbName -Edition Standard -MaxSizeBytes 250GB -RequestedServiceObjectiveName S0 -Force
 	return $db
 }
 
@@ -757,11 +877,11 @@ function Create-JobStepForTest ($j, $tg, $c, $ct)
 
 <#
 .SYNOPSIS
-Removes the test environment that was needed to perform the Sql threat detection tests
+Removes the test environment that was needed to perform the Sql Advanced Threat Protection tests
 #>
-function Remove-ThreatDetectionTestEnvironment ($testSuffix)
+function Remove-AdvancedThreatProtectionTestEnvironment ($testSuffix)
 {
-	$params = Get-SqlThreatDetectionTestEnvironmentParameters $testSuffix
+	$params = Get-SqlAdvancedThreatProtectionTestEnvironmentParameters $testSuffix
 	Remove-AzResourceGroup -Name $params.rgname -Force
 }
 
@@ -909,29 +1029,169 @@ function Get-DNSNameBasedOnEnvironment ()
 {
      $connectingString = [System.Environment]::GetEnvironmentVariable("TEST_CSM_ORGID_AUTHENTICATION")
      $parsedString = [Microsoft.Rest.ClientRuntime.Azure.TestFramework.TestUtilities]::ParseConnectionString($connectingString)
-     $environment = $parsedString[[Microsoft.Rest.ClientRuntime.Azure.TestFramework.ConnectionStringKeys]::EnvironmentKey]
+     $environment = $parsedString[[Microsoft.Azure.Commands.TestFx.ConnectionStringKeys]::EnvironmentKey]
      if ($environment -eq "Dogfood"){
          return ".sqltest-eg1.mscds.com"
      }
      return ".database.windows.net"
 }
 
+function Get-DefaultManagedInstanceParameters()
+{
+	return @{
+		rg = "CustomerExperienceTeam_RG";
+		location = "westcentralus";
+		subnet = "/subscriptions/8313371e-0879-428e-b1da-6353575a9192/resourceGroups/CustomerExperienceTeam_RG/providers/Microsoft.Network/virtualNetworks/vnet-mi-tooling/subnets/ManagedInstance";
+		subscriptionId = "8313371e-0879-428e-b1da-6353575a9192";
+		defaultMI = "autobot-managed-instance";
+		defaultMIDB = "autobot-managed-database";
+		sku = "GP_Gen5";
+		vCore = 4;
+		storageSizeInGb = 64;
+		timezone = "Central Europe Standard Time";
+		uami = "/subscriptions/8313371e-0879-428e-b1da-6353575a9192/resourcegroups/customerexperienceteam_rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/wasd-wcus-identity"
+	}
+}
+
+function Get-DefaultManagedInstanceParametersV2()
+{
+	return @{
+		rg = "CustomerExperienceTeam_RG";
+		location = "westcentralus";
+		subnet = "/subscriptions/8313371e-0879-428e-b1da-6353575a9192/resourceGroups/CustomerExperienceTeam_RG/providers/Microsoft.Network/virtualNetworks/vnet-managed-instance-v2/subnets/ManagedInstance";
+		subscriptionId = "8313371e-0879-428e-b1da-6353575a9192";
+		defaultMI = "autobot-managed-instance";
+		defaultMIDB = "autobot-managed-database";
+		sku = "GP_Gen5";
+		vCore = 4;
+		storageSizeInGb = 64;
+		timezone = "Central Europe Standard Time";
+	}
+}
+
+function Get-DefaultManagedInstanceParametersV3()
+{
+	return @{
+		rg = "uroskrstic";
+		location = "westeurope";
+		subnet = "/subscriptions/62e48210-5e43-423e-889b-c277f3e08c39/resourceGroups/uroskrstic/providers/Microsoft.Network/virtualNetworks/vnet-uroskrstic-flexi-test-azpowershell/subnets/ManagedInstance";
+		subscriptionId = "62e48210-5e43-423e-889b-c277f3e08c39";
+	}
+}
+
+function Get-DefaultManagedInstanceNameAndRgForAADAdmin()
+{
+	return @{
+		rg = "CustomerExperienceTeam_RG";
+		name = "brka0190";
+	}
+}
+
+function Get-DefaultManagedInstanceParametersHermesTesting()
+{
+	return @{
+		rg = "hermes-powershell-testing-resourcegroup-wcus";
+		location = "westcentralus";
+		subnet = "/subscriptions/62e48210-5e43-423e-889b-c277f3e08c39/resourceGroups/hermes-powershell-testing-resourcegroup-wcus/providers/Microsoft.Network/virtualNetworks/hermes-powershell-testing-virtualnetwork-wcus/subnets/hermes-powershell-testing-subnet-wcus";
+		subscriptionId = "62e48210-5e43-423e-889b-c277f3e08c39";
+	}
+}
+
+function Get-DefaultManagedInstanceParametersMemorySizeInGBTesting()
+{
+	return @{
+		rg = "uroskrstic";
+		location = "northeurope";
+		subnet = "/subscriptions/62e48210-5e43-423e-889b-c277f3e08c39/resourceGroups/Gen8MMNeu/providers/Microsoft.Network/virtualNetworks/vnet-clperf-gen8mm-baseline-neu-gp8/subnets/ManagedInstance";
+		subscriptionId = "62e48210-5e43-423e-889b-c277f3e08c39";
+	}
+}
+
 <#
 	.SYNOPSIS
 	Creates the test environment needed to perform the Sql managed instance CRUD tests
 #>
-function Create-ManagedInstanceForTest ($resourceGroup, $subnetId)
+function Create-ManagedInstanceForTest ($resourceGroup, $vCore, $subnetId, $isV2, $isV3)
 {
+	if($vCore -eq $null)
+	{
+		$vCore = 4
+	}
+
+	if($vCore -gt 8)
+	{
+		throw "Maximum allowed vCores is 8."
+	}
+
 	$managedInstanceName = Get-ManagedInstanceName
 	$credentials = Get-ServerCredential
- 	$vCore = 16
+	if ($isV3) {
+		$params = Get-DefaultManagedInstanceParametersV3
+	}
+	elseif($isV2) {
+		$params = Get-DefaultManagedInstanceParametersV2
+	}
+	else {
+		$params = Get-DefaultManagedInstanceParameters
+	}
  	$skuName = "GP_Gen5"
+	 
+	if($resourceGroup -eq $null)
+	{
+		$resourceGroup = $params.rg
+	}
+	else {
+		$resourceGroup = $resourceGroup.ResourceGroupName
+	}
 
-	$managedInstance = New-AzSqlInstance -ResourceGroupName $resourceGroup.ResourceGroupName -Name $managedInstanceName `
- 			-Location $resourceGroup.Location -AdministratorCredential $credentials -SubnetId $subnetId `
-  			-Vcore $vCore -SkuName $skuName -AssignIdentity
+	if ($subnetId -eq $null)
+	{
+		$subnetId = $params.subnet;
+	}
+
+	$managedInstance = New-AzSqlInstance -ResourceGroupName $resourceGroup -Name $managedInstanceName `
+ 			-Location $params.location -AdministratorCredential $credentials -SubnetId $subnetId `
+ 			-Vcore $vCore -SkuName $skuName
+
+	# The previous command keeps polling until managed instance becomes ready. However, it can happen that the managed instance
+	# becomes ready but the create operation is still in progress. Because of that, we should wait until the operation is completed.
+	Start-TestSleep -Seconds 30
 
 	return $managedInstance
+}
+
+<#
+	.SYNOPSIS
+	Creates the test environment needed to perform the Sql managed instance CRUD tests
+#>
+function Create-ManagedInstanceForTestAsJob ($resourceGroup, $vCore)
+{
+	if($vCore -eq $null)
+	{
+		$vCore = 4
+	}
+
+	if($vCore -gt 8)
+	{
+		throw "Maximum allowed vCores is 8."
+	}
+
+	$managedInstanceName = Get-ManagedInstanceName
+	$credentials = Get-ServerCredential
+	$params = Get-DefaultManagedInstanceParameters
+ 	$skuName = "GP_Gen5"
+	 
+	if($resourceGroup -eq $null)
+	{
+		$resourceGroup = $params.rg
+	}
+	else {
+		$resourceGroup = $resourceGroup.ResourceGroupName
+	}
+
+	return New-AzSqlInstance -ResourceGroupName $resourceGroup -Name $managedInstanceName `
+ 			-Location $params.location -AdministratorCredential $credentials -SubnetId $params.subnet `
+ 			-Vcore $vCore -SkuName $skuName -AsJob
 }
 
 <#
@@ -988,14 +1248,14 @@ function Get-InstancePoolTestProperties()
     $instancePoolTestProperties = @{
         resourceGroup = "ps3995"
         name = "myinstancepool1"
-        subnetName = "ManagedInsanceSubnet"
-        vnetName = "MIVirtualNetwork"
+        subnetName = "ManagedInstance"
+        vnetName = "vnet-portal-testing"
         tags = $tags
         computeGen = "Gen5"
         edition = "GeneralPurpose"
         location = "westeurope"
         licenseType = "LicenseIncluded"
-        vCores = 16
+        vCores = 4
     }
     return $instancePoolTestProperties
 }
@@ -1145,4 +1405,15 @@ function Get-PublicMaintenanceConfigurationId($location, $scheduleName)
 	$configName = Get-PublicMaintenanceConfigurationName $location $scheduleName
 
 	return "/subscriptions/${subscriptionId}/providers/Microsoft.Maintenance/publicMaintenanceConfigurations/${configName}";
+}
+
+<#
+	.SYNOPSIS
+	Creates the test key vault for TDE tests
+#>
+function Create-AzureKeyVaultForTest ($resourceGroupName, $location = "eastus2euap")
+{
+	$keyVaultName = "kv$(Get-Random -Minimum 1 -Maximum 999)"
+	$keyVault = New-AzKeyVault -Name $keyVaultName -ResourceGroupName $resourceGroupName -Location $location -EnablePurgeProtection -DisableRbacAuthorization
+	return $keyVault
 }

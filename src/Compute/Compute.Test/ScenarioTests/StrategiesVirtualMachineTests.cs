@@ -37,6 +37,13 @@ namespace Microsoft.Azure.Commands.Compute.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestSimpleNewVmWithDeleteOptions()
+        {
+            TestRunner.RunTestScript("Test-SimpleNewVmWithDeleteOptions");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSimpleNewVmFromSIGImage()
         {
             TestRunner.RunTestScript("Test-SimpleNewVmFromSIGImage");
@@ -182,6 +189,13 @@ namespace Microsoft.Azure.Commands.Compute.Test.ScenarioTests
         public void TestSimpleGalleryCrossTenant()
         {
             TestRunner.RunTestScript("Test-SimpleGalleryCrossTenant");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestSimpleNewVmScheduledEventsPolicy()
+        {
+            TestRunner.RunTestScript("Test-SimpleNewVmScheduledEventsPolicy");
         }
     }
 }

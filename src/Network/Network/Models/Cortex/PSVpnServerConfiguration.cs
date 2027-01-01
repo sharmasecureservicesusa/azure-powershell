@@ -46,10 +46,12 @@ namespace Microsoft.Azure.Commands.Network.Models
         public PSAadAuthenticationParameters AadAuthenticationParameters { get; set; }
 
         [Ps1Xml(Label = "P2SVpnGateway ids", Target = ViewControl.Table)]
-        public List<PSResourceId> P2SVpnGateways { get; set; }
+        public List<PSP2SVpnGateway> P2SVpnGateways { get; set; }
 
         [Ps1Xml(Label = "Provisioning State", Target = ViewControl.Table)]
         public string ProvisioningState { get; set; }
+
+        public List<PSVpnServerConfigurationPolicyGroup> ConfigurationPolicyGroups { get; set; }
 
         [JsonIgnore]
         public string VpnClientRootCertificatesText
@@ -97,6 +99,12 @@ namespace Microsoft.Azure.Commands.Network.Models
         public string P2SVpnGatewaysText
         {
             get { return JsonConvert.SerializeObject(P2SVpnGateways, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string ConfigurationPolicyGroupsText
+        {
+            get { return JsonConvert.SerializeObject(ConfigurationPolicyGroups, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
         }
     }
 }

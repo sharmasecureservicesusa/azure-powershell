@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Compute.dll-Help.xml
 Module Name: Az.Compute
 ms.assetid: F46041A3-355F-4449-B582-4D2F7314CA05
-online version: https://docs.microsoft.com/en-us/powershell/module/az.compute/get-azvmextensionimage
+online version: https://learn.microsoft.com/powershell/module/az.compute/get-azvmextensionimage
 schema: 2.0.0
 ---
 
@@ -15,7 +15,8 @@ Gets all versions for an Azure extension.
 
 ```
 Get-AzVMExtensionImage -Location <String> -PublisherName <String> -Type <String> [-FilterExpression <String>]
- [-Version <String>] [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-Version <String>] [-Expand <String>] [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -24,9 +25,11 @@ The **Get-AzVMExtensionImage** cmdlet gets all versions for an Azure extension.
 ## EXAMPLES
 
 ### Example 1: Get the versions of an extension image
+```powershell
+Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient"
 ```
-PS C:\> Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient"
 
+```output
 Id               : /Subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/Providers/Microsoft.Compute/Locations/westus/Pub
                    lishers/Chef.Bootstrap.WindowsAzure/ArtifactTypes/VMExtension/Types/ChefClient/Versions/11.18.6.2
 Location         : westus
@@ -56,9 +59,11 @@ FilterExpression :
 This command gets all the versions of the extension image for the specified location, publisher, and type.
 
 ### Example 2: Get the versions of an extension image with filter over version
+```powershell
+Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient" -Version 12*
 ```
-PS C:\> Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient" -Version 12*
 
+```output
 Id               : /Subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/Providers/Microsoft.Compute/Locations/westus/Pub
                    lishers/Chef.Bootstrap.WindowsAzure/ArtifactTypes/VMExtension/Types/ChefClient/Versions/1207.12.3.0
 Location         : westus
@@ -80,9 +85,11 @@ FilterExpression :
 This command gets all the versions of the extension image for the specified location, publisher, type, and version starting with 12.
 
 ### Example 3: Get the versions of an extension image with filter over version
+```powershell
+Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient" -Version 1207.12.3.0
 ```
-PS C:\> Get-AzVMExtensionImage -Location "West US" -PublisherName "Chef.Bootstrap.WindowsAzure" -Type "ChefClient" -Version 1207.12.3.0
 
+```output
 Id                         : /Subscriptions/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/Providers/Microsoft.Compute/Locations/
                              westus/Publishers/Chef.Bootstrap.WindowsAzure/ArtifactTypes/VMExtension/Types/ChefClient/V
                              ersions/1207.12.3.0
@@ -101,6 +108,22 @@ VMScaleSetEnabled          : False
 
 This command gets all the versions of the extension image for the specified location, publisher, type, and version.
 
+### Example 4: Get extension image versions with release metadata
+```powershell
+Get-AzVMExtensionImage -Location "East US" -PublisherName "Microsoft.Compute" -Type "CustomScriptExtension" -Expand Properties |
+    Select-Object Version, ReleaseCategory, UrgencyLevel, RunProfile
+```
+
+This command gets extension image versions and expands their release category, urgency level, and run profile metadata.
+
+### Example 5: Get complete metadata for a specific extension image version
+```powershell
+Get-AzVMExtensionImage -Location "East US" -PublisherName "Microsoft.Compute" -Type "CustomScriptExtension" -Version "1.10.15" |
+    Format-List Version, ReleaseNotes, ReleaseCategory, UrgencyLevel, RunProfile, ExtensionFeatureMetadata
+```
+
+This command gets the complete release and feature metadata for a specific extension image version. The **Expand** parameter is not required when an exact version is specified.
+
 ## PARAMETERS
 
 ### -DefaultProfile
@@ -115,6 +138,24 @@ Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Expand
+Requests release metadata when listing extension image versions.
+The only supported value is `Properties`.
+This parameter applies when **Version** is omitted or contains a wildcard; an exact version returns complete metadata without this parameter.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+Accepted values: Properties
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
@@ -217,5 +258,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Get-AzVMImage](./Get-AzVMImage.md)
 
 [Get-AzVMImagePublisher](./Get-AzVMImagePublisher.md)
-
-

@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Compute.dll-Help.xml
 Module Name: Az.Compute
-online version: https://docs.microsoft.com/en-us/powershell/module/az.compute/get-azsnapshot
+online version: https://learn.microsoft.com/powershell/module/az.compute/get-azsnapshot
 schema: 2.0.0
 ---
 
@@ -20,12 +20,18 @@ Get-AzSnapshot [[-ResourceGroupName] <String>] [[-SnapshotName] <String>]
 ## DESCRIPTION
 The **Get-AzSnapshot** cmdlet gets the properties of a snapshot.
 
+The `ImmutabilityPolicy` property contains the policy type, total duration, service-assigned start and expiration times, and expired status. Absent policies and fields remain null; unrecognized policy type strings are preserved.
+
+This typed property is also returned by **New-AzSnapshot**, **Update-AzSnapshot**, and the policy commands. Policy expiry ends deletion protection without deleting the snapshot.
+
 ## EXAMPLES
 
 ### Example 1
+```powershell
+Get-AzSnapshot
 ```
-PS C:\> Get-AzSnapshot
 
+```output
 ResourceGroupName  : ResourceGroupName1
 ManagedBy          :
 Sku                : Microsoft.Azure.Management.Compute.Models.SnapshotSku
@@ -78,9 +84,11 @@ Tags               : {}
 This command gets the properties of all snapshots of the subscription.
 
 ### Example 2
+```powershell
+Get-AzSnapshot -ResourceGroupName "ResourceGroupName1"
 ```
-PS C:\> Get-AzSnapshot -ResourceGroupName "ResourceGroupName1"
 
+```output
 ResourceGroupName  : ResourceGroupName1
 ManagedBy          :
 Sku                : Microsoft.Azure.Management.Compute.Models.SnapshotSku
@@ -117,9 +125,11 @@ Tags               : {}
 This command gets the properties of all snapshots in the resource group named "ResourceGroupName1"
 
 ### Example 3
+```powershell
+Get-AzSnapshot -ResourceGroupName "ResourceGroupName1" -SnapshotName "SnapshotName1"
 ```
-PS C:\> Get-AzSnapshot -ResourceGroupName "ResourceGroupName1" -SnapshotName "SnapshotName1"
 
+```output
 ResourceGroupName  : ResourceGroupName1
 ManagedBy          :
 Sku                : Microsoft.Azure.Management.Compute.Models.SnapshotSku
@@ -139,10 +149,20 @@ Tags               : {}
 
 This command gets the properties of the snapshot named "SnapshotName1" in the resource group named "ResourceGroupName1"
 
-### Example 4
+### Example 5
+```powershell
+Get-AzSnapshot -ResourceGroupName "ResourceGroupName1" -SnapshotName "SnapshotName1" |
+    Select-Object Name, ImmutabilityPolicy
 ```
-PS C:\> Get-AzSnapshot -SnapshotName "SnapshotName*"
 
+This command displays the immutability policy returned for a snapshot, when one is present.
+
+### Example 4
+```powershell
+Get-AzSnapshot -SnapshotName "SnapshotName*"
+```
+
+```output
 ResourceGroupName  : ResourceGroupName1
 ManagedBy          :
 Sku                : Microsoft.Azure.Management.Compute.Models.SnapshotSku
@@ -255,3 +275,7 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[Set-AzSnapshotImmutabilityPolicy](./Set-AzSnapshotImmutabilityPolicy.md)
+
+[Remove-AzSnapshotImmutabilityPolicy](./Remove-AzSnapshotImmutabilityPolicy.md)

@@ -19,6 +19,41 @@
 -->
 ## Upcoming Release
 
+## Version 2.9.3
+* Updated `Microsoft.Extensions.DependencyInjection.Abstractions` dependency from `10.0.3` to `10.0.10`.
+
+## Version 2.9.2
+* Fixed `New-AzIotHubKey` to generate secure shared access keys during primary or secondary key rotation.
+
+## Version 2.9.1
+* Updated `Microsoft.Extensions.DependencyInjection.Abstractions` dependency from `8.0.2` to `10.0.3`.
+
+## Version 2.9.0
+* Added ChangeSafety Support
+
+## Version 2.8.1
+* Aligned dependency versions with other modules
+
+## Version 2.8.0
+* Upgraded nuget package to signed package.
+* Removed "Microsoft.Azure.Management.IotHub" Version "4.2.0" PackageReference
+
+## Version 2.7.7
+* Fixed secrets exposure in example documentation.
+
+## Version 2.7.6
+* Removed the outdated deps.json file.
+
+## Version 2.7.5
+* Updated IoT Hub Management SDK to version 4.2.0 (api-version 2021-07-02)
+* Fixed `Get-AzIoTHub` to work with DigiCert hubs
+
+## Version 2.7.4
+* Updated IoT Hub Management SDK to version 4.1.0 (api-version 2021-07-10)
+
+## Version 2.7.3
+* Updated IoT Hub Management SDK and models to version 3.0.0 (api-version 2020-03-01)
+
 ## Version 2.7.2
 * Fixed a regression regarding SAS token generation
 
@@ -110,7 +145,7 @@
 
 ## Version 1.3.1
 * Add new routing source: DigitalTwinChangeEvents
-* Minor bug fix: Get-AzIothub not returning subscriptionId 
+* Minor bug fix: Get-AzIothub not returning subscriptionId
 
 ## Version 1.3.0
 * Add support to invoke failover for an IotHub to the geo-paired disaster recovery region.

@@ -36,6 +36,11 @@ namespace Microsoft.Azure.Commands.Compute.Automation
     [OutputType(typeof(PSVirtualMachineScaleSetVM))]
     public partial class GetAzureRmVmssVM : ComputeAutomationBaseCmdlet
     {
+        protected const string DefaultParameterSet = "DefaultParameter",
+                               FriendMethodParameterSet = "FriendMethod";
+        private VmssVMInstanceViewTypes UserDataExpand = VmssVMInstanceViewTypes.UserData;
+        private VmssVMInstanceViewTypes ResiliencyViewExpand = VmssVMInstanceViewTypes.ResiliencyView;
+        
         public override void ExecuteCmdlet()
         {
             base.ExecuteCmdlet();
@@ -47,11 +52,25 @@ namespace Microsoft.Azure.Commands.Compute.Automation
 
                 if (!string.IsNullOrEmpty(resourceGroupName) && !string.IsNullOrEmpty(vmScaleSetName) && !string.IsNullOrEmpty(instanceId))
                 {
-                    if (this.ParameterSetName.Equals("FriendMethod"))
+                    if (this.ParameterSetName.Equals(FriendMethodParameterSet))
                     {
                         var result = VirtualMachineScaleSetVMsClient.GetInstanceView(resourceGroupName, vmScaleSetName, instanceId);
                         var psObject = new PSVirtualMachineScaleSetVMInstanceView();
                         ComputeAutomationAutoMapperProfile.Mapper.Map<VirtualMachineScaleSetVMInstanceView, PSVirtualMachineScaleSetVMInstanceView>(result, psObject);
+                        WriteObject(psObject);
+                    }
+                    else if (this.ResiliencyView.IsPresent)
+                    {
+                        var result = VirtualMachineScaleSetVMsClient.Get(resourceGroupName, vmScaleSetName, instanceId, ResiliencyViewExpand);
+                        var psObject = new PSVirtualMachineScaleSetVM();
+                        ComputeAutomationAutoMapperProfile.Mapper.Map<VirtualMachineScaleSetVM, PSVirtualMachineScaleSetVM>(result, psObject);
+                        WriteObject(psObject);
+                    }
+                    else if (this.UserData == true)
+                    {
+                        var result = VirtualMachineScaleSetVMsClient.Get(resourceGroupName, vmScaleSetName, instanceId, UserDataExpand);
+                        var psObject = new PSVirtualMachineScaleSetVM();
+                        ComputeAutomationAutoMapperProfile.Mapper.Map<VirtualMachineScaleSetVM, PSVirtualMachineScaleSetVM>(result, psObject);
                         WriteObject(psObject);
                     }
                     else
@@ -69,7 +88,7 @@ namespace Microsoft.Azure.Commands.Compute.Automation
                         var expand = new Microsoft.Rest.Azure.OData.ODataQuery<VirtualMachineScaleSetVM>();
                         expand.Expand = "instanceView";
 
-                        var result = VirtualMachineScaleSetVMsClient.List(resourceGroupName, vmScaleSetName, expand);
+                        var result = VirtualMachineScaleSetVMsClient.List(resourceGroupName, vmScaleSetName, expand: expand.Expand);
                         var resultList = result.ToList();
                         var nextPageLink = result.NextPageLink;
                         while (!string.IsNullOrEmpty(nextPageLink))
@@ -114,22 +133,22 @@ namespace Microsoft.Azure.Commands.Compute.Automation
         }
 
         [Parameter(
-            ParameterSetName = "DefaultParameter",
+            ParameterSetName = DefaultParameterSet,
             Position = 0,
             ValueFromPipelineByPropertyName = true)]
         [Parameter(
-            ParameterSetName = "FriendMethod",
+            ParameterSetName = FriendMethodParameterSet,
             Position = 0,
             ValueFromPipelineByPropertyName = true)]
         [ResourceGroupCompleter]
         public string ResourceGroupName { get; set; }
 
         [Parameter(
-            ParameterSetName = "DefaultParameter",
+            ParameterSetName = DefaultParameterSet,
             Position = 1,
             ValueFromPipelineByPropertyName = true)]
         [Parameter(
-            ParameterSetName = "FriendMethod",
+            ParameterSetName = FriendMethodParameterSet,
             Position = 1,
             ValueFromPipelineByPropertyName = true)]
         [ResourceNameCompleter("Microsoft.Compute/virtualMachineScaleSets", "ResourceGroupName")]
@@ -137,18 +156,42 @@ namespace Microsoft.Azure.Commands.Compute.Automation
         public string VMScaleSetName { get; set; }
 
         [Parameter(
-            ParameterSetName = "DefaultParameter",
+            ParameterSetName = DefaultParameterSet,
             Position = 2,
             ValueFromPipelineByPropertyName = true)]
         [Parameter(
-            ParameterSetName = "FriendMethod",
+            ParameterSetName = FriendMethodParameterSet,
             Position = 2,
             ValueFromPipelineByPropertyName = true)]
         public string InstanceId { get; set; }
 
         [Parameter(
-            ParameterSetName = "FriendMethod",
+            ParameterSetName = FriendMethodParameterSet,
             Mandatory = true)]
         public SwitchParameter InstanceView { get; set; }
+        
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = DefaultParameterSet,
+            HelpMessage = "UserData for the Vmss, which will be Base64 encoded. Customer should not pass any secrets in here.",
+            ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = FriendMethodParameterSet,
+            HelpMessage = "UserData for the Vmss, which will be Base64 encoded. Customer should not pass any secrets in here.",
+            ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter UserData { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = DefaultParameterSet,
+            HelpMessage = "Gets the resilient VM deletion status for the VM, which indicates whether retries are in progress, failed, or not started.",
+            ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = FriendMethodParameterSet,
+            HelpMessage = "Gets the resilient VM deletion status for the VM, which indicates whether retries are in progress, failed, or not started.",
+            ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter ResiliencyView { get; set; }
     }
 }

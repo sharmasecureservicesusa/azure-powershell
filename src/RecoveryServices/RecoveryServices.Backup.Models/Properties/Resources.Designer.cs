@@ -114,7 +114,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to All retention schedules are empty in RetentionPolicy. Alteast one is expected..
+        ///   Looks up a localized string similar to All retention schedules are empty in RetentionPolicy. At least one is expected..
         /// </summary>
         public static string AllRetentionSchedulesEmptyException
         {
@@ -206,6 +206,28 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Provide TargetStorageAccountName when using TargetSubscriptionId for Azure File Share restore.
+        /// </summary>
+        public static string AzureFileTargetSubscriptionRequiresStorageAccount
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileTargetSubscriptionRequiresStorageAccount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TargetSubscriptionId cannot be null or empty for Azure File Share restore.
+        /// </summary>
+        public static string AzureFileTargetSubscriptionCannotBeEmpty
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileTargetSubscriptionCannotBeEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to BackupManagementType value should be empty for WorkloadType AzureFiles..
         /// </summary>
         public static string AzureFileUnsupportedBackupManagementTypeException
@@ -273,6 +295,17 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
             get
             {
                 return ResourceManager.GetString("AzureWorkloadAlreadyRegisteredException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No unregistered workload container was discovered for resource ID {0}. Verify the resource ID, discovery subscription, and whether the workload is already registered.
+        /// </summary>
+        public static string AzureWorkloadContainerNotDiscovered
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureWorkloadContainerNotDiscovered", resourceCulture);
             }
         }
 
@@ -471,6 +504,50 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
             get
             {
                 return ResourceManager.GetString("DisableProtectionOperation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Configuring Source Scan for the item.
+        /// </summary>
+        public static string ConfigureSourceScanMessage
+        {
+            get
+            {
+                return ResourceManager.GetString("ConfigureSourceScanMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to set Source Scan state to &apos;{0}&apos; for the item &apos;{1}&apos;.
+        /// </summary>
+        public static string ConfigureSourceScanWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("ConfigureSourceScanWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Configure Source Scan Operation.
+        /// </summary>
+        public static string ConfigureSourceScanOperation
+        {
+            get
+            {
+                return ResourceManager.GetString("ConfigureSourceScanOperation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Source Scan is currently only supported for Azure Virtual Machine backup items.
+        /// </summary>
+        public static string SourceScanNotSupportedForItem
+        {
+            get
+            {
+                return ResourceManager.GetString("SourceScanNotSupportedForItem", resourceCulture);
             }
         }
 
@@ -739,7 +816,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to For SnapshotRetentionRangeInDays, the minimum value is 1 and maximum is 5. For weekly backup policies, the only allowed value is 5. Please set the value accordingly.
+        ///   Looks up a localized string similar to For Standard policy SnapshotRetentionRangeInDays, the minimum value is 1 and maximum is 5. For weekly backup policies, the only allowed value is 5. Please set the value accordingly.
         /// </summary>
         public static string InstantRPRetentionDaysException
         {
@@ -759,7 +836,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
                 return ResourceManager.GetString("InvalidAzureVMName", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Only one BackupTime is Allowed in SchedulePolicy.
         /// </summary>
@@ -1161,7 +1238,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Cannot configure backup for more than 100 VMs per policy
+        ///   Looks up a localized string similar to Cannot configure backup for more than 1000 VMs per policy
         /// </summary>
         public static string ProtectedItemsCountExceededException
         {
@@ -1392,7 +1469,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to RetentionDuration in Days/Weeks/Months/Years should be from 1 - 9999.
+        ///   Looks up a localized string similar to RetentionDuration in {0} should be from {1} - {2}.
         /// </summary>
         public static string RetentionDurationCountInvalidException
         {
@@ -1447,7 +1524,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to ScheduleRunTimes in Schedule Policy should be in UTC Timezone.
+        ///   Looks up a localized string similar to ScheduleRunTimes in Schedule Policy should be in UTC Time, however policy can be created in a different time zone by providing the timezone in ScheduleRunTimeZone attribute
         /// </summary>
         public static string ScheduleTimeNotInUTCTimeZoneException
         {
@@ -1498,6 +1575,39 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
             get
             {
                 return ResourceManager.GetString("TargetContainerRequiredException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TargetResourceGroupName is required for SQL Instance snapshot restore..
+        /// </summary>
+        public static string AzureWorkloadSQLInstanceSnapshotTargetResourceGroupRequired
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureWorkloadSQLInstanceSnapshotTargetResourceGroupRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to UserAssignedIdentityId is required for SQL Instance snapshot restore..
+        /// </summary>
+        public static string AzureWorkloadSQLInstanceSnapshotUserAssignedIdentityRequired
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureWorkloadSQLInstanceSnapshotUserAssignedIdentityRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to resolve the clientId and principalId for the user-assigned managed identity '{0}'. Ensure the identity exists and you have access to it..
+        /// </summary>
+        public static string AzureWorkloadSQLInstanceSnapshotIdentityResolutionFailed
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureWorkloadSQLInstanceSnapshotIdentityResolutionFailed", resourceCulture);
             }
         }
 
@@ -1612,7 +1722,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Please provide Container of containerType as Windows and backupManagementType as MARS or Container of containerType as AzureSQL and backupManagementType as AzureSQL or Container of containerType as AzureStorage and backupManagementType as AzureStorage. Provided Container has containerType {0} and backupManagementType {1} which is invalid..
+        ///   Looks up a localized string similar to Please provide Container of containerType as Windows and backupManagementType as MAB or Container of containerType as AzureSQL and backupManagementType as AzureSQL or Container of containerType as AzureStorage and backupManagementType as AzureStorage. Provided Container has containerType {0} and backupManagementType {1} which is invalid..
         /// </summary>
         public static string UnsupportedContainerException
         {
@@ -1722,7 +1832,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Both RestoreAsUnmanagedDisks and TargetResourceGroupName can't be spceified. Please give Only one parameter and retry.
+        ///   Looks up a localized string similar to Both RestoreAsUnmanagedDisks and TargetResourceGroupName can't be specified. Please give Only one parameter and retry.
         /// </summary>
         public static string TargetRGUnmanagedRestoreDuplicateParamsException
         {
@@ -1843,7 +1953,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to copy items to the <TargetVault> whose storage redundancy is <StorageRedundancyType>.
+        ///   Looks up a localized string similar to Are you sure you want to copy items to the {TargetVault} whose storage redundancy is {StorageRedundancyType}.
         /// </summary>
         public static string TargetVaultStorageRedundancy
         {
@@ -1853,5 +1963,1178 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Properties {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to please provide a valid target storage account.
+        /// </summary>
+        public static string InvalidTargetStorageAccount
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidTargetStorageAccount", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Cross Region Restore for Azure File Share supports only Alternate Location Restore. Please provide -TargetStorageAccountName and -TargetFileShareName.
+        /// </summary>
+        public static string AzureFileShareCrossRegionRestoreAlrOnly
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileShareCrossRegionRestoreAlrOnly", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Item-level restore is not supported for Cross Region Restore of Azure File Share. Please remove -SourceFilePath/-MultipleSourceFilePath and retry a full-share restore.
+        /// </summary>
+        public static string AzureFileShareCrossRegionRestoreItemLevelNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileShareCrossRegionRestoreItemLevelNotSupported", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to construct the cross-region restore request: the target or source details were not populated. This indicates an internal error. Please retry; if the issue persists, contact support.
+        /// </summary>
+        public static string AzureFileShareCrossRegionRestoreRequestBuildFailed
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileShareCrossRegionRestoreRequestBuildFailed", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Managed identity parameters are not supported with -RestoreToSecondaryRegion for Azure File Share because the cross-region restore API does not support identity information.
+        /// </summary>
+        public static string AzureFileShareCrossRegionRestoreIdentityNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileShareCrossRegionRestoreIdentityNotSupported", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The Azure File Share item &apos;{0}&apos; is not in a soft-deleted state. Undo-AzRecoveryServicesBackupItemDeletion can only be run on an item whose DeleteState is &apos;ToBeDeleted&apos;.
+        /// </summary>
+        public static string AzureFileShareUndeleteItemNotInSoftDeletedState
+        {
+            get
+            {
+                return ResourceManager.GetString("AzureFileShareUndeleteItemNotInSoftDeletedState", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Both -IsSystemAssignedIdentity and -UserAssignedIdentityArmUrl were specified. Specify only one identity for identity-based Azure Files access.
+        /// </summary>
+        public static string AFSIdentityBothSpecified
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSIdentityBothSpecified", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Azure Files registration requires -StorageAccountName with -BackupManagementType AzureStorage and -WorkloadType AzureFiles.
+        /// </summary>
+        public static string AFSRegisterParameterCombinationInvalid
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSRegisterParameterCombinationInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to -StorageAccountName supports Azure Files registration only. Specify -BackupManagementType AzureStorage and -WorkloadType AzureFiles.
+        /// </summary>
+        public static string AFSRegisterStorageAccountRequiresAzureFileTypes
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSRegisterStorageAccountRequiresAzureFileTypes", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to -AccessType &apos;IdentityBased&apos; requires an identity.
+        /// </summary>
+        public static string AFSIdentityBasedRequiresIdentity
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSIdentityBasedRequiresIdentity", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to An identity was specified without -AccessType. Specify -AccessType 'IdentityBased' when using -IsSystemAssignedIdentity or -UserAssignedIdentityArmUrl.
+        /// </summary>
+        public static string AFSIdentityRequiresAccessType
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSIdentityRequiresAccessType", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to -AccessType &apos;KeyBased&apos; cannot be combined with an identity.
+        /// </summary>
+        public static string AFSKeyBasedWithIdentity
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSKeyBasedWithIdentity", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to The storage account &apos;{0}&apos; is already registered with a different access type / identity. Re-registering will change how backup accesses the storage account. Do you want to continue?
+        /// </summary>
+        public static string AFSReregisterIdentityChangeWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSReregisterIdentityChangeWarning", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Re-register storage account with new access type / identity.
+        /// </summary>
+        public static string AFSReregisterIdentityChangeCaption
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSReregisterIdentityChangeCaption", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Re-registration of the storage account was canceled by the user.
+        /// </summary>
+        public static string AFSReregisterCanceled
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSReregisterCanceled", resourceCulture);
+            }
+        }
+        /// <summary>
+        ///   Looks up a localized string similar to Please ensure that the Recovery point is Zone pinned or remove TargetZone.
+        /// </summary>
+        public static string RecoveryPointZonePinnedException
+        {
+            get
+            {
+                return ResourceManager.GetString("RecoveryPointZonePinnedException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please ensure that the given RP tier is VaultStandard tier or remove TargetZone.
+        /// </summary>
+        public static string RecoveryPointVaultRecoveryTypeException
+        {
+            get
+            {
+                return ResourceManager.GetString("RecoveryPointVaultRecoveryTypeException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please check whether the vault storageRedundancy is ZRS or RA-GRS or remove TargetZone.
+        /// </summary>
+        public static string ZonalRestoreVaultStorageRedundancyException
+        {
+            get
+            {
+                return ResourceManager.GetString("ZonalRestoreVaultStorageRedundancyException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to WorkloadRecoveryConfig TargetVirtualMachineId cannot be null for Alternate location restore.
+        /// </summary>
+        public static string TargetVirtualMachineIdRequiredException
+        {
+            get
+            {
+                return ResourceManager.GetString("TargetVirtualMachineIdRequiredException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Archive is currently not supported for the workload type of the BackupItem passed in the cmdlet.
+        /// </summary>
+        public static string ArchiveNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("ArchiveNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Recommendation for Archival RP groups is not applicable for the workload type of the backup item passed in the cmdlet.
+        /// </summary>
+        public static string ArchiveRecommendationNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("ArchiveRecommendationNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please provide RehydrationPriority and RehydrationDuration for the Archived Recovery Point. Default RehydrationDuration is 15 Days
+        /// </summary>
+        public static string InvalidRehydration
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidRehydration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rehydrate duration should be between 10 and 30.
+        /// </summary>
+        public static string InvalidRehydrateDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidRehydrateDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to You will incur early deletion fees for this operation as there are archived recovery points for the backup item you are trying to unprotect. Do you want to continue?  
+        /// </summary>
+        public static string DeleteArchiveRecoveryPoints
+        {
+            get
+            {
+                return ResourceManager.GetString("DeleteArchiveRecoveryPoints", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable protection with delete recovery points
+        /// </summary>
+        public static string DeleteRecoveryPoints
+        {
+            get
+            {
+                return ResourceManager.GetString("DeleteRecoveryPoints", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Move Azure Backup Recovery Point Operation
+        /// </summary>
+        public static string MoveRPOperation
+        {
+            get
+            {
+                return ResourceManager.GetString("MoveRPOperation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Move Readiness cannot be checked for given recovery points
+        /// </summary>
+        public static string MoveReadinessInfoUndefined
+        {
+            get
+            {
+                return ResourceManager.GetString("MoveReadinessInfoUndefined", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to MSI based Restore can't use both SystemAssigned and UserAssigned identities
+        /// </summary>
+        public static string MultipleMSIProvidedForRestore
+        {
+            get
+            {
+                return ResourceManager.GetString("MultipleMSIProvidedForRestore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to MSI based Restore is only applicable to Managed VM Recovery Points
+        /// </summary>
+        public static string MSIRestoreNotSupportedForUnmanagedVM
+        {
+            get
+            {
+                return ResourceManager.GetString("MSIRestoreNotSupportedForUnmanagedVM", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid parameter IdentityId. IdentityId can't be set for SystemAssigned Identities
+        /// </summary>
+        public static string InvalidParameterIdentityId
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidParameterIdentityId", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to IdentityId can't be empty for UserAssigned Identities
+        /// </summary>
+        public static string IdentityIdRequired
+        {
+            get
+            {
+                return ResourceManager.GetString("IdentityIdRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to UserAssigned and SystemAssigned identities can't be removed together
+        /// </summary>
+        public static string InvalidIdentityRemove
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidIdentityRemove", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to IdentityId '{0}' is invalid
+        /// </summary>
+        public static string InvalidIdentityId
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidIdentityId", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please input a valid UserAssignedIdentity
+        /// </summary>
+        public static string IdentityIdRequiredForCMK
+        {
+            get
+            {
+                return ResourceManager.GetString("IdentityIdRequiredForCMK", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting server's registration is a destructive operation and cannot be undone. All backup data (recovery points required to restore the data) and Backup items associated with protected server will be permanently deleted. Learn more about deleting your protected servers at https://aka.ms/deletebkp.
+        /// </summary>
+        public static string DeleteContainerRegistration
+        {
+            get
+            {
+                return ResourceManager.GetString("DeleteContainerRegistration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unregister container
+        /// </summary>
+        public static string UnregisterContainer
+        {
+            get
+            {
+                return ResourceManager.GetString("UnregisterContainer", resourceCulture);
+            }
+        }
+
+        /// <summary>        
+        ///   Looks up a localized string similar to Number of restore points are more than {Limit}, please reduce the
+        ///   retention duration count for Daily Schedule or reduce number of backups per day
+        /// </summary>
+        public static string DailyRetentionPointsLimitExceeded
+        {
+            get
+            {
+                return ResourceManager.GetString("DailyRetentionPointsLimitExceeded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleInterval, ScheduleWindowStartTime, ScheduleWindowDuration, ScheduleRunTimeZone can't be null for Hourly policy
+        /// </summary>
+        public static string HourlyScheduleNullValueException
+        {
+            get
+            {
+                return ResourceManager.GetString("HourlyScheduleNullValueException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleWindowDuration should be less than or equal to (23:30 - ScheduleWindowStartTime)
+        /// </summary>
+        public static string InvalidLastBackupTime
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidLastBackupTime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Incorrect value for ScheduleInterval, allowed values are {Valid List of Intervals}
+        /// </summary>
+        public static string InvalidScheduleInterval
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidScheduleInterval", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleWindowDuration can't be lesser than ScheduleInterval and should exist in range from MinDuration to MaxDuration
+        /// </summary>
+        public static string InvalidScheduleWindowDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidScheduleWindowDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleWindowStartTime is out of range, valid range is from MinstartTime to MaxStartTime
+        /// </summary>
+        public static string ScheduleWindowStartTimeOutOfRange
+        {
+            get
+            {
+                return ResourceManager.GetString("ScheduleWindowStartTimeOutOfRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TargetResourceGroupName parameter should be empty for OriginalLocation in-place restore
+        /// </summary>
+        public static string TargetRGNotRequiredException
+        {
+            get
+            {
+                return ResourceManager.GetString("TargetRGNotRequiredException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TargetVMName, TargetVNetName, TargetVNetResourceGroup, TargetSubnetName can't be empty for restoring to AlternateLocation with create new VM option
+        /// </summary>
+        public static string TargetParamsMissingException
+        {
+            get
+            {
+                return ResourceManager.GetString("TargetParamsMissingException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleRunFrequency parameter is only expected for WorkloadTypes: AzureVM, AzureFiles
+        /// </summary>
+        public static string UnexpectedParamScheduleRunFrequency
+        {
+            get
+            {
+                return ResourceManager.GetString("UnexpectedParamScheduleRunFrequency", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleInterval, ScheduleWindowStartTime, ScheduleWindowDuration must be empty for non-Hourly policy
+        /// </summary>
+        public static string HourlyScheduleNotNull
+        {
+            get
+            {
+                return ResourceManager.GetString("HourlyScheduleNotNull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleRunTimes and ScheduleRunDays must be empty for Hourly policy
+        /// </summary>
+        public static string NonHourlyAttributesNotNull
+        {
+            get
+            {
+                return ResourceManager.GetString("NonHourlyAttributesNotNull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleWindowDuration can't be less than ScheduleInterval for Hourly policy
+        /// </summary>
+        public static string WindowDurationLessThanInterval
+        {
+            get
+            {
+                return ResourceManager.GetString("WindowDurationLessThanInterval", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ScheduleWindowStartTime in Hourly schedule policy should be in UTC time, however policy can be created in a different time zone by providing the timezone in ScheduleRunTimeZone attribute
+        /// </summary>
+        public static string WindowStartTimeNotInUTC
+        {
+            get
+            {
+                return ResourceManager.GetString("WindowStartTimeNotInUTC", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard Hourly policy is not supported for WorkloadType AzureIaasVM, please try with Enhanced policy or different schedule frequency: Daily, Weekly
+        /// </summary>
+        public static string StandardHourlyPolicyNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("StandardHourlyPolicyNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard Hourly schedule is not supported for WorkloadType AzureVM
+        /// </summary>
+        public static string StandardHourlyScheduleNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("StandardHourlyScheduleNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to For Enhanced policy SnapshotRetentionRangeInDays, the minimum value is 1 and maximum is 30. For weekly backup policies, the minimum allowed value is 5. Please set the value accordingly
+        /// </summary>
+        public static string SnapshotRetentionOutOfRange
+        {
+            get
+            {
+                return ResourceManager.GetString("SnapshotRetentionOutOfRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weekly ScheduleRunFrequency isn't supported for WorkloadType: AzureFiles
+        /// </summary>
+        public static string WeeklyScheduleNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("WeeklyScheduleNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enhanced policy is only supported for workloadType AzureVM. Please provide correct PolicySubType and WorkloadType
+        /// </summary>
+        public static string EnhancedPolicyNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("EnhancedPolicyNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enhanced Hourly policy is currently not supported for WorkloadType AzureIaasVM. This will be supported soon
+        /// </summary>
+        public static string EnhancedHourlyPolicyNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("EnhancedHourlyPolicyNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Trusted VM can only be protected using Enhanced policy. Please provide a valid AzureVM Enhanced policy
+        /// </summary>
+        public static string InvalidPolicyForTrustedVMProtection
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidPolicyForTrustedVMProtection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to ProtectedItemURI can't be null as the operation is protected with ResourceGuard
+        /// </summary>
+        public static string ProtectedItemURICantBeNull
+        {
+            get
+            {
+                return ResourceManager.GetString("ProtectedItemURICantBeNull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to Operation not critical, please try without the Token parameter. MUA currently only protects reducing or disabling retention times
+        /// </summary>
+        public static string PolicyUpdateNotCritical
+        {
+            get
+            {
+                return ResourceManager.GetString("PolicyUpdateNotCritical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to {0} is not protected via MUA, either protect or try without the Token parameter
+        /// </summary>
+        public static string UnexpectedParameterToken
+        {
+            get
+            {
+                return ResourceManager.GetString("UnexpectedParameterToken", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to Operation not critical, please try without the Token parameter. MUA currently protects disabling SoftDelete or SecurityFeatures only when it was previously enabled
+        /// </summary>
+        public static string BackupConfigUpdateNotCritical
+        {
+            get
+            {
+                return ResourceManager.GetString("BackupConfigUpdateNotCritical", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to ResourceGuardMapping not found
+        /// </summary>
+        public static string ResourceGuardMappingNotFound
+        {
+            get
+            {
+                return ResourceManager.GetString("ResourceGuardMappingNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to Invalid parameter Token: Stop protection with retain backup data as per policy is not MUA protected
+        /// </summary>
+        public static string DisableWithRetainBackupNotCrititcal{
+            get
+            {
+                return ResourceManager.GetString("DisableWithRetainBackupNotCrititcal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        /// Looks up a localized string similar to Cross region restore is not supported along with cross subscription restore, please try passing either RestoreToSecondaryRegion or TargetSubscriptionId parameter but not both
+        /// </summary>
+        public static string CRRNotSupportedWIthCSR
+        {
+            get
+            {
+                return ResourceManager.GetString("CRRNotSupportedWIthCSR", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hourly policy ScheduleWindowDuration should be multiple of ScheduleInterval and less than or equal to 24 Hrs. for WorkloadType AzureVM
+        /// </summary>
+        public static string InvalidScheduleWindow
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidScheduleWindow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Smart tiering is only supported for BackupManagementType AzureVM, AzureWorkload. Please try again after removing MoveToArchiveTier parameter.
+        /// </summary>
+        public static string SmartTieringNotSupported
+        {
+            get
+            {
+                return ResourceManager.GetString("SmartTieringNotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please remove TieringMode, TierAfterDuration, TierAfterDurationType parameters to disable smart tiering
+        /// </summary>
+        public static string InvalidParametersForTiering
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidParametersForTiering", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tiering mode TierRecommended is not supported for BackupManagementType AzureWorkload
+        /// </summary>
+        public static string TierRecommendedNotSupportedForAzureWorkload
+        {
+            get
+            {
+                return ResourceManager.GetString("TierRecommendedNotSupportedForAzureWorkload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration, TierAfterDurationType is only acceptable for TieringMode: TierAllEligible
+        /// </summary>
+        public static string InvalidParameterTierAfterDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidParameterTierAfterDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration, TierAfterDurationType is required for tiering mode TierAllEligible and the values should either be in Months or Days
+        /// </summary>
+        public static string MissingParameterTierAfterDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("MissingParameterTierAfterDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Smart tiering is not supported for this subscription, please remove MoveToArchiveTier parameter and try again.
+        /// </summary>
+        public static string SmartTieringNotSupportedForSubscription
+        {
+            get
+            {
+                return ResourceManager.GetString("SmartTieringNotSupportedForSubscription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Monthly or Yearly retention needs to be set to enable Archive smart tiering
+        /// </summary>
+        public static string MissingMonthlyOrYearlyRetention
+        {
+            get
+            {
+                return ResourceManager.GetString("MissingMonthlyOrYearlyRetention", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Monthly or Yearly retention needs to be set as smart tiering is enabled for this policy. Please modify retention or disable smart tiering. Please note that disabling smart tiering may involve additional costs.
+        /// </summary>
+        public static string IncompatibleRetentionAndTieringPolicy
+        {
+            get
+            {
+                return ResourceManager.GetString("IncompatibleRetentionAndTieringPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to At least one of monthly or yearly retention should be >= 9 months for enabling TierRecommended mode for smart tiering
+        /// </summary>
+        public static string IncompatibleRetentionPolicyForTierRecommended
+        {
+            get
+            {
+                return ResourceManager.GetString("IncompatibleRetentionPolicyForTierRecommended", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to At least one of monthly or yearly retention should be >= 9 months as smart tiering is enabled for this policy. Please modify retention or disable smart tiering. Please note that disabling smart tiering may involve additional costs.
+        /// </summary>
+        public static string RetentionShouldBeGreaterThan9MonthsOrDisableSmartTiering
+        {
+            get
+            {
+                return ResourceManager.GetString("RetentionShouldBeGreaterThan9MonthsOrDisableSmartTiering", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDurationType should be in Months for workload type AzureVM
+        /// </summary>
+        public static string InvalidDurationTypeForAzureVM
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidDurationTypeForAzureVM", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration needs to be >= 3 months, at least one of monthly or yearly retention should be >= (TierAfterDuration + 6) months
+        /// </summary>
+        public static string InvalidDurationForTierAllEligiblePolicy
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidDurationForTierAllEligiblePolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration needs to be >= 3 months, at least one of monthly or yearly retention should be >= (TierAfterDuration + 6) months as smart tiering is enabled for this policy. Please modify retention or disable smart tiering. Please note that disabling smart tiering may involve additional costs.
+        /// </summary>
+        public static string IncompatibleRetentionDurationWithTierAfterDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("IncompatibleRetentionDurationWithTierAfterDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to FullBackupRetentionPolicy can't be null while enabling Archive smart tiering for BackupManagementType AzureWorkload
+        /// </summary>
+        public static string FullBackupRetentionPolicyCantBeNull
+        {
+            get
+            {
+                return ResourceManager.GetString("FullBackupRetentionPolicyCantBeNull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDurationType should be in Days for workload type AzureWorkload
+        /// </summary>
+        public static string InvalidDurationTypeForAzureWorkload
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidDurationTypeForAzureWorkload", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration needs to be >= 45 Days, at least one retention policy for full backup (daily / weekly / monthly / yearly) should be >= (TierAfter + 180) days
+        /// </summary>
+        public static string IncompatibleRetentionPolicyWithTierAfterDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("IncompatibleRetentionPolicyWithTierAfterDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to TierAfterDuration needs to be >= 45 Days, at least one retention policy for full backup (daily / weekly / monthly / yearly) should be >= (TierAfter + 180) days as smart tiering is enabled for this policy. Please modify retention or disable smart tiering. Please note that disabling smart tiering may involve additional costs.
+        /// </summary>
+        public static string TierAfterDurationCheckFailedWithRetentionDuration
+        {
+            get
+            {
+                return ResourceManager.GetString("TierAfterDurationCheckFailedWithRetentionDuration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to For triggering cross zonal restore for CRR enabled (RA-GRS) vaults, please ensure that the recovery point is zone pinned. Please remove TargetZone parameter or try a valid scenario.
+        /// </summary>
+        public static string UnsupportedCZRWithNonZonePinnedVMForCRRVault
+        {
+            get
+            {
+                return ResourceManager.GetString("UnsupportedCZRWithNonZonePinnedVMForCRRVault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to For triggering cross zonal restore for CRR enabled (RA-GRS) vaults, please ensure that the restore is triggered for secondary region. Please remove TargetZone parameter or try a valid scenario.
+        /// </summary>
+        public static string UnsupportedCZRForCRRVaultToPrimaryRegion
+        {
+            get
+            {
+                return ResourceManager.GetString("UnsupportedCZRForCRRVaultToPrimaryRegion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RemoveRecoveryPoints and RetainRecoveryPointsAsPerPolicy parameters can't be used simultaneously.
+        /// </summary>
+        public static string CantRemoveAndRetainRPsSimultaneously
+        {
+            get
+            {
+                return ResourceManager.GetString("CantRemoveAndRetainRPsSimultaneously", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to VaultLocation can't be empty for fetching jobs from secondary region.
+        /// </summary>
+        public static string VaultLocationRequired
+        {
+            get
+            {
+                return ResourceManager.GetString("VaultLocationRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to VaultLocation can't be empty for cross region restore.
+        /// </summary>
+        public static string VaultLocationRequiredForCRR
+        {
+            get
+            {
+                return ResourceManager.GetString("VaultLocationRequiredForCRR", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ignite (November) 2023 onwards Virtual Machine deployments using PS and CLI will default to Trusted Launch configuration. You need to ensure Policy Name used with this command is of type Enhanced Policy for Trusted Launch VMs. Non-Trusted Launch Virtual Machines will not be impacted by this change. To know more about default change and Trusted Launch, please visit https://aka.ms/TLaD.
+        /// </summary>
+        public static string TrustedLaunchDefaultWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("TrustedLaunchDefaultWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RestoreToEdgeZone parameter can't be used for cross region or cross subscription restore.
+        /// </summary>
+        public static string CSRAndCRRNotSupportedWithEdgeZoneRestore
+        {
+            get
+            {
+                return ResourceManager.GetString("CSRAndCRRNotSupportedWithEdgeZoneRestore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please make sure that the recovery point belongs to an edge zone VM and contains extended location.
+        /// </summary>
+        public static string InvalidEdgeZoneVM
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidEdgeZoneVM", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The parameter BackupSnapshotResourceGroupSuffix cannot be used without the BackupSnapshotResourceGroup parameter. Please provide the BackupSnapshotResourceGroup parameter or remove the BackupSnapshotResourceGroupSuffix parameter.
+        /// </summary>
+        public static string RequiredBackupSnapshotResourceGroup
+        {
+            get
+            {
+                return ResourceManager.GetString("RequiredBackupSnapshotResourceGroup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Snapshot recovery point time is less than 4 Hrs ago, please try later or with another recovery point.
+        /// </summary>
+        public static string UnbakedSnapshotRecoveryPoint
+        {
+            get
+            {
+                return ResourceManager.GetString("UnbakedSnapshotRecoveryPoint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Upgrading to enhanced policy can incur additional charges. Once upgraded to the enhanced policy, it is not possible to revert back to the standard policy.
+        /// </summary>
+        public static string StdToEnhPolicyMigrationWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("StdToEnhPolicyMigrationWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SnapshotConsistencyType parameter can only be used for enhanced AzureVM policy.
+        /// </summary>
+        public static string SnapshotConsistencyTypeCantBeSetForStandardPolicy
+        {
+            get
+            {
+                return ResourceManager.GetString("SnapshotConsistencyTypeCantBeSetForStandardPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SnapshotConsistencyType parameter can only be used for WorkloadType AzureVM.
+        /// </summary>
+        public static string InvalidParameterSnapshotConsistencyType
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidParameterSnapshotConsistencyType", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An error occured while fetching AAD properties, this property is needed to get CRR access token.
+        /// </summary>
+        public static string AADPropertiesCouldNotBeFetchedException
+        {
+            get
+            {
+                return ResourceManager.GetString("AADPropertiesCouldNotBeFetchedException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to fetch CRR access token. Please retry the operation or contact Microsoft support if issue persists.
+        /// </summary>
+        public static string CRRAccessTokenCouldNotBeFetchedException
+        {
+            get
+            {
+                return ResourceManager.GetString("CRRAccessTokenCouldNotBeFetchedException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The target storage account location should be same as the secondary (paired) region when restoring to the secondary region.
+        /// </summary>
+        public static string CrossRegionRestoreIncorrectTargetRegion
+        {
+            get
+            {
+                return ResourceManager.GetString("CrossRegionRestoreIncorrectTargetRegion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Switching the backup tier from vaulted backup to snapshot is not possible. Please create a new policy for snapshot-only backups.
+        /// </summary>
+        public static string AFSPolicyUpdateNotAllowed
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSPolicyUpdateNotAllowed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Changing the backup tier keeps current snapshots as-is under the existing policy. Future backups will be stored in the vault with new retention settings. This action is irreversible and incurs additional costs. Switching from vault to snapshot requires reconfiguration. Learn more at https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview?tabs=snapshot.
+        /// </summary>
+        public static string AFSPolicyUpdateWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSPolicyUpdateWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Changing Policy to VaultStandard tier.
+        /// </summary>
+        public static string AFSPolicyUpdate
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSPolicyUpdate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Canceled Operation.
+        /// </summary>
+        public static string AFSPolicyUpdateCanceled
+        {
+            get
+            {
+                return ResourceManager.GetString("AFSPolicyUpdateCanceled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SnapshotRetentionInDays should be from 1 - 30.
+        /// </summary>
+        public static string SnapshotRetentionInDaysInvalidException
+        {
+            get
+            {
+                return ResourceManager.GetString("SnapshotRetentionInDaysInvalidException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to UndeleteContainer operation failed with ErrorCode: {0}.
+        /// </summary>
+        public static string UndeleteContainerFailureErrorCode
+        {
+            get
+            {
+                return ResourceManager.GetString("UndeleteContainerFailureErrorCode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to undelete the container '{0}'.
+        /// </summary>
+        public static string UndeleteContainerWarning
+        {
+            get
+            {
+                return ResourceManager.GetString("UndeleteContainerWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Undeleting container.
+        /// </summary>
+        public static string UndeleteContainerMessage
+        {
+            get
+            {
+                return ResourceManager.GetString("UndeleteContainerMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Setting SoftDeleteFeatureState to 'AlwaysON' will automatically set HybridBackupSecurityFeature to AlwaysON. Please remove the DisableHybridBackupSecurityFeature parameter or use a different value for the SoftDeleteFeatureState parameter.
+        /// </summary>
+        public static string InvalidSoftDeleteFeatureStateException
+        {
+            get
+            {
+                return ResourceManager.GetString("InvalidSoftDeleteFeatureStateException", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Both Token and SecureToken parameters cannot be provided together.
+        /// </summary>
+        public static string BothTokenProvided
+        {
+            get
+            {
+                return ResourceManager.GetString("BothTokenProvided", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Token parameter is deprecated and will be removed in future versions. Please use SecureToken instead.
+        /// </summary>
+        public static string TokenParameterDepricate
+        {
+            get
+            {
+                return ResourceManager.GetString("TokenParameterDepricate", resourceCulture);
+            }
+        }
     }
 }

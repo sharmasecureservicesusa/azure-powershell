@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.ResourceManager.dll-Help.xml
 Module Name: Az.Resources
-online version: https://docs.microsoft.com/en-us/powershell/module/az.resources/remove-azmanagedapplication
+online version: https://learn.microsoft.com/powershell/module/az.resources/remove-azmanagedapplication
 schema: 2.0.0
 ---
 
@@ -15,13 +15,15 @@ Removes a managed application
 ### RemoveByNameAndResourceGroup (Default)
 ```
 Remove-AzManagedApplication -Name <String> -ResourceGroupName <String> [-Force] [-ApiVersion <String>] [-Pre]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### RemoveById
 ```
 Remove-AzManagedApplication -Id <String> [-Force] [-ApiVersion <String>] [-Pre]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -30,9 +32,9 @@ The **Remove-AzManagedApplication** cmdlet removes a managed application
 ## EXAMPLES
 
 ### Example 1: Remove managed application by resource ID
-```
-PS C:\>$Application = Get-AzManagedApplication -Name "myApp" -ResourceGroupName "myRG"
-PS C:\>Remove-AzManagedApplication -Id $Application.ResourceId -Force
+```powershell
+$Application = Get-AzManagedApplication -Name "myApp" -ResourceGroupName "myRG"
+Remove-AzManagedApplication -Id $Application.ResourceId -Force
 ```
 
 The first command gets a managed application named myApp by using the Get-AzManagedApplication cmdlet.
@@ -41,9 +43,39 @@ The second command removes the managed application identified by the **ResourceI
 
 ## PARAMETERS
 
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ApiVersion
 When set, indicates the version of the resource provider API to use.
 If not specified, the API version is automatically determined as the latest available.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
 
 ```yaml
 Type: System.String

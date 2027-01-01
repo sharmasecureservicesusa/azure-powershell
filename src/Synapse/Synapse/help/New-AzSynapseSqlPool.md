@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Synapse.dll-Help.xml
 Module Name: Az.Synapse
-online version: https://docs.microsoft.com/en-us/powershell/module/az.synapse/new-azsynapsesqlpool
+online version: https://learn.microsoft.com/powershell/module/az.synapse/new-azsynapsesqlpool
 schema: 2.0.0
 ---
 
@@ -15,15 +15,15 @@ Creates a Synapse Analytics SQL pool.
 ### CreateByNameParameterSet (Default)
 ```
 New-AzSynapseSqlPool [-ResourceGroupName <String>] -WorkspaceName <String> -Name <String> [-Version <Int32>]
- [-Tag <Hashtable>] -PerformanceLevel <String> [-Collation <String>] [-AsJob]
+ [-Tag <Hashtable>] -PerformanceLevel <String> [-Collation <String>] [-StorageAccountType <String>] [-AsJob]
  [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### CreateByParentObjectParameterSet
 ```
 New-AzSynapseSqlPool -WorkspaceObject <PSSynapseWorkspace> -Name <String> [-Version <Int32>] [-Tag <Hashtable>]
- -PerformanceLevel <String> [-Collation <String>] [-AsJob] [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -PerformanceLevel <String> [-Collation <String>] [-StorageAccountType <String>] [-AsJob]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -33,10 +33,17 @@ The **New-AzSynapseSqlPool** cmdlet creates an Azure Synapse Analytics SQL pool.
 
 ### Example 1
 ```powershell
-PS C:\> New-AzSynapseSqlPool -WorkspaceName ContosoWorkspace -Name ContosoSqlPool -PerformanceLevel DW200c
+New-AzSynapseSqlPool -WorkspaceName ContosoWorkspace -Name ContosoSqlPool -PerformanceLevel DW200c
 ```
 
 This command creates an Azure Synapse Analytics SQL pool.
+
+### Example 2
+```powershell
+New-AzSynapseSqlPool -WorkspaceName ContosoWorkspace -Name ContosoSqlPool -PerformanceLevel DW200c -StorageAccountType LRS
+```
+
+This command creates an Azure Synapse Analytics SQL pool with specified storage account type.
 
 ## PARAMETERS
 
@@ -124,6 +131,22 @@ Resource group name.
 Type: System.String
 Parameter Sets: CreateByNameParameterSet
 Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -StorageAccountType
+The storage account type used to store backups for the sql pool. Possible values include: 'GRS', 'LRS'.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+Accepted values: GRS, LRS
 
 Required: False
 Position: Named

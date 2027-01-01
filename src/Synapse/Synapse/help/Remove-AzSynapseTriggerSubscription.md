@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Synapse.dll-Help.xml
 Module Name: Az.Synapse
-online version: https://docs.microsoft.com/en-us/powershell/module/az.synapse/remove-azsynapsetriggersubscription
+online version: https://learn.microsoft.com/powershell/module/az.synapse/remove-azsynapsetriggersubscription
 schema: 2.0.0
 ---
 
@@ -31,32 +31,32 @@ Remove-AzSynapseTriggerSubscription -InputObject <PSTriggerResource> [-PassThru]
 ```
 
 ## DESCRIPTION
-The **Remove-AzSynapseTriggerSubscription** cmdlet unsubscribes the event trigger to the specified external service events from the trigger defintion.
+The **Remove-AzSynapseTriggerSubscription** cmdlet unsubscribes the event trigger to the specified external service events from the trigger definition.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> Remove-AzSynapseTriggerSubscription -WorkspaceName ContosoWorkspace -Name ContosoTrigger
+Remove-AzSynapseTriggerSubscription -WorkspaceName ContosoWorkspace -Name ContosoTrigger
 ```
 
-This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger defintion.
+This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger definition.
 
 ### Example 2
 ```powershell
-PS C:\> $ws = Get-AzSynapseWorkspace -Name ContosoWorkspace
-PS C:\> $ws | Remove-AzSynapseTriggerSubscription -Name ContosoTrigger
+$ws = Get-AzSynapseWorkspace -Name ContosoWorkspace
+$ws | Remove-AzSynapseTriggerSubscription -Name ContosoTrigger
 ```
 
-This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger defintion through pipeline.
+This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger definition through pipeline.
 
 ### Example 3
 ```powershell
-PS C:\> $trigger = Get-AzSynapseTrigger -WorkspaceName ContosoWorkspace -Name ContosoTrigger
-PS C:\> $trigger | Remove-AzSynapseTriggerSubscription
+$trigger = Get-AzSynapseTrigger -WorkspaceName ContosoWorkspace -Name ContosoTrigger
+$trigger | Remove-AzSynapseTriggerSubscription
 ```
 
-This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger defintion through pipeline.
+This command will unsubscribe trigger called ContosoTrigger to the specified events from the trigger definition through pipeline.
 
 ## PARAMETERS
 

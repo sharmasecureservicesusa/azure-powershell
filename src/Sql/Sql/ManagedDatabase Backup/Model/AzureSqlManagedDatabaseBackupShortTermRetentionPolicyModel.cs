@@ -45,12 +45,19 @@ namespace Microsoft.Azure.Commands.Sql.ManagedDatabaseBackup.Model
         /// </summary>
         public int RetentionDays { get; set; }
 
+        internal bool? LockImmutability { get; set; }
+
+        /// <summary>
+        /// Gets the current backup immutability status.
+        /// </summary>
+        public string ImmutabilityStatus { get; set; }
+
         /// <summary>
         /// Construct AzureSqlManagedDatabaseBackupShortTermRetentionPolicyModel object
         /// </summary>
         /// <param name="resourceGroup">Resource group</param>
         /// <param name="managedInstanceName">Managed Instance name</param>
-        /// <param name="managedDatabaseName">Managed Instance name</param>
+        /// <param name="managedDatabaseName">Managed Database name</param>
         /// <param name="managedBackupRetentionPolicy">Managed Database object</param>
         /// <param name="deletionDate">Deletion date of the database, if it is deleted</param>
         public AzureSqlManagedDatabaseBackupShortTermRetentionPolicyModel(string resourceGroup, string managedInstanceName, string managedDatabaseName, ManagedBackupShortTermRetentionPolicy managedBackupRetentionPolicy, DateTime? deletionDate = null)
@@ -60,6 +67,8 @@ namespace Microsoft.Azure.Commands.Sql.ManagedDatabaseBackup.Model
             DatabaseName = managedDatabaseName;
             DeletionDate = deletionDate;
             RetentionDays = managedBackupRetentionPolicy.RetentionDays.Value;
+            LockImmutability = managedBackupRetentionPolicy.LockImmutability;
+            ImmutabilityStatus = managedBackupRetentionPolicy.ImmutabilityStatus;
         }
     }
 }

@@ -1,0 +1,46 @@
+{
+  "Get-AzStorageFileServiceUsage+[NoContext]+Get+$GET+https://management.azure.com/subscriptions/68e5d74d-cc6b-4be6-9606-cd1c77fa55f0/resourceGroups/ps-storage-rec-eus2euap-8b5d5fab2d/providers/Microsoft.Storage/storageAccounts/psrec8b5d5fab2dfile/fileServices/default/usages/default?api-version=2026-09-01+1": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/68e5d74d-cc6b-4be6-9606-cd1c77fa55f0/resourceGroups/ps-storage-rec-eus2euap-8b5d5fab2d/providers/Microsoft.Storage/storageAccounts/psrec8b5d5fab2dfile/fileServices/default/usages/default?api-version=2026-09-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "1" ],
+        "x-ms-client-request-id": [ "f01ceb2e-2cad-4365-9f46-a2920a929a98" ],
+        "CommandName": [ "Get-AzStorageFileServiceUsage" ],
+        "FullCommandName": [ "Get-AzStorageFileServiceUsage_Get" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v15.1.0", "PSVersion/v7.4.22", "Az.Storage/9.7.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "x-ms-request-id": [ "4b6434a4-1ad1-4f23-824d-b9a8f68dc763" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=1c7c9852-cbd6-473e-9d2c-d3ce4f9955e3/southcentralus/c69e0654-9eb2-4dd0-8e7d-189a0e9f036e" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "e6869cea-0110-44e4-8490-95109617247d" ],
+        "x-ms-routing-request-id": [ "SOUTHCENTRALUS:20261103T155512Z:e6869cea-0110-44e4-8490-95109617247d" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: CD411A553D7F403EA892B8D468190229 Ref B: SN4AA2022301023 Ref C: 2026-11-03T15:55:12Z" ],
+        "Date": [ "Tue, 03 Nov 2026 15:55:11 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1183" ],
+        "Content-Type": [ "application/json" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/68e5d74d-cc6b-4be6-9606-cd1c77fa55f0/resourceGroups/ps-storage-rec-eus2euap-8b5d5fab2d/providers/Microsoft.Storage/storageAccounts/psrec8b5d5fab2dfile/fileServices/default/usages/default\",\"name\":\"default\",\"type\":\"Microsoft.Storage/storageAccounts/fileServices/usages\",\"properties\":{\"storageAccountLimits\":{\"maxFileShares\":50,\"maxProvisionedStorageGiB\":4194304,\"maxProvisionedIOPS\":50000,\"maxProvisionedBandwidthMiBPerSec\":5120},\"fileShareLimits\":{\"guardrailIOScalar\":5.0,\"guardrailBandwidthScalar\":5.0,\"minProvisionedStorageGiB\":32,\"maxProvisionedStorageGiB\":262144,\"minProvisionedIOPS\":500,\"maxProvisionedIOPS\":50000,\"minProvisionedBandwidthMiBPerSec\":60,\"maxProvisionedBandwidthMiBPerSec\":5120},\"fileShareRecommendations\":{\"baseIOPS\":1000,\"ioScalar\":0.2,\"baseBandwidthMiBPerSec\":60,\"bandwidthScalar\":0.02},\"burstingConstants\":{\"burstFloorIOPS\":5000,\"burstIOScalar\":3.0,\"burstTimeframeSeconds\":3600},\"storageAccountUsage\":{\"liveShares\":{\"fileShareCount\":0,\"provisionedStorageGiB\":0,\"provisionedIOPS\":0,\"provisionedBandwidthMiBPerSec\":0},\"softDeletedShares\":{\"fileShareCount\":0,\"provisionedStorageGiB\":0,\"provisionedIOPS\":0,\"provisionedBandwidthMiBPerSec\":0}}}}",
+      "isContentBase64": false
+    }
+  }
+}

@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Sql.dll-Help.xml
 Module Name: Az.Sql
 ms.assetid: 14814BF3-51AF-4E51-A8A6-661825BD88D1
-online version: https://docs.microsoft.com/en-us/powershell/module/az.sql/Get-AzSqlServerAudit
+online version: https://learn.microsoft.com/powershell/module/az.sql/Get-AzSqlServerAudit
 schema: 2.0.0
 ---
 
@@ -32,8 +32,11 @@ Specify the *ResourceGroupName* and *ServerName* parameters to identify the serv
 ## EXAMPLES
 
 ### Example 1: Get the auditing settings of an Azure SQL server
+```powershell
+Get-AzSqlServerAudit -ResourceGroupName "resourcegroup01" -ServerName "server01"
 ```
-PS C:\>Get-AzSqlServerAudit -ResourceGroupName "resourcegroup01" -ServerName "server01"
+
+```output
 ServerName                          : server01
 ResourceGroupName                   : resourcegroup01
 AuditActionGroup                    : {SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP, FAILED_DATABASE_AUTHENTICATION_GROUP,
@@ -43,6 +46,7 @@ BlobStorageTargetState              : Enabled
 StorageAccountResourceId            : /subscriptions/7fe3301d-31d3-4668-af5e-211a890ba6e3/resourceGroups/resourcegroup01/providers/Microsoft.Storage/storageAccounts/mystorage
 StorageKeyType                      : Primary
 RetentionInDays                     : 0
+RequiredFields                      : {event_time, action_id, statement}
 EventHubTargetState                 : Enabled
 EventHubName                        : eventHubName
 EventHubAuthorizationRuleResourceId : EventHubAuthorizationRuleResourceId
@@ -51,8 +55,11 @@ WorkspaceResourceId                 : "/subscriptions/4b9e8510-67ab-4e9a-95a9-e2
 ```
 
 ### Example 2: Get, through pipeline, the auditing settings of an Azure SQL server
+```powershell
+Get-AzSqlServer -ResourceGroupName "ResourceGroup01" -ServerName "Server01" | Get-AzSqlServerAudit
 ```
-PS C:\> Get-AzSqlServer -ResourceGroupName "ResourceGroup01" -ServerName "Server01" | Get-AzSqlServerAudit
+
+```output
 ServerName                          : server01
 ResourceGroupName                   : resourcegroup01
 AuditActionGroup                    : {SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP, FAILED_DATABASE_AUTHENTICATION_GROUP,
@@ -62,6 +69,7 @@ BlobStorageTargetState              : Enabled
 StorageAccountResourceId            : /subscriptions/7fe3301d-31d3-4668-af5e-211a890ba6e3/resourceGroups/resourcegroup01/providers/Microsoft.Storage/storageAccounts/mystorage
 StorageKeyType                      : Primary
 RetentionInDays                     : 0
+RequiredFields                      : {event_time, action_id, statement}
 EventHubTargetState                 : Enabled
 EventHubName                        : eventHubName
 EventHubAuthorizationRuleResourceId : EventHubAuthorizationRuleResourceId
@@ -70,8 +78,11 @@ WorkspaceResourceId                 : "/subscriptions/4b9e8510-67ab-4e9a-95a9-e2
 ```
 
 ### Example 3: Get the auditing settings of an Azure SQL server
+```powershell
+Get-AzSqlServerAudit -ResourceGroupName "resourcegroup01" -ServerName "server01"
 ```
-PS C:\>Get-AzSqlServerAudit -ResourceGroupName "resourcegroup01" -ServerName "server01"
+
+```output
 ServerName                          : server01
 ResourceGroupName                   : resourcegroup01
 AuditActionGroup                    : {SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP, FAILED_DATABASE_AUTHENTICATION_GROUP,
@@ -81,6 +92,7 @@ BlobStorageTargetState              : Enabled
 StorageAccountResourceId            : /subscriptions/7fe3301d-31d3-4668-af5e-211a890ba6e3/resourceGroups/resourcegroup01/providers/Microsoft.Storage/storageAccounts/mystorage
 StorageKeyType                      : Primary
 RetentionInDays                     : 0
+RequiredFields                      : {event_time, action_id, statement}
 EventHubTargetState                 : Enabled
 EventHubName                        : eventHubName
 EventHubAuthorizationRuleResourceId : EventHubAuthorizationRuleResourceId

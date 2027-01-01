@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Sql.dll-Help.xml
 Module Name: Az.Sql
-online version: https://docs.microsoft.com/en-us/powershell/module/az.sql/get-azsqlinstancedatabasebackupshorttermretentionpolicy
+online version: https://learn.microsoft.com/powershell/module/az.sql/get-azsqlinstancedatabasebackupshorttermretentionpolicy
 schema: 2.0.0
 ---
 
@@ -33,48 +33,62 @@ Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy -ResourceId <String>
 
 ## DESCRIPTION
 The **Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy** cmdlet gets the short term retention policy registered to this database.
-The policy is the retention period, in days, for point-in-time restore backups.
+The policy includes the retention period in days for point-in-time restore backups.
+The returned `ImmutabilityStatus` property indicates the current backup immutability status and can be `Disabled`, `Enabled`, or `Locked`.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy -ResourceGroupName resourcegroup01 -InstanceName instance01 -DatabaseName database01
+Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy -ResourceGroupName resourcegroup01 -InstanceName instance01 -DatabaseName database01
+```
+
+```output
 ResourceGroupName : resourcegroup01
 InstanceName      : instance01
 DatabaseName      : database01
 DeletionDate      :
 RetentionDays     : 7
+ImmutabilityStatus: Enabled
 ```
 
 This command gets the short term retention policy for database01.
 
 ### Example 2
 ```powershell
-PS C:\> Get-AzSqlInstanceDatabase -ResourceGroupName resourcegroup01 -InstanceName instance01 -DatabaseName database01 | Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy
+Get-AzSqlInstanceDatabase -ResourceGroupName resourcegroup01 -InstanceName instance01 -Name database01 | Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy
+```
+
+```output
 ResourceGroupName : resourcegroup01
 InstanceName      : instance01
 DatabaseName      : database01
 DeletionDate      :
 RetentionDays     : 7
+ImmutabilityStatus: Locked
 ```
 
 This command gets the short term retention policy for database01 via piping in a database object.
 
 ### Example 3
 ```powershell
-PS C:\> Get-AzSqlDeletedInstanceDatabaseBackup -ResourceGroupName "ContosoResourceGroup" -InstanceName "ContosoServer" -DatabaseName "DB1" | Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy
+Get-AzSqlDeletedInstanceDatabaseBackup -ResourceGroupName "ContosoResourceGroup" -InstanceName "ContosoServer" -DatabaseName "DB1" | Get-AzSqlInstanceDatabaseBackupShortTermRetentionPolicy
+```
+
+```output
 ResourceGroupName : resourcegroup01
 InstanceName      : instance01
 DatabaseName      : database01
 DeletionDate      : 2019-03-03 12:00:17 AM
 RetentionDays     : 7
+ImmutabilityStatus: Enabled
 
 ResourceGroupName : resourcegroup01
 InstanceName      : instance01
 DatabaseName      : database01
 DeletionDate      : 2019-03-02 11:00:16 PM
 RetentionDays     : 7
+ImmutabilityStatus: Enabled
 ```
 
 This command gets the short term retention policy for all deleted databases named database01 via piping in a deleted database object.

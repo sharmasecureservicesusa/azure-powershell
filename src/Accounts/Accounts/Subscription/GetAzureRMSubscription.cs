@@ -19,6 +19,7 @@ using Microsoft.Azure.Commands.Profile.Models;
 using Microsoft.Azure.Commands.Profile.Properties;
 using Microsoft.Azure.Commands.ResourceManager.Common;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Management.Automation;
@@ -58,7 +59,11 @@ namespace Microsoft.Azure.Commands.Profile
                 throw new InvalidOperationException(Resources.ContextCannotBeNull);
             }
 
-            _client = new RMProfileClient(profile);
+            _client = new RMProfileClient(profile)
+            {
+                WarningLog = (s) => WriteWarning(s),
+                CmdletContext = _cmdletContext
+            };
             _client.WarningLog = (s) => WriteWarning(s);
         }
 
@@ -66,15 +71,14 @@ namespace Microsoft.Azure.Commands.Profile
         {
             if (!string.IsNullOrWhiteSpace(this.SubscriptionName))
             {
-                IAzureSubscription result;
+                IEnumerable<IAzureSubscription> result;
                 try
                 {
-                    if (!this._client.TryGetSubscriptionByName(TenantId, this.SubscriptionName, out result))
+                    if (!this._client.TryGetSubscriptionListByName(TenantId, this.SubscriptionName, out result))
                     {
                         ThrowSubscriptionNotFoundError(this.TenantId, this.SubscriptionName);
                     }
-
-                    WriteObject(new PSAzureSubscription(result));
+                    WriteSubscriptions(result);
                 }
                 catch (AadAuthenticationException exception)
                 {
@@ -85,15 +89,15 @@ namespace Microsoft.Azure.Commands.Profile
             }
             else if (!string.IsNullOrWhiteSpace(this.SubscriptionId))
             {
-                IAzureSubscription result;
+                IEnumerable<IAzureSubscription> result = null;
                 try
                 {
-                    if (!this._client.TryGetSubscriptionById(TenantId, this.SubscriptionId, out result))
+                    result = this._client.TryGetSubscriptionById(TenantId, this.SubscriptionId);
+                    if (result == null || result.Count() == 0)
                     {
                         ThrowSubscriptionNotFoundError(this.TenantId, this.SubscriptionId);
                     }
-
-                    WriteObject( new PSAzureSubscription(result));
+                    WriteObject(new PSAzureSubscription(result.FirstOrDefault()));
                 }
                 catch (AadAuthenticationException exception)
                 {
@@ -116,13 +120,17 @@ namespace Microsoft.Azure.Commands.Profile
                         if (TenantId.Equals(DefaultContext.Tenant.Id))
                         {
                             var subscriptions = _client.ListSubscriptions(TenantId);
-                            WriteObject(subscriptions.Select((s) => new PSAzureSubscription(s)), enumerateCollection: true);
+                            WriteSubscriptions(subscriptions);
+                        }
+                        else
+                        {
+                            ThrowMSITenantMismatchError(DefaultContext.Tenant.Id, TenantId);
                         }
                     }
                     else
                     {
                         var subscriptions = _client.ListSubscriptions(TenantId);
-                        WriteObject(subscriptions.Select((s) => new PSAzureSubscription(s)), enumerateCollection: true);
+                        WriteSubscriptions(subscriptions);
                     }
                 }
                 catch (AadAuthenticationException exception)
@@ -140,11 +148,24 @@ namespace Microsoft.Azure.Commands.Profile
             throw exception;
         }
 
+        private void ThrowMSITenantMismatchError(string defaultTenant, string requestedTenant)
+        {
+            PSInvalidOperationException exception = new PSInvalidOperationException(string.Format(Resources.MSITenantMismatch, defaultTenant, requestedTenant));
+            exception.Data[AzurePSErrorDataKeys.ErrorKindKey] = ErrorKind.UserError;
+            throw exception;
+        }
+
         private void ThrowTenantAuthenticationError(string tenant, AadAuthenticationException exception)
         {
             throw new PSArgumentException(string.Format(Resources.TenantAuthFailed, tenant), exception);
         }
+
+        private void WriteSubscriptions(IEnumerable<IAzureSubscription> subscriptions)
+        {
+            if (null != subscriptions && subscriptions.Any())
+            {
+                WriteObject(subscriptions.Select((s) => new PSAzureSubscription(s)).OrderBy(s => s.TenantId).ThenBy(s=>s.Name), enumerateCollection: true);
+            }
+        }
     }
-
-
 }

@@ -13,7 +13,6 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
-using Microsoft.Azure.Management.NetApp.Models;
 using Microsoft.Azure.Commands.NetAppFiles.Models;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,21 +20,25 @@ using System.Linq;
 namespace Microsoft.Azure.Commands.NetAppFiles.Helpers
 {
     public static class BackupExtensions
-    {       
+    {
         public static PSNetAppFilesBackup ConvertToPs(this Management.NetApp.Models.Backup backup)
         {
             var psBackup = new PSNetAppFilesBackup
             {
                 ResourceGroupName = new ResourceIdentifier(backup.Id).ResourceGroupName,
-                Location = backup.Location,
                 Id = backup.Id,
                 Name = backup.Name,
                 BackupId = backup.BackupId,
                 Type = backup.Type,
-                BackupType = backup.Type,
+                BackupType = backup.BackupType,
                 Label = backup.Label,
                 ProvisioningState = backup.ProvisioningState,
-                Size = backup.Size
+                Size = backup.Size,
+                VolumeResourceId = backup.VolumeResourceId,
+                UseExistingSnapshot = backup.UseExistingSnapshot,
+                SnapshotName = backup.SnapshotName,
+                CreationDate = backup.CreationDate,
+                IsLargeVolume = backup.IsLargeVolume,
             };
             return psBackup;
         }
@@ -45,5 +48,34 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Helpers
             return volumeBackups.Select(e => e.ConvertToPs()).ToList();
         }
 
+        public static PSNetAppFilesVolumeBackupStatus ConvertToPs(this Management.NetApp.Models.BackupStatus backupStatus)
+        {
+            var psBackupStatus = new PSNetAppFilesVolumeBackupStatus
+            {
+                Healthy = backupStatus.Healthy,
+                MirrorState = backupStatus.MirrorState,
+                RelationshipStatus = backupStatus.RelationshipStatus,
+                UnhealthyReason = backupStatus.UnhealthyReason,
+                ErrorMessage = backupStatus.ErrorMessage,
+                LastTransferSize = backupStatus.LastTransferSize,
+                LastTransferType = backupStatus.LastTransferType,
+                TotalTransferBytes = backupStatus.TotalTransferBytes
+            };
+            return psBackupStatus;
+        }
+
+        public static PSNetAppFilesVolumeRestoreStatus ConvertToPs(this Management.NetApp.Models.RestoreStatus restoreStatus)
+        {
+            var psRestoreStatus = new PSNetAppFilesVolumeRestoreStatus
+            {
+                Healthy = restoreStatus.Healthy,
+                MirrorState = restoreStatus.MirrorState,
+                RelationshipStatus = restoreStatus.RelationshipStatus,
+                UnhealthyReason = restoreStatus.UnhealthyReason,
+                ErrorMessage = restoreStatus.ErrorMessage,
+                TotalTransferBytes = restoreStatus.TotalTransferBytes
+            };
+            return psRestoreStatus;
+        }
     }
 }

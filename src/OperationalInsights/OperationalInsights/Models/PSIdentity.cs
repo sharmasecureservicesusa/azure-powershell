@@ -1,5 +1,4 @@
 ﻿// ----------------------------------------------------------------------------------
-//
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,19 +13,20 @@
 
 using System.Management.Automation;
 using Microsoft.Azure.Management.OperationalInsights.Models;
+using OIModels = Microsoft.Azure.Management.OperationalInsights.Models;
 
 namespace Microsoft.Azure.Commands.OperationalInsights.Models
 {
     public class PSIdentity
     {
-        public PSIdentity(string type, string principalId = default(string), string tenantId = default(string))
+        public PSIdentity(string type, string principalId = default, string tenantId = default)
         {
             PrincipalId = principalId;
             TenantId = tenantId;
             Type = string.IsNullOrEmpty(type) ? "SystemAssigned" : type;
         }
 
-        public PSIdentity(Identity identity)
+        public PSIdentity(OIModels.Identity identity)
         {
             this.PrincipalId = identity.PrincipalId;
             this.TenantId = identity.TenantId;
@@ -52,9 +52,9 @@ namespace Microsoft.Azure.Commands.OperationalInsights.Models
             }
         }
 
-        public Identity getIdentity()
+        public OIModels.Identity GetIdentity()
         {
-            return new Identity(this.getIdentityType(), this.PrincipalId, this.TenantId);
+            return new OIModels.Identity(this.getIdentityType(), this.PrincipalId, this.TenantId);
         }
     }
 }

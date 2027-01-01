@@ -12,15 +12,18 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-
 using Azure.Core;
 using Azure.Identity;
+using Azure.Identity.Broker;
 
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+using Microsoft.Azure.Commands.Common.Authentication.Utilities;
+using Microsoft.Azure.PowerShell.Authenticators.Factories;
+
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Microsoft.Azure.PowerShell.Authenticators
 {
@@ -35,22 +38,53 @@ namespace Microsoft.Azure.PowerShell.Authenticators
             var resource = silentParameters.Environment.GetEndpoint(silentParameters.ResourceId) ?? silentParameters.ResourceId;
             var scopes = AuthenticationHelpers.GetScope(onPremise, resource);
             var authority = silentParameters.Environment.ActiveDirectoryAuthority;
+            var tokenCacheProvider = silentParameters.TokenCacheProvider;
 
-            AzureSession.Instance.TryGetComponent(nameof(PowerShellTokenCache), out PowerShellTokenCache tokenCache);
-            var options = new SharedTokenCacheCredentialOptions(tokenCache.TokenCache)
+            AzureSession.Instance.TryGetComponent(nameof(AzureCredentialFactory), out AzureCredentialFactory azureCredentialFactory);
+#pragma warning disable CS0618 // SharedTokenCacheCredentialOptions is obsolete; suppressed pending migration to replacement API
+            SharedTokenCacheCredentialOptions options = GetTokenCredentialOptions(silentParameters, tenantId, authority, tokenCacheProvider);
+#pragma warning restore CS0618
+            var cacheCredential = azureCredentialFactory.CreateSharedTokenCacheCredentials(options);
+            var requestContext = new TokenRequestContext(scopes, isCaeEnabled: true);
+
+            CheckTokenCachePersistanceEnabled = () =>
             {
-                EnableGuestTenantAuthentication = true,
-                ClientId = AuthenticationHelpers.PowerShellClientId,
-                Username = silentParameters.UserId,
-                AuthorityHost = new Uri(authority),
-                TenantId = tenantId,
+                return options.TokenCachePersistenceOptions != null && !(options.TokenCachePersistenceOptions is UnsafeTokenCacheOptions);
             };
+            CollectTelemetry(cacheCredential, options);
 
-            var cacheCredential = new SharedTokenCacheCredential(options);
-            var requestContext = new TokenRequestContext(scopes);
-            var tokenTask = cacheCredential.GetTokenAsync(requestContext);
-            return MsalAccessToken.GetAccessTokenAsync(cacheCredential, requestContext, cancellationToken, silentParameters.TenantId, silentParameters.UserId, silentParameters.HomeAccountId);
+            var parametersLog = $"- TenantId:'{options.TenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{options.AuthorityHost}', UserId:'{silentParameters.UserId}'";
+            return MsalAccessToken.GetAccessTokenAsync(
+                nameof(SilentAuthenticator),
+                parametersLog,
+                cacheCredential,
+                requestContext,
+                cancellationToken,
+                silentParameters.TenantId,
+                silentParameters.UserId,
+                silentParameters.HomeAccountId);
         }
+
+#pragma warning disable CS0618 // SharedTokenCacheCredentialBrokerOptions is obsolete; suppressed pending migration
+        private static SharedTokenCacheCredentialOptions GetTokenCredentialOptions(SilentParameters silentParameters, string tenantId, string authority, PowerShellTokenCacheProvider tokenCacheProvider)
+        {
+            SharedTokenCacheCredentialOptions options = AzConfigReader.IsWamEnabled(authority)
+                ? new SharedTokenCacheCredentialBrokerOptions(tokenCacheProvider.GetTokenCachePersistenceOptions())
+                : new SharedTokenCacheCredentialOptions(tokenCacheProvider.GetTokenCachePersistenceOptions());
+            options.EnableGuestTenantAuthentication = true;
+            options.ClientId = Constants.PowerShellClientId;
+            options.Username = silentParameters.UserId;
+            options.AuthorityHost = new Uri(authority);
+            options.TenantId = tenantId;
+            options.DisableInstanceDiscovery = silentParameters.DisableInstanceDiscovery ?? options.DisableInstanceDiscovery;
+            if (options is SharedTokenCacheCredentialBrokerOptions optionsBroker)
+            {
+                optionsBroker.IsLegacyMsaPassthroughEnabled = true;
+                return optionsBroker;
+            }
+            return options;
+        }
+#pragma warning restore CS0618
 
         public override bool CanAuthenticate(AuthenticationParameters parameters)
         {

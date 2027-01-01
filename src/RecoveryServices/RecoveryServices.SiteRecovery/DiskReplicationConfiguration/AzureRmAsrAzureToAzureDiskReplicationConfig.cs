@@ -84,9 +84,11 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         [ValidateNotNullOrEmpty]
         [ValidateSet(
             Constants.Premium_LRS,
+            Constants.Premium_ZRS,
             Constants.Standard_LRS,
             Constants.Standard_SSD,
-            Constants.StandardSSD_LRS)]
+            Constants.StandardSSD_LRS,
+            Constants.StandardSSD_ZRS)]
         public string RecoveryReplicaDiskAccountType { get; set; }
 
         /// <summary>
@@ -96,9 +98,13 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         [ValidateNotNullOrEmpty]
         [ValidateSet(
             Constants.Premium_LRS,
+            Constants.Premium_ZRS,
             Constants.Standard_LRS,
             Constants.Standard_SSD,
-            Constants.StandardSSD_LRS)]
+            Constants.StandardSSD_LRS,
+            Constants.StandardSSD_ZRS,
+            Constants.PremiumV2_LRS,
+            Constants.UltraSSD_LRS)]
         public string RecoveryTargetDiskAccountType { get; set; }
 
         /// <summary>
@@ -107,6 +113,22 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false)]
         [ValidateNotNullOrEmpty]
         public string RecoveryDiskEncryptionSetId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the replica confidential disk encryption set ARM Id (CMK confidential VM disks only).
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false,
+            HelpMessage = "Specifies the replica confidential disk encryption set ARM Id used to create the seed disk. Applicable only to CMK confidential VM disks.")]
+        [ValidateNotNullOrEmpty]
+        public string ReplicaConfidentialDiskEncryptionSetId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the target confidential disk encryption set ARM Id (CMK confidential VM disks only).
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false,
+            HelpMessage = "Specifies the target confidential disk encryption set ARM Id applied to the failed-over disk. Applicable only to CMK confidential VM disks.")]
+        [ValidateNotNullOrEmpty]
+        public string TargetConfidentialDiskEncryptionSetId { get; set; }
 
         /// <summary>
         /// Gets or sets DiskEncryptionVaultId.
@@ -149,6 +171,37 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false)]
         [ValidateNotNullOrEmpty]
         public string TfoDiskName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the network access policy for the recovery managed disk.
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false,
+            HelpMessage = "Specifies the network access policy for the recovery managed disk. Allowed values are AllowAll, AllowPrivate, DenyAll.")]
+        [ValidateNotNullOrEmpty]
+        [ValidateSet(
+            Constants.AllowAll,
+            Constants.AllowPrivate,
+            Constants.DenyAll)]
+        public string RecoveryNetworkAccessPolicy { get; set; }
+
+        /// <summary>
+        /// Gets or sets the recovery disk access ARM Id.
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false,
+            HelpMessage = "Specifies the disk access ARM Id used when RecoveryNetworkAccessPolicy is AllowPrivate.")]
+        [ValidateNotNullOrEmpty]
+        public string RecoveryDiskAccessId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the public network access setting for the recovery managed disk.
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzureManagedDisk, Mandatory = false,
+            HelpMessage = "Specifies the public network access setting for the recovery managed disk. Allowed values are Enabled, Disabled.")]
+        [ValidateNotNullOrEmpty]
+        [ValidateSet(
+            Constants.Enabled,
+            Constants.Disabled)]
+        public string RecoveryPublicNetworkAccess { get; set; }
 
         #endregion Parameters
 
@@ -207,8 +260,13 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                             KeyEncryptionKeyUrl = this.KeyEncryptionKeyUrl,
                             KeyEncryptionVaultId = this.KeyEncryptionVaultId,
                             RecoveryDiskEncryptionSetId = this.RecoveryDiskEncryptionSetId,
+                            ReplicaConfidentialDiskEncryptionSetId = this.ReplicaConfidentialDiskEncryptionSetId,
+                            TargetConfidentialDiskEncryptionSetId = this.TargetConfidentialDiskEncryptionSetId,
                             FailoverDiskName = this.FailoverDiskName,
-                            TfoDiskName = this.TfoDiskName
+                            TfoDiskName = this.TfoDiskName,
+                            RecoveryNetworkAccessPolicy = this.RecoveryNetworkAccessPolicy,
+                            RecoveryDiskAccessId = this.RecoveryDiskAccessId,
+                            RecoveryPublicNetworkAccess = this.RecoveryPublicNetworkAccess
                         };
                         break;
                 }

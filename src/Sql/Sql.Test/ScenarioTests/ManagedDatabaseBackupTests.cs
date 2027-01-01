@@ -17,61 +17,96 @@ using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using Xunit;
 using Xunit.Abstractions;
-using RestTestFramework = Microsoft.Rest.ClientRuntime.Azure.TestFramework;
 
 namespace Microsoft.Azure.Commands.Sql.Test.ScenarioTests
 {
-    public class ManagedDatabaseBackupTests : SqlTestsBase
+    /// <summary>
+    /// These tests depends on the existing resources. Please contact MDCSSQLCustomerExp@microsoft.com for instructions.
+    /// </summary>
+    public class ManagedDatabaseBackupTests : SqlTestRunner
     {
-        protected override void SetupManagementClients(RestTestFramework.MockContext context)
-        {
-            var sqlClient = GetSqlClient(context);
-            var newResourcesClient = GetResourcesClient(context);
-            var networkClient = GetNetworkClient(context);
-            Helper.SetupSomeOfManagementClients(sqlClient, newResourcesClient, networkClient);
-        }
-
         public ManagedDatabaseBackupTests(ITestOutputHelper output) : base(output)
         {
-            base.resourceTypesToIgnoreApiVersion = new string[] {
-                "Microsoft.Sql/managedInstances",
-                "Microsoft.Sql/managedInstances/databases"
-            };
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ManagedDatabaseShortTermRetentionPolicy()
         {
-            RunPowerShellTest("Test-ManagedLiveDatabaseShortTermRetentionPolicy");
+            TestRunner.RunTestScript("Test-ManagedLiveDatabaseShortTermRetentionPolicy");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ManagedDatabaseShortTermRetentionLockImmutability()
+        {
+            // Runs in Playback only. Recording requires pre-existing resources in a region
+            // where short term retention lock immutability is available.
+            if (TestMockSupport.RunningMocked)
+            {
+                TestRunner.RunTestScript("Test-ManagedDatabaseShortTermRetentionLockImmutability");
+            }
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ManagedDeletedDatabaseShortTermRetentionLockImmutability()
+        {
+            // Runs in Playback only. Recording requires pre-existing resources in a region
+            // where short term retention lock immutability is available.
+            if (TestMockSupport.RunningMocked)
+            {
+                TestRunner.RunTestScript("Test-ManagedDeletedDatabaseShortTermRetentionLockImmutability");
+            }
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ManagedDeletedDatabaseShortTermRetentionPolicy()
         {
-            RunPowerShellTest("Test-ManagedDeletedDatabaseShortTermRetentionPolicy");
+            TestRunner.RunTestScript("Test-ManagedDeletedDatabaseShortTermRetentionPolicy");
         }
 
-        [Fact]
+        [Fact()]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestManagedInstanceLongTermRetentionPolicy()
         {
-            RunPowerShellTest("Test-ManagedInstanceLongTermRetentionPolicy");
+            if (IsPlaybackMode())
+            {
+                TestRunner.RunTestScript("Test-ManagedInstanceLongTermRetentionPolicy");
+            }
         }
 
-        [Fact]
+        [Fact()]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestManagedInstanceLongTermRetentionBackup()
         {
-            RunPowerShellTest("Test-ManagedInstanceLongTermRetentionBackup");
+            if (IsPlaybackMode())
+            {
+                TestRunner.RunTestScript("Test-ManagedInstanceLongTermRetentionBackup");
+            }
         }
 
-        [Fact]
+        [Fact()]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestManagedInstanceLongTermRetentionResourceGroupBasedBackup()
         {
-            RunPowerShellTest("Test-ManagedInstanceLongTermRetentionResourceGroupBasedBackup");
+            if (IsPlaybackMode())
+            {
+                TestRunner.RunTestScript("Test-ManagedInstanceLongTermRetentionResourceGroupBasedBackup");
+            }
+        }
+
+        private bool IsPlaybackMode()
+        {
+            var value = System.Environment.GetEnvironmentVariable("AZURE_TEST_MODE");
+
+            if (value == null)
+            {
+                return false;
+            }
+
+            return value.Equals("Playback", System.StringComparison.OrdinalIgnoreCase);
         }
     }
 }

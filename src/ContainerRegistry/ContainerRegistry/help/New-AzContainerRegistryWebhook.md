@@ -1,81 +1,98 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.dll-Help.xml
+external help file: Az.ContainerRegistry-help.xml
 Module Name: Az.ContainerRegistry
-online version: https://docs.microsoft.com/en-us/powershell/module/az.containerregistry/new-azcontainerregistrywebhook
+online version: https://learn.microsoft.com/powershell/module/az.containerregistry/new-azcontainerregistrywebhook
 schema: 2.0.0
 ---
 
 # New-AzContainerRegistryWebhook
 
 ## SYNOPSIS
-Creates a container registry webhook.
+Creates a webhook for a container registry with the specified parameters.
 
 ## SYNTAX
 
-### NameResourceGroupParameterSet (Default)
+### CreateExpanded (Default)
 ```
-New-AzContainerRegistryWebhook [-Name] <String> [-ResourceGroupName] <String> [-RegistryName] <String>
- [-Uri] <Uri> [-Action] <String[]> [-Header <Hashtable>] [-Tag <Hashtable>] [-Status <String>]
- [-Scope <String>] [-Location <String>] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
-```
-
-### RegistryObjectParameterSet
-```
-New-AzContainerRegistryWebhook [-Name] <String> [-Uri] <Uri> [-Action] <String[]>
- -Registry <PSContainerRegistry> [-Header <Hashtable>] [-Tag <Hashtable>] [-Status <String>] [-Scope <String>]
- [-Location <String>] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] -Action <String[]> [-Location <String>] [-CustomHeader <Hashtable>]
+ [-Scope <String>] [-ServiceUri <String>] [-Status <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>]
+ [-AsJob] [-NoWait] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### ResourceIdParameterSet
+### CreateViaJsonFilePath
 ```
-New-AzContainerRegistryWebhook [-Name] <String> [-Uri] <Uri> [-Action] <String[]> [-Header <Hashtable>]
- [-Tag <Hashtable>] [-Status <String>] [-Scope <String>] [-Location <String>] -ResourceId <String>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### CreateViaJsonString
+```
+New-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### CreateByRegistry
+```
+New-AzContainerRegistryWebhook -Name <String> [-SubscriptionId <String>] -Registry <IRegistry>
+ -Action <String[]> [-Location <String>] [-CustomHeader <Hashtable>] [-Scope <String>] [-ServiceUri <String>]
+ [-Status <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### CreateViaIdentityRegistryExpanded
+```
+New-AzContainerRegistryWebhook -Name <String> -RegistryInputObject <IContainerRegistryIdentity>
+ -Action <String[]> [-Location <String>] [-CustomHeader <Hashtable>] [-Scope <String>] [-ServiceUri <String>]
+ [-Status <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The New-AzContainerRegistryWebhook cmdlet creates a container registry webhook.
+Creates a webhook for a container registry with the specified parameters.
 
 ## EXAMPLES
 
-### Example 1: Create a container registry webhook.
+### Example 1: The New-AzContainerRegistryWebhook cmdlet creates a container registry webhook.
+```powershell
+New-AzContainerRegistryWebhook -ResourceGroupName "MyResourceGroup" -RegistryName "RegistryExample" -Name "webhook001" -Uri http://www.bing.com -Action Delete,Push -Header @{SpecialHeader='headerVal'} -Tag @{Key="val"} -Location "east us" -Status Enabled -Scope "foo:*"
 ```
-PS C:\> New-AzContainerRegistryWebhook -ResourceGroupName "MyResourceGroup" -RegistryName "MyRegistry" -Name "webhook001" -Uri http://www.bing.com -Action Delete,Push -Header @{SpecialHeader='headerVal'} -Tag @{Key="val"} -Location "east us" -Status Enabled -Scope "foo:*"
 
-Name            Location   Status     Scope           Actions         Provisioni ServiceUri
-                                                                      ngState
-----            --------   ------     -----           -------         ---------- ----------
-webhook001      westus     enabled    foo:*           {push, delete}  Succeeded
+```output
+Name       Location Status  Scope ProvisioningState
+----       -------- ------  ----- -----------------
+webhook001 eastus   enabled foo:* Succeeded
 ```
 
 Create a container registry webhook.
+Please notice that some parameters are required in this cmdlets but not marked as required in syntax, we would change it later.
 
 ## PARAMETERS
 
 ### -Action
-Space separated list of actions that trigger the webhook to post notifications.
+The list of actions that trigger the webhook to post notifications.
 
 ```yaml
 Type: System.String[]
-Parameter Sets: (All)
-Aliases: WebhookActions
-Accepted values: delete, push
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases:
 
 Required: True
-Position: 4
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with azure.
+### -AsJob
+Run the command as a job
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases:
 
 Required: False
 Position: Named
@@ -84,15 +101,61 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Header
+### -CustomHeader
 Custom headers that will be added to the webhook notifications.
 
 ```yaml
 Type: System.Collections.Hashtable
-Parameter Sets: (All)
-Aliases: WebhookHeaders
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases: Header
 
 Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DefaultProfile
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
+
+```yaml
+Type: System.Management.Automation.PSObject
+Parameter Sets: (All)
+Aliases: AzureRMContext, AzureCredential
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JsonFilePath
+Path of Json file supplied to the Create operation
+
+```yaml
+Type: System.String
+Parameter Sets: CreateViaJsonFilePath
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JsonString
+Json string supplied to the Create operation
+
+```yaml
+Type: System.String
+Parameter Sets: CreateViaJsonString
+Aliases:
+
+Required: True
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -100,13 +163,13 @@ Accept wildcard characters: False
 ```
 
 ### -Location
-Webhook Location.
-Default to the location of the registry.
+The location of the webhook.
+This cannot be changed after the resource is created.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases: WebhookLocation
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases:
 
 Required: False
 Position: Named
@@ -116,7 +179,7 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-Webhook Name.
+The name of the webhook.
 
 ```yaml
 Type: System.String
@@ -124,18 +187,33 @@ Parameter Sets: (All)
 Aliases: WebhookName, ResourceName
 
 Required: True
-Position: 0
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoWait
+Run the command asynchronously
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -Registry
-Container Registry Object.
+The Registry Object.
 
 ```yaml
-Type: Microsoft.Azure.Commands.ContainerRegistry.PSContainerRegistry
-Parameter Sets: RegistryObjectParameterSet
+Type: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IRegistry
+Parameter Sets: CreateByRegistry
 Aliases:
 
 Required: True
@@ -145,58 +223,78 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -RegistryInputObject
+Identity Parameter
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IContainerRegistryIdentity
+Parameter Sets: CreateViaIdentityRegistryExpanded
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
 ### -RegistryName
-Container Registry Name.
+The name of the container registry.
 
 ```yaml
 Type: System.String
-Parameter Sets: NameResourceGroupParameterSet
+Parameter Sets: CreateExpanded, CreateViaJsonFilePath, CreateViaJsonString
 Aliases: ContainerRegistryName
 
 Required: True
-Position: 2
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-Resource Group Name.
+The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: NameResourceGroupParameterSet
+Parameter Sets: CreateExpanded, CreateViaJsonFilePath, CreateViaJsonString
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-The container registry resource id
+### -Scope
+The scope of repositories where the event can be triggered.
+For example, 'foo:*' means events for all tags under repository 'foo'.
+'foo:bar' means events for 'foo:bar' only.
+'foo' is equivalent to 'foo:latest'.
+Empty means all events.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResourceIdParameterSet
-Aliases: Id
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Scope
-Webhook scope.
+### -ServiceUri
+The service URI for the webhook to post notifications.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases: WebhookScope
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases: Uri
 
 Required: False
 Position: Named
@@ -206,46 +304,46 @@ Accept wildcard characters: False
 ```
 
 ### -Status
-Webhook status, default value is enabled
+The status of the webhook at the time the operation was called.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases: WebhookStatus
-Accepted values: enabled, disabled
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
+Aliases:
 
 Required: False
 Position: Named
 Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SubscriptionId
+The ID of the target subscription.
+The value must be an UUID.
+
+```yaml
+Type: System.String
+Parameter Sets: CreateExpanded, CreateViaJsonFilePath, CreateViaJsonString, CreateByRegistry
+Aliases:
+
+Required: False
+Position: Named
+Default value: (Get-AzContext).Subscription.Id
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -Tag
-Webhook tags.
+The tags for the webhook.
 
 ```yaml
 Type: System.Collections.Hashtable
-Parameter Sets: (All)
+Parameter Sets: CreateExpanded, CreateByRegistry, CreateViaIdentityRegistryExpanded
 Aliases: Tags
 
 Required: False
 Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Uri
-The service URI for the webhook to post notifications.
-
-```yaml
-Type: System.Uri
-Parameter Sets: (All)
-Aliases: WebhookUri
-
-Required: True
-Position: 3
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -287,20 +385,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IContainerRegistryIdentity
 
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.ContainerRegistry.PSContainerRegistryWebhook
+### Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IWebhook
 
 ## NOTES
 
 ## RELATED LINKS
-
-[Get-AzContainerRegistryWebhook](Get-AzContainerRegistryWebhook.md)
-
-[Update-AzContainerRegistryWebhook](Update-AzContainerRegistryWebhook.md)
-
-[Remove-AzContainerRegistryWebhook](Remove-AzContainerRegistryWebhook.md)
-
-[Test-AzContainerRegistryWebhook](Test-AzContainerRegistryWebhook.md)

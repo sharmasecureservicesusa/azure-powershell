@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Batch.dll-Help.xml
 Module Name: Az.Batch
 ms.assetid: 23893EAE-47F3-45AA-AEB2-354FB8316C25
-online version: https://docs.microsoft.com/en-us/powershell/module/az.batch/set-azbatchpool
+online version: https://learn.microsoft.com/powershell/module/az.batch/set-azbatchpool
 schema: 2.0.0
 ---
 
@@ -15,7 +15,8 @@ Updates the properties of a pool.
 
 ```
 Set-AzBatchPool [-Pool] <PSCloudPool> -BatchContext <BatchAccountContext>
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -26,12 +27,12 @@ Modify the properties of that object, and then use the current cmdlet to commit 
 ## EXAMPLES
 
 ### Example 1: Update a pool
-```
-PS C:\>$Pool = Get-AzBatchPool "ContosoPool" -BatchContext $Context
-PS C:\> $StartTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSStartTask
-PS C:\> $StartTask.CommandLine = "cmd /c echo example"
-PS C:\> $Pool.StartTask = $StartTask
-PS C:\> Set-AzBatchPool -Pool $Pool -BatchContext $Context
+```powershell
+$Pool = Get-AzBatchPool "ContosoPool" -BatchContext $Context
+$StartTask = New-Object Microsoft.Azure.Commands.Batch.Models.PSStartTask
+$StartTask.CommandLine = "cmd /c echo example"
+$Pool.StartTask = $StartTask
+Set-AzBatchPool -Pool $Pool -BatchContext $Context
 ```
 
 The first command gets a pool by using **Get-AzBatchPool**, and then stores it in the $Pool variable.
@@ -40,9 +41,24 @@ The final command updates the Batch service to match the local object in $Pool.
 
 ## PARAMETERS
 
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -BatchContext
 Specifies the **BatchAccountContext** instance that this cmdlet uses to interact with the Batch service.
-If you use the Get-AzBatchAccount cmdlet to get your BatchAccountContext, then Azure Active Directory authentication will be used when interacting with the Batch service. To use shared key authentication instead, use the Get-AzBatchAccountKey cmdlet to get a BatchAccountContext object with its access keys populated. When using shared key authentication, the primary access key is used by default. To change the key to use, set the BatchAccountContext.KeyInUse property.
+If you use the Get-AzBatchAccount cmdlet to get your BatchAccountContext, then Microsoft Entra authentication will be used when interacting with the Batch service. To use shared key authentication instead, use the Get-AzBatchAccountKey cmdlet to get a BatchAccountContext object with its access keys populated. When using shared key authentication, the primary access key is used by default. To change the key to use, set the BatchAccountContext.KeyInUse property.
 
 ```yaml
 Type: Microsoft.Azure.Commands.Batch.BatchAccountContext
@@ -53,6 +69,21 @@ Required: True
 Position: Named
 Default value: None
 Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 

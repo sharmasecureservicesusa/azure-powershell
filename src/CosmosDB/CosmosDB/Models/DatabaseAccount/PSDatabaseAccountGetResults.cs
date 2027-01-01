@@ -43,8 +43,8 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
             ConsistencyPolicy = databaseAccountGetResults.ConsistencyPolicy;
             EnableAutomaticFailover = databaseAccountGetResults.EnableAutomaticFailover;
             IsVirtualNetworkFilterEnabled = databaseAccountGetResults.IsVirtualNetworkFilterEnabled;
-            IpRules = databaseAccountGetResults.IpRules;
-            DatabaseAccountOfferType = databaseAccountGetResults.DatabaseAccountOfferType;
+            IpRules = databaseAccountGetResults.IPRules;
+            DatabaseAccountOfferType = databaseAccountGetResults.DatabaseAccountOfferType?.ToString();
             DocumentEndpoint = databaseAccountGetResults.DocumentEndpoint;
             ProvisioningState = databaseAccountGetResults.ProvisioningState;
             Kind = databaseAccountGetResults.Kind;
@@ -52,12 +52,27 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
             EnableMultipleWriteLocations = databaseAccountGetResults.EnableMultipleWriteLocations;
             ConnectorOffer = databaseAccountGetResults.ConnectorOffer;
             DisableKeyBasedMetadataWriteAccess = databaseAccountGetResults.DisableKeyBasedMetadataWriteAccess;
+            DisableLocalAuth = databaseAccountGetResults.DisableLocalAuth;
             PublicNetworkAccess = databaseAccountGetResults.PublicNetworkAccess;
             KeyVaultKeyUri = databaseAccountGetResults.KeyVaultKeyUri;
+            CustomerManagedKeyStatus = databaseAccountGetResults.CustomerManagedKeyStatus;
             PrivateEndpointConnections = databaseAccountGetResults.PrivateEndpointConnections;
             EnableFreeTier = databaseAccountGetResults.EnableFreeTier;
             ApiProperties = new PSApiProperties(databaseAccountGetResults.ApiProperties);
             EnableAnalyticalStorage = databaseAccountGetResults.EnableAnalyticalStorage;
+            EnableBurstCapacity = databaseAccountGetResults.EnableBurstCapacity;
+            NetworkAclBypass = databaseAccountGetResults.NetworkAclBypass;
+            NetworkAclBypassResourceIds = databaseAccountGetResults.NetworkAclBypassResourceIds;
+            InstanceId = databaseAccountGetResults.InstanceId;
+            BackupPolicy = new PSBackupPolicy(databaseAccountGetResults.BackupPolicy);
+            RestoreParameters = new PSRestoreParameters(databaseAccountGetResults.RestoreParameters);
+            CreateMode = databaseAccountGetResults.CreateMode;
+            AnalyticalStorageConfiguration = new PSAnalyticalStorageConfiguration(databaseAccountGetResults.AnalyticalStorageConfiguration);
+            EnablePartitionMerge = databaseAccountGetResults.EnablePartitionMerge;
+            MinimalTlsVersion = databaseAccountGetResults.MinimalTlsVersion;
+            EnablePerRegionPerPartitionAutoscale = databaseAccountGetResults.EnablePerRegionPerPartitionAutoscale;
+            EnablePriorityBasedExecution = databaseAccountGetResults.EnablePriorityBasedExecution;
+            DefaultPriorityLevel = databaseAccountGetResults.DefaultPriorityLevel;
         }
 
         //
@@ -134,7 +149,7 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
         // Summary:
         //     Gets the offer type for the Cosmos DB database account. Default value: Standard.
         //     Possible values include: 'Standard'
-        public DatabaseAccountOfferType? DatabaseAccountOfferType { get; }
+        public string DatabaseAccountOfferType { get; }
         //
         // Summary:
         //     Gets the connection endpoint for the Cosmos DB database account.
@@ -159,6 +174,11 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
         public bool? DisableKeyBasedMetadataWriteAccess { get; set; }
         //
         // Summary:
+        //     Gets or sets opt-out of local authentication and ensure only MSI and AAD can
+        //     be used exclusively for authentication.
+        public bool? DisableLocalAuth { get; set; }
+        //
+        // Summary:
         //     Gets or sets Whether or not public endpoint access is allowed for this server.
         //     Possible values include: 'Enabled', 'Disabled'
         public string PublicNetworkAccess { get; set; }
@@ -180,5 +200,66 @@ namespace Microsoft.Azure.Commands.CosmosDB.Models
         // Summary:
         //     Gets or sets flag to indicate whether to enable storage analytics.
         public bool? EnableAnalyticalStorage { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate whether burst capacity is enabled.
+        public bool? EnableBurstCapacity { get; set; }
+        //
+        // Summary:
+        //     Indicates the status of the Customer Managed Key feature on the account. In
+        /// case there are errors, the property provides troubleshooting guidance.
+        public string CustomerManagedKeyStatus { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate whether Partition Merge is enabled.
+        public bool? EnablePartitionMerge { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate to allow Network Acl Bypass.
+        public NetworkAclBypass? NetworkAclBypass { get; set; }
+        //
+        // Summary:
+        //     Gets or sets list of Network Acl Bypass Resource Ids.
+        public IList<string> NetworkAclBypassResourceIds { get; set; }
+        //
+        // Summary:
+        //     Gets or sets the InstanceId of the CosmosDB Account
+        public string InstanceId { get; set; }
+        //
+        //
+        // Summary:
+        //     Gets or sets the Backup Policy of the CosmosDB Account
+        public PSBackupPolicy BackupPolicy { get; set; }
+        //
+        //
+        // Summary:
+        //     Gets or sets the RestoreParameters of the CosmosDB Account
+        public PSRestoreParameters RestoreParameters { get; set; }
+        //
+        //
+        // Summary:
+        //     Gets or sets the CreateMode of the CosmosDB Account
+        public string CreateMode { get; set; }
+        //
+        // Summary:
+        //     Gets or sets the AnalyticalStorageConfiguration of the CosmosDB Account
+        public PSAnalyticalStorageConfiguration AnalyticalStorageConfiguration { get; set; }
+        //
+        //
+        // Summary:
+        //     Gets or sets the MinimalTlsVersion of the CosmosDB Account
+        public string MinimalTlsVersion { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate whether Dynamic Scaling (Per Region Per Partition Autoscale) is enabled.
+        public bool? EnablePerRegionPerPartitionAutoscale { get; set; }
+        //
+        // Summary:
+        //     Gets or sets flag to indicate whether Priority Based Execution is enabled.
+        public bool? EnablePriorityBasedExecution { get; set; }
+        //
+        // Summary:
+        //     Gets or sets the DefaultPriorityLevel of the CosmosDB Account.
+        public string DefaultPriorityLevel { get; set; }
     }
 }

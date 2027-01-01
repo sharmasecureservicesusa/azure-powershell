@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/new-azstaticroute
+online version: https://learn.microsoft.com/powershell/module/az.network/new-azstaticroute
 schema: 2.0.0
 ---
 
@@ -12,8 +12,10 @@ Creates a StaticRoute object which can then be added to a RoutingConfiguration o
 
 ## SYNTAX
 
-```powershell
-New-AzStaticRoute -Name <String> -AddressPrefix <String[]> -NextHopIpAddress <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+```
+New-AzStaticRoute -Name <String> -AddressPrefix <String[]> -NextHopIpAddress <String>
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -23,8 +25,10 @@ Creates a StaticRoute object.
 
 ### Example 1
 ```powershell
-PS C:\> New-AzStaticRoute -Name "route1" -AddressPrefix @("10.20.0.0/16", "10.30.0.0/16") -NextHopIpAddress "10.90.0.5"
+New-AzStaticRoute -Name "route1" -AddressPrefix @("10.20.0.0/16", "10.30.0.0/16") -NextHopIpAddress "10.90.0.5"
+```
 
+```output
 Name   AddressPrefixes              NextHopIpAddress
 ----   ---------------              ----------------
 route1 {10.20.0.0/16, 10.30.0.0/16} 10.90.0.5
@@ -34,13 +38,13 @@ The above command will create a StaticRoute object which can then be added to a 
 
 ## PARAMETERS
 
-### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
 
 ```yaml
-Type: IAzureContextContainer
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases:
 
 Required: False
 Position: Named
@@ -53,7 +57,7 @@ Accept wildcard characters: False
 List of address prefixes.
 
 ```yaml
-Type: String[]
+Type: System.String[]
 Parameter Sets: (All)
 Aliases:
 
@@ -64,12 +68,42 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DefaultProfile
+The credentials, account, tenant, and subscription used for communication with Azure.
+
+```yaml
+Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Parameter Sets: (All)
+Aliases: AzContext, AzureRmContext, AzureCredential
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Name
 The route name.
 
 ```yaml
-Type: String
-Parameter Sets: (all)
+Type: System.String
+Parameter Sets: (All)
 Aliases:
 
 Required: True
@@ -83,7 +117,7 @@ Accept wildcard characters: False
 The next hop ip address.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

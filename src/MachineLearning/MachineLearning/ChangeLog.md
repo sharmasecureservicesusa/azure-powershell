@@ -19,6 +19,15 @@
 -->
 ## Upcoming Release
 
+## Version 1.3.0
+* Added ChangeSafety Support
+
+## Version 1.2.0
+* Upgraded nuget package to signed package.
+
+## Version 1.1.4
+* Removed the outdated deps.json file.
+
 ## Version 1.1.3
 * Removed below cmdlets because MachineLearningCompute is not available any longer
   - Get-AzMlOpCluster

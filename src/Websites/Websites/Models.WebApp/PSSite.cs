@@ -15,6 +15,8 @@
 using Microsoft.Azure.Commands.WebApps.Utilities;
 using Microsoft.Azure.Management.WebSites.Models;
 using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Security;
 
@@ -48,7 +50,7 @@ namespace Microsoft.Azure.Commands.WebApps.Models
                   clientAffinityEnabled: other.ClientAffinityEnabled,
                   clientCertEnabled: other.ClientCertEnabled,
                   hostNamesDisabled: other.HostNamesDisabled,
-                  outboundIpAddresses: other.OutboundIpAddresses,
+                  outboundIPAddresses: other.OutboundIpAddresses,
                   containerSize: other.ContainerSize,
                   maxNumberOfWorkers: other.MaxNumberOfWorkers,
                   cloningInfo: other.CloningInfo,
@@ -57,12 +59,14 @@ namespace Microsoft.Azure.Commands.WebApps.Models
                   defaultHostName: other.DefaultHostName,
                   reserved: other.Reserved,
                   isXenon: other.IsXenon,
-                  possibleOutboundIpAddresses: other.PossibleOutboundIpAddresses,
+                  possibleOutboundIPAddresses: other.PossibleOutboundIpAddresses,
                   dailyMemoryTimeQuota: other.DailyMemoryTimeQuota,
                   suspendedTill: other.SuspendedTill,
                   slotSwapStatus: other.SlotSwapStatus,
                   httpsOnly: other.HttpsOnly,
-                  identity: other.Identity
+                  identity: other.Identity,
+                  customDomainVerificationId: other.CustomDomainVerificationId,
+                  virtualNetworkSubnetId: other.VirtualNetworkSubnetId
                   )
         {
             PropertyInfo AzureStoragePathProp = other.GetType().GetProperty("AzureStoragePath");
@@ -71,6 +75,22 @@ namespace Microsoft.Azure.Commands.WebApps.Models
                 object val = AzureStoragePathProp.GetValue(other, null);
                 AzureStoragePath = (WebAppAzureStoragePath[])val;
             }
+
+            PropertyInfo VnetPropInfo = other.GetType().GetProperty("VnetInfo");
+            if (VnetPropInfo != null)
+            {
+                object val = VnetPropInfo.GetValue(other, null);
+                VnetInfo = (val as IEnumerable<VnetInfo>)?.ToList()
+                        ?? (val as IEnumerable<VnetInfoResource>)?.Select(ToVnetInfo).ToList();
+                VnetInfo = VnetInfo?.Count <= 0 ? null : VnetInfo;
+            }
+        }
+
+        // The 2025-05-01 API returns virtual network connections as VnetInfoResource, but
+        // Az.Websites has always surfaced them as VnetInfo. The two carry the same values.
+        internal static VnetInfo ToVnetInfo(VnetInfoResource resource)
+        {
+            return resource == null ? null : new VnetInfo(resource);
         }
 
         public string GitRemoteName { get; set; }
@@ -79,5 +99,6 @@ namespace Microsoft.Azure.Commands.WebApps.Models
         public SecureString GitRemotePassword { get; set; }
         public AzureStoragePropertyDictionaryResource AzureStorageAccounts { get; set; }
         public WebAppAzureStoragePath[] AzureStoragePath { get; set; }
+        public IList<VnetInfo> VnetInfo { get; set; } = null;
     }
 }

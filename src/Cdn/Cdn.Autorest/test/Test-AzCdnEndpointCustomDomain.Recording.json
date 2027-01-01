@@ -1,0 +1,485 @@
+{
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$PUT+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01",
+      "Content": "{\r\n  \"location\": \"westus\",\r\n  \"properties\": {\r\n    \"defaultOriginGroup\": {\r\n      \"id\": \"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origingroups/originGroup1\"\r\n    },\r\n    \"origins\": [\r\n      {\r\n        \"properties\": {\r\n          \"hostName\": \"host1.hello.com\"\r\n        },\r\n        \"name\": \"origin1\"\r\n      }\r\n    ],\r\n    \"originGroups\": [\r\n      {\r\n        \"properties\": {\r\n          \"healthProbeSettings\": {\r\n            \"probePath\": \"/health.aspx\",\r\n            \"probeRequestType\": \"GET\",\r\n            \"probeProtocol\": \"Https\",\r\n            \"probeIntervalInSeconds\": 240\r\n          },\r\n          \"origins\": [\r\n            {\r\n              \"id\": \"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origins/origin1\"\r\n            }\r\n          ]\r\n        },\r\n        \"name\": \"originGroup1\"\r\n      }\r\n    ]\r\n  }\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "1033" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Retry-After": [ "10" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "ce9bb0aa-91ee-4b3d-ae86-91655c1cea7d" ],
+        "x-ms-client-request-id": [ "45fe162c-852c-4f28-8a41-2d329e5b5f80" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/20fdd73f-7ba7-48b7-8f1e-81fef645ec2a?api-version=2026-10-01\u0026t=639293944372713182\u0026c=MIIHlDCCBnygAwIBAgIQAyyFFSM2pYNnRQr5Kek0fDANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDkyMjAyNDYyM1oXDTI2MTIxNzA4NDYyM1owQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC_DUgZQlXEEcSGgdh5CReShVGzde-hHDEUw29H-ZhkmaCLipBRly4IiaPgwh7gMU7_V74DXS0dRyfacpQo4J-NrnPTiz7tNShFXmiPD8nlOH7dJM7i6ZAufeLJJUB0myJ40JATLexf51BMfCf7DeleHOXp2W0DdN8vCNFU8HN57V7W2MCooScBsVeFmtA2pnZS9YR2x-CQrb0y7eAq3grCr-kw66-uyPcD2wUKFRbqXfDYplTgYFyOhrDyI7KqwNstY2ENZHfdWq0I4T2OZ_VcIh2nst_a3PkLxBTFx3nz-sWGXEy8L7kaFtZR8txYnLCeX8BgVqoRABcROauo4CRJAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTELuOMHHlu_iOAB1LoRzxj0xAySzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzcwL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS83MC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBAJgkuOxxIbj4IXpp2XZ_AlCRJb0pmOW7HKGmJkqZjNurtf3q-FnxsQrgIIOXF75JOR2KQsMb6XaeGlk1cvbBtCEJTeJrwSp0AXfFRRJ7AQEXIPqqa2YYSJoemgVeybChZWAZ8z4KF8n3rv0BhxR57lP_MrufaHPkq_E11c9mHnsfeS5bMNTq1I4d_26PjuxFSxupmj-fa_L9aq2Jl6j4Ib3hUbZyRXtXgUSKSFTHLy_xx-wpplBgyrCorI91GVFGAZmFq8d_MhL61-ox2qhqsh6x5b3GC3PxIv-pQgNB07TiWy7elV4n1EJbduICOoqR7Iw-cybQQc8uaDc_r5MER\u0026s=HNkgIlZkjcreBFO54ASPGFBB1n6XZooU4ZzmOJBbNUGNKq9VlNahkFW6BRha4EAkbKB9lPNVPMBStP8Wg_mY1ZubczGpWm7JAqpFJnfPPwXJiBl8cwmaGnPLAVf8jwW12eDuHrYlYBu-2f3biB_YP_3G5fRCpKPKLYhXT-KQ2hNio7n1BwJUcn0_s3C7YAAXQgs2HnMG93-X3ro-x8hHD06b3UR_LabZ-p92HnBodQcxPsauJ-FdCT8gN-11e8ztjmf1wRbWwb-nGUGxNuq5YzOaew0iGP4TiIttt_0hbin67bYBIJbql0mDSI38Swja5U5KhBcRn_fsgab-w5ez0A\u0026h=phFhMn83MzefwjH1pH6xGfXMlCc5VgvDnofdtRNvTVY" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/a0ede2fb-0372-4783-a72e-d7c3f82a8f88" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "cbdefea0-8293-4822-86ef-2a3e1239c246" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130717Z:cbdefea0-8293-4822-86ef-2a3e1239c246" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: FCC7B45221764FBE810B4491DCFFCCDD Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:12Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:17 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1767" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain\",\"type\":\"Microsoft.Cdn/profiles/endpoints\",\"name\":\"ps2025-0601-test-domain\",\"location\":\"WestUs\",\"tags\":{},\"properties\":{\"hostName\":\"ps2025-0601-test-domain.azureedge.net\",\"originHostHeader\":null,\"originPath\":null,\"contentTypesToCompress\":[],\"isCompressionEnabled\":false,\"isHttpAllowed\":true,\"isHttpsAllowed\":true,\"queryStringCachingBehavior\":\"IgnoreQueryString\",\"optimizationType\":null,\"probePath\":null,\"origins\":[{\"name\":\"origin1\",\"properties\":{\"hostName\":\"host1.hello.com\",\"httpPort\":null,\"httpsPort\":null,\"originHostHeader\":null,\"priority\":1,\"weight\":1000,\"enabled\":true,\"privateLinkAlias\":null,\"privateLinkResourceId\":null,\"privateLinkLocation\":null,\"privateEndpointStatus\":null,\"privateLinkApprovalMessage\":null}}],\"originGroups\":[{\"name\":\"originGroup1\",\"properties\":{\"healthProbeSettings\":{\"probePath\":\"/health.aspx\",\"probeRequestType\":\"GET\",\"probeProtocol\":\"Https\",\"probeIntervalInSeconds\":240},\"responseBasedOriginErrorDetectionSettings\":null,\"trafficRestorationTimeToHealedOrNewEndpointsInMinutes\":null,\"origins\":[{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origins/origin1\"}]}}],\"defaultOriginGroup\":{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origingroups/originGroup1\"},\"customDomains\":[],\"geoFilters\":[],\"deliveryPolicy\":null,\"urlSigningKeys\":null,\"webApplicationFirewallPolicyLink\":null,\"resourceState\":\"Creating\",\"provisioningState\":\"Creating\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/20fdd73f-7ba7-48b7-8f1e-81fef645ec2a?api-version=2026-10-01\u0026t=639293944372713182\u0026c=MIIHlDCCBnygAwIBAgIQAyyFFSM2pYNnRQr5Kek0fDANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDkyMjAyNDYyM1oXDTI2MTIxNzA4NDYyM1owQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC_DUgZQlXEEcSGgdh5CReShVGzde-hHDEUw29H-ZhkmaCLipBRly4IiaPgwh7gMU7_V74DXS0dRyfacpQo4J-NrnPTiz7tNShFXmiPD8nlOH7dJM7i6ZAufeLJJUB0myJ40JATLexf51BMfCf7DeleHOXp2W0DdN8vCNFU8HN57V7W2MCooScBsVeFmtA2pnZS9YR2x-CQrb0y7eAq3grCr-kw66-uyPcD2wUKFRbqXfDYplTgYFyOhrDyI7KqwNstY2ENZHfdWq0I4T2OZ_VcIh2nst_a3PkLxBTFx3nz-sWGXEy8L7kaFtZR8txYnLCeX8BgVqoRABcROauo4CRJAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTELuOMHHlu_iOAB1LoRzxj0xAySzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzcwL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS83MC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBAJgkuOxxIbj4IXpp2XZ_AlCRJb0pmOW7HKGmJkqZjNurtf3q-FnxsQrgIIOXF75JOR2KQsMb6XaeGlk1cvbBtCEJTeJrwSp0AXfFRRJ7AQEXIPqqa2YYSJoemgVeybChZWAZ8z4KF8n3rv0BhxR57lP_MrufaHPkq_E11c9mHnsfeS5bMNTq1I4d_26PjuxFSxupmj-fa_L9aq2Jl6j4Ib3hUbZyRXtXgUSKSFTHLy_xx-wpplBgyrCorI91GVFGAZmFq8d_MhL61-ox2qhqsh6x5b3GC3PxIv-pQgNB07TiWy7elV4n1EJbduICOoqR7Iw-cybQQc8uaDc_r5MER\u0026s=HNkgIlZkjcreBFO54ASPGFBB1n6XZooU4ZzmOJBbNUGNKq9VlNahkFW6BRha4EAkbKB9lPNVPMBStP8Wg_mY1ZubczGpWm7JAqpFJnfPPwXJiBl8cwmaGnPLAVf8jwW12eDuHrYlYBu-2f3biB_YP_3G5fRCpKPKLYhXT-KQ2hNio7n1BwJUcn0_s3C7YAAXQgs2HnMG93-X3ro-x8hHD06b3UR_LabZ-p92HnBodQcxPsauJ-FdCT8gN-11e8ztjmf1wRbWwb-nGUGxNuq5YzOaew0iGP4TiIttt_0hbin67bYBIJbql0mDSI38Swja5U5KhBcRn_fsgab-w5ez0A\u0026h=phFhMn83MzefwjH1pH6xGfXMlCc5VgvDnofdtRNvTVY+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/20fdd73f-7ba7-48b7-8f1e-81fef645ec2a?api-version=2026-10-01\u0026t=639293944372713182\u0026c=MIIHlDCCBnygAwIBAgIQAyyFFSM2pYNnRQr5Kek0fDANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXVVMyIENBIDAxMB4XDTI2MDkyMjAyNDYyM1oXDTI2MTIxNzA4NDYyM1owQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC_DUgZQlXEEcSGgdh5CReShVGzde-hHDEUw29H-ZhkmaCLipBRly4IiaPgwh7gMU7_V74DXS0dRyfacpQo4J-NrnPTiz7tNShFXmiPD8nlOH7dJM7i6ZAufeLJJUB0myJ40JATLexf51BMfCf7DeleHOXp2W0DdN8vCNFU8HN57V7W2MCooScBsVeFmtA2pnZS9YR2x-CQrb0y7eAq3grCr-kw66-uyPcD2wUKFRbqXfDYplTgYFyOhrDyI7KqwNstY2ENZHfdWq0I4T2OZ_VcIh2nst_a3PkLxBTFx3nz-sWGXEy8L7kaFtZR8txYnLCeX8BgVqoRABcROauo4CRJAgMBAAGjggSSMIIEjjCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTELuOMHHlu_iOAB1LoRzxj0xAySzAfBgNVHSMEGDAWgBSs43L6A7Jznj2VyO-HW67dG6HtaDCCAbIGA1UdHwSCAakwggGlMGmgZ6BlhmNodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwa6BpoGeGZWh0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3R1czIvY3Jscy9jY21ld2VzdHVzMnBraS9jY21ld2VzdHVzMmljYTAxLzcwL2N1cnJlbnQuY3JsMFqgWKBWhlRodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdHVzMi9jcmxzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvNzAvY3VycmVudC5jcmwwb6BtoGuGaWh0dHA6Ly9jY21ld2VzdHVzMnBraS53ZXN0dXMyLnBraS5jb3JlLndpbmRvd3MubmV0L2NlcnRpZmljYXRlQXV0aG9yaXRpZXMvY2NtZXdlc3R1czJpY2EwMS83MC9jdXJyZW50LmNybDCCAbcGCCsGAQUFBwEBBIIBqTCCAaUwbAYIKwYBBQUHMAKGYGh0dHA6Ly9wcmltYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBuBggrBgEFBQcwAoZiaHR0cDovL3NlY29uZGFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdHVzMi9jYWNlcnRzL2NjbWV3ZXN0dXMycGtpL2NjbWV3ZXN0dXMyaWNhMDEvY2VydC5jZXIwXQYIKwYBBQUHMAKGUWh0dHA6Ly9jcmwubWljcm9zb2Z0LmNvbS93ZXN0dXMyL2NhY2VydHMvY2NtZXdlc3R1czJwa2kvY2NtZXdlc3R1czJpY2EwMS9jZXJ0LmNlcjBmBggrBgEFBQcwAoZaaHR0cDovL2NjbWV3ZXN0dXMycGtpLndlc3R1czIucGtpLmNvcmUud2luZG93cy5uZXQvY2VydGlmaWNhdGVBdXRob3JpdGllcy9jY21ld2VzdHVzMmljYTAxMA0GCSqGSIb3DQEBCwUAA4IBAQBAJgkuOxxIbj4IXpp2XZ_AlCRJb0pmOW7HKGmJkqZjNurtf3q-FnxsQrgIIOXF75JOR2KQsMb6XaeGlk1cvbBtCEJTeJrwSp0AXfFRRJ7AQEXIPqqa2YYSJoemgVeybChZWAZ8z4KF8n3rv0BhxR57lP_MrufaHPkq_E11c9mHnsfeS5bMNTq1I4d_26PjuxFSxupmj-fa_L9aq2Jl6j4Ib3hUbZyRXtXgUSKSFTHLy_xx-wpplBgyrCorI91GVFGAZmFq8d_MhL61-ox2qhqsh6x5b3GC3PxIv-pQgNB07TiWy7elV4n1EJbduICOoqR7Iw-cybQQc8uaDc_r5MER\u0026s=HNkgIlZkjcreBFO54ASPGFBB1n6XZooU4ZzmOJBbNUGNKq9VlNahkFW6BRha4EAkbKB9lPNVPMBStP8Wg_mY1ZubczGpWm7JAqpFJnfPPwXJiBl8cwmaGnPLAVf8jwW12eDuHrYlYBu-2f3biB_YP_3G5fRCpKPKLYhXT-KQ2hNio7n1BwJUcn0_s3C7YAAXQgs2HnMG93-X3ro-x8hHD06b3UR_LabZ-p92HnBodQcxPsauJ-FdCT8gN-11e8ztjmf1wRbWwb-nGUGxNuq5YzOaew0iGP4TiIttt_0hbin67bYBIJbql0mDSI38Swja5U5KhBcRn_fsgab-w5ez0A\u0026h=phFhMn83MzefwjH1pH6xGfXMlCc5VgvDnofdtRNvTVY",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "205" ],
+        "x-ms-client-request-id": [ "45fe162c-852c-4f28-8a41-2d329e5b5f80" ],
+        "CommandName": [ "New-AzCdnEndpoint" ],
+        "FullCommandName": [ "New-AzCdnEndpoint_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "719e7475-1e49-4de0-b887-2a5ff8cfaef0" ],
+        "x-ms-client-request-id": [ "45fe162c-852c-4f28-8a41-2d329e5b5f80" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/75baa040-08f4-4f85-9904-f3a414cc65f5" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c0dd0ee8-8ccf-4f72-8049-f28d25b0f940" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130727Z:c0dd0ee8-8ccf-4f72-8049-f28d25b0f940" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 3CEAF6792AC24B72B216F315147C8BE7 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:27Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:27 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "61" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"Succeeded\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "206" ],
+        "x-ms-client-request-id": [ "45fe162c-852c-4f28-8a41-2d329e5b5f80" ],
+        "CommandName": [ "New-AzCdnEndpoint" ],
+        "FullCommandName": [ "New-AzCdnEndpoint_CreateExpanded" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "ee0f12da-9d67-4b9c-883c-a4d85935dee2" ],
+        "x-ms-client-request-id": [ "45fe162c-852c-4f28-8a41-2d329e5b5f80" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "2d7277eb-a93e-443e-8b81-16b55a57d491" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130728Z:2d7277eb-a93e-443e-8b81-16b55a57d491" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 111A43CB8C004597B502B55C6656AC6A Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:27Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:27 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "1767" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain\",\"type\":\"Microsoft.Cdn/profiles/endpoints\",\"name\":\"ps2025-0601-test-domain\",\"location\":\"WestUs\",\"tags\":{},\"properties\":{\"hostName\":\"ps2025-0601-test-domain.azureedge.net\",\"originHostHeader\":null,\"originPath\":null,\"contentTypesToCompress\":[],\"isCompressionEnabled\":false,\"isHttpAllowed\":true,\"isHttpsAllowed\":true,\"queryStringCachingBehavior\":\"IgnoreQueryString\",\"optimizationType\":null,\"probePath\":null,\"origins\":[{\"name\":\"origin1\",\"properties\":{\"hostName\":\"host1.hello.com\",\"httpPort\":null,\"httpsPort\":null,\"originHostHeader\":null,\"priority\":1,\"weight\":1000,\"enabled\":true,\"privateLinkAlias\":null,\"privateLinkResourceId\":null,\"privateLinkLocation\":null,\"privateEndpointStatus\":null,\"privateLinkApprovalMessage\":null}}],\"originGroups\":[{\"name\":\"originGroup1\",\"properties\":{\"healthProbeSettings\":{\"probePath\":\"/health.aspx\",\"probeRequestType\":\"GET\",\"probeProtocol\":\"Https\",\"probeIntervalInSeconds\":240},\"responseBasedOriginErrorDetectionSettings\":null,\"trafficRestorationTimeToHealedOrNewEndpointsInMinutes\":null,\"origins\":[{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origins/origin1\"}]}}],\"defaultOriginGroup\":{\"id\":\"/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/origingroups/originGroup1\"},\"customDomains\":[],\"geoFilters\":[],\"deliveryPolicy\":null,\"urlSigningKeys\":null,\"webApplicationFirewallPolicyLink\":null,\"resourceState\":\"Running\",\"provisioningState\":\"Succeeded\"}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+ValidateExpanded - valid+$POST+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/validateCustomDomain?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/validateCustomDomain?api-version=2026-10-01",
+      "Content": "{\r\n  \"hostName\": \"ps2025-0601-test-domain.ps.cdne2e.azfdtest.xyz\"\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "68" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "c45ab6d4-1e5a-498e-911c-0b5e99c15935" ],
+        "x-ms-client-request-id": [ "1d42a562-bc1f-4e65-8fc9-756a915b70a3" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/d0d7627e-e42f-4738-ab99-867b7e79bdb9" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "799" ],
+        "x-ms-correlation-request-id": [ "fb217074-b821-4ec7-8a8c-6cc019f2ea14" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130729Z:fb217074-b821-4ec7-8a8c-6cc019f2ea14" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 1AA93205AB1C462D9B3FF175140771CA Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:28Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:28 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "59" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"customDomainValidated\":true,\"reason\":null,\"message\":null}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+ValidateExpanded - invalid+$POST+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/validateCustomDomain?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "POST",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain/validateCustomDomain?api-version=2026-10-01",
+      "Content": "{\r\n  \"hostName\": \"ps2025-0601-test-domain-invalid.ps.cdne2e.azfdtest.xyz\"\r\n}",
+      "isContentBase64": false,
+      "Headers": {
+      },
+      "ContentHeaders": {
+        "Content-Type": [ "application/json" ],
+        "Content-Length": [ "76" ]
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "65e59ed6-bc6f-412f-b34c-f40d44dcbd59" ],
+        "x-ms-client-request-id": [ "4f2c9ed1-1cfd-42de-949e-c78ba112c58f" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/2a5e250d-1ee2-4246-a699-899cdbc79045" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-writes": [ "798" ],
+        "x-ms-correlation-request-id": [ "944e22d3-0e82-4031-84ed-58c5162f31b2" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130729Z:944e22d3-0e82-4031-84ed-58c5162f31b2" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 9EA0A9FC0DF04500B6ACF57E694E8437 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:29Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:29 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "266" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"customDomainValidated\":false,\"reason\":\"IncorrectMapping\",\"message\":\"We couldn\u0027t find a DNS record for custom domain that points to endpoint. To map a domain to this endpoint, create a CNAME record with your DNS provider for custom domain that points to endpoint.\"}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$DELETE+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01+1": {
+    "Request": {
+      "Method": "DELETE",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourceGroups/CDNQuickstart-zf/providers/Microsoft.Cdn/profiles/zftest/endpoints/ps2025-0601-test-domain?api-version=2026-10-01",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [ "209" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ],
+        "Authorization": [ "[Filtered]" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 202,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Location": [ "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c/profileresults/zftest/endpointresults/ps2025-0601-test-domain?api-version=2026-10-01\u0026t=639293944514684978\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=CWpm-OItO0LGdfAjdnkuBi9CEAbVGwWa-XBFZxvEEiEGHfImmpMQARO8-TqGoiJToKDQw-oaedmogY6Uxbk-vSyPW3MDkis-uDX9arM4AR0kPmlXhAJlGd1jlWYXOp1H7rk7YN0iW65VyUZmbyAwsLb2yehUpWEv0i-4ygHR4XvMEBv6SvflfuhlZ800gQDaNsaEMPN2KXJBa_3pYJndyRqJx6k9FJB_pL2zX9e0sfv7M6G7FLljuHYFuA1d3xkJN78cOHR6qUDP9kiPFXnj4QOlwSSU_BxHUmqkJ1dId2z3Maw73BuNWVrNmAcLAa9gqfiE6v0gzsi2PTOUjCyU4A\u0026h=XKbBP8J2Jpsc_zGcts23I8o9UmTGOtBFnXQoOiMZHTY" ],
+        "Retry-After": [ "10" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "be1844d1-b93e-4952-a8af-83487a3bb95f" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "Azure-AsyncOperation": [ "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/5512c4a8-24b7-4ea0-b905-dc9e2d69e1ea" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-deletes": [ "799" ],
+        "x-ms-correlation-request-id": [ "dc9a3b43-1a8c-4d01-a232-dc3edec8c5cc" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130731Z:dc9a3b43-1a8c-4d01-a232-dc3edec8c5cc" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 754E71988711493CAF5141FE192B5523 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:30Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:31 GMT" ]
+      },
+      "ContentHeaders": {
+        "Expires": [ "-1" ],
+        "Content-Length": [ "0" ]
+      },
+      "Content": null,
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "210" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "44edf8f7-85d2-4af9-9055-11c4409fe5bd" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/d4366595-6bb7-4416-8e63-7f69f69546a3" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "c2bb78b2-1130-4d21-ab83-a42f622fdc7c" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130741Z:c2bb78b2-1130-4d21-ab83-a42f622fdc7c" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 4452EA61CE2F4B758C8EEB184BC572F2 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:07:41Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:07:41 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "62" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"InProgress\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "211" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "c429b698-38b6-463c-9664-155a4a0feb1c" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/a27f1955-8e65-45e9-a6cf-38b0d38d5e9e" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "2ffa0e1c-3578-4615-b335-dfad087352dd" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130812Z:2ffa0e1c-3578-4615-b335-dfad087352dd" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 503FBF98F84547E285BE1F01276A2201 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:08:12Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:08:12 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "62" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"InProgress\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "212" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "a47cbbe3-dfa3-4ed9-9d27-de0f0332b19b" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/e90a7800-94ba-4fc2-95a6-589b754a17df" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "d9f5a557-3562-4132-907b-acf9257b8cd9" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130842Z:d9f5a557-3562-4132-907b-acf9257b8cd9" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: DA4EEE2FEB744F41BC17EBFEF6B94A7A Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:08:42Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:08:42 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "62" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"InProgress\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "213" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "3811339f-9f99-4dc8-986b-7a5d69e5fbd7" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/c49907d7-ba0e-4aad-9a50-3f42d0b162fa" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "0c1a38aa-d5be-4f70-b396-76a233fa34ff" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130913Z:0c1a38aa-d5be-4f70-b396-76a233fa34ff" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 8AD6127D1716425B8B385562ECF971E7 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:09:13Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:09:13 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "61" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"Succeeded\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  },
+  "Test-AzCdnEndpointCustomDomain+[NoContext]+[NoScenario]+$GET+https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/27cafca8-b9a4-4264-b399-45d0c9cca1ab/resourcegroups/CDNQuickstart-zf/providers/Microsoft.Cdn/operationresults/02d013ff-4fb3-42db-bcbd-49a3fb458e7c?api-version=2026-10-01\u0026t=639293944514528746\u0026c=MIIIJjCCBw6gAwIBAgIQbDh86PIjnunaR39apqf1ejANBgkqhkiG9w0BAQsFADA2MTQwMgYDVQQDEytDQ01FIEcxIFRMUyBSU0EgMjA0OCBTSEEyNTYgMjA0OSBXQ1VTIENBIDAxMB4XDTI2MTEwMzAwMzgyMVoXDTI3MDEyOTA2MzgyMVowQDE-MDwGA1UEAxM1YXN5bmNvcGVyYXRpb25zaWduaW5nY2VydGlmaWNhdGUubWFuYWdlbWVudC5henVyZS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCiaIsfnKmD4JN88GgXGnXa2-I7cJV1bXEPzMtAB2PUJJB9NIZjYl7pMKurK4CdUxjYK2aCUEcTAQo_XIfkc1YOoRR4DzT7OrMikp0Vxm55Qarbdx14iLvrdiyZBKQgEF8s2GJMYSEs5zUzXzDu45qODMmXxeum9Zgcj3kLA1gDIO6XpjmM28z1udM7mnLeKd_6YYx5j2me9mrLldpFrtFaKBjBQdGiMFXvpWWUT05wPkeX_d8lARDwEHGcmgm5c9qvlxqxBDyTUWZ1BL8v0mbnNgeVK0dHUfBihB-V7WJkDXwN3FdLIlRsPcuoUt3grHYx-cUaHFowJXHmMcqG3Vo1AgMBAAGjggUkMIIFIDCBnQYDVR0gBIGVMIGSMAwGCisGAQQBgjd7AQEwZgYKKwYBBAGCN3sCAjBYMFYGCCsGAQUFBwICMEoeSAAzADMAZQAwADEAOQAyADEALQA0AGQANgA0AC0ANABmADgAYwAtAGEAMAA1ADUALQA1AGIAZABhAGYAZgBkADUAZQAzADMAZDAMBgorBgEEAYI3ewMCMAwGCisGAQQBgjd7BAIwDAYDVR0TAQH_BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDgYDVR0PAQH_BAQDAgWgMB0GA1UdDgQWBBTOr1I8lwu6Tnxgi3c7JuV-rs0DizAfBgNVHSMEGDAWgBQU0jfg9tZ9ft2NurplqwSUJeCWHTCCAfsGA1UdHwSCAfIwggHuMHugeaB3hnVodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwfaB7oHmGd2h0dHA6Ly9zZWNvbmRhcnktY2RuLnBraS5jb3JlLndpbmRvd3MubmV0L3dlc3RjZW50cmFsdXMvY3Jscy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxLzI3L2N1cnJlbnQuY3JsMGygaqBohmZodHRwOi8vY3JsLm1pY3Jvc29mdC5jb20vd2VzdGNlbnRyYWx1cy9jcmxzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwgYGgf6B9hntodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvMjcvY3VycmVudC5jcmwwggIABggrBgEFBQcBAQSCAfIwggHuMH4GCCsGAQUFBzAChnJodHRwOi8vcHJpbWFyeS1jZG4ucGtpLmNvcmUud2luZG93cy5uZXQvd2VzdGNlbnRyYWx1cy9jYWNlcnRzL2NjbWV3ZXN0Y2VudHJhbHVzcGtpL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEvY2VydC5jZXIwgYAGCCsGAQUFBzAChnRodHRwOi8vc2Vjb25kYXJ5LWNkbi5wa2kuY29yZS53aW5kb3dzLm5ldC93ZXN0Y2VudHJhbHVzL2NhY2VydHMvY2NtZXdlc3RjZW50cmFsdXNwa2kvY2NtZXdlc3RjZW50cmFsdXNpY2EwMS9jZXJ0LmNlcjBvBggrBgEFBQcwAoZjaHR0cDovL2NybC5taWNyb3NvZnQuY29tL3dlc3RjZW50cmFsdXMvY2FjZXJ0cy9jY21ld2VzdGNlbnRyYWx1c3BraS9jY21ld2VzdGNlbnRyYWx1c2ljYTAxL2NlcnQuY2VyMHgGCCsGAQUFBzAChmxodHRwOi8vY2NtZXdlc3RjZW50cmFsdXNwa2kud2VzdGNlbnRyYWx1cy5wa2kuY29yZS53aW5kb3dzLm5ldC9jZXJ0aWZpY2F0ZUF1dGhvcml0aWVzL2NjbWV3ZXN0Y2VudHJhbHVzaWNhMDEwDQYJKoZIhvcNAQELBQADggEBAExD75FpY98OxNnkV8ntOA4-YpagG9ZLjF2_J23ygq6_M683vT8bAiff1AOwp4ILxZG0eeRkE2SJe0K1j870C5VqXaS2Xd2hwtsETJbyETo-cFyEA4raP6J_pqCFUhCY8RGRynSrfmyefsL17cEZijnnQvQbcqeEpCQCo9hvQoGMAAh5vcCd3EPfgSy-PoL_DkRvW7mW4SegO6BNYHH_ND7Og2K4yTCoxADw6GdyKRGipRbwM29bVqGQj8CvAjjSSf6A_gfhd1eEbefeInxA6_PC6JVULx0MI-9FoUfxsxV_U0sGIBHkMTAphGA3xLrLwqYchVSM49Ei9LTOzVfErcc\u0026s=frQ0mIVEHKLxYsu1riHks5mcPYrd7zdPfi7e4E_wDZ4h3B2vUdsScRfbdHbRQStSoQnRR6TscooQt6DBC31CRJuf07TuNVLAa2Citm3X5WDmSoN7Qq6yzODAiSsl47oATtcqnaa-wAyDLewZNp5VE8ZPuPQ8VC4SA3i3sNlIWeTUfHAj94KwKAkuOUeO-QIkw0RVNVMjHDXBfQQBX-efaqB-OHRunVjNhQJ3qc4yLDE8tIQvj_-sgOaOhfzPA1LXyJHic7dsLvFNa1eHVnNI91XqVB5WgOnD8oVUHXfdNAEXRGQoCOVsNUe-IibI76kefnTCMyy-OaMgmEA0dE35mg\u0026h=9FRUYxKzThY7GJW8hVLBAzE_8qmaMtSIUOxj88AgWHs",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [ "[Filtered]" ],
+        "x-ms-unique-id": [ "214" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "CommandName": [ "Remove-AzCdnEndpoint" ],
+        "FullCommandName": [ "Remove-AzCdnEndpoint_Delete" ],
+        "ParameterSetName": [ "__AllParameterSets" ],
+        "User-Agent": [ "AzurePowershell/v16.5.0", "PSVersion/v7.6.9", "Az.Cdn/6.0.2" ]
+      },
+      "ContentHeaders": {
+      }
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [ "no-cache" ],
+        "Pragma": [ "no-cache" ],
+        "Strict-Transport-Security": [ "max-age=31536000; includeSubDomains" ],
+        "x-ms-request-id": [ "f1666d2f-62fe-4472-9b35-09e957109c08" ],
+        "x-ms-client-request-id": [ "b5a2c47b-cbf6-4444-be0a-b0418104f6d1" ],
+        "x-ms-operation-identifier": [ "tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47,objectId=8871dc6f-c573-4e06-8461-b5924fcedf31/eastasia/14189700-a049-48f0-9697-81f1efc9ac90" ],
+        "x-ms-throttling-version": [ "v2" ],
+        "x-ms-ratelimit-remaining-subscription-reads": [ "1099" ],
+        "x-ms-correlation-request-id": [ "09a3d558-e24b-45a1-9c4a-095e74bc6f8d" ],
+        "x-ms-routing-request-id": [ "EASTASIA:20261104T130914Z:09a3d558-e24b-45a1-9c4a-095e74bc6f8d" ],
+        "X-Content-Type-Options": [ "nosniff" ],
+        "X-Cache": [ "CONFIG_NOCACHE" ],
+        "X-MSEdge-Ref": [ "Ref A: 8CC714D14EB746AE95C329ACC36AC971 Ref B: SG2AA1040517040 Ref C: 2026-11-04T13:09:13Z" ],
+        "Date": [ "Wed, 04 Nov 2026 13:09:14 GMT" ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [ "61" ],
+        "Content-Type": [ "application/json; charset=utf-8" ],
+        "Expires": [ "-1" ]
+      },
+      "Content": "{\"status\":\"Succeeded\",\"error\":{\"code\":\"None\",\"message\":null}}",
+      "isContentBase64": false
+    }
+  }
+}

@@ -12,154 +12,128 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using System.Reflection;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
+using System.Collections.Generic;
+using System.Linq;
 using Xunit;
-using Microsoft.Azure.ServiceManagement.Common.Models;
 
 namespace Microsoft.Azure.Commands.Batch.Test.ScenarioTests
 {
-    public class FileTests : WindowsAzure.Commands.Test.Utilities.Common.RMTestBase
+    public class FileTests : BatchTestRunner
     {
-        private const string poolId = ScenarioTestHelpers.SharedPool;
-        private const string startTaskStdOutName = ScenarioTestHelpers.SharedPoolStartTaskStdOut;
-        private const string startTaskStdOutContent = ScenarioTestHelpers.SharedPoolStartTaskStdOutContent;
+        // The test pools run Linux. The tasks write this file to their working directory.
+        private const string fileName = "testFile.txt";
+        private const string taskFilePath = "wd/" + fileName;
 
-        public XunitTracingInterceptor _logger;
-
-        public FileTests(Xunit.Abstractions.ITestOutputHelper output)
+        public FileTests(Xunit.Abstractions.ITestOutputHelper output) : base(output)
         {
-            _logger = new XunitTracingInterceptor(output);
-            XunitTracingInterceptor.AddToContext(_logger);
-        }
 
-        [Fact(Skip = "Successful re-recording, but fails in playback. See issue https://github.com/Azure/azure-powershell/issues/7512")]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.RunType, Category.DesktopOnly)]
-        public void TestGetNodeFileContentByTask()
-        {
-            BatchController controller = BatchController.NewInstance;
-            string jobId = "nodeFileContentByTask";
-            string taskId = "testTask";
-            string fileName = "testFile.txt";
-            string nodeFilePath = string.Format("wd\\{0}", fileName);
-            string fileContents = "test file contents";
-            BatchAccountContext context = null;
-            controller.RunPsTestWorkflow(
-                _logger,
-                () => { return new string[] { string.Format("Test-GetNodeFileContentByTask '{0}' '{1}' '{2}' '{3}'", jobId, taskId, nodeFilePath, fileContents) }; },
-                () =>
-                {
-                    context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateTestJob(controller, context, jobId);
-                    ScenarioTestHelpers.CreateTestTask(controller, context, jobId, taskId, string.Format("cmd /c echo {0} > {1}", fileContents, fileName));
-                    ScenarioTestHelpers.WaitForTaskCompletion(controller, context, jobId, taskId);
-                },
-                () =>
-                {
-                    ScenarioTestHelpers.DeleteJob(controller, context, jobId);
-                },
-                MethodBase.GetCurrentMethod().ReflectedType?.ToString(),
-                MethodBase.GetCurrentMethod().Name);
-        }
-
-        [Fact(Skip = "Successful re-recording, but fails in playback. See issue https://github.com/Azure/azure-powershell/issues/7512")]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.RunType, Category.DesktopOnly)]
-        public void TestGetNodeFileContentByComputeNode()
-        {
-            BatchController controller = BatchController.NewInstance;
-            BatchAccountContext context = null;
-            string computeNodeId = null;
-            controller.RunPsTestWorkflow(
-                _logger,
-            () => { return new string[] { string.Format("Test-GetNodeFileContentByComputeNode '{0}' '{1}' '{2}' '{3}'", poolId, computeNodeId, startTaskStdOutName, startTaskStdOutContent) }; },
-            () =>
-            {
-                context = new ScenarioTestContext();
-                computeNodeId = ScenarioTestHelpers.GetComputeNodeId(controller, context, poolId);
-            },
-            null,
-            MethodBase.GetCurrentMethod().ReflectedType?.ToString(),
-            MethodBase.GetCurrentMethod().Name);
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestGetRemoteDesktopProtocolFile()
+        public void TestGetNodeFileContentByTask()
         {
-            BatchController controller = BatchController.NewInstance;
+            string poolId = "filecontentbytaskpool";
+            string jobId = "nodeFileContentByTask";
+            string taskId = "testTask";
+            string fileContents = "test file contents";
             BatchAccountContext context = null;
-            string computeNodeId = null;
-            controller.RunPsTestWorkflow(
-                _logger,
-            () => { return new string[] { string.Format("Test-GetRDPFile '{0}' '{1}'", poolId, computeNodeId) }; },
-            () =>
-            {
-                context = new ScenarioTestContext();
-                computeNodeId = ScenarioTestHelpers.GetComputeNodeId(controller, context, poolId);
-            },
-            null,
-            MethodBase.GetCurrentMethod().ReflectedType?.ToString(),
-            MethodBase.GetCurrentMethod().Name);
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    RunTaskThatWritesFile(context, poolId, jobId, taskId, fileContents);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
+                },
+                $"Test-GetNodeFileContentByTask '{jobId}' '{taskId}' '{taskFilePath}' '{fileContents}'"
+            );
         }
 
-        [Fact(Skip = "Successful re-recording, but fails in playback. See issue https://github.com/Azure/azure-powershell/issues/7512")]
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestGetNodeFileContentByComputeNode()
+        {
+            string poolId = "filecontentbynodepool";
+            string jobId = "nodeFileContentByComputeNode";
+            string taskId = "testTask";
+            string fileContents = "test file contents";
+            BatchAccountContext context = null;
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
+                {
+                    context = new ScenarioTestContext();
+                    RunTaskThatWritesFile(context, poolId, jobId, taskId, fileContents);
+                },
+                () =>
+                {
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
+                },
+                $"Test-GetNodeFileContentByComputeNode '{poolId}' '{jobId}' '{taskId}' '{taskFilePath}' '{fileContents}'"
+            );
+        }
+
+        [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestDeleteNodeFileByTask()
         {
-            BatchController controller = BatchController.NewInstance;
             BatchAccountContext context = null;
+            string poolId = "deletefilebytaskpool";
             string jobId = "deletetaskFile";
             string taskId = "task1";
-            string fileName = "testFile.txt";
-            string filePath = string.Format("wd\\{0}", fileName);
-            controller.RunPsTestWorkflow(
-                _logger,
-                () => { return new string[] { string.Format("Test-DeleteNodeFileByTask '{0}' '{1}' '{2}'", jobId, taskId, filePath) }; },
-                () =>
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
                 {
                     context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateTestJob(controller, context, jobId);
-                    ScenarioTestHelpers.CreateTestTask(controller, context, jobId, taskId, string.Format("cmd /c echo \"test\" > {0}", fileName));
-                    ScenarioTestHelpers.WaitForTaskCompletion(controller, context, jobId, taskId);
+                    RunTaskThatWritesFile(context, poolId, jobId, taskId, "test");
                 },
                 () =>
                 {
-                    ScenarioTestHelpers.DeleteJob(controller, context, jobId);
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
                 },
-                MethodBase.GetCurrentMethod().ReflectedType?.ToString(),
-                MethodBase.GetCurrentMethod().Name);
+                $"Test-DeleteNodeFileByTask '{jobId}' '{taskId}' '{taskFilePath}'"
+            );
         }
 
-        [Fact(Skip = "Successful re-recording, but fails in playback. See issue https://github.com/Azure/azure-powershell/issues/7512")]
+        [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestDeleteNodeFileByComputeNode()
         {
-            BatchController controller = BatchController.NewInstance;
             BatchAccountContext context = null;
+            string poolId = "deletefilebynodepool";
             string jobId = "deleteNodeFile";
             string taskId = "task1";
-            string computeNodeId = null;
-            string fileName = "testFile.txt";
-            string filePath = string.Format("workitems\\{0}\\job-1\\{1}\\wd\\{2}", jobId, taskId, fileName);
-            controller.RunPsTestWorkflow(
-                _logger,
-                () => { return new string[] { string.Format("Test-DeleteNodeFileByComputeNode '{0}' '{1}' '{2}'", poolId, computeNodeId, filePath) }; },
-                () =>
+            TestRunner.RunTestScript(
+                null,
+                mockContext =>
                 {
                     context = new ScenarioTestContext();
-                    ScenarioTestHelpers.CreateTestJob(controller, context, jobId);
-                    ScenarioTestHelpers.CreateTestTask(controller, context, jobId, taskId, string.Format("cmd /c echo \"test\" > {0}", fileName));
-                    ScenarioTestHelpers.WaitForTaskCompletion(controller, context, jobId, taskId);
-                    computeNodeId = ScenarioTestHelpers.GetTaskComputeNodeId(controller, context, jobId, taskId);
+                    RunTaskThatWritesFile(context, poolId, jobId, taskId, "test");
                 },
                 () =>
                 {
-                    ScenarioTestHelpers.DeleteJob(controller, context, jobId);
+                    ScenarioTestHelpers.DeleteJob(this, context, jobId);
                 },
-                MethodBase.GetCurrentMethod().ReflectedType?.ToString(),
-                MethodBase.GetCurrentMethod().Name);
+                $"Test-DeleteNodeFileByComputeNode '{poolId}' '{jobId}' '{taskId}' '{taskFilePath}'"
+            );
+        }
+
+        /// <summary>
+        /// Creates a pool with 1 node, and a job on it with a task that writes the test file, then waits for the task.
+        /// When recording, the pool is deleted after the test.
+        /// </summary>
+        private void RunTaskThatWritesFile(BatchAccountContext context, string poolId, string jobId, string taskId, string fileContents)
+        {
+            ScenarioTestHelpers.CreateTestPoolVirtualMachine(this, context, poolId, targetDedicated: 1, targetLowPriority: 0);
+            ScenarioTestHelpers.CreateTestJob(this, context, jobId, poolId);
+            ScenarioTestHelpers.CreateTestTask(this, context, jobId, taskId, $"/bin/bash -c 'echo {fileContents} > {fileName}'");
+            ScenarioTestHelpers.WaitForTaskCompletion(this, context, jobId, taskId);
         }
     }
 }

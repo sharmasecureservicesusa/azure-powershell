@@ -349,6 +349,26 @@ function Test-VirtualMachineProfileWithoutAUC
     Assert-AreEqual $p.StorageProfile.DataDisks[1].Lun 1;
     Assert-AreEqual $p.StorageProfile.DataDisks[1].Vhd.Uri $dataDiskVhdUri2;
 
+    # Verify Security Profile
+    Assert-Null $p.SecurityProfile.UefiSettings.VtpmEnabled;
+    Assert-Null $p.SecurityProfile.UefiSettings.SecureBootEnabled;
+
+    $p = Set-AzVmUefi -VM $p -EnableVtpm $true -EnableSecureBoot $true
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.VtpmEnabled $true;
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.SecureBootEnabled $true;
+
+    $p = Set-AzVmUefi -VM $p -EnableVtpm $true -EnableSecureBoot $false
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.VtpmEnabled $true;
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.SecureBootEnabled $false;
+
+    $p = Set-AzVmUefi -VM $p -EnableVtpm $false -EnableSecureBoot $true
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.VtpmEnabled $false;
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.SecureBootEnabled $true;
+
+    $p = Set-AzVmUefi -VM $p -EnableVtpm $false -EnableSecureBoot $false
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.VtpmEnabled $false;
+    Assert-AreEqual $p.SecurityProfile.UefiSettings.SecureBootEnabled $false;
+
     # Windows OS
     $user = "Foo12";
     $password = $PLACEHOLDER;
@@ -425,4 +445,30 @@ function Test-VirtualMachineProfileWithoutAUC
     $p = Set-AzVMOperatingSystem -VM $p -Windows -ComputerName $computerName -Credential $cred -DisableVMAgent;
     Assert-False {$p.OSProfile.WindowsConfiguration.ProvisionVMAgent};
 
+}
+
+<#
+.SYNOPSIS
+Test setting VM ZoneMovement on a virtual machine profile object.
+#>
+function Test-VirtualMachineZoneMovementProfile
+{
+    # Step 1: Create a VM config profile.
+    $vmname = 'pstestvm' + ((Get-Random) % 10000);
+    $vm = New-AzVMConfig -VMName $vmname -VMSize 'Standard_A2';
+
+    # Step 2: Enable zone movement and verify nested objects are created.
+    $vm = Set-AzVMZoneMovement -VM $vm -IsEnabled $true;
+    Assert-NotNull $vm.ResiliencyProfile;
+    Assert-NotNull $vm.ResiliencyProfile.ZoneMovement;
+    Assert-AreEqual $vm.ResiliencyProfile.ZoneMovement.IsEnabled $true;
+
+    # Step 3: Disable zone movement and verify value changes.
+    $vm = Set-AzVMZoneMovement -VM $vm -IsEnabled $false;
+    Assert-AreEqual $vm.ResiliencyProfile.ZoneMovement.IsEnabled $false;
+
+    # Step 4: Validate null VM input is rejected.
+    Assert-ThrowsContains `
+        { Set-AzVMZoneMovement -VM $null -IsEnabled $true } `
+        "Cannot validate argument on parameter 'VM'";
 }

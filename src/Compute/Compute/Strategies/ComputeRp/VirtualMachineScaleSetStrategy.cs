@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,24 +15,26 @@
 using Microsoft.Azure.Management.Compute;
 using Microsoft.Azure.Management.Compute.Models;
 using Microsoft.Azure.Management.Internal.Resources.Models;
-using Microsoft.Azure.Management.Internal.Network.Version2017_10_01.Models;
+using Microsoft.Azure.PowerShell.Cmdlets.Compute.Helpers.Network.Models;
 using System.Linq;
 using System.Collections.Generic;
 using System;
 using Microsoft.Azure.Commands.Common.Strategies;
-using SubResource = Microsoft.Azure.Management.Compute.Models.SubResource;
+using CM = Microsoft.Azure.Management.Compute.Models;
+using Microsoft.Azure.Commands.Compute.Common;
 
 namespace Microsoft.Azure.Commands.Compute.Strategies.ComputeRp
 {
     public static class VirtualMachineScaleSetStrategy
     {
+        private const string flexibleOModeNetworkAPIVersion = "2020-11-01";
         public static ResourceStrategy<VirtualMachineScaleSet> Strategy { get; }
             = ComputeStrategy.Create(
                 provider: "virtualMachineScaleSets",
                 getOperations: client => client.VirtualMachineScaleSets,
                 getAsync: (o, p) => o.GetAsync(
                     p.ResourceGroupName, p.Name, p.CancellationToken),
-                createOrUpdateAsync: (o, p) => o.CreateOrUpdateAsync(
+                createOrUpdateAsync: (o, p) => o.CreateOrUpdateWithCustomHeaderAsync(
                     p.ResourceGroupName, p.Name, p.Model, p.CancellationToken),
                 createTime: _ => 180);
 
@@ -54,89 +56,384 @@ namespace Microsoft.Azure.Commands.Compute.Strategies.ComputeRp
             IEnumerable<int> dataDisks,
             IList<string> zones,
             bool ultraSSDEnabled,
-            Func<IEngine, SubResource> proximityPlacementGroup,
-            Func<IEngine, SubResource> hostGroup,
+            Func<IEngine, CM.SubResource> proximityPlacementGroup,
+            Func<IEngine, CM.SubResource> hostGroup,
             string priority,
             string evictionPolicy,
             double? maxPrice,
             string[] scaleInPolicy,
             bool doNotRunExtensionsOnOverprovisionedVMs,
-            bool encryptionAtHost,
-            int? platformFaultDomainCount)
+            bool? encryptionAtHost,
+            int? platformFaultDomainCount,
+            string edgeZone,
+            string orchestrationMode,
+            string capacityReservationId,
+            bool? disableCapacityReservationAssignment,
+            string userData,
+            string imageReferenceId,
+            Dictionary<string, List<string>> auxAuthHeader,
+            string diskControllerType,
+            string sharedImageGalleryId,
+            string processorMode = null,
+            string securityType = null,
+            bool? enableVtpm = null,
+            bool? enableSecureBoot = null,
+            bool? enableAutomaticOSUpgradePolicy = null,
+            SkuProfileVMSize[] skuProfileVmSize = null,
+            string skuProfileAllocationStrategy = null,
+            string ifMatch = null,
+            string ifNoneMatch = null,
+            string securityPostureId = null,
+            string[] securityPostureExcludeExtension = null,
+            bool? enableProxyAgent = null,
+            bool? addProxyAgentExtension = null,
+            string zonePlacementPolicy = null,
+            string[] includeZone = null,
+            string[] excludeZone = null,
+            string highSpeedInterconnectPlacement = null,
+            string scheduledEventsApiVersion = null,
+            bool? enableAllInstancesDown = null
+            )
             => Strategy.CreateResourceConfig(
                 resourceGroup: resourceGroup,
                 name: name,
-                createModel: engine => new VirtualMachineScaleSet()
-                {
-                    Zones = zones,
-                    UpgradePolicy = new UpgradePolicy
+                createModel: engine => {
+                    var vmss = new VirtualMachineScaleSet
                     {
-                        Mode = upgradeMode ?? UpgradeMode.Manual
-                    },
-                    Sku = new Azure.Management.Compute.Models.Sku()
-                    {
-                        Capacity = instanceCount,
-                        Name = vmSize,
-                    },
-                    Identity = identity,
-                    SinglePlacementGroup = singlePlacementGroup,
-                    AdditionalCapabilities = ultraSSDEnabled ? new AdditionalCapabilities(true) : null,
-                    PlatformFaultDomainCount = platformFaultDomainCount,
-                    VirtualMachineProfile = new VirtualMachineScaleSetVMProfile
-                    {
-                        SecurityProfile = (encryptionAtHost == true) ? new SecurityProfile(encryptionAtHost) : null,
-                        OsProfile = new VirtualMachineScaleSetOSProfile
+                        Zones = zones,
+                        ExtendedLocation = edgeZone == null ? null : new CM.ExtendedLocation(edgeZone, CM.ExtendedLocationType.EdgeZone),
+                        UpgradePolicy = new UpgradePolicy
                         {
-                            ComputerNamePrefix = name.Substring(0, Math.Min(name.Length, 9)),
-                            WindowsConfiguration = imageAndOsType.CreateWindowsConfiguration(),
-                            LinuxConfiguration = imageAndOsType.CreateLinuxConfiguration(),
-                            AdminUsername = adminUsername,
-                            AdminPassword = adminPassword,
+                            Mode = upgradeMode ?? UpgradeMode.Manual,
+                            AutomaticOSUpgradePolicy = enableAutomaticOSUpgradePolicy == true ? new AutomaticOSUpgradePolicy { EnableAutomaticOSUpgrade = true } : null
                         },
-                        StorageProfile = new VirtualMachineScaleSetStorageProfile
+                        Sku = new Azure.Management.Compute.Models.Sku()
                         {
-                            ImageReference = imageAndOsType?.Image,
-                            DataDisks = DataDiskStrategy.CreateVmssDataDisks(
-                                imageAndOsType?.DataDiskLuns, dataDisks)
+                            Capacity = instanceCount,
+                            Name = vmSize,
                         },
-                        NetworkProfile = new VirtualMachineScaleSetNetworkProfile
+                        Identity = identity,
+                        SinglePlacementGroup = singlePlacementGroup,
+                        AdditionalCapabilities = ultraSSDEnabled ? new AdditionalCapabilities(true) : null,
+                        PlatformFaultDomainCount = platformFaultDomainCount,
+                        VirtualMachineProfile = new VirtualMachineScaleSetVMProfile
                         {
-                            NetworkInterfaceConfigurations = new[]
+                            SecurityProfile = new SecurityProfile
                             {
-                                new VirtualMachineScaleSetNetworkConfiguration
+                                EncryptionAtHost = encryptionAtHost,
+                                UefiSettings = (enableVtpm != null || enableSecureBoot != null) ? new UefiSettings(enableSecureBoot, enableVtpm) : null,
+                                SecurityType = securityType,
+                                ProxyAgentSettings = (enableProxyAgent != null || addProxyAgentExtension != null) ? new ProxyAgentSettings(enabled: enableProxyAgent, addProxyAgentExtension: addProxyAgentExtension): null,
+                            },
+                            OsProfile = new VirtualMachineScaleSetOSProfile
+                            {
+                                ComputerNamePrefix = name.Substring(0, Math.Min(name.Length, 9)),
+                                WindowsConfiguration = imageAndOsType.CreateWindowsConfiguration(),
+                                LinuxConfiguration = imageAndOsType.CreateLinuxConfiguration(),
+                                AdminUsername = adminUsername,
+                                AdminPassword = adminPassword,
+                            },
+                            StorageProfile = new VirtualMachineScaleSetStorageProfile
+                            {
+                                ImageReference = (imageReferenceId == null && sharedImageGalleryId == null) ? imageAndOsType?.Image 
+                                : (sharedImageGalleryId != null ? new ImageReference
                                 {
-                                    Name = name,
-                                    IpConfigurations = new []
-                                    {
-                                        new VirtualMachineScaleSetIPConfiguration
-                                        {
-                                            Name = name,
-                                            LoadBalancerBackendAddressPools = new [] 
-                                            {
-                                                engine.GetReference(backendAdressPool)
-                                            },
-                                            Subnet = engine.GetReference(subnet),
-                                            LoadBalancerInboundNatPools = inboundNatPools
-                                                ?.Select(engine.GetReference)
-                                                .ToList()
-                                        }
-                                    },
-                                    Primary = true,
-                                    NetworkSecurityGroup = engine.GetReference(networkSecurityGroup)
+                                    SharedGalleryImageId = sharedImageGalleryId
                                 }
+                                : (imageReferenceId.ToLower().StartsWith("/communitygalleries/") ? new ImageReference
+                                {
+                                    CommunityGalleryImageId = imageReferenceId,
+                                } 
+                                : (imageReferenceId.ToLower().StartsWith("/sharedgalleries/") ? new ImageReference
+                                {
+                                    SharedGalleryImageId = imageReferenceId
+                                }
+                                : new ImageReference
+                                {
+                                    Id = imageReferenceId
+                                }))),
+                                DataDisks = DataDiskStrategy.CreateVmssDataDisks(
+                                    imageAndOsType?.DataDiskLuns, dataDisks),
+                                DiskControllerType = diskControllerType
+                            },
+                            HardwareProfile = string.IsNullOrEmpty(processorMode) ? null : new VirtualMachineScaleSetHardwareProfile
+                            {
+                                ProcessorMode = processorMode
+                            },
+                            NetworkProfile = new VirtualMachineScaleSetNetworkProfile
+                            {
+                                NetworkInterfaceConfigurations = new[]
+                                {
+                                    new VirtualMachineScaleSetNetworkConfiguration
+                                    {
+                                        Name = name,
+                                        IpConfigurations = new []
+                                        {
+                                            new VirtualMachineScaleSetIPConfiguration
+                                            {
+                                                Name = name,
+                                                LoadBalancerBackendAddressPools = new []
+                                                {
+                                                    engine.GetReference(backendAdressPool)
+                                                },
+                                                Subnet = engine.GetReference(subnet),
+                                                LoadBalancerInboundNatPools = inboundNatPools
+                                                    ?.Select(engine.GetReference)
+                                                    .ToList()
+                                            }
+                                        },
+                                        Primary = true,
+                                        NetworkSecurityGroup = engine.GetReference(networkSecurityGroup)
+                                    }
+                                }
+                            },
+                            Priority = priority,
+                            EvictionPolicy = evictionPolicy,
+                            BillingProfile = (maxPrice == null) ? null : new BillingProfile(maxPrice),
+                            CapacityReservation = (capacityReservationId == null && disableCapacityReservationAssignment == null) ? null : new CapacityReservationProfile
+                            {
+                                CapacityReservationGroup = (capacityReservationId == null) ? null : new Microsoft.Azure.Management.Compute.Models.SubResource(capacityReservationId),
+                                DisableCapacityReservationAssignment = disableCapacityReservationAssignment
+                            },
+                            UserData = userData,
+                            SecurityPostureReference = (securityPostureId != null || securityPostureExcludeExtension != null) ? new SecurityPostureReference
+                            {
+                                Id = securityPostureId,
+                                ExcludeExtensions = securityPostureExcludeExtension
+                            } : null
+                        },
+                        ProximityPlacementGroup = proximityPlacementGroup(engine),
+                        HostGroup = hostGroup(engine),
+                        ScaleInPolicy = (scaleInPolicy == null) ? null : new ScaleInPolicy
+                        {
+                            Rules = scaleInPolicy
+                        },
+                        SkuProfile = (skuProfileVmSize == null) ? null : new SkuProfile
+                        {
+                            VmSizes = skuProfileVmSize,
+                            AllocationStrategy = skuProfileAllocationStrategy
+                        },
+                        DoNotRunExtensionsOnOverprovisionedVMs = doNotRunExtensionsOnOverprovisionedVMs ? true : (bool?)null,
+                        OrchestrationMode = orchestrationMode,
+                        Placement = (zonePlacementPolicy != null || includeZone != null || excludeZone != null) ? new Placement
+                        {
+                            ZonePlacementPolicy = zonePlacementPolicy,
+                            IncludeZones = includeZone,
+                            ExcludeZones = excludeZone
+                        } : null,
+                        HighSpeedInterconnectPlacement = highSpeedInterconnectPlacement,
+                        ScheduledEventsPolicy = (string.IsNullOrEmpty(scheduledEventsApiVersion) && enableAllInstancesDown == null) ? null : new ScheduledEventsPolicy
+                        {
+                            ScheduledEventsAdditionalPublishingTargets = string.IsNullOrEmpty(scheduledEventsApiVersion) ? null : new ScheduledEventsAdditionalPublishingTargets
+                            {
+                                EventGridAndResourceGraph = new EventGridAndResourceGraph
+                                {
+                                    ScheduledEventsApiVersion = scheduledEventsApiVersion
+                                }
+                            },
+                            AllInstancesDown = enableAllInstancesDown == null ? null : new AllInstancesDown
+                            {
+                                AutomaticallyApprove = enableAllInstancesDown
+                            }
+                        }
+                    };
+                    if (auxAuthHeader != null)
+                    {
+                        vmss.SetAuxAuthHeader(auxAuthHeader);
+                    }
+                    if (ifMatch != null || ifNoneMatch != null)
+                    {
+                        vmss.SetIfMatchIfNoneMatch(ifMatch, ifNoneMatch);
+                    }
+                    return vmss;
+                });
+
+        internal static ResourceConfig<VirtualMachineScaleSet> CreateVirtualMachineScaleSetConfigOrchestrationModeFlexible(
+            this ResourceConfig<ResourceGroup> resourceGroup,
+            string name,
+            NestedResourceConfig<Subnet, VirtualNetwork> subnet,
+            NestedResourceConfig<BackendAddressPool, LoadBalancer> backendAdressPool,
+            ResourceConfig<NetworkSecurityGroup> networkSecurityGroup,
+            ImageAndOsType imageAndOsType,
+            string adminUsername,
+            string adminPassword,
+            string vmSize,
+            int instanceCount,
+            VirtualMachineScaleSetIdentity identity,
+            bool singlePlacementGroup,
+            IEnumerable<int> dataDisks,
+            IList<string> zones,
+            bool ultraSSDEnabled,
+            Func<IEngine, CM.SubResource> proximityPlacementGroup,
+            Func<IEngine, CM.SubResource> hostGroup,
+            string priority,
+            string evictionPolicy,
+            double? maxPrice,
+            string[] scaleInPolicy,
+            bool doNotRunExtensionsOnOverprovisionedVMs,
+            bool? encryptionAtHost,
+            int? platformFaultDomainCount,
+            string edgeZone,
+            string orchestrationMode,
+            string capacityReservationId,
+            bool? disableCapacityReservationAssignment,
+            Dictionary<string, List<string>> auxAuthHeader,
+            string processorMode = null,
+            bool? enableVtpm = null,
+            bool? enableSecureBoot = null,
+            string securityType = null,
+            bool? enableAutomaticOSUpgradePolicy = null,
+            SkuProfileVMSize[] skuProfileVmSize = null,
+            string skuProfileAllocationStrategy = null,
+            string ifMatch = null,
+            string ifNoneMatch = null,
+            string securityPostureId = null,
+            string[] securityPostureExcludeExtension = null,
+            bool? enableProxyAgent = null,
+            bool? addProxyAgentExtension = null,
+            string zonePlacementPolicy = null,
+            string[] includeZone = null,
+            string[] excludeZone = null,
+            string highSpeedInterconnectPlacement = null,
+            string scheduledEventsApiVersion = null,
+            bool? enableAllInstancesDown = null,
+            string zonalPlatformFaultDomainAlignMode = null
+            )
+            => Strategy.CreateResourceConfig(
+                resourceGroup: resourceGroup,
+                name: name,
+                createModel: engine => {
+                    var vmss = new VirtualMachineScaleSet
+                    {
+                        UpgradePolicy = enableAutomaticOSUpgradePolicy != true ? null : new UpgradePolicy
+                        {
+                            AutomaticOSUpgradePolicy = new AutomaticOSUpgradePolicy
+                            {
+                                EnableAutomaticOSUpgrade = true
                             }
                         },
-                        Priority = priority,
-                        EvictionPolicy = evictionPolicy,
-                        BillingProfile = (maxPrice == null) ? null : new BillingProfile(maxPrice)
-                    },
-                    ProximityPlacementGroup = proximityPlacementGroup(engine),
-                    HostGroup = hostGroup(engine),
-                    ScaleInPolicy = (scaleInPolicy == null) ? null : new ScaleInPolicy
+                        Zones = zones,
+                        ExtendedLocation = edgeZone == null ? null : new CM.ExtendedLocation(edgeZone, CM.ExtendedLocationType.EdgeZone),
+                        Sku = new Azure.Management.Compute.Models.Sku()
+                        {
+                            Capacity = instanceCount,
+                            Name = vmSize,
+                        },
+                        Identity = identity,
+                        SinglePlacementGroup = singlePlacementGroup,
+                        AdditionalCapabilities = ultraSSDEnabled ? new AdditionalCapabilities(true) : null,
+                        PlatformFaultDomainCount = platformFaultDomainCount,
+                        VirtualMachineProfile = new VirtualMachineScaleSetVMProfile
+                        {
+                            SecurityProfile = new SecurityProfile
+                            {
+                                EncryptionAtHost = encryptionAtHost,
+                                UefiSettings = (enableVtpm != null || enableSecureBoot != null) ? new UefiSettings(enableSecureBoot, enableVtpm) : null,
+                                SecurityType = securityType,
+                                ProxyAgentSettings = (enableProxyAgent != null || addProxyAgentExtension != null) ? new ProxyAgentSettings(enabled: enableProxyAgent, addProxyAgentExtension: addProxyAgentExtension) : null,
+                            },
+                            OsProfile = new VirtualMachineScaleSetOSProfile
+                            {
+                                ComputerNamePrefix = name.Substring(0, Math.Min(name.Length, 9)),
+                                WindowsConfiguration = imageAndOsType.CreateWindowsConfiguration(),
+                                LinuxConfiguration = imageAndOsType.CreateLinuxConfiguration(),
+                                AdminUsername = adminUsername,
+                                AdminPassword = adminPassword,
+                            },
+                            StorageProfile = new VirtualMachineScaleSetStorageProfile
+                            {
+                                ImageReference = imageAndOsType?.Image,
+                                DataDisks = DataDiskStrategy.CreateVmssDataDisks(
+                                    imageAndOsType?.DataDiskLuns, dataDisks)
+                            },
+                            HardwareProfile = string.IsNullOrEmpty(processorMode) ? null : new VirtualMachineScaleSetHardwareProfile
+                            {
+                                ProcessorMode = processorMode
+                            },
+                            NetworkProfile = new VirtualMachineScaleSetNetworkProfile
+                            {
+                                NetworkApiVersion = flexibleOModeNetworkAPIVersion,
+                                NetworkInterfaceConfigurations = new[]
+                                {
+                                    new VirtualMachineScaleSetNetworkConfiguration
+                                    {
+                                        Name = name,
+                                        IpConfigurations = new []
+                                        {
+                                            new VirtualMachineScaleSetIPConfiguration
+                                            {
+                                                Name = name,
+                                                LoadBalancerBackendAddressPools = new []
+                                                {
+                                                    engine.GetReference(backendAdressPool)
+                                                },
+                                                Subnet = engine.GetReference(subnet)
+                                            }
+                                        },
+                                        Primary = true,
+                                        NetworkSecurityGroup = engine.GetReference(networkSecurityGroup)
+                                    }
+                                }
+                            },
+                            Priority = priority,
+                            EvictionPolicy = evictionPolicy,
+                            BillingProfile = (maxPrice == null) ? null : new BillingProfile(maxPrice),
+                            CapacityReservation = (capacityReservationId == null && disableCapacityReservationAssignment == null) ? null : new CapacityReservationProfile
+                            {
+                                CapacityReservationGroup = (capacityReservationId == null) ? null : new Microsoft.Azure.Management.Compute.Models.SubResource(capacityReservationId),
+                                DisableCapacityReservationAssignment = disableCapacityReservationAssignment
+                            },
+                            SecurityPostureReference = (securityPostureId != null || securityPostureExcludeExtension != null) ? new SecurityPostureReference
+                            {
+                                Id = securityPostureId,
+                                ExcludeExtensions = securityPostureExcludeExtension
+                            } : null
+                        },
+                        ProximityPlacementGroup = proximityPlacementGroup(engine),
+                        HostGroup = hostGroup(engine),
+                        ScaleInPolicy = (scaleInPolicy == null) ? null : new ScaleInPolicy
+                        {
+                            Rules = scaleInPolicy
+                        },
+                        SkuProfile = (skuProfileVmSize == null) ? null : new SkuProfile
+                        {
+                            VmSizes = skuProfileVmSize,
+                            AllocationStrategy = skuProfileAllocationStrategy
+                        },
+                        DoNotRunExtensionsOnOverprovisionedVMs = doNotRunExtensionsOnOverprovisionedVMs ? true : (bool?)null,
+                        OrchestrationMode = orchestrationMode,
+                        Placement = (zonePlacementPolicy != null || includeZone != null || excludeZone != null) ? new Placement
+                        {
+                            ZonePlacementPolicy = zonePlacementPolicy,
+                            IncludeZones = includeZone,
+                            ExcludeZones = excludeZone
+                        } : null,
+                        HighSpeedInterconnectPlacement = highSpeedInterconnectPlacement,
+                        ScheduledEventsPolicy = (string.IsNullOrEmpty(scheduledEventsApiVersion) && enableAllInstancesDown == null) ? null : new ScheduledEventsPolicy
+                        {
+                            ScheduledEventsAdditionalPublishingTargets = string.IsNullOrEmpty(scheduledEventsApiVersion) ? null : new ScheduledEventsAdditionalPublishingTargets
+                            {
+                                EventGridAndResourceGraph = new EventGridAndResourceGraph
+                                {
+                                    ScheduledEventsApiVersion = scheduledEventsApiVersion
+                                }
+                            },
+                            AllInstancesDown = enableAllInstancesDown == null ? null : new AllInstancesDown
+                            {
+                                AutomaticallyApprove = enableAllInstancesDown
+                            }
+                        },
+                        ZonalPlatformFaultDomainAlignMode = zonalPlatformFaultDomainAlignMode
+                    };
+                    if (auxAuthHeader != null)
                     {
-                        Rules = scaleInPolicy
-                    },
-                    DoNotRunExtensionsOnOverprovisionedVMs = doNotRunExtensionsOnOverprovisionedVMs ? true : (bool?)null
+                        vmss.SetAuxAuthHeader(auxAuthHeader);
+                    }
+                    if (ifMatch != null || ifNoneMatch != null)
+                    {
+                        vmss.SetIfMatchIfNoneMatch(ifMatch, ifNoneMatch);
+                    }
+                    return vmss;
                 });
     }
 }

@@ -26,6 +26,10 @@ function Test-GetNodeFileContentByTask
     try
     {
         $nodeFile = Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Path $nodeFilePath -BatchContext $context
+        Assert-AreEqual $nodeFilePath $nodeFile.Path
+        Assert-False { $nodeFile.IsDirectory }
+        Assert-True { $nodeFile.Properties.ContentLength -gt 0 }
+
         $nodeFile | Get-AzBatchNodeFileContent -BatchContext $context -DestinationStream $stream
         
         $stream.Position = 0
@@ -51,14 +55,24 @@ Tests downloading node file contents by compute node
 #>
 function Test-GetNodeFileContentByComputeNode
 {
-    param([string]$poolId, [string]$computeNodeId, [string]$nodeFilePath, [string]$fileContent)
+    param([string]$poolId, [string]$jobId, [string]$taskId, [string]$taskFilePath, [string]$fileContent)
 
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
     $stream = New-Object System.IO.MemoryStream 
 
     try
     {
+        # The task's file, read through the node the task ran on
+        $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
+        Assert-AreEqual $poolId $task.ComputeNodeInformation.PoolId
+        $computeNodeId = $task.ComputeNodeInformation.ComputeNodeId
+        $nodeFilePath = "$($task.ComputeNodeInformation.TaskRootDirectory)/$taskFilePath"
+
         $nodeFile = Get-AzBatchNodeFile -PoolId $poolId -ComputeNodeId $computeNodeId -Path $nodeFilePath -BatchContext $context
+        Assert-AreEqual $nodeFilePath $nodeFile.Path
+        Assert-False { $nodeFile.IsDirectory }
+        Assert-True { $nodeFile.Properties.ContentLength -gt 0 }
+
         $nodeFile | Get-AzBatchNodeFileContent -BatchContext $context -DestinationStream $stream
         
         $stream.Position = 0
@@ -80,40 +94,6 @@ function Test-GetNodeFileContentByComputeNode
 
 <#
 .SYNOPSIS
-Tests downloading a Remote Desktop Protocol file
-#>
-function Test-GetRDPFile
-{
-    param([string]$poolId, [string]$computeNodeId)
-
-    $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
-    $stream = New-Object System.IO.MemoryStream 
-    $rdpContents = "full address"
-
-    try
-    {
-        $computeNode = Get-AzBatchComputeNode -PoolId $poolId -Id $computeNodeId -BatchContext $context
-        $computeNode | Get-AzBatchRemoteDesktopProtocolFile -BatchContext $context -DestinationStream $stream
-        
-        $stream.Position = 0
-        $sr = New-Object System.IO.StreamReader $stream
-        $downloadedContents = $sr.ReadToEnd()
-
-        # Verify RDP file contains some expected text
-        Assert-True { $downloadedContents.Contains($rdpContents) }
-    }
-    finally
-    {
-        if ($sr -ne $null)
-        {
-            $sr.Dispose()
-        }
-        $stream.Dispose()
-    }
-}
-
-<#
-.SYNOPSIS
 Tests deleting a node file associated with a task
 #>
 function Test-DeleteNodeFileByTask 
@@ -121,12 +101,16 @@ function Test-DeleteNodeFileByTask
     param([string]$jobId, [string]$taskId, [string]$filePath)
     
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    # List with a filter, which returns nothing instead of a 404 once the file is gone
+    $filter = "startswith(name,'$filePath')"
+    $files = Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Filter $filter -Recursive -BatchContext $context
+    Assert-AreEqual $filePath $files.Path
+
     Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Path $filePath -BatchContext $context | Remove-AzBatchNodeFile -Force -BatchContext $context
     
-    # Use filter to avoid 404 from GET
-    $file = Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Filter "startswith(name,'$filePath')" -BatchContext $context
-
-    Assert-AreEqual $null $file
+    $files = Get-AzBatchNodeFile -JobId $jobId -TaskId $taskId -Filter $filter -Recursive -BatchContext $context
+    Assert-Null $files
 }
 
 <#
@@ -135,13 +119,23 @@ Tests deleting a node file from a compute node
 #>
 function Test-DeleteNodeFileByComputeNode 
 {
-    param([string]$poolId, [string]$computeNodeId, [string]$filePath)
+    param([string]$poolId, [string]$jobId, [string]$taskId, [string]$taskFilePath)
     
     $context = New-Object Microsoft.Azure.Commands.Batch.Test.ScenarioTests.ScenarioTestContext
+
+    # The task's file, deleted through the node the task ran on
+    $task = Get-AzBatchTask -JobId $jobId -Id $taskId -BatchContext $context
+    Assert-AreEqual $poolId $task.ComputeNodeInformation.PoolId
+    $computeNodeId = $task.ComputeNodeInformation.ComputeNodeId
+    $filePath = "$($task.ComputeNodeInformation.TaskRootDirectory)/$taskFilePath"
+
+    # List with a filter, which returns nothing instead of a 404 once the file is gone
+    $filter = "startswith(name,'$filePath')"
+    $files = Get-AzBatchNodeFile $poolId $computeNodeId -Filter $filter -Recursive -BatchContext $context
+    Assert-AreEqual $filePath $files.Path
+
     Get-AzBatchNodeFile $poolId $computeNodeId $filePath -BatchContext $context | Remove-AzBatchNodeFile -Force -BatchContext $context
 
-    # Use filter to avoid 404 from GET
-    $file = Get-AzBatchNodeFile $poolId $computeNodeId -Filter "startswith(name,'$filePath')" -BatchContext $context
-
-    Assert-AreEqual $null $file
+    $files = Get-AzBatchNodeFile $poolId $computeNodeId -Filter $filter -Recursive -BatchContext $context
+    Assert-Null $files
 }

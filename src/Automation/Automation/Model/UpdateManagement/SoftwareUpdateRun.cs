@@ -26,17 +26,17 @@ namespace Microsoft.Azure.Commands.Automation.Model.UpdateManagement
             this.AutomationAccountName = automationAccountName;
             this.ComputerCount = sucr.ComputerCount.HasValue ? sucr.ComputerCount.Value : 0;    // TODO: why do we have this nullable still?
             this.ConfiguredDuration = XmlConvert.ToTimeSpan(sucr.ConfiguredDuration);
-            this.CreationTime = sucr.CreationTime;
-            this.EndTime = sucr.EndTime;
+            this.CreationTime = sucr.CreationTime.GetValueOrDefault();
+            this.EndTime = sucr.EndTime.GetValueOrDefault();
             this.FailedCount = sucr.FailedCount.HasValue ? sucr.FailedCount.Value : 0;
-            this.LastModifiedTime = sucr.LastModifiedTime;
+            this.LastModifiedTime = sucr.LastModifiedTime.GetValueOrDefault();
             this.Name = sucr.Name;
-            this.OperatingSystem = (OperatingSystemType)Enum.Parse(typeof(OperatingSystemType), sucr.OsType, true);
+            this.OperatingSystem = (OperatingSystemType)Enum.Parse(typeof(OperatingSystemType), sucr.OSType, true);
             this.RunId = Guid.Parse(sucr.Name);
             this.SoftwareUpdateConfigurationName = sucr.SoftwareUpdateConfiguration.Name;
-            this.StartTime = sucr.StartTime;
+            this.StartTime = sucr.StartTime.GetValueOrDefault();
             this.Status = (SoftwareUpdateRunStatus)Enum.Parse(typeof(SoftwareUpdateRunStatus), sucr.Status, true);
-            this.Tasks = sucr.Tasks;
+            this.Tasks = TaskConverter(sucr.Tasks);
         }
 
         public Guid RunId { get; set; }
@@ -58,5 +58,33 @@ namespace Microsoft.Azure.Commands.Automation.Model.UpdateManagement
         public SoftwareUpdateRunStatus Status { get; set; }
 
         public SoftareUpdateConfigurationRunTasks Tasks { get; set; }
+
+
+        // SoftwareUpdateConfigurationRunTasks to SoftareUpdateConfigurationRunTasks
+        // Added temporarily to avoid breaking change
+        public SoftareUpdateConfigurationRunTasks TaskConverter(SoftwareUpdateConfigurationRunTasks tasks1)
+        {
+            SoftareUpdateConfigurationRunTaskProperties preTask = null;
+            if (null != tasks1 && null != tasks1.PreTask)
+            {
+                preTask = TaskPropertiesConverter(tasks1.PreTask);
+            }
+            SoftareUpdateConfigurationRunTaskProperties postTask = null;
+            if (null != tasks1 && null != tasks1.PostTask)
+            {
+                postTask = TaskPropertiesConverter(tasks1.PostTask);
+            }
+
+            SoftareUpdateConfigurationRunTasks tasks2 = new SoftareUpdateConfigurationRunTasks(preTask, postTask);
+            return tasks2;
+        }
+
+        // SoftwareUpdateConfigurationRunTaskProperties to SoftareUpdateConfigurationRunTaskProperties
+        // Added temporarily to avoid breaking change
+        public SoftareUpdateConfigurationRunTaskProperties TaskPropertiesConverter(SoftwareUpdateConfigurationRunTaskProperties prop1)
+        {
+            SoftareUpdateConfigurationRunTaskProperties prop2 = new SoftareUpdateConfigurationRunTaskProperties(prop1.Status, prop1.Source, prop1.JobId);
+            return prop2;
+        }
     }
 }

@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/new-azfirewallpolicynatrule
+online version: https://learn.microsoft.com/powershell/module/az.network/new-azfirewallpolicynatrule
 schema: 2.0.0
 ---
 
@@ -16,28 +16,32 @@ Create a new Azure Firewall Policy NAT Rule
 ```
 New-AzFirewallPolicyNatRule -Name <String> [-Description <String>] -SourceAddress <String[]>
  -DestinationAddress <String[]> -DestinationPort <String[]> -Protocol <String[]> -TranslatedAddress <String>
- -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ### SourceAddressAndTranslatedFqdn
 ```
 New-AzFirewallPolicyNatRule -Name <String> [-Description <String>] -SourceAddress <String[]>
  -DestinationAddress <String[]> -DestinationPort <String[]> -Protocol <String[]> -TranslatedFqdn <String>
- -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ### SourceIpGroupAndTranslatedAddress
 ```
 New-AzFirewallPolicyNatRule -Name <String> [-Description <String>] -SourceIpGroup <String[]>
  -DestinationAddress <String[]> -DestinationPort <String[]> -Protocol <String[]> -TranslatedAddress <String>
- -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ### SourceIpGroupAndTranslatedFqdn
 ```
 New-AzFirewallPolicyNatRule -Name <String> [-Description <String>] -SourceIpGroup <String[]>
  -DestinationAddress <String[]> -DestinationPort <String[]> -Protocol <String[]> -TranslatedFqdn <String>
- -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ -TranslatedPort <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -47,14 +51,14 @@ The **New-AzFirewallPolicyNatRule** cmdlet creates a NAT rule for a Azure Firewa
 
 ### Example 1
 ```powershell
-PS C:\> New-AzFirewallPolicyNatRule -Name NatRule1 -Protocol "TCP" -SourceAddress "192.168.0.0/16" -DestinationAddress 10.20.30.40 -DestinationPort 1000 -TranslatedAddress "192.168.0.1" -TranslatedPort "100"
+New-AzFirewallPolicyNatRule -Name NatRule1 -Protocol "TCP" -SourceAddress "192.168.0.0/16" -DestinationAddress 10.20.30.40 -DestinationPort 1000 -TranslatedAddress "192.168.0.1" -TranslatedPort "100"
 ```
 
 This example creates a NAT rule with the source address, protocol, destination address, destination port, translated address, and translated port.
 
 ### Example 2
 ```powershell
-PS C:\> New-AzFirewallPolicyNatRule -Name NatRule1 -Protocol "TCP" -SourceAddress "192.168.0.0/16" -DestinationAddress 10.20.30.40 -DestinationPort 1000 -TranslatedFqdn "internalhttp.server.net" -TranslatedPort "100"
+New-AzFirewallPolicyNatRule -Name NatRule1 -Protocol "TCP" -SourceAddress "192.168.0.0/16" -DestinationAddress 10.20.30.40 -DestinationPort 1000 -TranslatedFqdn "internalhttp.server.net" -TranslatedPort "100"
 ```
 
 This example creates a NAT rule with the source address, protocol, destination address, destination port, translated fqdn, and translated port.

@@ -76,6 +76,15 @@ namespace Commands.Network.Test.ScenarioTests
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         [Trait(Category.Owner, NrpTeamAlias.brooklynft_subset4)]
+        public void TestVirtualNetworkGatewayConnectionWithZeroSaData()
+        {
+            TestRunner.RunTestScript("Test-VirtualNetworkGatewayConnectionWithZeroSaData");
+        }
+        
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.brooklynft_subset4)]
         public void TestVirtualNetworkGatewayVpnDeviceConfigurationScripts()
         {
             TestRunner.RunTestScript("Test-VirtualNetworkGatewayConnectionVpnDeviceConfigurations");
@@ -103,6 +112,22 @@ namespace Commands.Network.Test.ScenarioTests
         public void TestVirtualNetworkGatewayConnectionGetIkeSa()
         {
             TestRunner.RunTestScript("Test-VirtualNetworkGatewayConnectionGetIkeSa");
+        }
+
+        [Fact(Skip = "Test encounters managed identity authentication token issues in CI pipeline, unrelated to certificate authentication. Manually ran test, validated, and session recording available.")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.brooklynft_subset4)]
+        public void TestVirtualNetworkGatewayConnectionWithCertificateAuth()
+        {
+            TestRunner.RunTestScript("Test-VirtualNetworkGatewayConnectionWithCertificateAuth");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.brooklynft_subset4)]
+        public void TestVirtualNetworkGatewayConnectionWithRoutingConfiguration()
+        {
+            TestRunner.RunTestScript("Test-VirtualNetworkGatewayConnectionWithRoutingConfiguration");
         }
     }
 }

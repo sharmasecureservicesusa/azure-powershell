@@ -13,7 +13,6 @@
 // limitations under the License.
 //
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
@@ -32,15 +31,49 @@ namespace Microsoft.Azure.Commands.Network.Models
 
         public string ProvisioningState { get; set; }
 
+        public string Size { get; set; }
+
+        // Read-only; set by the service to indicate the policy is managed by AFC.
+        public bool? AfcManaged { get; set; }
+
         [JsonProperty("ruleCollectionGroups")]
         public List<Microsoft.Azure.Management.Network.Models.SubResource> RuleCollectionGroups { get; set; }
 
         public PSAzureFirewallPolicyDnsSettings DnsSettings { get; set; }
+
+        public PSAzureFirewallPolicySqlSetting SqlSetting { get; set; }
 
         public PSAzureFirewallPolicyIntrusionDetection IntrusionDetection { get; set; }
 
         public PSAzureFirewallPolicyTransportSecurity TransportSecurity { get; set; }
 
         public PSAzureFirewallPolicySku Sku { get; set; }
+
+        public PSAzureFirewallPolicySNAT Snat { get; set; }
+
+        public PSAzureFirewallPolicyExplicitProxy ExplicitProxy { get; set; }
+
+        public string[] PrivateRange
+        {
+            get
+            {
+                return Snat?.PrivateRanges?.ToArray();
+            }
+            set
+            {
+                if (value != null)
+                {
+                    Snat = new PSAzureFirewallPolicySNAT() { PrivateRanges = value };
+                    Snat.ValidatePrivateRange();
+                }
+            }
+        }
+
+        [JsonIgnore]
+        public string PrivateRangeText
+        {
+            get { return JsonConvert.SerializeObject(PrivateRange, Formatting.Indented); }
+        }
+
     }
 }

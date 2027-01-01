@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Sql.dll-Help.xml
 Module Name: Az.Sql
-online version: https://docs.microsoft.com/en-us/powershell/module/az.sql/get-azsqldatabasebackupshorttermretentionpolicy
+online version: https://learn.microsoft.com/powershell/module/az.sql/get-azsqldatabasebackupshorttermretentionpolicy
 schema: 2.0.0
 ---
 
@@ -15,7 +15,8 @@ Gets a backup short term retention policy.
 ### PolicyByResourceServerDatabaseSet (Default)
 ```
 Get-AzSqlDatabaseBackupShortTermRetentionPolicy [-ResourceGroupName] <String> [-ServerName] <String>
- [-DatabaseName] <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-DatabaseName] <String> [-DefaultProfile <IAzureContextContainer>]
+ [<CommonParameters>]
 ```
 
 ### PolicyByInputObjectSet
@@ -32,28 +33,33 @@ Get-AzSqlDatabaseBackupShortTermRetentionPolicy -ResourceId <String> [-DefaultPr
 
 ## DESCRIPTION
 The **Get-AzSqlDatabaseBackupShortTermRetentionPolicy** cmdlet gets the short term retention policy registered to this database.
-The policy is the retention period, in days, for point-in-time restore backups.
+The policy includes the retention period in days and differential backup interval in hours for point-in-time restore backups.
+The returned `ImmutabilityStatus` property indicates the current backup immutability status and can be `Disabled`, `Enabled`, or `Locked`.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> Get-AzSqlDatabaseBackupShortTermRetentionPolicy -ResourceGroupName resourcegroup01 -ServerName server01 -DatabaseName database01
+Get-AzSqlDatabaseBackupShortTermRetentionPolicy -ResourceGroupName resourcegroup01 -ServerName server01 -DatabaseName database01
+```
 
-ResourceGroupName ServerName  DatabaseName RetentionDays
------------------ ----------  ------------ -------------
-resourcegroup01   server01    database01   35
+```output
+ResourceGroupName ServerName  DatabaseName RetentionDays DiffBackupIntervalInHours ImmutabilityStatus
+----------------- ----------  ------------ ------------- --------------------------------------------
+resourcegroup01   server01    database01   7             24                        Enabled
 ```
 
 This command gets the short term retention policy for database01.
 
 ### Example 2
 ```powershell
-PS C:\> Get-AzSqlDatabase -ResourceGroupName resourcegroup01 -ServerName server01 -DatabaseName database01 | Get-AzSqlDatabaseBackupShortTermRetentionPolicy
+Get-AzSqlDatabase -ResourceGroupName resourcegroup01 -ServerName server01 -DatabaseName database01 | Get-AzSqlDatabaseBackupShortTermRetentionPolicy
+```
 
-ResourceGroupName ServerName  DatabaseName RetentionDays
------------------ ----------  ------------ -------------
-resourcegroup01   server01    database01   35
+```output
+ResourceGroupName ServerName  DatabaseName RetentionDays DiffBackupIntervalInHours ImmutabilityStatus
+----------------- ----------  ------------ ------------- --------------------------------------------
+resourcegroup01   server01    database01   7             24                        Locked
 ```
 
 This command gets the short term retention policy for database01 via piping in a database object.

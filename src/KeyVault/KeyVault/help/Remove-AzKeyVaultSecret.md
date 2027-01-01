@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.KeyVault.dll-Help.xml
 Module Name: Az.KeyVault
-online version: https://docs.microsoft.com/en-us/powershell/module/az.keyvault/remove-azkeyvaultsecret
+online version: https://learn.microsoft.com/powershell/module/az.keyvault/remove-azkeyvaultsecret
 schema: 2.0.0
 ---
 
@@ -15,13 +15,22 @@ Deletes a secret in a key vault.
 ### ByVaultName (Default)
 ```
 Remove-AzKeyVaultSecret [-VaultName] <String> [-Name] <String> [-Force] [-PassThru] [-InRemovedState]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### BySecretUri
+```
+Remove-AzKeyVaultSecret [-Id] <String> [-Force] [-PassThru] [-InRemovedState]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### ByInputObject
 ```
 Remove-AzKeyVaultSecret [-InputObject] <PSKeyVaultSecretIdentityItem> [-Force] [-PassThru] [-InRemovedState]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -33,8 +42,10 @@ This cmdlet has a value of high for the **ConfirmImpact** property.
 
 ### Example 1: Remove a secret from a key vault
 ```powershell
-PS C:\> Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -PassThru
+Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -PassThru
+```
 
+```output
 Vault Name           : Contoso
 Name                 : FinanceSecret
 Version              : f622abc7b1394092812f1eb0f85dc91c
@@ -54,8 +65,10 @@ This command removes the secret named FinanceSecret from the key vault named Con
 
 ### Example 2: Remove a secret from a key vault without user confirmation
 ```powershell
-PS C:\> Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -PassThru -Force
+Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -PassThru -Force
+```
 
+```output
 Vault Name           : Contoso
 Name                 : FinanceSecret
 Version              : f622abc7b1394092812f1eb0f85dc91c
@@ -74,12 +87,53 @@ Tags                 :
 This command removes the secret named FinanceSecret from the key vault named Contoso.
 The command specifies the *Force* and *Confirm* parameters, and, therefore, the cmdlet does not prompt you for confirmation.
 
-### Example 3: Purge deleted secret from the key vault permanently
+### Example 3: Remove a secret from a key vault (using uri)
 ```powershell
-PS C:\> Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -InRemovedState
+Remove-AzKeyVaultSecret -Id 'https://contoso.vault.azure.net:443/secrets/financesecret' -PassThru
 ```
 
-This command premoves the secret named FinanceSecret from the key vault named Contoso permanently.
+```output
+Vault Name           : Contoso
+Name                 : FinanceSecret
+Version              : f622abc7b1394092812f1eb0f85dc91c
+Id                   : https://contoso.vault.azure.net:443/secrets/financesecret/f622abc7b1394092812f1eb0f85dc91c
+Deleted Date         : 5/25/2018 4:45:34 PM
+Scheduled Purge Date : 8/23/2018 4:45:34 PM
+Enabled              : True
+Expires              :
+Not Before           :
+Created              : 4/19/2018 5:56:02 PM
+Updated              : 4/26/2018 7:48:40 PM
+Content Type         :
+Tags                 :
+```
+
+This command removes the secret named 'FinanceSecret' from the key vault named 'Contoso'.
+
+### Example 4: Remove a secret in Azure Key Vault by command Remove-Secret in module Microsoft.PowerShell.SecretManagement
+```powershell
+# Install module Microsoft.PowerShell.SecretManagement
+Install-Module Microsoft.PowerShell.SecretManagement -Repository PSGallery -AllowPrerelease
+# Register vault for Secret Management
+Register-SecretVault -Name AzKeyVault -ModuleName Az.KeyVault -VaultParameters @{ AZKVaultName = 'test-kv'; SubscriptionId = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' }
+# Set secret for vault AzKeyVault
+$secure = ConvertTo-SecureString -String "****" -AsPlainText -Force
+Set-Secret -Vault AzKeyVault -Name secureSecret -SecureStringSecret $secure 
+Remove-Secret -Vault AzKeyVault -Name secureSecret
+```
+
+```output
+None
+```
+
+This example removes a secret named `secureSecret` in Azure Key Vault `test-kv` by command `Remove-Secret` in module `Microsoft.PowerShell.SecretManagement`.
+
+### Example 4: Purge deleted secret from the key vault permanently
+```powershell
+Remove-AzKeyVaultSecret -VaultName 'Contoso' -Name 'FinanceSecret' -InRemovedState
+```
+
+This command removes the secret named FinanceSecret from the key vault named Contoso permanently.
 Executing this cmdlet requires the 'purge' permission, which must have been previously and explicitly granted to the user for this key vault.
 
 ## PARAMETERS
@@ -109,6 +163,22 @@ Aliases:
 
 Required: False
 Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+The HTTPS URI of the secret, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
+
+```yaml
+Type: System.String
+Parameter Sets: BySecretUri
+Aliases: SecretId
+
+Required: True
+Position: 0
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
@@ -244,4 +314,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Set-AzKeyVaultSecret](./Set-AzKeyVaultSecret.md)
 
 [Undo-AzKeyVaultSecretRemoval](./Undo-AzKeyVaultSecretRemoval.md)
-

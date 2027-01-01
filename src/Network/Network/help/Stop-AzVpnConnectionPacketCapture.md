@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/stop-azvpnconnectionpacketcapture
+online version: https://learn.microsoft.com/powershell/module/az.network/stop-azvpnconnectionpacketcapture
 schema: 2.0.0
 ---
 
@@ -15,20 +15,23 @@ Stops Packet Capture Operation on a Vpn connection
 ### ByVpnConnectionName (Default)
 ```
 Stop-AzVpnConnectionPacketCapture -ResourceGroupName <String> -ParentResourceName <String> -Name <String>
- -LinkConnectionName <String> -SasUrl <String> [-AsJob] [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -LinkConnectionName <String> -SasUrl <String> [-AsJob] [-DefaultProfile <IAzureContextContainer>]
+ [-WhatIf] [-Confirm] [-AcquirePolicyToken] [-ChangeReference <String>]
+ [<CommonParameters>]
 ```
 
 ### ByVpnConnectionObject
 ```
 Stop-AzVpnConnectionPacketCapture -InputObject <PSVpnConnection> -LinkConnectionName <String> -SasUrl <String>
- [-AsJob] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AsJob] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### ByVpnConnectionResourceId
 ```
 Stop-AzVpnConnectionPacketCapture -ResourceId <String> -LinkConnectionName <String> -SasUrl <String> [-AsJob]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -38,16 +41,19 @@ Stops Packet Capture Operation on a Vpn connection and will upload the result on
 
 ### Example 1
 ```powershell
-PS C:\> $rgname = "testRg"
- $storeName = "teststorage"
- $containerName = "packetcaptureresults"
- $key = Get-AzStorageAccountKey -ResourceGroupName $rgname -Name $storeName
- $context = New-AzStorageContext -StorageAccountName $storeName -StorageAccountKey $key[0].Value
- New-AzStorageContainer -Name $containerName -Context $context
- $container = Get-AzStorageContainer -Name $containerName -Context $context
- $now=get-date
- $sasurl = New-AzureStorageContainerSASToken -Name $containerName -Context $context -Permission "rwd" -StartTime $now.AddHours(-1) -ExpiryTime $now.AddDays(1) -FullUri
-PS C:\> Stop-AzVpnConnectionPacketCapture -ResourceGroupName $rgname -Name "testconn" -ParentResourceName "VpnGw1" -LinkConnectionName "SiteLink1,SiteLink2" -SasUrl $sasurl
+$rgname = "testRg"
+$storeName = "teststorage"
+$containerName = "packetcaptureresults"
+$key = Get-AzStorageAccountKey -ResourceGroupName $rgname -Name $storeName
+$context = New-AzStorageContext -StorageAccountName $storeName -StorageAccountKey $key[0].Value
+New-AzStorageContainer -Name $containerName -Context $context
+$container = Get-AzStorageContainer -Name $containerName -Context $context
+$now = Get-Date
+$sasurl = New-AzStorageContainerSASToken -Name $containerName -Context $context -Permission "rwd" -StartTime $now.AddHours(-1) -ExpiryTime $now.AddDays(1) -FullUri
+Stop-AzVpnConnectionPacketCapture -ResourceGroupName $rgname -Name "testconn" -ParentResourceName "VpnGw1" -LinkConnectionName "SiteLink1,SiteLink2" -SasUrl $sasurl
+```
+
+```output
 Code              : Succeeded
 EndTime           : 10/1/2019 12:54:51 AM
 StartTime         : 10/1/2019 12:53:40 AM
@@ -66,16 +72,19 @@ Id                :
 
 ### Example 2
 ```powershell
-PS C:\> $rgname = "testRg"
- $storeName = "teststorage"
- $containerName = "packetcaptureresults"
- $key = Get-AzStorageAccountKey -ResourceGroupName $rgname -Name $storeName
- $context = New-AzStorageContext -StorageAccountName $storeName -StorageAccountKey $key[0].Value
- $container = Get-AzStorageContainer -Name $containerName -Context $context
- $now=get-date
- $sasurl = New-AzureStorageContainerSASToken -Name $containerName -Context $context -Permission "rwd" -StartTime $now.AddHours(-1) -ExpiryTime $now.AddDays(1) -FullUri
- $conn = Get-AzVpnConnection -name "testconn" -ResourceGroupName $rgname
-PS C:\> Stop-AzVpnConnectionPacketCapture -InputObject $conn -SasUrl $sasurl -LinkConnectionName "SiteLink1,SiteLink2"
+$rgname = "testRg"
+$storeName = "teststorage"
+$containerName = "packetcaptureresults"
+$key = Get-AzStorageAccountKey -ResourceGroupName $rgname -Name $storeName
+$context = New-AzStorageContext -StorageAccountName $storeName -StorageAccountKey $key[0].Value
+$container = Get-AzStorageContainer -Name $containerName -Context $context
+$now = Get-Date
+$sasurl = New-AzStorageContainerSASToken -Name $containerName -Context $context -Permission "rwd" -StartTime $now.AddHours(-1) -ExpiryTime $now.AddDays(1) -FullUri
+$conn = Get-AzVpnConnection -name "testconn" -ResourceGroupName $rgname
+Stop-AzVpnConnectionPacketCapture -InputObject $conn -SasUrl $sasurl -LinkConnectionName "SiteLink1,SiteLink2"
+```
+
+```output
 Code              : Succeeded
 EndTime           : 10/1/2019 12:54:51 AM
 StartTime         : 10/1/2019 12:53:40 AM
@@ -94,11 +103,41 @@ Id                :
 
 ## PARAMETERS
 
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -AsJob
 Run cmdlet in the background
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 

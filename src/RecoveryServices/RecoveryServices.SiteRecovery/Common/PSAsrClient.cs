@@ -82,7 +82,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         ///     Initializes a new instance of the <see cref="PSRecoveryServicesClient" /> class with
         ///     required current subscription.
         /// </summary>
-        /// <param name="azureSubscription">Azure Subscription</param>
+        /// <param name="azureProfile">Azure context.</param>
         public PSRecoveryServicesClient(
             IAzureContextContainer azureProfile)
         {
@@ -138,7 +138,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         ///     Generating that authentication token here and sending it via http headers.
         /// </summary>
         /// <param name="clientRequestId">Unique identifier for the client's request</param>
-        /// <param name="dateTime">Optional , datetime used for header genertion</param>
+        /// <param name="dateTime">Optional , datetime used for header generation</param>
         /// <returns>The authentication token for the provider</returns>
         public static string GenerateAgentAuthenticationHeader(
             string clientRequestId,
@@ -197,29 +197,56 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
             }
             catch (Exception exception)
             {
-                CloudException cloudException = exception as CloudException;
-
-                if (!string.IsNullOrEmpty(cloudException?.Response?.Content))
+                if (!IsResourceExtendedInfoNotFound(exception))
                 {
-                    rpError.Error error = JsonConvert.DeserializeObject<rpError.Error>(cloudException.Response.Content);
-
-                    if (error.ErrorCode.Equals(
-                        RpErrorCode.ResourceExtendedInfoNotFound.ToString(),
-                        StringComparison.InvariantCultureIgnoreCase))
-                    {
-                        extendedInformation = new VaultExtendedInfoResource();
-                        extendedInformation.IntegrityKey = Utilities.GenerateRandomKey(128);
-                        extendedInformation.Algorithm = CryptoAlgorithm.None.ToString();
-                        extendedInformation = this.recoveryServicesVaultClient.VaultExtendedInfo.CreateOrUpdateWithHttpMessagesAsync(
-                                                vaultResourceGroupName,
-                                                vaultName,
-                                                extendedInformation,
-                                                GetRequestHeaders(false)).Result.Body;
-                    }
+                    throw;
                 }
+
+                extendedInformation = new VaultExtendedInfoResource();
+                extendedInformation.IntegrityKey = Utilities.GenerateRandomKey(128);
+                extendedInformation.Algorithm = CryptoAlgorithm.None.ToString();
+                extendedInformation = this.recoveryServicesVaultClient.VaultExtendedInfo.CreateOrUpdateWithHttpMessagesAsync(
+                                        vaultResourceGroupName,
+                                        vaultName,
+                                        extendedInformation,
+                                        GetRequestHeaders(false)).Result.Body;
             }
 
             return extendedInformation;
+        }
+
+        /// <summary>
+        ///     Checks whether the exception thrown while fetching the vault extended info indicates
+        ///     that the extended info has not been created for the vault yet.
+        /// </summary>
+        /// <param name="exception">Exception thrown by the vault extended info GET call.</param>
+        /// <returns>True if the service returned ResourceExtendedInfoNotFound, false otherwise.</returns>
+        public static bool IsResourceExtendedInfoNotFound(Exception exception)
+        {
+            // The Recovery Services management SDK throws CloudErrorRecoveryServiceException;
+            // CloudException is kept for older SDK versions.
+            string responseContent =
+                (exception as CloudErrorRecoveryServiceException)?.Response?.Content ??
+                (exception as CloudException)?.Response?.Content;
+
+            if (string.IsNullOrEmpty(responseContent))
+            {
+                return false;
+            }
+
+            try
+            {
+                rpError.Error error = JsonConvert.DeserializeObject<rpError.Error>(responseContent);
+
+                return string.Equals(
+                    error?.ErrorCode,
+                    RpErrorCode.ResourceExtendedInfoNotFound.ToString(),
+                    StringComparison.InvariantCultureIgnoreCase);
+            }
+            catch (JsonException)
+            {
+                return false;
+            }
         }
 
         public static string GetJobIdFromReponseLocation(
@@ -397,9 +424,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                     AzureContext,
                     AzureEnvironment.Endpoint.ResourceManager);
 
-            siteRecoveryClient.ResourceGroupName = asrVaultCreds.ResourceGroupName;
-            siteRecoveryClient.ResourceName = asrVaultCreds.ResourceName;
-            siteRecoveryClient.SubscriptionId = cloudCredentials.SubscriptionId;
+            siteRecoveryClient.SubscriptionId = System.Guid.Parse(cloudCredentials.SubscriptionId);
             siteRecoveryClient.BaseUri = endPointUri;
 
             if (null == siteRecoveryClient)

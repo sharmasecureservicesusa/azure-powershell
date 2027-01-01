@@ -44,8 +44,9 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 
-[assembly: AssemblyVersion("2.15.0")]
-[assembly: AssemblyFileVersion("2.15.0")]
+[assembly: AssemblyVersion("7.3.0")]
+[assembly: AssemblyFileVersion("7.3.0")]
 #if !SIGN
 [assembly: InternalsVisibleTo("Microsoft.Azure.PowerShell.Cmdlets.Resources.Test")]
+[assembly: InternalsVisibleTo("Microsoft.Azure.PowerShell.Cmdlets.Sql.Test")]
 #endif

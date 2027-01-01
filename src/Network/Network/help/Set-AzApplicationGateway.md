@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
 ms.assetid: 7C8B47B4-2F6A-45EF-A351-88C8C3F9D0D3
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/set-azapplicationgateway
+online version: https://learn.microsoft.com/powershell/module/az.network/set-azapplicationgateway
 schema: 2.0.0
 ---
 
@@ -15,7 +15,8 @@ Updates an application gateway.
 
 ```
 Set-AzApplicationGateway -ApplicationGateway <PSApplicationGateway> [-AsJob]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -24,15 +25,30 @@ The **Set-AzApplicationGateway** cmdlet updates an Azure application gateway.
 ## EXAMPLES
 
 ### Example 1: Update an application gateway
-```
-PS C:\>$AppGw = Get-AzApplicationGateway -Name Test -ResourceGroupName Appgwtest
-PS C:\>$AppGw.Tag = @{"key"="value"}
-PS C:\>$UpdatedAppGw = Set-AzApplicationGateway -ApplicationGateway $AppGw
+```powershell
+$AppGw = Get-AzApplicationGateway -Name Test -ResourceGroupName Appgwtest
+$AppGw.Tag = @{"key"="value"}
+$UpdatedAppGw = Set-AzApplicationGateway -ApplicationGateway $AppGw
 ```
 
 These commands update the application gateway with settings in the $AppGw variable and stores the updated gateway in the $UpdatedAppGw variable.
 
 ## PARAMETERS
+
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -ApplicationGateway
 Specifies an application gateway object representing the state to which the application gateway should be set.
@@ -54,6 +70,21 @@ Run cmdlet in the background
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -95,5 +126,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## RELATED LINKS
 
 [Start-AzApplicationGateway](./Start-AzApplicationGateway.md)
-
-

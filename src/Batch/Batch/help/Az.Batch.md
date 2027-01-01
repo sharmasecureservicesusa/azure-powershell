@@ -1,7 +1,7 @@
 ---
 Module Name: Az.Batch
 Module Guid: a8f00f40-1c1a-49b5-9db3-24076b75c3cf
-Download Help Link: https://docs.microsoft.com/en-us/powershell/module/az.batch
+Download Help Link: https://learn.microsoft.com/powershell/module/az.batch
 Help Version: 4.0.0.0
 Locale: en-US
 ---
@@ -50,11 +50,11 @@ Gets information about the specified application.
 ### [Get-AzBatchApplicationPackage](Get-AzBatchApplicationPackage.md)
 Gets information about an application package in a Batch account.
 
-### [Get-AzBatchCertificate](Get-AzBatchCertificate.md)
-Gets the certificates in a Batch account.
-
 ### [Get-AzBatchComputeNode](Get-AzBatchComputeNode.md)
 Gets Batch compute nodes from a pool.
+
+### [Get-AzBatchComputeNodeExtension](Get-AzBatchComputeNodeExtension.md)
+Gets Batch compute node extensions from a compute node.
 
 ### [Get-AzBatchJob](Get-AzBatchJob.md)
 Gets Batch jobs for a Batch account or job schedule.
@@ -64,9 +64,6 @@ Gets Batch job preparation and release task status.
 
 ### [Get-AzBatchJobSchedule](Get-AzBatchJobSchedule.md)
 Gets Batch job schedules.
-
-### [Get-AzBatchJobStatistic](Get-AzBatchJobStatistic.md)
-Gets job summary statistics for a Batch account.
 
 ### [Get-AzBatchLocationQuota](Get-AzBatchLocationQuota.md)
 Gets the Batch service quotas for your subscription at the given location.
@@ -83,14 +80,8 @@ Gets Batch pools under the specified Batch account.
 ### [Get-AzBatchPoolNodeCount](Get-AzBatchPoolNodeCount.md)
 Gets Batch node counts per node state grouped by pool id.
 
-### [Get-AzBatchPoolStatistic](Get-AzBatchPoolStatistic.md)
-Gets pool summary statistics for a Batch account.
-
 ### [Get-AzBatchPoolUsageMetric](Get-AzBatchPoolUsageMetric.md)
 Gets pool usage metrics for a Batch account.
-
-### [Get-AzBatchRemoteDesktopProtocolFile](Get-AzBatchRemoteDesktopProtocolFile.md)
-Gets an RDP file from a compute node.
 
 ### [Get-AzBatchRemoteLoginSetting](Get-AzBatchRemoteLoginSetting.md)
 Gets remote logon settings for a compute node.
@@ -101,11 +92,17 @@ Gets the subtask information of the specified task.
 ### [Get-AzBatchSupportedImage](Get-AzBatchSupportedImage.md)
 Gets Batch supported images for a Batch account.
 
+### [Get-AzBatchSupportedVirtualMachineSku](Get-AzBatchSupportedVirtualMachineSku.md)
+Gets the list of Batch supported Virtual Machine VM sizes available at the given location.
+
 ### [Get-AzBatchTask](Get-AzBatchTask.md)
 Gets the Batch tasks for a job.
 
 ### [Get-AzBatchTaskCount](Get-AzBatchTaskCount.md)
 Gets the task counts for the specified job.
+
+### [Get-AzBatchTaskSlotCount](Get-AzBatchTaskSlotCount.md)
+Gets the task slot counts for the specified job.
 
 ### [New-AzBatchAccount](New-AzBatchAccount.md)
 Creates a Batch account.
@@ -118,9 +115,6 @@ Adds an application to the specified Batch account.
 
 ### [New-AzBatchApplicationPackage](New-AzBatchApplicationPackage.md)
 Creates an application package in a Batch account.
-
-### [New-AzBatchCertificate](New-AzBatchCertificate.md)
-Adds a certificate to the specified Batch account.
 
 ### [New-AzBatchComputeNodeUser](New-AzBatchComputeNodeUser.md)
 Creates a user account on a Batch compute node.
@@ -148,9 +142,6 @@ Deletes an application from a Batch account.
 
 ### [Remove-AzBatchApplicationPackage](Remove-AzBatchApplicationPackage.md)
 Deletes an application package record and the binary file.
-
-### [Remove-AzBatchCertificate](Remove-AzBatchCertificate.md)
-Deletes a certificate from an account.
 
 ### [Remove-AzBatchComputeNode](Remove-AzBatchComputeNode.md)
 Removes compute nodes from a pool.
@@ -205,9 +196,6 @@ Upload compute node service log files to an Azure Storage container.
 
 ### [Start-AzBatchPoolResize](Start-AzBatchPoolResize.md)
 Starts to resize a pool.
-
-### [Stop-AzBatchCertificateDeletion](Stop-AzBatchCertificateDeletion.md)
-Cancels a failed deletion of a certificate.
 
 ### [Stop-AzBatchJob](Stop-AzBatchJob.md)
 Stops a Batch job.

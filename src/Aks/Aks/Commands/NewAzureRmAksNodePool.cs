@@ -13,9 +13,11 @@
 // ----------------------------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
 using System.Management.Automation;
 using Microsoft.Azure.Commands.Aks.Models;
 using Microsoft.Azure.Commands.Aks.Properties;
+using Microsoft.Azure.Commands.Common.Exceptions;
 using Microsoft.Azure.Commands.ResourceManager.Common;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Management.ContainerService;
@@ -52,25 +54,47 @@ namespace Microsoft.Azure.Commands.Aks
         [Parameter(Mandatory = false, HelpMessage = "The default number of nodes for the node pools.")]
         public int OsDiskSize { get; set; }
 
-        [Parameter(Mandatory = false, HelpMessage = "The size of the Virtual Machine. Default value is Standard_D2_v2.")]
-        public string VmSize { get; set; } = "Standard_D2_v2";
+        [Parameter(Mandatory = false, HelpMessage = "The default is 'Ephemeral' if the VM supports it and has a cache disk larger than the requested OSDiskSizeGB. Otherwise, defaults to 'Managed'. May not be changed after creation. For more information see [Ephemeral OS](https://docs.microsoft.com/azure/aks/cluster-configuration#ephemeral-os).")]
+        [PSArgumentCompleter("Managed", "Ephemeral")]
+        public string OSDiskType { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The size of the Virtual Machine. Default value is dynamically selected by the AKS resource provider based on quota and capacity.")]
+        public string VmSize { get; set; } = "";
 
         [Parameter(Mandatory = false, HelpMessage = "VNet SubnetID specifies the VNet's subnet identifier.")]
         public string VnetSubnetID { get; set; }
 
+        [Parameter(Mandatory = false, HelpMessage = "The type of workload a node can run.")]
+        [PSArgumentCompleter("OCIContainer", "WasmWasi")]
+        public string WorkloadRuntime { get; set; }
+
         [Parameter(Mandatory = false, HelpMessage = "Maximum number of pods that can run on node.")]
         public int MaxPodCount { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The message of the day for Linux nodes, base64-encoded. A base64-encoded string which will be written to /etc/motd after decoding. This allows customization of the message of the day for Linux nodes. It must not be specified for Windows nodes. It must be a static string (i.e., will be printed raw and not be executed as a script).")]
+        public string MessageOfTheDay { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "OsType to be used to specify os type. Choose from Linux and Windows. Default to Linux.")]
         [PSArgumentCompleter("Linux", "Windows")]
         public string OsType { get; set; }
 
-        //Hide as PublicIp is going to GA around May
-        //[Parameter(Mandatory = false, HelpMessage = "Whether to enable public IP for nodes")]
-        //public SwitchParameter EnableNodePublicIp { get; set; }
+        [Parameter(Mandatory = false, HelpMessage = "The Pod IP Allocation Mode. The IP allocation mode for pods in the agent pool. Must be used with podSubnetId. The default is 'DynamicIndividual'.")]
+        [PSArgumentCompleter("DynamicIndividual", "StaticBlock")]
+        public string PodIPAllocationMode { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "OsSKU to be used to specify OS SKU. The default is Ubuntu if OSType is Linux. The default is Windows2019 when Kubernetes <= 1.24 or Windows2022 when Kubernetes >= 1.25 if OSType is Windows.")]
+        [PSArgumentCompleter("Ubuntu", "CBLMariner", "AzureLinux", "AzureContainerLinux", "Windows2019", "Windows2022")]
+        public string OsSKU { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Whether to enable public IP for nodes.")]
+        public SwitchParameter EnableNodePublicIp { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The resource Id of public IP prefix for node pool.")]
+        public string NodePublicIPPrefixID { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "ScaleSetPriority to be used to specify virtual machine scale set priority. Default to regular.")]
-        [PSArgumentCompleter("Low", "Regular")]
+
+        [PSArgumentCompleter("Low", "Regular", "Spot")]
         public string ScaleSetPriority { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "ScaleSetEvictionPolicy to be used to specify eviction policy for low priority virtual machine scale set. Default to Delete.")]
@@ -78,11 +102,56 @@ namespace Microsoft.Azure.Commands.Aks
         public string ScaleSetEvictionPolicy { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Represents types of an node pool. Possible values include: 'VirtualMachineScaleSets', 'AvailabilitySet'")]
-        [PSArgumentCompleter("AvailabilitySet", "VirtualMachineScaleSets")]
+        [PSArgumentCompleter("AvailabilitySet", "VirtualMachineScaleSets", "VirtualMachines")]
         public string VmSetType { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Availability zones for nodes. Must use VirtualMachineScaleSets AgentPoolType.")]
+        public string[] AvailabilityZone { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Create node pool even if it already exists")]
         public SwitchParameter Force { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Whether to enable host based OS and data drive")]
+        public SwitchParameter EnableEncryptionAtHost { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "whether to enable UltraSSD")]
+        public SwitchParameter EnableUltraSSD { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The Gateway agent pool associates one public IPPrefix for each static egress gateway to provide public egress. The size of Public IPPrefix should be selected by the user. Each node in the agent pool is assigned with one IP from the IPPrefix. The IPPrefix size thus serves as a cap on the size of the Gateway agent pool. Due to Azure public IPPrefix size limitation, the valid value range is [28, 31] (/31 = 2 nodes/IPs, /30 = 4 nodes/IPs, /29 = 8 nodes/IPs, /28 = 16 nodes/IPs). The default value is 31.")]
+        public int GatewayPublicIPPrefixSize { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Whether to install GPU drivers. When it's not specified, default is Install.")]
+        [PSArgumentCompleter("Install", "None")]
+        public string GPUDriver { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The OS configuration of Linux agent nodes.")]
+        public LinuxOSConfig LinuxOSConfig { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The Kubelet configuration on the agent pool nodes.")]
+        public KubeletConfig KubeletConfig { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The ID for Proximity Placement Group.")]
+        public string PPG { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The max price (in US Dollars) you are willing to pay for spot instances. Possible values are any decimal value greater than zero or -1 which indicates default price to be up-to on-demand.")]
+        public double? SpotMaxPrice { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Whether to use a FIPS-enabled OS")]
+        public SwitchParameter EnableFIPS { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The GpuInstanceProfile to be used to specify GPU MIG instance profile for supported GPU VM SKU.")]
+        [PSArgumentCompleter("MIG1g", "MIG2g", "MIG3g", "MIG4g", "MIG7g")]
+        public string GpuInstanceProfile { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The fully qualified resource ID of the Dedicated Host Group to provision virtual machines from, used only in creation scenario and not allowed to changed once set.")]
+        public string HostGroupID { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The ID of the subnet which pods will join when launched.")]
+        public string PodSubnetID { get; set; }
 
         public override void ExecuteCmdlet()
         {
@@ -99,15 +168,18 @@ namespace Microsoft.Azure.Commands.Aks
                     ClusterName = ClusterObject.Name;
                 }
                 var agentPool = GetAgentPool();
-                var pool = Client.AgentPools.CreateOrUpdate(ResourceGroupName, ClusterName, Name, agentPool);
-                var psPool = PSMapper.Instance.Map<PSNodePool>(pool);
+                var pool = this.CreateOrUpdate(ResourceGroupName, ClusterName, Name, agentPool);
+                var psPool = AdapterHelper<AgentPool, PSNodePool>.Adapt(pool);
                 WriteObject(psPool);
             };
 
             var msg = $"{Name} for {ClusterName} in {ResourceGroupName}";
 
             if (GetAgentPoolObject() != null)
-                throw new PSInvalidOperationException(Resources.AgentPoolAlreadyExistsError);
+                throw new AzPSArgumentException(
+                    Resources.AgentPoolAlreadyExistsError,
+                    nameof(Name),
+                    desensitizedMessage: Resources.AgentPoolAlreadyExistsError);
 
             if (ShouldProcess(msg, Resources.CreatingClusterAgentPool))
             {
@@ -121,9 +193,9 @@ namespace Microsoft.Azure.Commands.Aks
                 name: Name,
                 count: Count,
                 vmSize: VmSize,
-                osDiskSizeGB: OsDiskSize,
+                osDiskSizeGb: OsDiskSize,
                 type: VmSetType ?? "AvailabilitySet",
-                vnetSubnetID: VnetSubnetID);
+                vnetSubnetId: VnetSubnetID);
 
             if (this.IsParameterBound(c => c.KubernetesVersion))
             {
@@ -132,11 +204,31 @@ namespace Microsoft.Azure.Commands.Aks
 
             if (this.IsParameterBound(c => c.OsType))
             {
-                agentPool.OsType = OsType;
+                agentPool.OSType = OsType;
+            }
+            if (this.IsParameterBound(c => c.OsSKU))
+            {
+                agentPool.OSSku = OsSKU;
+                if (OsSKU.ToLower().Equals("cblmariner") || OsSKU.ToLower().Equals("mariner"))
+                {
+                    WriteWarning("The OsSKU 'AzureLinux' should be used going forward instead of 'CBLMariner' or 'Mariner'. The OsSKU 'CBLMariner' and 'Mariner' will eventually be deprecated.");
+                }
+            }
+            if (this.IsParameterBound(c => c.OSDiskType))
+            {
+                agentPool.OSDiskType = OSDiskType;
+            }
+            if (this.IsParameterBound(c => c.PodIPAllocationMode))
+            {
+                agentPool.PodIPAllocationMode = PodIPAllocationMode;
             }
             if (this.IsParameterBound(c => c.MaxPodCount))
             {
                 agentPool.MaxPods = MaxPodCount;
+            }
+            if (this.IsParameterBound(c => c.MessageOfTheDay))
+            {
+                agentPool.MessageOfTheDay = MessageOfTheDay;
             }
             if (this.IsParameterBound(c => c.MinCount))
             {
@@ -150,11 +242,19 @@ namespace Microsoft.Azure.Commands.Aks
             {
                 agentPool.EnableAutoScaling = EnableAutoScaling.ToBool();
             }
-            //if(EnableNodePublicIp.IsPresent)
-            //{
-            //    agentPool.EnableNodePublicIP = EnableNodePublicIp.ToBool();
-            //}
-            if(this.IsParameterBound(c => c.ScaleSetEvictionPolicy))
+            if (this.IsParameterBound(c => c.Mode))
+            {
+                agentPool.Mode = Mode;
+            }
+            if (EnableNodePublicIp.IsPresent)
+            {
+                agentPool.EnableNodePublicIP = EnableNodePublicIp.ToBool();
+            }
+            if (this.IsParameterBound(c => c.NodePublicIPPrefixID))
+            {
+                agentPool.NodePublicIPPrefixId = NodePublicIPPrefixID;
+            }
+            if (this.IsParameterBound(c => c.ScaleSetEvictionPolicy))
             {
                 agentPool.ScaleSetEvictionPolicy = ScaleSetEvictionPolicy;
             }
@@ -162,6 +262,91 @@ namespace Microsoft.Azure.Commands.Aks
             {
                 agentPool.ScaleSetPriority = ScaleSetPriority;
             }
+            if (this.IsParameterBound(c => c.AvailabilityZone))
+            {
+                agentPool.AvailabilityZones = AvailabilityZone;
+            }
+            if (this.IsParameterBound(c => c.NodeLabel))
+            {
+                agentPool.NodeLabels = new Dictionary<string, string>();
+                foreach (var key in NodeLabel.Keys)
+                {
+                    agentPool.NodeLabels.Add(key.ToString(), NodeLabel[key].ToString());
+                }
+            }
+            if (this.IsParameterBound(c => c.Tag))
+            {
+                agentPool.Tags = new Dictionary<string, string>();
+                foreach (var key in Tag.Keys)
+                {
+                    agentPool.Tags.Add(key.ToString(), Tag[key].ToString());
+                }
+            }
+            if (this.IsParameterBound(c => c.NodeTaint))
+            {
+                agentPool.NodeTaints = NodeTaint;
+            }
+            if (EnableEncryptionAtHost.IsPresent)
+            {
+                agentPool.EnableEncryptionAtHost = EnableEncryptionAtHost.ToBool();
+            }
+            if (EnableUltraSSD.IsPresent)
+            {
+                agentPool.EnableUltraSsd = EnableUltraSSD.ToBool(); 
+            }
+            if (this.IsParameterBound(c => c.GatewayPublicIPPrefixSize))
+            {
+                agentPool.GatewayProfile = new AgentPoolGatewayProfile(GatewayPublicIPPrefixSize);
+            }
+            if (this.IsParameterBound(c => c.GPUDriver))
+            {
+                agentPool.GpuProfile = new GPUProfile(GPUDriver);
+            }
+            if (this.IsParameterBound(c => c.WorkloadRuntime))
+            {
+                agentPool.WorkloadRuntime = WorkloadRuntime;
+            }
+            if (this.IsParameterBound(c => c.LinuxOSConfig))
+            {
+                agentPool.LinuxOSConfig = LinuxOSConfig;
+            }
+            if (this.IsParameterBound(c => c.KubeletConfig))
+            {
+                agentPool.KubeletConfig = KubeletConfig;
+            }
+            if (this.IsParameterBound(c => c.PPG))
+            {
+                agentPool.ProximityPlacementGroupId = PPG;
+            }
+            if (this.IsParameterBound(c => c.SpotMaxPrice))
+            {
+                agentPool.SpotMaxPrice = SpotMaxPrice;
+            }
+            if (EnableFIPS.IsPresent)
+            {
+                agentPool.EnableFips = EnableFIPS.ToBool();
+            }
+            if (this.IsParameterBound(c => c.GpuInstanceProfile))
+            {
+                agentPool.GpuInstanceProfile = GpuInstanceProfile;
+            }
+            if (this.IsParameterBound(c => c.HostGroupID))
+            {
+                agentPool.HostGroupId = HostGroupID;
+            }
+            if (this.IsParameterBound(c => c.PodSubnetID)) {
+                agentPool.PodSubnetId = PodSubnetID;
+            }
+            if (this.IsParameterBound(c => c.ScaleDownMode))
+            {
+                agentPool.ScaleDownMode = ScaleDownMode;
+            }
+            if (this.IsParameterBound(c => c.NetworkProfile))
+            {
+                agentPool.NetworkProfile = NetworkProfile;
+            }
+            agentPool.SecurityProfile = CreateOrUpdateSecurityProfile();
+            agentPool.UpgradeSettings = CreateOrUpdateUpgradeSettings();
 
             return agentPool;
         }
@@ -186,15 +371,28 @@ namespace Microsoft.Azure.Commands.Aks
             if (string.Equals(this.OsType, "Windows"))
             {
                 if (VmSetType != "VirtualMachineScaleSets")
-                    throw new PSInvalidOperationException(Resources.VmSetTypeIsIncorrectForWindowsPool);
+                {
+                    throw new AzPSArgumentException(
+                        Resources.VmSetTypeIsIncorrectForWindowsPool,
+                        nameof(VmSetType),
+                        desensitizedMessage: Resources.VmSetTypeIsIncorrectForWindowsPool);
+                }
 
                 if (Name?.Length > 6)
-                    throw new PSInvalidOperationException(Resources.WindowsNodePoolNameLengthLimitation);
+                {
+                    throw new AzPSArgumentException(
+                        Resources.WindowsNodePoolNameLengthLimitation,
+                        nameof(Name),
+                        desensitizedMessage: Resources.WindowsNodePoolNameLengthLimitation);
+                }
             }
 
             if ((this.IsParameterBound(c => c.MinCount) || this.IsParameterBound(c => c.MaxCount) || this.EnableAutoScaling.IsPresent) &&
                 !(this.IsParameterBound(c => c.MinCount) && this.IsParameterBound(c => c.MaxCount) && this.EnableAutoScaling.IsPresent))
-                throw new PSInvalidCastException(Resources.NodePoolAutoScalingParametersMustAppearTogether);
+                throw new AzPSArgumentException(
+                    Resources.NodePoolAutoScalingParametersMustAppearTogether,
+                    nameof(EnableAutoScaling),
+                    desensitizedMessage: Resources.NodePoolAutoScalingParametersMustAppearTogether);
         }
     }
 }

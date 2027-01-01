@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Storage.Management.dll-Help.xml
 Module Name: Az.Storage
-online version: https://docs.microsoft.com/en-us/powershell/module/az.storage/new-azstorageencryptionscope
+online version: https://learn.microsoft.com/powershell/module/az.storage/new-azstorageencryptionscope
 schema: 2.0.0
 ---
 
@@ -15,27 +15,31 @@ Creates an encryption scope for a Storage account.
 ### AccountName (Default)
 ```
 New-AzStorageEncryptionScope [-ResourceGroupName] <String> [-StorageAccountName] <String>
- -EncryptionScopeName <String> [-StorageEncryption] [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+ -EncryptionScopeName <String> [-StorageEncryption] [-RequireInfrastructureEncryption]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### AccountNameKeyVault
 ```
 New-AzStorageEncryptionScope [-ResourceGroupName] <String> [-StorageAccountName] <String>
- -EncryptionScopeName <String> [-KeyvaultEncryption] -KeyUri <String>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ -EncryptionScopeName <String> [-KeyvaultEncryption] -KeyUri <String> [-RequireInfrastructureEncryption]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### AccountObject
 ```
 New-AzStorageEncryptionScope -StorageAccount <PSStorageAccount> -EncryptionScopeName <String>
- [-StorageEncryption] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-StorageEncryption] [-RequireInfrastructureEncryption] [-DefaultProfile <IAzureContextContainer>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### AccountObjectKeyVault
 ```
 New-AzStorageEncryptionScope -StorageAccount <PSStorageAccount> -EncryptionScopeName <String>
- [-KeyvaultEncryption] -KeyUri <String> [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-KeyvaultEncryption] -KeyUri <String> [-RequireInfrastructureEncryption]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
  [<CommonParameters>]
 ```
 
@@ -45,30 +49,36 @@ The **New-AzStorageEncryptionScope** cmdlet creates an encryption scope for a St
 ## EXAMPLES
 
 ### Example 1: Create an encryption scope with Storage Encryption
+```powershell
+New-AzStorageEncryptionScope -ResourceGroupName "myresourcegroup" -AccountName "mystorageaccount"  -EncryptionScopeName testscope -StorageEncryption
 ```
-PS C:\> New-AzStorageEncryptionScope -ResourceGroupName "myresourcegroup" -AccountName "mystorageaccount"  -EncryptionScopeName testscope -StorageEncryption
 
-   ResourceGroupName: myresourcegroup, StorageAccountName: mystorageaccount
+```output
+ResourceGroupName: myresourcegroup, StorageAccountName: mystorageaccount
 
-Name      State    Source            KeyVaultKeyUri                                         
-----      -----    ------            --------------                                         
+Name      State    Source            KeyVaultKeyUri RequireInfrastructureEncryption                                         
+----      -----    ------            -------------- -------------------------------                                         
 testscope Enabled  Microsoft.Storage
 ```
 
 This command creates an encryption scope with Storage Encryption.
 
-### Example 2: Create an encryption scope with Keyvault Encryption
-```
-PS C:\> New-AzStorageEncryptionScope -ResourceGroupName "myresourcegroup" -AccountName "mystorageaccount" -EncryptionScopeName testscope -KeyvaultEncryption -KeyUri "https://keyvalutname.vault.azure.net:443/keys/keyname/34a0ba563b4243d9a0ef2b1d3c0c7d57"
-
-   ResourceGroupName: myresourcegroup, StorageAccountName: mystorageaccount
-
-Name      State    Source             KeyVaultKeyUri                                         
-----      -----    ------             --------------                                         
-testscope Enabled  Microsoft.Keyvault https://keyvalutname.vault.azure.net:443/keys/keyname/34a0ba563b4243d9a0ef2b1d3c0c7d57
+### Example 2: Create an encryption scope with Keyvault Encryption, and RequireInfrastructureEncryption
+```powershell
+New-AzStorageEncryptionScope -ResourceGroupName "myresourcegroup" -AccountName "mystorageaccount" `
+	-EncryptionScopeName testscope -KeyvaultEncryption -KeyUri "https://keyvalutname.vault.azure.net:443/keys/keyname/34a0ba563b4243d9a0ef2b1d3c0c7d57" `
+	-RequireInfrastructureEncryption
 ```
 
-This command creates an encryption scope with Keyvault Encryption.
+```output
+ResourceGroupName: myresourcegroup, StorageAccountName: mystorageaccount
+
+Name         State   Source           KeyVaultKeyUri                                                                          RequireInfrastructureEncryption                                       
+----         -----   ------             --------------                                                                        -------------------------------                                     
+testscope Enabled  Microsoft.Keyvault https://keyvalutname.vault.azure.net:443/keys/keyname/34a0ba563b4243d9a0ef2b1d3c0c7d57  True
+```
+
+This command creates an encryption scope with Keyvault Encryption and RequireInfrastructureEncryption.
 The Storage account Identity need have get,wrapkey,unwrapkey permissions to the keyvault key.
 
 ## PARAMETERS
@@ -127,6 +137,21 @@ Parameter Sets: AccountNameKeyVault, AccountObjectKeyVault
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RequireInfrastructureEncryption
+The encryption scope will apply a secondary layer of encryption with platform managed keys for data at rest.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -225,7 +250,7 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 

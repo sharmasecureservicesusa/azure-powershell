@@ -11,11 +11,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Azure.Management.Maintenance" Version="1.2.0" />
+    <Folder Include="SessionRecords\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="SessionRecords\" />
+    <ProjectReference Include="..\Maintenance\Maintenance.csproj" />
   </ItemGroup>
 
 </Project>

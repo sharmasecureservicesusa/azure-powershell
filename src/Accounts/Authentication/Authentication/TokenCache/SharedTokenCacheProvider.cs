@@ -12,12 +12,11 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using System;
-
 using Azure.Identity;
-
+using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Identity.Client;
 using Microsoft.Identity.Client.Extensions.Msal;
+using System;
 
 namespace Microsoft.Azure.Commands.Common.Authentication
 {
@@ -27,9 +26,16 @@ namespace Microsoft.Azure.Commands.Common.Authentication
         private static readonly object _lock = new object();
         private byte[] AdalTokenCache { get; set; }
 
+        private TokenCachePersistenceOptions TokenCachePersistenceOptions { get; set; }
+
         public SharedTokenCacheProvider(byte[] adalTokenCache = null)
         {
             AdalTokenCache = adalTokenCache;
+            TokenCachePersistenceOptions = new TokenCachePersistenceOptions()
+            {
+                UnsafeAllowUnencryptedStorage = true,
+                Name = MsalCacheHelperProvider.GetTokenCacheNameWithoutSuffix(AzureSession.Instance.TokenCacheFile)
+            };
         }
 
         public override byte[] ReadTokenData()
@@ -79,7 +85,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication
                     }
                     catch (Exception)
                     {
-                        //TODO: 
+                        //TODO:
                     }
                     finally
                     {
@@ -98,7 +104,27 @@ namespace Microsoft.Azure.Commands.Common.Authentication
 
         public override void ClearCache()
         {
-            GetCacheHelper().Clear();
+            ClearCacheInternal(null);
+        }
+
+        public override void ClearCache(string authority)
+        {
+            ClearCacheInternal(authority);
+        }
+
+        private void ClearCacheInternal(string authority)
+        {
+            var client = CreatePublicClient(authority);
+            var accounts = client.GetAccountsAsync().GetAwaiter().GetResult();
+            foreach (var account in accounts)
+            {
+                // RemoveAsync() removes all account information from MSAL's token cache
+                // (this includes MSA - i.e. personal accounts - account info and other account information copied by MSAL into its cache).
+                // Removes app-only (not OS-wide) accounts.
+                // Apps cannot remove OS accounts. Only users can do that.
+                // see https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/wam#removeasync
+                client.RemoveAsync(account).GetAwaiter().GetResult();
+            }
         }
 
         private static MsalCacheHelper GetCacheHelper()
@@ -120,12 +146,12 @@ namespace Microsoft.Azure.Commands.Common.Authentication
 
         private static MsalCacheHelper CreateCacheHelper()
         {
-            return MsalCacheHelperProvider.GetCacheHelper();
+            return MsalCacheHelperProvider.GetCacheHelper(AzureSession.Instance.TokenCacheFile);
         }
 
-        public override PowerShellTokenCache GetTokenCache()
+        public override TokenCachePersistenceOptions GetTokenCachePersistenceOptions()
         {
-            return new PowerShellTokenCache(new PersistentTokenCache());
+            return TokenCachePersistenceOptions;
         }
     }
 }

@@ -46,6 +46,8 @@ namespace Microsoft.Azure.Commands.Sql.Auditing
 
         public const string PredicateExpressionHelpMessage = "The T-SQL predicate (WHERE clause) used to filter audit logs.";
 
+        public const string RequiredFieldsHelpMessage = "The audit event fields that must be included in each audit record. Specify at most 52 unique, valid audit_event field names; each name can contain at most 35 characters. This parameter can only be used when Azure Monitor is enabled as an audit target. Specify an empty array to clear the fields.";
+
         public const string EventHubNameHelpMessage = "The name of the event hub. If none is specified when providing EventHubAuthorizationRuleResourceId, the default event hub will be selected.";
 
         public const string EventHubAuthorizationRuleIdHelpMessage = "The resource Id for the event hub authorization rule";
@@ -61,6 +63,8 @@ namespace Microsoft.Azure.Commands.Sql.Auditing
         public const string LogAnalyticsHelpMessage = "Specifies that audit logs destination is log analytics";
 
         public const string AsJobHelpMessage = "Run cmdlet in the background";
+
+        public const string UseIdentityMessage = "Indicates whether to use managed identity or not. It is required when you want to use managed identity while target storage is not behind firewall.";
 
         public const string AuditActionHelpMessage =
 @"The set of audit actions.  
@@ -79,7 +83,7 @@ For example:
 SELECT on dbo.myTable by public  
 SELECT on DATABASE::myDatabase by public  
 SELECT on SCHEMA::mySchema by public  
-For more information, see https://docs.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions#database-level-audit-actions.";
+For more information, see https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions#database-level-audit-actions.";
 
         public const string AuditActionGroupsHelpMessage =
 @"The recommended set of action groups to use is the following combination - this will audit all the queries and stored procedures executed against the database, as well as successful and failed logins:  
@@ -88,7 +92,7 @@ For more information, see https://docs.microsoft.com/en-us/sql/relational-databa
 “SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP“,  
 “FAILED_DATABASE_AUTHENTICATION_GROUP“  
 This above combination is also the set that is configured by default. These groups cover all SQL statements and stored procedures executed against the database, and should not be used in combination with other groups as this will result in duplicate audit logs.
-For more information, see https://docs.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions#database-level-audit-action-groups.";
+For more information, see https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions#database-level-audit-action-groups.";
 
     }
 }

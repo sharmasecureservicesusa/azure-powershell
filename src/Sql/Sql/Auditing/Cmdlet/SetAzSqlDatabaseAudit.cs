@@ -74,6 +74,12 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Cmdlet
 
         [Parameter(
             Mandatory = false,
+            HelpMessage = AuditingHelpMessages.RequiredFieldsHelpMessage)]
+        [ValidateCount(0, 52)]
+        public string[] RequiredFields { get; set; }
+
+        [Parameter(
+            Mandatory = false,
             HelpMessage = AuditingHelpMessages.EventHubTargetState)]
         [ValidateSet(SecurityConstants.Enabled, SecurityConstants.Disabled, IgnoreCase = false)]
         [ValidateNotNullOrEmpty]
@@ -108,6 +114,13 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Cmdlet
             Mandatory = false,
             HelpMessage = AuditingHelpMessages.PassThruHelpMessage)]
         public SwitchParameter PassThru { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = AuditingHelpMessages.UseIdentityMessage)]
+        [ValidateSet(SecurityConstants.True, SecurityConstants.False, IgnoreCase = true)]
+        [ValidateNotNullOrEmpty]
+        public string UseIdentity { get; set; }
 
         public Guid RoleAssignmentId { get; set; } = default(Guid);
 
@@ -151,6 +164,11 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Cmdlet
                 model.RetentionInDays = RetentionInDays;
             }
 
+            if (RequiredFields != null)
+            {
+                model.RequiredFields = RequiredFields;
+            }
+
             if (EventHubTargetState != null)
             {
                 model.EventHubTargetState = EventHubTargetState == SecurityConstants.Enabled ?
@@ -176,6 +194,12 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Cmdlet
             if (WorkspaceResourceId != null)
             {
                 model.WorkspaceResourceId = WorkspaceResourceId;
+            }
+
+            if (UseIdentity != null)
+            {
+                model.UseIdentity = UseIdentity.ToString().ToUpper() == SecurityConstants.True ?
+                    BoolType.True : BoolType.False;
             }
 
             return model;

@@ -1,92 +1,142 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.dll-Help.xml
+external help file: Az.SecurityInsights-help.xml
 Module Name: Az.SecurityInsights
-online version: https://docs.microsoft.com/en-us/powershell/module/az.securityinsights/update-azsentinelalertrule
+online version: https://learn.microsoft.com/powershell/module/az.securityinsights/Update-azsentinelalertrule
 schema: 2.0.0
 ---
 
 # Update-AzSentinelAlertRule
 
 ## SYNOPSIS
-Create an Analytic (Alert Rule).
+Updates the alert rule.
 
 ## SYNTAX
 
-### AlertRuleId (Default)
+### UpdateScheduled (Default)
 ```
-Update-AzSentinelAlertRule -ResourceGroupName <String> -WorkspaceName <String> -AlertRuleId <String>
- [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled] [-DisplayName <String>]
- [-ProductFilter <String>] [-Description <String>]
- [-DisplayNamesExcludeFilter <System.Collections.Generic.IList`1[System.String]>]
- [-DisplayNamesFilter <System.Collections.Generic.IList`1[System.String]>]
- [-SeveritiesFilter <System.Collections.Generic.IList`1[System.String]>] [-SuppressionDuration <TimeSpan>]
- [-SuppressionEnabled] [-SuppressionDisabled] [-Query <String>] [-QueryFrequency <TimeSpan>]
- [-QueryPeriod <TimeSpan>] [-Severity <String>] [-Tactics <System.Collections.Generic.IList`1[System.String]>]
- [-TriggerOperator <TriggerOperator>] [-TriggerThreshold <Int32>] [-DefaultProfile <IAzureContextContainer>]
+Update-AzSentinelAlertRule -ResourceGroupName <String> -WorkspaceName <String> -RuleId <String>
+ [-SubscriptionId <String>] [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled] [-Description <String>]
+ [-Query <String>] [-DisplayName <String>] [-SuppressionDuration <TimeSpan>] [-SuppressionEnabled]
+ [-Severity <String>] [-Tactic <String[]>] [-CreateIncident] [-GroupingConfigurationEnabled]
+ [-ReOpenClosedIncident] [-LookbackDuration <TimeSpan>] [-MatchingMethod <String>]
+ [-GroupByAlertDetail <String[]>] [-GroupByCustomDetail <String[]>] [-GroupByEntity <String[]>]
+ [-EntityMapping <EntityMapping[]>] [-AlertDescriptionFormat <String>] [-AlertDisplayNameFormat <String>]
+ [-AlertSeverityColumnName <String>] [-AlertTacticsColumnName <String>] [-QueryFrequency <TimeSpan>]
+ [-QueryPeriod <TimeSpan>] [-TriggerOperator <String>] [-TriggerThreshold <Int32>]
+ [-EventGroupingSettingAggregationKind <String>] [-DefaultProfile <PSObject>] [-Scheduled] [-AsJob] [-NoWait]
  [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### InputObject
+### UpdateFusionMLTI
 ```
-Update-AzSentinelAlertRule [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled]
- [-DisplayName <String>] [-ProductFilter <String>] [-Description <String>]
- [-DisplayNamesExcludeFilter <System.Collections.Generic.IList`1[System.String]>]
- [-DisplayNamesFilter <System.Collections.Generic.IList`1[System.String]>]
- [-SeveritiesFilter <System.Collections.Generic.IList`1[System.String]>] [-SuppressionDuration <TimeSpan>]
- [-SuppressionEnabled] [-SuppressionDisabled] [-Query <String>] [-QueryFrequency <TimeSpan>]
- [-QueryPeriod <TimeSpan>] [-Severity <String>] [-Tactics <System.Collections.Generic.IList`1[System.String]>]
- [-TriggerOperator <TriggerOperator>] [-TriggerThreshold <Int32>] -InputObject <PSSentinelAlertRule>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzSentinelAlertRule -ResourceGroupName <String> -WorkspaceName <String> -RuleId <String>
+ [-SubscriptionId <String>] [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-FusionMLorTI] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
-### ResourceId
+### UpdateMicrosoftSecurityIncidentCreation
 ```
-Update-AzSentinelAlertRule [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled]
- [-DisplayName <String>] [-ProductFilter <String>] [-Description <String>]
- [-DisplayNamesExcludeFilter <System.Collections.Generic.IList`1[System.String]>]
- [-DisplayNamesFilter <System.Collections.Generic.IList`1[System.String]>]
- [-SeveritiesFilter <System.Collections.Generic.IList`1[System.String]>] [-SuppressionDuration <TimeSpan>]
- [-SuppressionEnabled] [-SuppressionDisabled] [-Query <String>] [-QueryFrequency <TimeSpan>]
- [-QueryPeriod <TimeSpan>] [-Severity <String>] [-Tactics <System.Collections.Generic.IList`1[System.String]>]
- [-TriggerOperator <TriggerOperator>] [-TriggerThreshold <Int32>] -ResourceId <String>
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzSentinelAlertRule -ResourceGroupName <String> -WorkspaceName <String> -RuleId <String>
+ [-SubscriptionId <String>] [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled] [-Description <String>]
+ [-DisplayNamesFilter <String[]>] [-DisplayNamesExcludeFilter <String[]>] [-ProductFilter <String>]
+ [-SeveritiesFilter <String[]>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-MicrosoftSecurityIncidentCreation] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### UpdateNRT
+```
+Update-AzSentinelAlertRule -ResourceGroupName <String> -WorkspaceName <String> -RuleId <String>
+ [-SubscriptionId <String>] [-AlertRuleTemplateName <String>] [-Enabled] [-Disabled] [-Description <String>]
+ [-Query <String>] [-DisplayName <String>] [-SuppressionDuration <TimeSpan>] [-SuppressionEnabled]
+ [-Severity <String>] [-Tactic <String[]>] [-CreateIncident] [-GroupingConfigurationEnabled]
+ [-ReOpenClosedIncident] [-LookbackDuration <TimeSpan>] [-MatchingMethod <String>]
+ [-GroupByAlertDetail <String[]>] [-GroupByCustomDetail <String[]>] [-GroupByEntity <String[]>]
+ [-EntityMapping <EntityMapping[]>] [-AlertDescriptionFormat <String>] [-AlertDisplayNameFormat <String>]
+ [-AlertSeverityColumnName <String>] [-AlertTacticsColumnName <String>] [-DefaultProfile <PSObject>] [-AsJob]
+ [-NoWait] [-NRT] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityFusionMLTI
+```
+Update-AzSentinelAlertRule -InputObject <ISecurityInsightsIdentity> [-AlertRuleTemplateName <String>]
+ [-Enabled] [-Disabled] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-FusionMLorTI]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityMicrosoftSecurityIncidentCreation
+```
+Update-AzSentinelAlertRule -InputObject <ISecurityInsightsIdentity> [-AlertRuleTemplateName <String>]
+ [-Enabled] [-Disabled] [-Description <String>] [-DisplayNamesFilter <String[]>]
+ [-DisplayNamesExcludeFilter <String[]>] [-ProductFilter <String>] [-SeveritiesFilter <String[]>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-MicrosoftSecurityIncidentCreation]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityNRT
+```
+Update-AzSentinelAlertRule -InputObject <ISecurityInsightsIdentity> [-AlertRuleTemplateName <String>]
+ [-Enabled] [-Disabled] [-Description <String>] [-Query <String>] [-DisplayName <String>]
+ [-SuppressionDuration <TimeSpan>] [-SuppressionEnabled] [-Severity <String>] [-Tactic <String[]>]
+ [-CreateIncident] [-GroupingConfigurationEnabled] [-ReOpenClosedIncident] [-LookbackDuration <TimeSpan>]
+ [-MatchingMethod <String>] [-GroupByAlertDetail <String[]>] [-GroupByCustomDetail <String[]>]
+ [-GroupByEntity <String[]>] [-EntityMapping <EntityMapping[]>] [-AlertDescriptionFormat <String>]
+ [-AlertDisplayNameFormat <String>] [-AlertSeverityColumnName <String>] [-AlertTacticsColumnName <String>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-NRT] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityUpdateScheduled
+```
+Update-AzSentinelAlertRule -InputObject <ISecurityInsightsIdentity> [-AlertRuleTemplateName <String>]
+ [-Enabled] [-Disabled] [-Description <String>] [-Query <String>] [-DisplayName <String>]
+ [-SuppressionDuration <TimeSpan>] [-SuppressionEnabled] [-Severity <String>] [-Tactic <String[]>]
+ [-CreateIncident] [-GroupingConfigurationEnabled] [-ReOpenClosedIncident] [-LookbackDuration <TimeSpan>]
+ [-MatchingMethod <String>] [-GroupByAlertDetail <String[]>] [-GroupByCustomDetail <String[]>]
+ [-GroupByEntity <String[]>] [-EntityMapping <EntityMapping[]>] [-AlertDescriptionFormat <String>]
+ [-AlertDisplayNameFormat <String>] [-AlertSeverityColumnName <String>] [-AlertTacticsColumnName <String>]
+ [-QueryFrequency <TimeSpan>] [-QueryPeriod <TimeSpan>] [-TriggerOperator <String>] [-TriggerThreshold <Int32>]
+ [-EventGroupingSettingAggregationKind <String>] [-DefaultProfile <PSObject>] [-Scheduled] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The **Update-AzSentinelAlertRule** cmdlet updates an Analytic (Alert Rule) in the specified workspace.
-You can use an -InputObject or -ResourceId or -AlertId.  You can update 1 or more proprtery parmaters.
-You can use the *Confirm* parameter and $ConfirmPreference Windows PowerShell variable to control whether the cmdlet prompts you for confirmation.
-
+Updates the alert rule.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: Update an scheduled alert rule
 ```powershell
-PS C:\> Update-AzSentinelAlertRule -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName" -AlertRuleId "MyAlertRuleId" -Disabled -DisplayName "Disabled-AlertRuleDisplayName"
+Update-AzSentinelAlertRule -ResourceGroupName "myResourceGroupName" -WorkspaceName "myWorkspaceName" -ruleId "4a21e485-75ae-48b3-a7b9-e6a92bcfe434" -Query "SecurityAlert | take 2"
 ```
 
-This example updates an **AlertRule** setting it to *Disabled* and renames to *Disabled-AlertRuleDisplayName*.  All other properties will remain the same.
-
-### Example 2
-```powershell
-PS C:\> $AlertRule = Get-AzSentinelAlertRule -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName" -AlertRuleId "MyAlertRuleId"
-PS C:\> Update-AzSentinelAlertRule -InputObject $AlertRule -Disabled
-```
-
-This example updates an **AlertRule** using an InputObject setting it to *Disabled*.  All other properties will remain the same.
-
+This command updates a scheduled alert rule
 
 ## PARAMETERS
 
-### -AlertRuleId
-Alert Rule Id.
+### -AlertDescriptionFormat
 
 ```yaml
-Type: String
-Parameter Sets: AlertRuleId
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
-Required: True
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AlertDisplayNameFormat
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -94,11 +144,67 @@ Accept wildcard characters: False
 ```
 
 ### -AlertRuleTemplateName
-Alert Rule Template.
 
 ```yaml
-Type: String
+Type: System.String
 Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AlertSeverityColumnName
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AlertTacticsColumnName
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AsJob
+Run the command as a job
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CreateIncident
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -112,9 +218,9 @@ Accept wildcard characters: False
 The credentials, account, tenant, and subscription used for communication with Azure.
 
 ```yaml
-Type: IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -124,11 +230,10 @@ Accept wildcard characters: False
 ```
 
 ### -Description
-Description.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateMicrosoftSecurityIncidentCreation, UpdateNRT, UpdateViaIdentityMicrosoftSecurityIncidentCreation, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -139,10 +244,9 @@ Accept wildcard characters: False
 ```
 
 ### -Disabled
-Alert Rule Disabled.
 
 ```yaml
-Type: Boolean
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
 
@@ -154,11 +258,10 @@ Accept wildcard characters: False
 ```
 
 ### -DisplayName
-Alert Rule Display Name.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -169,11 +272,10 @@ Accept wildcard characters: False
 ```
 
 ### -DisplayNamesExcludeFilter
-Alert Rule Display Names Exclude Filter.
 
 ```yaml
-Type: System.Collections.Generic.IList`1[System.String]
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: UpdateMicrosoftSecurityIncidentCreation, UpdateViaIdentityMicrosoftSecurityIncidentCreation
 Aliases:
 
 Required: False
@@ -184,11 +286,10 @@ Accept wildcard characters: False
 ```
 
 ### -DisplayNamesFilter
-Alert Rule Display Names Filter.
 
 ```yaml
-Type: System.Collections.Generic.IList`1[System.String]
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: UpdateMicrosoftSecurityIncidentCreation, UpdateViaIdentityMicrosoftSecurityIncidentCreation
 Aliases:
 
 Required: False
@@ -199,11 +300,109 @@ Accept wildcard characters: False
 ```
 
 ### -Enabled
-Alert Rule Enabled.
 
 ```yaml
-Type: Boolean
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EntityMapping
+'Account', 'Host', 'IP', 'Malware', 'File', 'Process', 'CloudApplication', 'DNS', 'AzureResource', 'FileHash', 'RegistryKey', 'RegistryValue', 'SecurityGroup', 'URL', 'Mailbox', 'MailCluster', 'MailMessage', 'SubmissionMail'
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.EntityMapping[]
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EventGroupingSettingAggregationKind
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -FusionMLorTI
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateFusionMLTI, UpdateViaIdentityFusionMLTI
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GroupByAlertDetail
+
+```yaml
+Type: System.String[]
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GroupByCustomDetail
+
+```yaml
+Type: System.String[]
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GroupByEntity
+
+```yaml
+Type: System.String[]
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -GroupingConfigurationEnabled
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -214,11 +413,12 @@ Accept wildcard characters: False
 ```
 
 ### -InputObject
-InputObject.
+Identity Parameter
+To construct, see NOTES section for INPUTOBJECT properties and create a hash table.
 
 ```yaml
-Type: PSSentinelAlertRule
-Parameter Sets: InputObject
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+Parameter Sets: UpdateViaIdentityFusionMLTI, UpdateViaIdentityMicrosoftSecurityIncidentCreation, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: True
@@ -228,14 +428,83 @@ Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
-### -ProductFilter
-Alert Rule Product Filter.
+### -LookbackDuration
 
 ```yaml
-Type: String
+Type: System.TimeSpan
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: New-TimeSpan -Hours 5
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MatchingMethod
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: "AllEntities"
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MicrosoftSecurityIncidentCreation
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateMicrosoftSecurityIncidentCreation, UpdateViaIdentityMicrosoftSecurityIncidentCreation
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NoWait
+Run the command asynchronously
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases:
-Accepted values: Azure Active Directory Identity Protection, Azure Advanced Threat Protection, Azure Security Center, Azure Security Center for IoT, Microsoft Cloud App Security, Microsoft Defender Advanced Threat Protection, Office 365 Advanced Threat Protection
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -NRT
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateNRT, UpdateViaIdentityNRT
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ProductFilter
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateMicrosoftSecurityIncidentCreation, UpdateViaIdentityMicrosoftSecurityIncidentCreation
+Aliases:
 
 Required: False
 Position: Named
@@ -245,11 +514,10 @@ Accept wildcard characters: False
 ```
 
 ### -Query
-Alert Rule Query.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -260,11 +528,10 @@ Accept wildcard characters: False
 ```
 
 ### -QueryFrequency
-Alert Rule Query Frequency.
 
 ```yaml
-Type: TimeSpan
-Parameter Sets: (All)
+Type: System.TimeSpan
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -275,11 +542,24 @@ Accept wildcard characters: False
 ```
 
 ### -QueryPeriod
-Alert Rule Query Period.
 
 ```yaml
-Type: TimeSpan
-Parameter Sets: (All)
+Type: System.TimeSpan
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ReOpenClosedIncident
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -290,11 +570,11 @@ Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-Resource group name.
+The Resource Group Name.
 
 ```yaml
-Type: String
-Parameter Sets: AlertRuleId
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateFusionMLTI, UpdateMicrosoftSecurityIncidentCreation, UpdateNRT
 Aliases:
 
 Required: True
@@ -304,27 +584,42 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-Resource Id.
+### -RuleId
+[Alias('RuleId')]
+ The name of Operational Insights Resource Provider.
 
 ```yaml
-Type: String
-Parameter Sets: ResourceId
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateFusionMLTI, UpdateMicrosoftSecurityIncidentCreation, UpdateNRT
 Aliases:
 
 Required: True
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Scheduled
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -SeveritiesFilter
-Alert Rule Severities Filter.
+High, Medium, Low, Informational
 
 ```yaml
-Type: System.Collections.Generic.IList`1[System.String]
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: UpdateMicrosoftSecurityIncidentCreation, UpdateViaIdentityMicrosoftSecurityIncidentCreation
 Aliases:
 
 Required: False
@@ -335,11 +630,10 @@ Accept wildcard characters: False
 ```
 
 ### -Severity
-Incident Severity.
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -349,42 +643,41 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -SuppressionDisabled
-Alert Rule Suppression Disabled.
+### -SubscriptionId
+Gets subscription credentials which uniquely identify Microsoft Azure subscription.
+The subscription ID forms part of the URI for every service call.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateFusionMLTI, UpdateMicrosoftSecurityIncidentCreation, UpdateNRT
 Aliases:
 
 Required: False
 Position: Named
-Default value: None
+Default value: (Get-AzContext).Subscription.Id
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -SuppressionDuration
-Alert Rule Suppression Duration.
 
 ```yaml
-Type: TimeSpan
-Parameter Sets: (All)
+Type: System.TimeSpan
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
 Position: Named
-Default value: None
+Default value: New-TimeSpan -Hours 5
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -SuppressionEnabled
-Alert Rule Suppression Enabled.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -394,12 +687,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Tactics
-Alert Rule Tactics.
+### -Tactic
 
 ```yaml
-Type: System.Collections.Generic.IList`1[System.String]
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: UpdateScheduled, UpdateNRT, UpdateViaIdentityNRT, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -410,13 +702,11 @@ Accept wildcard characters: False
 ```
 
 ### -TriggerOperator
-Alert Rule Trigger Operator.
 
 ```yaml
-Type: TriggerOperator
-Parameter Sets: (All)
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
 Aliases:
-Accepted values: GreaterThan, LessThan, Equal, NotEqual
 
 Required: False
 Position: Named
@@ -426,11 +716,10 @@ Accept wildcard characters: False
 ```
 
 ### -TriggerThreshold
-Alert Rule Trigger Threshold.
 
 ```yaml
-Type: Int32
-Parameter Sets: (All)
+Type: System.Int32
+Parameter Sets: UpdateScheduled, UpdateViaIdentityUpdateScheduled
 Aliases:
 
 Required: False
@@ -441,11 +730,11 @@ Accept wildcard characters: False
 ```
 
 ### -WorkspaceName
-Workspace Name.
+The name of the workspace.
 
 ```yaml
-Type: String
-Parameter Sets: AlertRuleId
+Type: System.String
+Parameter Sets: UpdateScheduled, UpdateFusionMLTI, UpdateMicrosoftSecurityIncidentCreation, UpdateNRT
 Aliases:
 
 Required: True
@@ -459,7 +748,7 @@ Accept wildcard characters: False
 Prompts you for confirmation before running the cmdlet.
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases: cf
 
@@ -475,7 +764,7 @@ Shows what would happen if the cmdlet runs.
 The cmdlet is not run.
 
 ```yaml
-Type: SwitchParameter
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
 Aliases: wi
 
@@ -491,13 +780,11 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.AlertRules.PSSentinelAlertRule
-
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
 
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.AlertRules.PSSentinelAlertRule
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.AlertRule
 
 ## NOTES
 

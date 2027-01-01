@@ -1,81 +1,94 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.dll-Help.xml
+external help file: Az.SecurityInsights-help.xml
 Module Name: Az.SecurityInsights
-online version: https://docs.microsoft.com/en-us/powershell/module/az.securityinsights/get-azsentinelalertruletemplate
+online version: https://learn.microsoft.com/powershell/module/az.securityinsights/get-azsentinelalertruletemplate
 schema: 2.0.0
 ---
 
 # Get-AzSentinelAlertRuleTemplate
 
 ## SYNOPSIS
-Get Analytic Rule Template.
+Gets the alert rule template.
 
 ## SYNTAX
 
-### WorkspaceScope (Default)
+### List (Default)
 ```
-Get-AzSentinelAlertRuleTemplate -ResourceGroupName <String> -WorkspaceName <String>
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
-```
-
-### AlertRuleTemplateId
-```
-Get-AzSentinelAlertRuleTemplate -ResourceGroupName <String> -WorkspaceName <String>
- -AlertRuleTemplateId <String> [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+Get-AzSentinelAlertRuleTemplate -ResourceGroupName <String> [-SubscriptionId <String[]>]
+ -WorkspaceName <String> [-DefaultProfile <PSObject>] [<CommonParameters>]
 ```
 
-### ResourceId
+### Get
 ```
-Get-AzSentinelAlertRuleTemplate -ResourceId <String> [-DefaultProfile <IAzureContextContainer>]
+Get-AzSentinelAlertRuleTemplate -Id <String> -ResourceGroupName <String> [-SubscriptionId <String[]>]
+ -WorkspaceName <String> [-DefaultProfile <PSObject>] [<CommonParameters>]
+```
+
+### GetViaIdentity
+```
+Get-AzSentinelAlertRuleTemplate -InputObject <ISecurityInsightsIdentity> [-DefaultProfile <PSObject>]
  [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The **Get-AzSentinelAlertRuleTemplate** cmdlet gets an Alert Rule Template from the specified workspace.
-If you specify the *AlertRuleTemplateId* parameter, a single **AlertRuleTemplate** object is returned.
-If you do not specify the *AlertRuleTemplateId* parameter, an array containing all of the Alert Rule Templates in the specified workspace are returned.
-You can use the **AlertRuleTemplate** object to create a new Alert Rule.
+Gets the alert rule template.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: List all Alert Rule Templates
 ```powershell
-PS C:\> $AlertRuleTemplates = Get-AzSentinelAlertRuleTemplate -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName"
+Get-AzSentinelAlertRuleTemplate -ResourceGroupName "myResourceGroupName" -workspaceName "myWorkspaceName"
 ```
 
-This example gets all of the **AlertRuleTemplates** in the specified workspace, and then stores it in the $AlertRuleTemplates variable.
+```output
+DisplayName        : TI map IP entity to GitHub_CL
+Description        : Identifies a match in GitHub_CL table from any IP IOC from TI
+CreatedDateUtc     : 8/27/2019 12:00:00 AM
+LastUpdatedDateUtc : 10/19/2021 12:00:00 AM
+Kind               : Scheduled
+Severity           : Medium
+Name               : aac495a9-feb1-446d-b08e-a1164a539452
 
-### Example 2
-```powershell
-PS C:\> $AlertRuleTemplate = Get-AzSentinelAlertRuleTemplate -ResourceGroupName "MyResourceGroup" -WorkspaceName "MyWorkspaceName" -AlertRuleTemplateId "MyAlertRuleTemplateId"
+DisplayName        : Accessed files shared by temporary external user
+Description        : This detection identifies an external user is added to a Team or Teams chat
+                     and shares a files which is accessed by many users (>10) and the users is removed within short period of time. This might be
+                     an indicator of suspicious activity.
+CreatedDateUtc     : 8/18/2020 12:00:00 AM
+LastUpdatedDateUtc : 1/3/2022 12:00:00 AM
+Kind               : Scheduled
+Severity           : Low
+Name               : bff058b2-500e-4ae5-bb49-a5b1423cbd5b
 ```
 
-This example gets an **AlertRuleTemplate** in the specified workspace, and then stores it in the $AlertRuleTemplate variable.
+This command lists all Alert Rule Templates under a Microsoft Sentinel workspace.
+
+### Example 2: Get an Alert Rule Template
+```powershell
+Get-AzSentinelAlertRuleTemplate -ResourceGroupName "myResourceGroupName" -workspaceName "myWorkspaceName" -Id "myRuaac495a9-feb1-446d-b08e-a1164a539452leTemplateId"
+```
+
+```output
+DisplayName        : TI map IP entity to GitHub_CL
+Description        : Identifies a match in GitHub_CL table from any IP IOC from TI
+CreatedDateUtc     : 8/27/2019 12:00:00 AM
+LastUpdatedDateUtc : 10/19/2021 12:00:00 AM
+Kind               : Scheduled
+Severity           : Medium
+Name               : aac495a9-feb1-446d-b08e-a1164a539452
+```
+
+This command gets an Alert Rule Template.
 
 ## PARAMETERS
 
-### -AlertRuleTemplateId
-Template Alert Rule Id.
-
-```yaml
-Type: System.String
-Parameter Sets: AlertRuleTemplateId
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: True (ByPropertyName)
-Accept wildcard characters: False
-```
-
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -84,12 +97,43 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceGroupName
-Resource group name.
+### -Id
+Alert rule template ID
 
 ```yaml
 Type: System.String
-Parameter Sets: WorkspaceScope, AlertRuleTemplateId
+Parameter Sets: Get
+Aliases: AlertRuleTemplateId, TemplateId
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -InputObject
+Identity Parameter
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+Parameter Sets: GetViaIdentity
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -ResourceGroupName
+The name of the resource group.
+The name is case insensitive.
+
+```yaml
+Type: System.String
+Parameter Sets: List, Get
 Aliases:
 
 Required: True
@@ -99,27 +143,27 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-Resource Id.
+### -SubscriptionId
+The ID of the target subscription.
 
 ```yaml
-Type: System.String
-Parameter Sets: ResourceId
+Type: System.String[]
+Parameter Sets: List, Get
 Aliases:
 
-Required: True
+Required: False
 Position: Named
-Default value: None
-Accept pipeline input: True (ByPropertyName)
+Default value: (Get-AzContext).Subscription.Id
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -WorkspaceName
-Workspace Name.
+The name of the workspace.
 
 ```yaml
 Type: System.String
-Parameter Sets: WorkspaceScope, AlertRuleTemplateId
+Parameter Sets: List, Get
 Aliases:
 
 Required: True
@@ -134,10 +178,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.ISecurityInsightsIdentity
+
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.SecurityInsights.Models.AlertRuleTemplates.PSSentinelAlertRuleTemplate
+### Microsoft.Azure.PowerShell.Cmdlets.SecurityInsights.Models.IAlertRuleTemplate
+
 ## NOTES
 
 ## RELATED LINKS

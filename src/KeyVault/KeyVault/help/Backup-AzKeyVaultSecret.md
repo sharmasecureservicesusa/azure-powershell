@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.KeyVault.dll-Help.xml
 Module Name: Az.KeyVault
 ms.assetid: 80AAA327-77C6-4372-9461-FFED5A15E678
-online version: https://docs.microsoft.com/en-us/powershell/module/az.keyvault/backup-azkeyvaultsecret
+online version: https://learn.microsoft.com/powershell/module/az.keyvault/backup-azkeyvaultsecret
 schema: 2.0.0
 ---
 
@@ -16,13 +16,22 @@ Backs up a secret in a key vault.
 ### BySecretName (Default)
 ```
 Backup-AzKeyVaultSecret [-VaultName] <String> [-Name] <String> [[-OutputFile] <String>] [-Force]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### BySecretUri
+```
+Backup-AzKeyVaultSecret [-Id] <String> [[-OutputFile] <String>] [-Force]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### BySecret
 ```
 Backup-AzKeyVaultSecret [-InputObject] <PSKeyVaultSecretIdentityItem> [[-OutputFile] <String>] [-Force]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -38,8 +47,10 @@ Typical reasons to use this cmdlet are:
 
 ### Example 1: Back up a secret with an automatically generated file name
 ```powershell
-PS C:\Users\username\> Backup-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret'
+Backup-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret'
+```
 
+```output
 C:\Users\username\mykeyvault-mysecret-1527029447.01191
 ```
 
@@ -47,8 +58,10 @@ This command retrieves the secret named MySecret from the key vault named MyKeyV
 
 ### Example 2: Back up a secret to a specified file name, overwriting the existing file without prompting
 ```powershell
-PS C:\> Backup-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret' -OutputFile 'C:\Backup.blob' -Force
+Backup-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret' -OutputFile 'C:\Backup.blob' -Force
+```
 
+```output
 C:\Backup.blob
 ```
 
@@ -56,13 +69,20 @@ This command retrieves the secret named MySecret from the key vaultnamed MyKeyVa
 
 ### Example 3: Back up a secret previously retrieved to a specified file name
 ```powershell
-PS C:\> $secret = Get-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret'
-PS C:\> Backup-AzKeyVaultSecret -Secret $secret -OutputFile 'C:\Backup.blob'
+$secret = Get-AzKeyVaultSecret -VaultName 'MyKeyVault' -Name 'MySecret'
+Backup-AzKeyVaultSecret -Secret $secret -OutputFile 'C:\Backup.blob'
+```
 
+```output
 C:\Backup.blob
 ```
 
 This command uses the $secret object's vault name and name to retrieves the secret and saves its backup to a file named Backup.blob.
+
+### Example 4: Back up a secret with an automatically generated file name (using Uri)
+```powershell
+Backup-AzKeyVaultSecret -Id 'https://MyKeyVault.vault.azure.net:443/secrets/MySecret'
+```
 
 ## PARAMETERS
 
@@ -92,6 +112,22 @@ Aliases:
 Required: False
 Position: Named
 Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+The HTTPS URI of the secret, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
+
+```yaml
+Type: System.String
+Parameter Sets: BySecretUri
+Aliases: SecretId
+
+Required: True
+Position: 0
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -211,4 +247,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Remove-AzKeyVaultSecret](./Remove-AzKeyVaultSecret.md)
 
 [Restore-AzKeyVaultSecret](./Restore-AzKeyVaultSecret.md)
-

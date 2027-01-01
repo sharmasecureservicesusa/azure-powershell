@@ -20,6 +20,7 @@ using Microsoft.Azure.Management.Network.Models;
 using System;
 using System.Management.Automation;
 using CNM = Microsoft.Azure.Commands.Network.Models;
+using MNM = Microsoft.Azure.Management.Network.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 
 namespace Microsoft.Azure.Commands.Network
@@ -55,8 +56,8 @@ namespace Microsoft.Azure.Commands.Network
             Mandatory = false,
             ParameterSetName = RouteServerParameterSetNames.ByRouteServerResourceId,
             HelpMessage = "Flag to allow branch to branch traffic for route server.")]
-        [ValidateNotNullOrEmpty]
-        public SwitchParameter AllowBranchToBranchTraffic { get; set; }
+        [PSDefaultValue(Value=null)]
+        public bool? AllowBranchToBranchTraffic { get; set; }
 
         [Parameter(
             ParameterSetName = RouteServerParameterSetNames.ByRouteServerResourceId,
@@ -66,6 +67,26 @@ namespace Microsoft.Azure.Commands.Network
         [ValidateNotNullOrEmpty]
         [ResourceIdCompleter("Microsoft.Network/virtualHubs")]
         public string ResourceId { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = RouteServerParameterSetNames.ByRouteServerName,
+            HelpMessage = "Virtual Hub Routing Preference to route traffic")]
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = RouteServerParameterSetNames.ByRouteServerResourceId,
+            HelpMessage = "Virtual Hub Routing Preference to route traffic")]
+        [ValidateSet(
+            MNM.HubRoutingPreference.ExpressRoute,
+            MNM.HubRoutingPreference.VpnGateway,
+            MNM.HubRoutingPreference.ASPath,
+            IgnoreCase = true)]
+        public string HubRoutingPreference { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Autoscale configuration for route server.")]
+        public PSVirtualRouterAutoScaleConfiguration VirtualRouterAutoScaleConfiguration { get; set; }
 
         public override void Execute()
         {
@@ -78,21 +99,35 @@ namespace Microsoft.Azure.Commands.Network
                 this.RouteServerName = resourceInfo.ResourceName;
             }
 
-            string ipConfigName = "ipconfig1";
+            var routeServer = this.NetworkClient.NetworkManagementClient.VirtualHubs.Get(ResourceGroupName, RouteServerName);
+            PSVirtualHub routeServerToUpdate = this.ToPsVirtualHub(routeServer) ?? throw new PSArgumentException(Properties.Resources.RouteServerToUpdateNotFound);
 
-            var virtualHub = this.NetworkClient.NetworkManagementClient.VirtualHubs.Get(ResourceGroupName, RouteServerName);
-            virtualHub.AllowBranchToBranchTraffic = this.AllowBranchToBranchTraffic.IsPresent;
-            this.NetworkClient.NetworkManagementClient.VirtualHubs.CreateOrUpdate(this.ResourceGroupName, this.RouteServerName, virtualHub);
+            if (this.AllowBranchToBranchTraffic.HasValue)
+            {
+                routeServerToUpdate.AllowBranchToBranchTraffic = this.AllowBranchToBranchTraffic.Value;
+            }
 
-            var psVirtualHub = NetworkResourceManagerProfile.Mapper.Map<CNM.PSVirtualHub>(virtualHub);
-            psVirtualHub.ResourceGroupName = this.ResourceGroupName;
-            psVirtualHub.Tag = TagsConversionHelper.CreateTagHashtable(virtualHub.Tags);
-            AddBgpConnectionsToPSVirtualHub(psVirtualHub, ResourceGroupName, RouteServerName);
-            AddIpConfigurtaionToPSVirtualHub(psVirtualHub, this.ResourceGroupName, RouteServerName, ipConfigName);
+            if (!string.IsNullOrWhiteSpace(this.HubRoutingPreference))
+            {
+                routeServerToUpdate.HubRoutingPreference = this.HubRoutingPreference;
+            }
 
-            var routeServerModel = new PSRouteServer(psVirtualHub);
-            routeServerModel.Tag = TagsConversionHelper.CreateTagHashtable(virtualHub.Tags);
-            WriteObject(routeServerModel, true);
+            if (this.VirtualRouterAutoScaleConfiguration != null)
+            {
+                routeServerToUpdate.VirtualRouterAutoScaleConfiguration = this.VirtualRouterAutoScaleConfiguration;
+            }
+
+            var routeServerModel = NetworkResourceManagerProfile.Mapper.Map<MNM.VirtualHub>(routeServerToUpdate);
+            this.NetworkClient.NetworkManagementClient.VirtualHubs.CreateOrUpdate(this.ResourceGroupName, this.RouteServerName, routeServerModel);
+
+            routeServerToUpdate.ResourceGroupName = this.ResourceGroupName;
+            routeServerToUpdate.Tag = TagsConversionHelper.CreateTagHashtable(routeServer.Tags);
+            AddBgpConnectionsToPSVirtualHub(routeServerToUpdate, ResourceGroupName, RouteServerName);
+            AddIpConfigurtaionToPSVirtualHub(routeServerToUpdate, this.ResourceGroupName, RouteServerName);
+
+            var routeServerPSModel = new PSRouteServer(routeServerToUpdate);
+            routeServerPSModel.Tag = TagsConversionHelper.CreateTagHashtable(routeServer.Tags);
+            WriteObject(routeServerPSModel, true);
         }
     }
 }

@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Network.dll-Help.xml
 Module Name: Az.Network
 ms.assetid: 622FE9AC-1CC4-489C-BB17-9D6B9D1C151D
-online version: https://docs.microsoft.com/en-us/powershell/module/az.network/new-azapplicationgatewayrequestroutingrule
+online version: https://learn.microsoft.com/powershell/module/az.network/new-azapplicationgatewayrequestroutingrule
 schema: 2.0.0
 ---
 
@@ -18,7 +18,7 @@ Creates a request routing rule for an application gateway.
 New-AzApplicationGatewayRequestRoutingRule -Name <String> -RuleType <String> [-Priority <Int32>]
  [-BackendHttpSettingsId <String>] [-HttpListenerId <String>] [-BackendAddressPoolId <String>]
  [-UrlPathMapId <String>] [-RewriteRuleSetId <String>] [-RedirectConfigurationId <String>]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-AdvancedRoutingMapId <String>] [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
 ```
 
 ### SetByResource
@@ -29,7 +29,7 @@ New-AzApplicationGatewayRequestRoutingRule -Name <String> -RuleType <String> [-P
  [-BackendAddressPool <PSApplicationGatewayBackendAddressPool>] [-UrlPathMap <PSApplicationGatewayUrlPathMap>]
  [-RewriteRuleSet <PSApplicationGatewayRewriteRuleSet>]
  [-RedirectConfiguration <PSApplicationGatewayRedirectConfiguration>]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-AdvancedRoutingMap <PSApplicationGatewayAdvancedRoutingMap>] [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -38,13 +38,43 @@ New-AzApplicationGatewayRequestRoutingRule -Name <String> -RuleType <String> [-P
 ## EXAMPLES
 
 ### Example 1: Create a request routing rule for an application gateway
-```
-PS C:\>$Rule = New-AzApplicationGatewayRequestRoutingRule -Name "Rule01" -RuleType Basic -Priority 100 -BackendHttpSettings $Setting -HttpListener $Listener -BackendAddressPool $Pool
+```powershell
+$Rule = New-AzApplicationGatewayRequestRoutingRule -Name "Rule01" -RuleType Basic -Priority 100 -BackendHttpSettings $Setting -HttpListener $Listener -BackendAddressPool $Pool
 ```
 
 This command creates a basic request routing rule named Rule01 and stores the result in the variable named $Rule.
 
 ## PARAMETERS
+
+### -AdvancedRoutingMap
+Application gateway AdvancedRoutingMap. Applicable when RuleType is AdvancedRouting
+
+```yaml
+Type: Microsoft.Azure.Commands.Network.Models.PSApplicationGatewayAdvancedRoutingMap
+Parameter Sets: SetByResource
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AdvancedRoutingMapId
+ID of the application gateway AdvancedRoutingMap. Applicable when RuleType is AdvancedRouting
+
+```yaml
+Type: System.String
+Parameter Sets: SetByResourceId
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -BackendAddressPool
 Specifies the back-end address pool, as an object, for the request routing rule to create.
@@ -173,7 +203,6 @@ The priority of the rule
 Type: System.Nullable`1[System.Int32]
 Parameter Sets: (All)
 Aliases:
-Accepted Values: 1-20000
 
 Required: False
 Position: Named
@@ -249,7 +278,7 @@ Specifies type of the request routing rule.
 Type: System.String
 Parameter Sets: (All)
 Aliases:
-Accepted values: Basic, PathBasedRouting
+Accepted values: Basic, PathBasedRouting, AdvancedRouting
 
 Required: True
 Position: Named
@@ -306,5 +335,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Remove-AzApplicationGatewayRequestRoutingRule](./Remove-AzApplicationGatewayRequestRoutingRule.md)
 
 [Set-AzApplicationGatewayRequestRoutingRule](./Set-AzApplicationGatewayRequestRoutingRule.md)
-
-

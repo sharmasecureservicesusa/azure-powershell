@@ -1,57 +1,129 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.Monitor.dll-Help.xml
+external help file: Az.ScheduledQueryRule.psm1-help.xml
 Module Name: Az.Monitor
-online version: https://docs.microsoft.com/en-us/powershell/module/az.monitor/new-azscheduledqueryrule
+online version: https://learn.microsoft.com/powershell/module/az.monitor/new-azscheduledqueryrule
 schema: 2.0.0
 ---
 
 # New-AzScheduledQueryRule
 
 ## SYNOPSIS
-Creates a Log Alert Rule (Scheduled Query Rule type)
+Create a scheduled query rule.
 
 ## SYNTAX
 
+### CreateExpanded (Default)
 ```
-New-AzScheduledQueryRule -Source <PSScheduledQueryRuleSource> -Schedule <PSScheduledQueryRuleSchedule>
- -Action <PSScheduledQueryRuleAlertingAction> -Location <String> [-Description <String>] -Name <String>
- -Enabled <Boolean> -ResourceGroupName <String> [-AsJob] [-DefaultProfile <IAzureContextContainer>]
- [-Tag <Hashtable>] [-WhatIf] [-Confirm] [<CommonParameters>]
+New-AzScheduledQueryRule -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
+ -Location <String> [-ActionCustomProperty <Hashtable>] [-ActionGroupResourceId <String[]>] [-AutoMitigate]
+ [-CheckWorkspaceAlertsStorageConfigured] [-CriterionAllOf <ICondition[]>] [-Description <String>]
+ [-DisplayName <String>] [-Enabled] [-EvaluationFrequency <TimeSpan>] [-Kind <String>]
+ [-MuteActionsDuration <TimeSpan>] [-OverrideQueryTimeRange <TimeSpan>] [-Scope <String[]>] [-Severity <Int64>]
+ [-SkipQueryValidation] [-Tag <Hashtable>] [-TargetResourceType <String[]>] [-WindowSize <TimeSpan>]
+ [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### CreateViaJsonFilePath
+```
+New-AzScheduledQueryRule -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
+ -JsonFilePath <String> [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### CreateViaJsonString
+```
+New-AzScheduledQueryRule -Name <String> -ResourceGroupName <String> [-SubscriptionId <String>]
+ -JsonString <String> [-DefaultProfile <PSObject>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Creates a Log Alert Rule (Scheduled Query Rule type)
+Create a scheduled query rule.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: Create scheduled query rule
 ```powershell
-PS C:\> New-AzScheduledQueryRule -Location "West Europe" -Action $alertingAction -Enabled $true -Description "log alert foo" -Schedule $schedule -Source $source -Name "LogAlertRule1"
+$subscriptionId=(Get-AzContext).Subscription.Id
+$dimension = New-AzScheduledQueryRuleDimensionObject -Name Computer -Operator Include -Value *
+$condition=New-AzScheduledQueryRuleConditionObject -Dimension $dimension -Query "Perf | where ObjectName == `"Processor`" and CounterName == `"% Processor Time`" | summarize AggregatedValue = avg(CounterValue) by bin(TimeGenerated, 5m), Computer" -TimeAggregation "Average" -MetricMeasureColumn "AggregatedValue" -Operator "GreaterThan" -Threshold "70" -FailingPeriodNumberOfEvaluationPeriod 1 -FailingPeriodMinFailingPeriodsToAlert 1
+New-AzScheduledQueryRule -Name test-rule -ResourceGroupName test-group -Location eastus -DisplayName test-rule -Scope "/subscriptions/$subscriptionId/resourceGroups/test-group/providers/Microsoft.Compute/virtualMachines/test-vm" -Severity 4 -WindowSize ([System.TimeSpan]::New(0,10,0)) -EvaluationFrequency ([System.TimeSpan]::New(0,5,0)) -CriterionAllOf $condition
 ```
+
+Create scheduled query rule
 
 ## PARAMETERS
 
-### -Action
-The scheduled query rule Alerting Action
+### -ActionCustomProperty
+The properties of an alert payload.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Insights.OutputClasses.PSScheduledQueryRuleAlertingAction
-Parameter Sets: (All)
+Type: System.Collections.Hashtable
+Parameter Sets: CreateExpanded
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -AsJob
-Run cmdlet in the background
+### -ActionGroupResourceId
+Action Group resource Ids to invoke when the alert fires.
+
+```yaml
+Type: System.String[]
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AutoMitigate
+The flag that indicates whether the alert should be automatically resolved or not.
+The default is true.
+Relevant only for rules of the kind LogAlert.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
-Parameter Sets: (All)
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CheckWorkspaceAlertsStorageConfigured
+The flag which indicates whether this scheduled query rule should be stored in the customer's storage.
+The default is false.
+Relevant only for rules of the kind LogAlert.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CriterionAllOf
+A list of conditions to evaluate against the specified scopes
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.Monitor.ScheduledQueryRule.Models.ICondition[]
+Parameter Sets: CreateExpanded
 Aliases:
 
 Required: False
@@ -62,12 +134,13 @@ Accept wildcard characters: False
 ```
 
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -77,11 +150,26 @@ Accept wildcard characters: False
 ```
 
 ### -Description
-The description for this alert
+The description of the scheduled query rule.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DisplayName
+The display name of the alert rule
+
+```yaml
+Type: System.String
+Parameter Sets: CreateExpanded
 Aliases:
 
 Required: False
@@ -92,14 +180,77 @@ Accept wildcard characters: False
 ```
 
 ### -Enabled
-The azure alert state - valid values - $true, $false
+The flag which indicates whether this scheduled query rule is enabled.
+Value should be true or false
 
 ```yaml
-Type: System.Boolean
-Parameter Sets: (All)
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -EvaluationFrequency
+How often the scheduled query rule is evaluated represented in ISO 8601 duration format.
+Relevant and required only for rules of the kind LogAlert.
+
+```yaml
+Type: System.TimeSpan
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JsonFilePath
+Path of Json file supplied to the Create operation
+
+```yaml
+Type: System.String
+Parameter Sets: CreateViaJsonFilePath
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JsonString
+Json string supplied to the Create operation
+
+```yaml
+Type: System.String
+Parameter Sets: CreateViaJsonString
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Kind
+Indicates the type of scheduled query rule.
+The default is LogAlert.
+
+```yaml
+Type: System.String
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -107,14 +258,30 @@ Accept wildcard characters: False
 ```
 
 ### -Location
-The location for this alert
+The geo-location where the resource lives
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
+Parameter Sets: CreateExpanded
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -MuteActionsDuration
+Mute actions for the chosen period of time (in ISO 8601 duration format) after the alert is fired.
+Relevant only for rules of the kind LogAlert.
+
+```yaml
+Type: System.TimeSpan
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -122,7 +289,7 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-The alert name
+The name of the rule.
 
 ```yaml
 Type: System.String
@@ -130,6 +297,22 @@ Parameter Sets: (All)
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -OverrideQueryTimeRange
+If specified then overrides the query time range (default is WindowSize*NumberOfEvaluationPeriods).
+Relevant only for rules of the kind LogAlert.
+
+```yaml
+Type: System.TimeSpan
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -137,7 +320,8 @@ Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-The resource group name
+The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
@@ -151,42 +335,110 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Schedule
-The scheduled query rule schedule
+### -Scope
+The list of resource id's that this scheduled query rule is scoped to.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Insights.OutputClasses.PSScheduledQueryRuleSchedule
-Parameter Sets: (All)
+Type: System.String[]
+Parameter Sets: CreateExpanded
 Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Source
-The scheduled query rule source
+### -Severity
+Severity of the alert.
+Should be an integer between [0-4].
+Value of 0 is severest.
+Relevant and required only for rules of the kind LogAlert.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Insights.OutputClasses.PSScheduledQueryRuleSource
+Type: System.Int64
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SkipQueryValidation
+The flag which indicates whether the provided query should be validated or not.
+The default is false.
+Relevant only for rules of the kind LogAlert.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SubscriptionId
+The ID of the target subscription.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
-Required: True
+Required: False
 Position: Named
-Default value: None
+Default value: (Get-AzContext).Subscription.Id
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -Tag
-Resource tags
+Resource tags.
 
 ```yaml
 Type: System.Collections.Hashtable
-Parameter Sets: (All)
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TargetResourceType
+List of resource type of the target resource(s) on which the alert is created/updated.
+For example if the scope is a resource group and targetResourceTypes is Microsoft.Compute/virtualMachines, then a different alert will be fired for each virtual machine in the resource group which meet the alert criteria.
+Relevant only for rules of the kind LogAlert
+
+```yaml
+Type: System.String[]
+Parameter Sets: CreateExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -WindowSize
+The period of time (in ISO 8601 duration format) on which the Alert query will be executed (bin size).
+Relevant and required only for rules of the kind LogAlert.
+
+```yaml
+Type: System.TimeSpan
+Parameter Sets: CreateExpanded
 Aliases:
 
 Required: False
@@ -212,7 +464,8 @@ Accept wildcard characters: False
 ```
 
 ### -WhatIf
-Shows what would happen if the cmdlet runs. The cmdlet is not run.
+Shows what would happen if the cmdlet runs.
+The cmdlet is not run.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -231,11 +484,9 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### System.String
-
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.Insights.OutputClasses.PSScheduledQueryRuleResource
+### Microsoft.Azure.PowerShell.Cmdlets.Monitor.ScheduledQueryRule.Models.IScheduledQueryRuleResource
 
 ## NOTES
 

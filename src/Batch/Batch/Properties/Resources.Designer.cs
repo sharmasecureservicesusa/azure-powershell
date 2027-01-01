@@ -19,7 +19,7 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -61,15 +61,6 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Adding a new certificate with thumbprint {0}. .
-        /// </summary>
-        internal static string AddingCertificate {
-            get {
-                return ResourceManager.GetString("AddingCertificate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Failed to create application package {0} version {1}. The package already exists, and the application does not allow existing packages to be updated. You must upload your package using a new version number..
         /// </summary>
         internal static string ApplicationDoesNotAllowUpdates {
@@ -84,15 +75,6 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         internal static string BeginMAMLCall {
             get {
                 return ResourceManager.GetString("BeginMAMLCall", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Canceling deletion of the certificate with thumbprint {0}..
-        /// </summary>
-        internal static string CancelCertificateDelete {
-            get {
-                return ResourceManager.GetString("CancelCertificateDelete", resourceCulture);
             }
         }
         
@@ -367,33 +349,6 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Getting the certificate with thumbprint {0}..
-        /// </summary>
-        internal static string GetCertificateByThumbprint {
-            get {
-                return ResourceManager.GetString("GetCertificateByThumbprint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Getting certificates matching the specified OData filter..
-        /// </summary>
-        internal static string GetCertificatesByFilter {
-            get {
-                return ResourceManager.GetString("GetCertificatesByFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Getting all certificates that have been added to the Batch account..
-        /// </summary>
-        internal static string GetCertificatesNoFilter {
-            get {
-                return ResourceManager.GetString("GetCertificatesNoFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Getting compute node &quot;{0}&quot; from pool &quot;{1}&quot;..
         /// </summary>
         internal static string GetComputeNodeById {
@@ -408,6 +363,24 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         internal static string GetComputeNodeByOData {
             get {
                 return ResourceManager.GetString("GetComputeNodeByOData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Getting compute node extension &quot;{0}&quot; from compute node &quot;{1}&quot; on pool &quot;{2}&quot;..
+        /// </summary>
+        internal static string GetComputeNodeExtensionByName {
+            get {
+                return ResourceManager.GetString("GetComputeNodeExtensionByName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Getting compute nodes extensions from pool &quot;{0}&quot;, compute node {1}..
+        /// </summary>
+        internal static string GetComputeNodeExtensions {
+            get {
+                return ResourceManager.GetString("GetComputeNodeExtensions", resourceCulture);
             }
         }
         
@@ -718,6 +691,24 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Getting all supported virtual machine Skus for location {0}..
+        /// </summary>
+        internal static string GettingSupportedVirtualMachineSku {
+            get {
+                return ResourceManager.GetString("GettingSupportedVirtualMachineSku", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Getting all supported virtual machine Skus for location {0}. MaxResultCount: {1}, Filter: {2}..
+        /// </summary>
+        internal static string GettingSupportedVirtualMachineSkuWithODataParameters {
+            get {
+                return ResourceManager.GetString("GettingSupportedVirtualMachineSkuWithODataParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The endpoint is not recognized as valid: {0}.
         /// </summary>
         internal static string InvalidEndpointType {
@@ -786,15 +777,6 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         internal static string NewApplicationPackageNoPathSpecified {
             get {
                 return ResourceManager.GetString("NewApplicationPackageNoPathSpecified", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No certificate data was specified. Supply the path to a certificate file, or provide the raw certificate data..
-        /// </summary>
-        internal static string NoCertificateData {
-            get {
-                return ResourceManager.GetString("NoCertificateData", resourceCulture);
             }
         }
         
@@ -939,24 +921,6 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         internal static string RemoveBatchAccount {
             get {
                 return ResourceManager.GetString("RemoveBatchAccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Removing certificate ....
-        /// </summary>
-        internal static string RemoveCertificate {
-            get {
-                return ResourceManager.GetString("RemoveCertificate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to remove the certificate with thumbprint {0}?.
-        /// </summary>
-        internal static string RemoveCertificateConfirm {
-            get {
-                return ResourceManager.GetString("RemoveCertificateConfirm", resourceCulture);
             }
         }
         
@@ -1213,7 +1177,7 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Using Azure Active Directory authentication to interact with the Batch service. To use shared key authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccountKeys cmdlet..
+        ///   Looks up a localized string similar to Using Microsoft Entra authentication to interact with the Batch service. To use shared key authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccountKeys cmdlet..
         /// </summary>
         internal static string UsingAadAuth {
             get {
@@ -1222,7 +1186,7 @@ namespace Microsoft.Azure.Commands.Batch.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Using shared key authentication to interact with the Batch service. Current key in use: {0}. To change keys, set the BatchAccountContext.KeyInUse property. To use Azure Active Directory authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccount cmdlet..
+        ///   Looks up a localized string similar to Using shared key authentication to interact with the Batch service. Current key in use: {0}. To change keys, set the BatchAccountContext.KeyInUse property. To use Microsoft Entra authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccount cmdlet..
         /// </summary>
         internal static string UsingSharedKeyAuth {
             get {

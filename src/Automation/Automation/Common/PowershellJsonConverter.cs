@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,19 +13,17 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Automation.Properties;
+using Microsoft.WindowsAzure.Commands.Utilities.Common;
 using System;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Management.Automation;
 using System.Text;
-using Newtonsoft.Json;
-using Microsoft.WindowsAzure.Commands.Utilities.Common;
-using System.Linq;
-using System.Collections.Generic;
 
 namespace Microsoft.Azure.Commands.Automation.Common
 {
+    
     public static class PowerShellJsonConverter
     {
         public static string Serialize(object inputObject)
@@ -34,53 +32,98 @@ namespace Microsoft.Azure.Commands.Automation.Common
             {
                 return null;
             }
-            if (inputObject is string @str)
+
+            Hashtable parameters = new Hashtable();
+            parameters.Add(Constants.PsCommandParamInputObject, inputObject);
+            parameters.Add(Constants.PsCommandParamDepth, Constants.PsCommandValueDepth);
+            parameters.Add(Constants.PsCommandParamCompress, true);
+            var result = PowerShellJsonConverter.InvokeScript(Constants.PsCommandConvertToJson, parameters);
+
+            if (result.Count != 1)
             {
-                return str.Trim();
+                return null;
             }
-            else if (inputObject is object[] @objectArray)
-            {
-                return SerializeArray(objectArray);
-            }
-            else if (inputObject is PSObject @psObject)
-            {
-                return SerializePsObject(psObject);
-            }
-            return JsonConvert.SerializeObject(inputObject);
+
+            return result[0].ToString();
         }
-
-        private static string SerializePsObject(PSObject @psObject)
-        {
-            Dictionary<string, string> hashTable = new Dictionary<string, string>();
-            foreach (var item in @psObject.Properties)
-            {
-                hashTable.Add(item.Name, Serialize(item.Value));
-            }
-
-            return JsonConvert.SerializeObject(hashTable);
-        }
-
-        private static string SerializeArray(object[] objectArray)
-        {
-            List<object> objectList = objectArray.ToList();
-            return string.Format("[{0}]", string.Join(",", objectList.Select(Serialize).ToList()));
-        }
-
-        public static PSObject Deserialize(string json)
+  public static PSObject Deserialize(string json)
         {
             if (string.IsNullOrEmpty(json))
             {
                 return null;
             }
 
-            try
+            Hashtable parameters = new Hashtable();
+            int PSVersion = 5;
+            Collection<PSObject> result=null;
+            PSVersion = Int32.Parse(AzurePSCmdlet.PowerShellVersion[0].ToString());
+            parameters.Add(Constants.PsCommandParamInputObject, json);
+            if (PSVersion > 6)
             {
-                object result = JsonConvert.DeserializeObject(json);
-                return new PSObject(result);
-            } catch
+                try
+                {
+                    result = PowerShellJsonConverter.InvokeScript(Constants.PsCommandConvertFromJson, parameters,true);
+                    if (result.Count != 1)
+                    {
+                        return null;
+                    }
+                    return result[0];
+                }
+                catch (Exception)
+                {
+                    return json;
+                }
+                
+            }
+            else
             {
-                return json;
+                try
+                {
+                    result = PowerShellJsonConverter.InvokeScript(Constants.PsCommandConvertFromJson, parameters);
+                    if (result.Count != 1)
+                    {
+                        return null;
+                    }
+                    return result[0];
+                }
+                catch (Exception)
+                {
+                    return json;
+                }
+                
+            }
+
+        }
+
+        private static Collection<PSObject> InvokeScript(string scriptName, Hashtable parameters, bool addNoEnumerateSwitchToParameters=false)
+        {
+            using (var powerShell = System.Management.Automation.PowerShell.Create(RunspaceMode.CurrentRunspace))
+            {
+                powerShell.AddCommand(scriptName);
+                foreach (DictionaryEntry parameter in parameters)
+                {
+                    powerShell.AddParameter(parameter.Key.ToString(), parameter.Value);
+                }
+                if(addNoEnumerateSwitchToParameters)
+                {
+                    powerShell.AddParameter("NoEnumerate");
+                }
+                var result = powerShell.Invoke();
+                //Error handling
+                if (powerShell.HadErrors)
+                {
+                    StringBuilder errorStringBuilder = new StringBuilder();
+                    foreach (var error in powerShell.Streams.Error)
+                    {
+                        errorStringBuilder.AppendLine(error.InvocationInfo.MyCommand.Name + " : " + error.Exception.Message);
+                        errorStringBuilder.AppendLine(error.InvocationInfo.PositionMessage);
+                    }
+                    throw new AzureAutomationOperationException(string.Format(CultureInfo.CurrentCulture,
+                       Resources.PowershellJsonDecrypterFailed, errorStringBuilder.ToString()));
+                }
+                return result;
             }
         }
     }
 }
+

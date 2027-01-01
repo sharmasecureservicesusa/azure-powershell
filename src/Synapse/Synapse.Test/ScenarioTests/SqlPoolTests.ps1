@@ -15,6 +15,8 @@ function Test-SynapseSqlPool
         $workspaceName = $params.WorkspaceName
         $location = $params.location
         $sqlPoolName = $params.sqlPoolName
+        $tags = $params.tags
+        $storageAccountType = $params.storageAccountType
 
         # In loop to check if SQL pool exists
         for ($i = 0; $i -le 60; $i++)
@@ -25,7 +27,14 @@ function Test-SynapseSqlPool
                 Assert-AreEqual $sqlPoolName $sqlPoolGet[0].Name
                 Assert-AreEqual $location $sqlPoolGet[0].Location
                 Assert-AreEqual "Microsoft.Synapse/Workspaces/sqlPools" $sqlPoolGet[0].Type
-                Assert-True {$sqlPoolGet.Id -like "*$resourceGroupName*"}
+                Assert-True {$sqlPoolGet.Id -like "*$resourceGroupName*"} 
+                
+                Assert-NotNull $sqlPoolGet.Tags "Tags do not exists"
+                Assert-NotNull $sqlPoolGet.Tags["NewSqlPoolTag"] "The tag 'NewSqlPoolTag' does not exist"
+                Assert-AreEqual $sqlPoolGet.Tags["NewSqlPoolTag"] $tags["NewSqlPoolTag"]
+
+                Assert-NotNull $sqlPoolGet.StorageAccountType "StorageAccountType do not exists"
+                Assert-AreEqual $sqlPoolGet.StorageAccountType $storageAccountType
                 break
             }
 
@@ -43,7 +52,7 @@ function Test-SynapseSqlPool
  
 		# Wait for 3 minutes for the update completion
 		# Without this, the test will pass non-deterministically
-		[Microsoft.Rest.ClientRuntime.Azure.TestFramework.TestUtilities]::Wait(180000)
+		Wait-Seconds 180
         $sqlPoolUpdated = Get-AzSynapseSqlPool -ResourceGroupName $resourceGroupName -WorkspaceName $workspaceName -Name $sqlPoolName
 
         Assert-AreEqual $sqlPoolName $sqlPoolUpdated.Name
@@ -104,7 +113,7 @@ function Test-SynapseSqlPool-Security
 {
     param
     (
-        $storageGen2AccountName = (Get-DataLakeStorageAccountName)
+        $storageGen2AccountName = "sqlauditstorage" + (getAssetName)
     )
 
 	# Setup
@@ -159,7 +168,10 @@ function Test-SynapseSqlPool-Security
         Assert-AreEqual $threatProtectionGet.ThreatDetectionState Disabled
 
         # Remove SQL Pool Auditing
-        Assert-True {Remove-AzSynapseSqlPoolAudit -ResourceGroupName $resourceGroupName -WorkspaceName $workspaceName -Name $sqlPoolName -PassThru}
+        Assert-True {Remove-AzSynapseSqlPoolAudit -ResourceGroupName $resourceGroupName -WorkspaceName $workspaceName -Name $sqlPoolName}
+
+        # Wait for 3 minutes for the update completion
+        Wait-Seconds 180
 
         # Verify that SQL Pool Auditing was deleted
         $auditing = Get-AzSynapseSqlPoolAudit -ResourceGroupName $resourceGroupName -WorkspaceName $workspaceName -Name $sqlPoolName
@@ -190,7 +202,7 @@ Creates the test environment needed to perform the tests
 function Create-SqlPoolTestEnvironment ($testSuffix)
 {
 	$params = Get-SqlPoolTestEnvironmentParameters $testSuffix
-	Create-TestEnvironmentWithParams $params $params.location
+    Create-SqlTestEnvironmentWithParams $params $params.location	
 }
 
 <#
@@ -205,10 +217,12 @@ function Get-SqlPoolTestEnvironmentParameters ($testSuffix)
 			  storageAccountName = "sqlstorage" + $testSuffix;
 			  fileSystemName = "sqlcmdletfs" + $testSuffix;
 			  loginName = "testlogin";
-			  pwd = "testp@ssMakingIt1007Longer";
+			  pwd = Get-TestPassword;
 			  perfLevel = 'DW200c';
-              location = "westcentralus";
-		}
+			  location = "eastus";
+			  tags = @{"NewSqlPoolTag" = "TestTagToNewCommand"}
+			  storageAccountType = "LRS" 
+	}
 }
 
 <#

@@ -63,6 +63,13 @@ namespace Microsoft.Azure.Commands.Network.Models
         public PSPublicIpAddress PublicIpAddress { get; set; }
         [JsonProperty(Order = 1)]
         public PSResourceId PublicIPPrefix { get; set; }
+        [JsonProperty(Order = 1)]
+        public PSResourceId GatewayLoadBalancer { get; set; }
+        [JsonProperty(Order = 1)]
+        public PSDdosSettings DdosSettings { get; set; }
+        [JsonProperty(Order = 1)]
+        [Ps1Xml(Target = ViewControl.Table)]
+        public bool? EnableConnectionTracking { get; set; }
 
         [JsonIgnore]
         public string ZonesText
@@ -74,6 +81,12 @@ namespace Microsoft.Azure.Commands.Network.Models
         public string InboundNatRulesText
         {
             get { return JsonConvert.SerializeObject(InboundNatRules, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string GatewayLoadBalancerText
+        {
+            get { return JsonConvert.SerializeObject(GatewayLoadBalancer, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
         }
 
         [JsonIgnore]
@@ -112,6 +125,12 @@ namespace Microsoft.Azure.Commands.Network.Models
             get { return JsonConvert.SerializeObject(PublicIPPrefix, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
         }
 
+        [JsonIgnore]
+        public string DdosSettingsText
+        {
+            get { return JsonConvert.SerializeObject(DdosSettings, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
         public bool ShouldSerializeInboundNatRules()
         {
             return !string.IsNullOrEmpty(this.Name);
@@ -133,6 +152,11 @@ namespace Microsoft.Azure.Commands.Network.Models
         }
 
         public bool ShouldSerializeZones()
+        {
+            return !string.IsNullOrEmpty(this.Name);
+        }
+
+        public bool ShouldSerializeGatewayLoadBalancer()
         {
             return !string.IsNullOrEmpty(this.Name);
         }

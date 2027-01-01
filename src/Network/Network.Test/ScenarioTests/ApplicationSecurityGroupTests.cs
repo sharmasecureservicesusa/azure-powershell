@@ -12,7 +12,9 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using System.Collections.Generic;
 using Microsoft.Azure.Commands.Network.Test.ScenarioTests;
+using Microsoft.Azure.Management.Network.Models;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Xunit;
 
@@ -27,7 +29,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupCRUD()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupCRUD"));
@@ -35,7 +37,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupCollections()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupCollections"));
@@ -43,7 +45,22 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
+        public void TestAddressPrefixSetModelValidation()
+        {
+            var properties = new AddressPrefixSetPropertiesFormat(
+                new List<string> { "10.0.0.0/16", "2001:db8::/32" });
+            properties.Validate();
+
+            Assert.Throws<Microsoft.Rest.ValidationException>(
+                () => new AddressPrefixSetPropertiesFormat(null).Validate());
+            Assert.Throws<Microsoft.Rest.ValidationException>(
+                () => new AddressPrefixSetPropertiesFormat(new List<string>()).Validate());
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInNewSecurityRule()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInNewSecurityRule"));
@@ -52,7 +69,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInAddedSecurityRule()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInAddedSecurityRule"));
@@ -61,7 +78,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInSetSecurityRule()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInSetSecurityRule"));
@@ -70,7 +87,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInNewNetworkInterface()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInNewNetworkInterface"));
@@ -78,7 +95,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInNewNetworkInterfaceIpConfig()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInNewNetworkInterfaceIpConfig"));
@@ -87,7 +104,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.sdnnrp)]
+        [Trait(Category.Owner, NrpTeamAlias.nsgdev)]
         public void TestApplicationSecurityGroupInAddedNetworkInterfaceIpConfig()
         {
             TestRunner.RunTestScript(string.Format("Test-ApplicationSecurityGroupInAddedNetworkInterfaceIpConfig"));

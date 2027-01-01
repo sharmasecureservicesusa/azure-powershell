@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -122,10 +122,16 @@ namespace Microsoft.Azure.Commands.Network
         public PSApplicationGatewayBackendAddressPool[] BackendAddressPools { get; set; }
 
         [Parameter(
-             Mandatory = true,
+             Mandatory = false,
              ValueFromPipelineByPropertyName = true,
              HelpMessage = "The list of backend http settings")]
         public PSApplicationGatewayBackendHttpSettings[] BackendHttpSettingsCollection { get; set; }
+
+        [Parameter(
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true,
+             HelpMessage = "The list of backend settings")]
+        public PSApplicationGatewayBackendSettings[] BackendSettingsCollection { get; set; }
 
         [Parameter(
              Mandatory = false,
@@ -134,10 +140,16 @@ namespace Microsoft.Azure.Commands.Network
         public PSApplicationGatewaySslProfile[] SslProfiles { get; set; }
 
         [Parameter(
-             Mandatory = true,
+             Mandatory = false,
              ValueFromPipelineByPropertyName = true,
              HelpMessage = "The list of http listener")]
         public PSApplicationGatewayHttpListener[] HttpListeners { get; set; }
+
+        [Parameter(
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true,
+             HelpMessage = "The list of listener")]
+        public PSApplicationGatewayListener[] Listeners { get; set; }
 
         [Parameter(
              Mandatory = false,
@@ -146,10 +158,28 @@ namespace Microsoft.Azure.Commands.Network
         public PSApplicationGatewayUrlPathMap[] UrlPathMaps { get; set; }
 
         [Parameter(
-             Mandatory = true,
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true,
+             HelpMessage = "The list of AdvancedRoutingMap")]
+        public PSApplicationGatewayAdvancedRoutingMap[] AdvancedRoutingMaps { get; set; }
+
+        [Parameter(
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true,
+             HelpMessage = "The list of AdvancedRoutingConditionSet")]
+        public PSApplicationGatewayAdvancedRoutingConditionSet[] AdvancedRoutingConditionSets { get; set; }
+
+        [Parameter(
+             Mandatory = false,
              ValueFromPipelineByPropertyName = true,
              HelpMessage = "The list of request routing rule")]
         public PSApplicationGatewayRequestRoutingRule[] RequestRoutingRules { get; set; }
+
+        [Parameter(
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true,
+             HelpMessage = "The list of routing rule")]
+        public PSApplicationGatewayRoutingRule[] RoutingRules { get; set; }
 
         [Parameter(
              Mandatory = false,
@@ -197,6 +227,26 @@ namespace Microsoft.Azure.Commands.Network
 
         [Parameter(
             Mandatory = false,
+            HelpMessage = " Whether Confidential Compute is enabled.")]
+        public SwitchParameter EnableConfidentialCompute { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = " Whether Request Buffering is enabled.")]
+        public bool? EnableRequestBuffering { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = " Whether Response Buffering is enabled.")]
+        public bool? EnableResponseBuffering { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = " Whether the default server header is disabled in responses.")]
+        public bool? DisableDefaultServerHeaderInResponse { get; set; }
+
+        [Parameter(
+            Mandatory = false,
             HelpMessage = " Whether Force firewallPolicy association is enabled.")]
         public SwitchParameter ForceFirewallPolicyAssociation { get; set; }
         
@@ -211,7 +261,6 @@ namespace Microsoft.Azure.Commands.Network
             HelpMessage = "A hashtable which represents resource tags.")]
         public Hashtable Tag { get; set; }
 
-        [CmdletParameterBreakingChange("UserAssignedIdentityId", ReplaceMentCmdletParameterName = "Identity")]
         [Parameter(
             ParameterSetName = "IdentityByUserAssignedIdentityId",
             Mandatory = false,
@@ -334,6 +383,11 @@ namespace Microsoft.Azure.Commands.Network
                 applicationGateway.BackendHttpSettingsCollection = this.BackendHttpSettingsCollection?.ToList();
             }
 
+            if (this.BackendSettingsCollection != null)
+            {
+                applicationGateway.BackendSettingsCollection = this.BackendSettingsCollection?.ToList();
+            }
+
             if (this.SslProfiles != null)
             {
                 applicationGateway.SslProfiles = this.SslProfiles?.ToList();
@@ -344,14 +398,34 @@ namespace Microsoft.Azure.Commands.Network
                 applicationGateway.HttpListeners = this.HttpListeners?.ToList();
             }
 
+            if (this.Listeners != null)
+            {
+                applicationGateway.Listeners = this.Listeners?.ToList();
+            }
+
             if (this.UrlPathMaps != null)
             {
                 applicationGateway.UrlPathMaps = this.UrlPathMaps?.ToList();
             }
 
+            if (this.AdvancedRoutingMaps != null)
+            {
+                applicationGateway.AdvancedRoutingMaps = this.AdvancedRoutingMaps?.ToList();
+            }
+
+            if (this.AdvancedRoutingConditionSets != null)
+            {
+                applicationGateway.AdvancedRoutingConditionSets = this.AdvancedRoutingConditionSets?.ToList();
+            }
+
             if (this.RequestRoutingRules != null)
             {
                 applicationGateway.RequestRoutingRules = this.RequestRoutingRules?.ToList();
+            }
+
+            if (this.RoutingRules != null)
+            {
+                applicationGateway.RoutingRules = this.RoutingRules?.ToList();
             }
 
             if (this.RewriteRuleSet != null)
@@ -393,6 +467,39 @@ namespace Microsoft.Azure.Commands.Network
             if (this.EnableFIPS.IsPresent)
             {
                 applicationGateway.EnableFips = true;
+            }
+
+            if (this.EnableConfidentialCompute.IsPresent)
+            {
+                applicationGateway.EnableConfidentialCompute = true;
+            }
+
+            if (!string.Equals(applicationGateway.Sku.Tier, "Standard", StringComparison.OrdinalIgnoreCase) && !string.Equals(applicationGateway.Sku.Tier, "WAF", StringComparison.OrdinalIgnoreCase))
+            {
+                applicationGateway.GlobalConfiguration = new PSApplicationGatewayGlobalConfiguration();
+
+                if (this.EnableRequestBuffering.HasValue)
+                {
+                    applicationGateway.GlobalConfiguration.EnableRequestBuffering = this.EnableRequestBuffering.Value;
+                }
+                else
+                {
+                    applicationGateway.GlobalConfiguration.EnableRequestBuffering = true;
+                }
+
+                if (this.EnableResponseBuffering.HasValue)
+                {
+                    applicationGateway.GlobalConfiguration.EnableResponseBuffering = this.EnableResponseBuffering.Value;
+                }
+                else
+                {
+                    applicationGateway.GlobalConfiguration.EnableResponseBuffering = true;
+                }
+
+                if (this.DisableDefaultServerHeaderInResponse.HasValue)
+                {
+                    applicationGateway.GlobalConfiguration.DisableDefaultServerHeaderInResponse = this.DisableDefaultServerHeaderInResponse.Value;
+                }
             }
 
             if (this.ForceFirewallPolicyAssociation.IsPresent)

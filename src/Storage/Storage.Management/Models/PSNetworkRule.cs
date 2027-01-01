@@ -57,6 +57,12 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
         public string State;
     }
 
+    public struct PSResourceAccessRule
+    {
+        public string TenantId;
+        public string ResourceId;
+    }
+
     //Wrapper of NetworkRuleSet  
     public class PSNetworkRuleSet
     {
@@ -72,16 +78,46 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
         [Ps1Xml(Label = "DefaultAction", Target = ViewControl.List, Position = 1)]
         public PSNetWorkRuleDefaultActionEnum DefaultAction { get; set; }
 
+        public PSResourceAccessRule[] ResourceAccessRules { get; set; }
+
 
         //Parse NetworkRule property Action in SDK to wrapped property PSNetworkRuleActionEnum
-        public static PSNetworkRuleActionEnum? ParsePSNetworkRuleAction(Microsoft.Azure.Management.Storage.Models.Action? action)
+        public static PSNetworkRuleActionEnum? ParsePSNetworkRuleAction(PSNetworkRuleActionEnum? action)
         {
             if (action == null)
             {
                 return null;
             }
 
-            if (action.Value == Microsoft.Azure.Management.Storage.Models.Action.Allow)
+            if (action.Value == PSNetworkRuleActionEnum.Allow)
+            {
+                return PSNetworkRuleActionEnum.Allow;
+            }
+
+            return PSNetworkRuleActionEnum.Allow;
+        }
+        public static PSNetworkRuleActionEnum? ParsePSNetworkRuleAction(IPRuleAction? action)
+        {
+            if (action == null)
+            {
+                return null;
+            }
+
+            if (action.Value == IPRuleAction.Allow)
+            {
+                return PSNetworkRuleActionEnum.Allow;
+            }
+
+            return PSNetworkRuleActionEnum.Allow;
+        }
+        public static PSNetworkRuleActionEnum? ParsePSNetworkRuleAction(VirtualNetworkRuleAction? action)
+        {
+            if (action == null)
+            {
+                return null;
+            }
+
+            if (action.Value == VirtualNetworkRuleAction.Allow)
             {
                 return PSNetworkRuleActionEnum.Allow;
             }
@@ -89,9 +125,8 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
             return PSNetworkRuleActionEnum.Allow;
         }
 
-
         //Parse wrapped property PSNetworkRuleActionEnum to NetworkRule rule property Action in SDK 
-        public static Microsoft.Azure.Management.Storage.Models.Action? ParseStorageNetworkRuleAction(PSNetworkRuleActionEnum? action)
+        public static PSNetworkRuleActionEnum? ParseStorageNetworkRuleAction(PSNetworkRuleActionEnum? action)
         {
             if (action == null)
             {
@@ -100,9 +135,39 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
 
             if (action == PSNetworkRuleActionEnum.Allow)
             {
-                return Microsoft.Azure.Management.Storage.Models.Action.Allow;
+                return PSNetworkRuleActionEnum.Allow;
             }
-            return Microsoft.Azure.Management.Storage.Models.Action.Allow;
+            return PSNetworkRuleActionEnum.Allow;
+        }
+
+        //Parse wrapped property PSNetworkRuleActionEnum to NetworkRule rule property Action in SDK 
+        public static IPRuleAction? ParseStorageIpRuleAction(PSNetworkRuleActionEnum? action)
+        {
+            if (action == null)
+            {
+                return null;
+            }
+
+            if (action == PSNetworkRuleActionEnum.Allow)
+            {
+                return IPRuleAction.Allow;
+            }
+            return IPRuleAction.Allow;
+        }
+
+        //Parse wrapped property PSNetworkRuleActionEnum to NetworkRule rule property Action in SDK 
+        public static VirtualNetworkRuleAction? ParseStorageVnetRuleAction(PSNetworkRuleActionEnum? action)
+        {
+            if (action == null)
+            {
+                return null;
+            }
+
+            if (action == PSNetworkRuleActionEnum.Allow)
+            {
+                return VirtualNetworkRuleAction.Allow;
+            }
+            return VirtualNetworkRuleAction.Allow;
         }
 
         //Parse NetworkRule property Bypass in SDK to wrapped property PSNetworkRuleBypassEnum
@@ -201,8 +266,26 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
         public static IPRule ParseStorageNetworkRuleIPRule(PSIpRule ipRule)
         {
             IPRule returnRule = new IPRule();
-            returnRule.Action = ParseStorageNetworkRuleAction(ipRule.Action);
+            returnRule.Action = ParseStorageIpRuleAction(ipRule.Action);
             returnRule.IPAddressOrRange = ipRule.IPAddressOrRange;
+            return returnRule;
+        }
+
+        //Parse single NetworkRule PSResourceAccessRule in SDK to wrapped property PSPSResourceAccessRule
+        public static PSResourceAccessRule ParsePSResourceAccessRule(ResourceAccessRule rule)
+        {
+            PSResourceAccessRule returnRule = new PSResourceAccessRule();
+            returnRule.TenantId = rule.TenantId;
+            returnRule.ResourceId = rule.ResourceId;
+            return returnRule;
+        }
+
+        //Parse wrapped property PSPSResourceAccessRule to single NetworkRule PSResourceAccessRule in SDK
+        public static ResourceAccessRule ParseStorageResourceAccessRule(PSResourceAccessRule rule)
+        {
+            ResourceAccessRule returnRule = new ResourceAccessRule();
+            returnRule.TenantId = rule.TenantId;
+            returnRule.ResourceId = rule.ResourceId;
             return returnRule;
         }
 
@@ -221,7 +304,7 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
         public static VirtualNetworkRule ParseStorageNetworkRuleVirtualNetworkRule(PSVirtualNetworkRule virtualNetworkRule)
         {
             VirtualNetworkRule returnRule = new VirtualNetworkRule();
-            returnRule.Action = ParseStorageNetworkRuleAction(virtualNetworkRule.Action);
+            returnRule.Action = ParseStorageVnetRuleAction(virtualNetworkRule.Action);
             returnRule.VirtualNetworkResourceId = virtualNetworkRule.VirtualNetworkResourceId;
 
             return returnRule;
@@ -239,9 +322,9 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
             returnRules.DefaultAction = ParsePSNetworkRuleDefaultAction(rules.DefaultAction);
 
             List<PSIpRule> ipRuleList = new List<PSIpRule>();
-            if (rules.IpRules != null)
+            if (rules.IPRules != null)
             {
-                foreach (var ipRule in rules.IpRules)
+                foreach (var ipRule in rules.IPRules)
                 {
                     ipRuleList.Add(ParsePSNetworkRuleIPRule(ipRule));
                 }
@@ -256,6 +339,16 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
                     virtualNetworkList.Add(ParsePSNetworkRuleVirtualNetworkRule(virtualNetworkRule));
                 }
                 returnRules.VirtualNetworkRules = virtualNetworkList.ToArray();
+            }
+
+            List<PSResourceAccessRule> resourceAccessRuleList = new List<PSResourceAccessRule>();
+            if (rules.ResourceAccessRules != null)
+            {
+                foreach (var rule in rules.ResourceAccessRules)
+                {
+                    resourceAccessRuleList.Add(ParsePSResourceAccessRule(rule));
+                }
+                returnRules.ResourceAccessRules = resourceAccessRuleList.ToArray();
             }
 
             return returnRules;
@@ -279,7 +372,7 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
                 {
                     ipRuleList.Add(ParseStorageNetworkRuleIPRule(ipRule));
                 }
-                returnRules.IpRules = ipRuleList.ToArray();
+                returnRules.IPRules = ipRuleList.ToArray();
             }
 
             List<VirtualNetworkRule> virtualNetworkList = new List<VirtualNetworkRule>();
@@ -290,6 +383,16 @@ namespace Microsoft.Azure.Commands.Management.Storage.Models
                     virtualNetworkList.Add(ParseStorageNetworkRuleVirtualNetworkRule(virtualNetworkRule));
                 }
                 returnRules.VirtualNetworkRules = virtualNetworkList.ToArray();
+            }
+
+            List<ResourceAccessRule> resourceAccessRuleList = new List<ResourceAccessRule>();
+            if (rules.ResourceAccessRules != null)
+            {
+                foreach (var rule in rules.ResourceAccessRules)
+                {
+                    resourceAccessRuleList.Add(ParseStorageResourceAccessRule(rule));
+                }
+                returnRules.ResourceAccessRules = resourceAccessRuleList.ToArray();
             }
 
             return returnRules;

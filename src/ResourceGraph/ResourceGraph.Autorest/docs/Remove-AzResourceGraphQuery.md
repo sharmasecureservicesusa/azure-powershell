@@ -1,7 +1,7 @@
 ---
 external help file:
 Module Name: Az.ResourceGraph
-online version: https://docs.microsoft.com/en-us/powershell/module/az.resourcegraph/remove-azresourcegraphquery
+online version: https://learn.microsoft.com/powershell/module/az.resourcegraph/remove-azresourcegraphquery
 schema: 2.0.0
 ---
 
@@ -31,17 +31,15 @@ Delete a graph query.
 
 ### Example 1: Remove a resource graph query by name
 ```powershell
-PS C:\> Remove-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t03
-
+Remove-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t03
 ```
 
 This command removes a resource graph query by name.
 
 ### Example 2: Remove a resource graph query by object
 ```powershell
-PS C:\> $query = Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t02
-PS C:\> Remove-AzResourceGraphQuery -InputObject $query 
-
+$query = Get-AzResourceGraphQuery -ResourceGroupName azure-rg-test -Name query-t02
+Remove-AzResourceGraphQuery -InputObject $query 
 ```
 
 This command removes a resource graph query by object.
@@ -49,7 +47,8 @@ This command removes a resource graph query by object.
 ## PARAMETERS
 
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
 Type: System.Management.Automation.PSObject
@@ -65,7 +64,6 @@ Accept wildcard characters: False
 
 ### -InputObject
 Identity Parameter
-To construct, see NOTES section for INPUTOBJECT properties and create a hash table.
 
 ```yaml
 Type: Microsoft.Azure.PowerShell.Cmdlets.ResourceGraph.Models.IResourceGraphIdentity
@@ -111,6 +109,7 @@ Accept wildcard characters: False
 
 ### -ResourceGroupName
 The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
@@ -125,7 +124,8 @@ Accept wildcard characters: False
 ```
 
 ### -SubscriptionId
-The Azure subscription Id.
+The ID of the target subscription.
+The value must be an UUID.
 
 ```yaml
 Type: System.String
@@ -182,19 +182,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ### System.Boolean
 
 ## NOTES
-
-ALIASES
-
-COMPLEX PARAMETER PROPERTIES
-
-To create the parameters described below, construct a hash table containing the appropriate properties. For information on hash tables, run Get-Help about_Hash_Tables.
-
-
-INPUTOBJECT <IResourceGraphIdentity>: Identity Parameter
-  - `[Id <String>]`: Resource identity path
-  - `[ResourceGroupName <String>]`: The name of the resource group.
-  - `[ResourceName <String>]`: The name of the Graph Query resource.
-  - `[SubscriptionId <String>]`: The Azure subscription Id.
 
 ## RELATED LINKS
 

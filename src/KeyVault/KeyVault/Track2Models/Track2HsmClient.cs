@@ -7,22 +7,31 @@ using Microsoft.Azure.KeyVault.Models;
 using System;
 using System.Collections;
 using System.Linq;
-using AdminSdk = Azure.Security.KeyVault.Administration;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using KeyProperties = Azure.Security.KeyVault.Keys.KeyProperties;
 using KeyVaultProperties = Microsoft.Azure.Commands.KeyVault.Properties;
+using Azure.Security.KeyVault.Keys.Cryptography;
+using Microsoft.WindowsAzure.Commands.Utilities.Common;
+
+using Microsoft.Azure.Commands.Common.Exceptions;
+using Microsoft.Azure.Commands.KeyVault.Helpers;
+using System.Threading;
 
 namespace Microsoft.Azure.Commands.KeyVault.Track2Models
 {
     internal class Track2HsmClient
     {
-        private Track2TokenCredential _credential;
-        private VaultUriHelper _uriHelper;
+        private readonly Track2TokenCredential _credential;
+        private readonly VaultUriHelper _uriHelper;
+        private readonly Func<string, KeyVaultEkmClient> _ekmClientFactory;
+
         private KeyClient CreateKeyClient(string hsmName) => new KeyClient(_uriHelper.CreateVaultUri(hsmName), _credential);
         private KeyVaultBackupClient CreateBackupClient(string hsmName) => new KeyVaultBackupClient(_uriHelper.CreateVaultUri(hsmName), _credential);
         private KeyVaultAccessControlClient CreateRbacClient(string hsmName) => new KeyVaultAccessControlClient(_uriHelper.CreateVaultUri(hsmName), _credential);
+        private CryptographyClient CreateCryptographyClient(string keyId) => new CryptographyClient(_uriHelper.ValidateVaultUri(keyId), _credential);
+        private KeyVaultSettingsClient CreateKeyVaultSettingsClient(string hsmName) => new KeyVaultSettingsClient(_uriHelper.CreateVaultUri(hsmName), _credential);
 
         public Track2HsmClient(IAuthenticationFactory authFactory, IAzureContext context)
         {
@@ -30,6 +39,18 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             _uriHelper = new VaultUriHelper(context.Environment.GetEndpoint(AzureEnvironment.ExtendedEndpoint.ManagedHsmServiceEndpointSuffix));
         }
 
+        internal Track2HsmClient(Func<string, KeyVaultEkmClient> ekmClientFactory)
+        {
+            _ekmClientFactory = ekmClientFactory ?? throw new ArgumentNullException(nameof(ekmClientFactory));
+        }
+
+        private Exception GetInnerException(Exception exception)
+        {
+            while (exception.InnerException != null) exception = exception.InnerException;
+            return exception;
+        }
+
+        #region Key actions
         internal string BackupKey(string managedHsmName, string keyName, string outputBlobPath)
         {
             if (string.IsNullOrEmpty(managedHsmName))
@@ -61,35 +82,6 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             return outputBlobPath;
         }
 
-        internal PSKeyVaultKey RestoreKey(string managedHsmName, string inputBlobPath)
-        {
-            if (string.IsNullOrEmpty(managedHsmName))
-                throw new ArgumentNullException(nameof(managedHsmName));
-            if (string.IsNullOrEmpty(inputBlobPath))
-                throw new ArgumentNullException(nameof(inputBlobPath));
-
-            var client = CreateKeyClient(managedHsmName);
-
-            return RestoreKey(client, inputBlobPath);
-        }
-
-        private PSKeyVaultKey RestoreKey(KeyClient client, string inputBlobPath)
-        {
-            var backupBlob = File.ReadAllBytes(inputBlobPath);
-
-            KeyVaultKey keyBundle;
-            try
-            {
-                keyBundle = client.RestoreKeyBackupAsync(backupBlob).GetAwaiter().GetResult();
-            }
-            catch (Exception ex)
-            {
-                throw GetInnerException(ex);
-            }
-
-            return new PSKeyVaultKey(keyBundle, this._uriHelper, isHsm: true);
-        }
-
         internal PSKeyVaultKey CreateKey(string managedHsmName, string keyName, PSKeyVaultKeyAttributes keyAttributes, int? size, string curveName)
         {
             var client = CreateKeyClient(managedHsmName);
@@ -98,140 +90,237 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
 
         private PSKeyVaultKey CreateKey(KeyClient client, string keyName, PSKeyVaultKeyAttributes keyAttributes, int? size, string curveName)
         {
-            // todo duplicated code with Track2VaultClient.CreateKey
-            CreateKeyOptions options;
-            bool isHsm = keyAttributes.KeyType == KeyType.RsaHsm || keyAttributes.KeyType == KeyType.EcHsm;
-
             if (keyAttributes.KeyType == KeyType.Rsa || keyAttributes.KeyType == KeyType.RsaHsm)
             {
-                options = new CreateRsaKeyOptions(keyName, isHsm) { KeySize = size };
+                var options = Track2KeyOptionsFactory.BuildRsaKeyOptions(keyName, hardwareProtected: true, keyAttributes, size);
+                return new PSKeyVaultKey(client.CreateRsaKey(options).Value, _uriHelper, isHsm: true);
             }
-            else if (keyAttributes.KeyType == KeyType.Ec || keyAttributes.KeyType == KeyType.EcHsm)
+            if (keyAttributes.KeyType == KeyType.Ec || keyAttributes.KeyType == KeyType.EcHsm)
             {
-                options = new CreateEcKeyOptions(keyName, isHsm);
-                if (string.IsNullOrEmpty(curveName))
-                {
-                    (options as CreateEcKeyOptions).CurveName = null;
-                }
-                else
-                {
-                    (options as CreateEcKeyOptions).CurveName = new KeyCurveName(curveName);
-                }
+                var options = Track2KeyOptionsFactory.BuildEcKeyOptions(keyName, hardwareProtected: true, keyAttributes, curveName);
+                return new PSKeyVaultKey(client.CreateEcKey(options).Value, _uriHelper, isHsm: true);
             }
-            else
+            if (keyAttributes.KeyType == KeyType.Oct || keyAttributes.KeyType == KeyType.OctHsm)
             {
-                options = new CreateKeyOptions();
-            }
-            options.NotBefore = keyAttributes.NotBefore;
-            options.ExpiresOn = keyAttributes.Expires;
-            options.Enabled = keyAttributes.Enabled;
-            if (keyAttributes.KeyOps != null)
-            {
-                foreach (var keyOp in keyAttributes.KeyOps)
-                {
-                    options.KeyOperations.Add(new KeyOperation(keyOp));
-                }
-            }
-            if (keyAttributes.Tags != null)
-            {
-                foreach (DictionaryEntry entry in keyAttributes.Tags)
-                {
-                    options.Tags.Add(entry.Key.ToString(), entry.Value.ToString());
-                }
+                // Managed HSM is HSM-backed by definition; oct keys are always
+                // hardware-protected here regardless of the requested KeyType.
+                var options = Track2KeyOptionsFactory.BuildOctKeyOptions(keyName, hardwareProtected: true, keyAttributes, size);
+                return new PSKeyVaultKey(client.CreateOctKey(options).Value, _uriHelper, isHsm: true);
             }
 
-            if (keyAttributes.KeyType == KeyType.Rsa || keyAttributes.KeyType == KeyType.RsaHsm)
-            {
-                return new PSKeyVaultKey(client.CreateRsaKey(options as CreateRsaKeyOptions).Value, _uriHelper, isHsm: true);
-            }
-            else if (keyAttributes.KeyType == KeyType.Ec || keyAttributes.KeyType == KeyType.EcHsm)
-            {
-                return new PSKeyVaultKey(client.CreateEcKey(options as CreateEcKeyOptions).Value, _uriHelper, isHsm: true);
-            }
-            else if (keyAttributes.KeyType == KeyType.Oct || keyAttributes.KeyType.ToString() == "oct-HSM")
-            {
-                return new PSKeyVaultKey(client.CreateKey(keyName, KeyType.Oct, options).Value, _uriHelper, isHsm: true);
-            }
-            else
-            {
-                throw new NotSupportedException($"{keyAttributes.KeyType} is not supported");
-            }
+            throw new NotSupportedException($"{keyAttributes.KeyType} is not supported");
         }
 
-        public Uri BackupHsm(string hsmName, Uri blobStorageUri, string sasToken)
+        internal PSKeyVaultKey CreateExternalKey(string managedHsmName, string keyName, string externalKeyId, PSKeyVaultKeyAttributes keyAttributes)
         {
-            var client = CreateBackupClient(hsmName);
-            var backup = client.StartBackup(blobStorageUri, sasToken);
-            Uri backupUri;
+            var options = Track2KeyOptionsFactory.BuildExternalKeyOptions(keyName, externalKeyId, keyAttributes);
+            var client = CreateKeyClient(managedHsmName);
             try
             {
-                backupUri = backup.WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult().Value;
+                return new PSKeyVaultKey(client.CreateExternalKey(options).Value, _uriHelper, isHsm: true);
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw GetInnerException(ex);
             }
-            return backupUri;
         }
 
-        public void RestoreHsm(string hsmName, Uri backupLocation, string sasToken, string backupFolder)
+        #region EKM connection
+        private KeyVaultEkmClient CreateEkmClient(string hsmName) => _ekmClientFactory != null
+            ? _ekmClientFactory(hsmName)
+            : new KeyVaultEkmClient(_uriHelper.CreateVaultUri(hsmName), _credential,
+                new KeyVaultAdministrationClientOptions(KeyVaultAdministrationClientOptions.ServiceVersion.V2026_07_01_Preview));
+
+        internal PSKeyVaultEkmConnection CreateEkmConnection(string hsmName, string host, string pathPrefix, IEnumerable<byte[]> serverCaCertificates, string serverSubjectCommonName, string connectivityMode = null)
         {
-            var client = CreateBackupClient(hsmName);
-            var restore = client.StartRestore(backupLocation, sasToken, backupFolder);
+            string mode = EkmConnectionHelper.NormalizeConnectivityMode(connectivityMode);
+            var connection = new KeyVaultEkmConnection(EkmConnectionHelper.NormalizeHost(host, mode), serverCaCertificates)
+            {
+                PathPrefix = pathPrefix,
+                ServerSubjectCommonName = serverSubjectCommonName,
+                ConnectivityMode = mode == null ? (KeyVaultEkmConnectivityMode?)null : new KeyVaultEkmConnectivityMode(mode)
+            };
+            var client = CreateEkmClient(hsmName);
             try
             {
-                restore.WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+                return new PSKeyVaultEkmConnection(client.CreateEkmConnection(connection).Value, hsmName);
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
             }
         }
-        
-        public void SelectiveRestoreHsm(string hsmName, string keyName, Uri backupLocation, string sasToken, string backupFolder)
+
+        internal PSKeyVaultEkmConnection GetEkmConnection(string hsmName)
         {
-            var client = CreateBackupClient(hsmName);
+            var client = CreateEkmClient(hsmName);
             try
             {
-                client.StartSelectiveRestore(keyName, backupLocation, sasToken, backupFolder)
-                    .WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+                return new PSKeyVaultEkmConnection(client.GetEkmConnection().Value, hsmName);
             }
-            catch
+            catch (Exception ex)
             {
-                throw;
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
             }
         }
 
-        public PSKeyVaultRoleDefinition[] GetHsmRoleDefinitions(string hsmName, string scope)
+        internal PSKeyVaultEkmConnection UpdateEkmConnection(string hsmName, string host, string pathPrefix, IEnumerable<byte[]> serverCaCertificates, string serverSubjectCommonName, string connectivityMode = null)
         {
-            var client = CreateRbacClient(hsmName);
-            return client.GetRoleDefinitions(new KeyVaultRoleScope(scope)).Select(roleDefinition => new PSKeyVaultRoleDefinition(roleDefinition)).ToArray();
+            var client = CreateEkmClient(hsmName);
+            try
+            {
+                var existing = client.GetEkmConnection().Value;
+                string normalizedHost = EkmConnectionHelper.NormalizeUpdateHost(host, connectivityMode, existing.ConnectivityMode?.ToString());
+                if (normalizedHost != null)
+                {
+                    existing.HostName = normalizedHost;
+                }
+                if (connectivityMode != null)
+                {
+                    existing.ConnectivityMode = new KeyVaultEkmConnectivityMode(EkmConnectionHelper.NormalizeConnectivityMode(connectivityMode));
+                }
+                if (pathPrefix != null)
+                {
+                    existing.PathPrefix = pathPrefix;
+                }
+                if (serverSubjectCommonName != null)
+                {
+                    existing.ServerSubjectCommonName = serverSubjectCommonName;
+                }
+                if (serverCaCertificates != null)
+                {
+                    existing.ServerCaCertificates.Clear();
+                    foreach (var cert in serverCaCertificates)
+                    {
+                        existing.ServerCaCertificates.Add(BinaryData.FromBytes(cert));
+                    }
+                }
+                return new PSKeyVaultEkmConnection(client.UpdateEkmConnection(existing).Value, hsmName);
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
+            }
         }
 
-        internal PSKeyVaultRoleAssignment[] GetHsmRoleAssignments(string hsmName, string scope)
+        internal PSKeyVaultEkmConnection DeleteEkmConnection(string hsmName)
         {
-            var client = CreateRbacClient(hsmName);
-            return client.GetRoleAssignments(new KeyVaultRoleScope(scope)).Select(roleAssignment => new PSKeyVaultRoleAssignment(roleAssignment, hsmName)).ToArray();
+            var client = CreateEkmClient(hsmName);
+            try
+            {
+                return new PSKeyVaultEkmConnection(client.DeleteEkmConnection().Value, hsmName);
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
+            }
         }
 
-        internal PSKeyVaultRoleAssignment GetHsmRoleAssignment(string hsmName, string scope, string name)
+        internal PSKeyVaultEkmProxyInfo CheckEkmConnection(string hsmName)
         {
-            var client = CreateRbacClient(hsmName);
-            var roleAssignment = client.GetRoleAssignment(new KeyVaultRoleScope(scope), name);
-            return new PSKeyVaultRoleAssignment(roleAssignment, hsmName);
+            var client = CreateEkmClient(hsmName);
+            try
+            {
+                return new PSKeyVaultEkmProxyInfo(client.CheckEkmConnection().Value, hsmName);
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
+            }
         }
 
-        internal PSKeyVaultRoleAssignment CreateHsmRoleAssignment(string hsmName, string scope, string roleDefinitionId, string principalId)
+        internal PSKeyVaultEkmConnectionCertificate GetEkmCertificate(string hsmName)
         {
-            var client = CreateRbacClient(hsmName);
-            var roleAssignment = client.CreateRoleAssignment(new KeyVaultRoleScope(scope), new AdminSdk.Models.KeyVaultRoleAssignmentProperties(roleDefinitionId, principalId));
-            return new PSKeyVaultRoleAssignment(roleAssignment, hsmName);
+            var client = CreateEkmClient(hsmName);
+            try
+            {
+                return new PSKeyVaultEkmConnectionCertificate(client.GetEkmCertificate().Value, hsmName);
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+            finally
+            {
+                client.Dispose();
+            }
         }
 
-        internal void RemoveHsmRoleAssignment(string hsmName, string scope, string roleAssignmentName)
+        internal PSKeyVaultEkmPrivateEndpointOperation CreateEkmPrivateEndpoint(string hsmName, string name, string privateLinkServiceAlias, string requestMessage, bool noWait, CancellationToken cancellationToken)
         {
-            var client = CreateRbacClient(hsmName);
-            client.DeleteRoleAssignment(new KeyVaultRoleScope(scope), roleAssignmentName);
+            EkmConnectionHelper.ValidatePrivateEndpointName(name);
+            using (var client = CreateEkmClient(hsmName))
+            {
+                var operation = client.CreateEkmPrivateEndpoint(noWait ? WaitUntil.Started : WaitUntil.Completed,
+                    name, privateLinkServiceAlias, requestMessage, cancellationToken);
+                return noWait ? null : new PSKeyVaultEkmPrivateEndpointOperation(operation.Value, hsmName);
+            }
+        }
+
+        internal PSKeyVaultEkmPrivateEndpointOperation DeleteEkmPrivateEndpoint(string hsmName, string name, bool noWait, CancellationToken cancellationToken)
+        {
+            EkmConnectionHelper.ValidatePrivateEndpointName(name);
+            using (var client = CreateEkmClient(hsmName))
+            {
+                var operation = client.DeleteEkmPrivateEndpoint(noWait ? WaitUntil.Started : WaitUntil.Completed, name, cancellationToken);
+                return noWait ? null : new PSKeyVaultEkmPrivateEndpointOperation(operation.Value, hsmName);
+            }
+        }
+
+        internal PSKeyVaultEkmPrivateEndpoint[] GetEkmPrivateEndpoints(string hsmName, string name, CancellationToken cancellationToken)
+        {
+            using (var client = CreateEkmClient(hsmName))
+            {
+                if (name != null)
+                {
+                    EkmConnectionHelper.ValidatePrivateEndpointName(name);
+                    return new[] { new PSKeyVaultEkmPrivateEndpoint(client.GetEkmPrivateEndpoint(name, cancellationToken).Value, hsmName) };
+                }
+                return client.GetEkmPrivateEndpoints(cancellationToken).Value
+                    .Select(endpoint => new PSKeyVaultEkmPrivateEndpoint(endpoint, hsmName)).ToArray();
+            }
+        }
+
+        internal PSKeyVaultEkmPrivateEndpointOperation GetEkmPrivateEndpointOperation(string hsmName, string jobId, CancellationToken cancellationToken)
+        {
+            using (var client = CreateEkmClient(hsmName))
+            {
+                return new PSKeyVaultEkmPrivateEndpointOperation(client.GetEkmPrivateEndpointOperationStatus(jobId, cancellationToken).Value, hsmName);
+            }
+        }
+        #endregion
+
+        internal PSKeyOperationResult Decrypt(string managedHsmName, string keyName, string version, byte[] value, string encryptAlgorithm)
+        {
+            var key = GetKey(managedHsmName, keyName, version);
+            var cryptographyClient = CreateCryptographyClient(key.Id);
+            EncryptionAlgorithm keyEncryptAlgorithm = new EncryptionAlgorithm(encryptAlgorithm);
+            return Decrypt(cryptographyClient, keyEncryptAlgorithm, value);
+        }
+
+        private PSKeyOperationResult Decrypt(CryptographyClient cryptographyClient, EncryptionAlgorithm keyEncryptAlgorithm, byte[] value)
+        {
+            return new PSKeyOperationResult(cryptographyClient.Decrypt(keyEncryptAlgorithm, value));
         }
 
         internal PSDeletedKeyVaultKey DeleteKey(string managedHsmName, string keyName)
@@ -262,6 +351,45 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             return new PSDeletedKeyVaultKey(deletedKey, this._uriHelper, isHsm: true);
         }
 
+        internal PSKeyOperationResult Encrypt(string managedHsmName, string keyName, string version, byte[] value, string encryptAlgorithm)
+        {
+            var key = GetKey(managedHsmName, keyName, version);
+            var cryptographyClient = CreateCryptographyClient(key.Id);
+            EncryptionAlgorithm keyEncryptAlgorithm = new EncryptionAlgorithm(encryptAlgorithm);
+            return Encrypt(cryptographyClient, keyEncryptAlgorithm, value);
+        }
+
+        private PSKeyOperationResult Encrypt(CryptographyClient cryptographyClient, EncryptionAlgorithm keyEncryptAlgorithm, byte[] value)
+        {
+            return new PSKeyOperationResult(cryptographyClient.Encrypt(keyEncryptAlgorithm, value));
+        }
+
+        internal PSKeyOperationResult UnwrapKey(string managedHsmName, string keyName, string version, string wrapAlgorithm, byte[] value)
+        {
+            var key = GetKey(managedHsmName, keyName, version);
+            var cryptographyClient = CreateCryptographyClient(key.Id);
+            KeyWrapAlgorithm keyWrapAlgorithm = new KeyWrapAlgorithm(wrapAlgorithm);
+            return UnwrapKey(cryptographyClient, keyWrapAlgorithm, value);
+        }
+
+        private PSKeyOperationResult UnwrapKey(CryptographyClient cryptographyClient, KeyWrapAlgorithm keyEncryptAlgorithm, byte[] value)
+        {
+            return new PSKeyOperationResult(cryptographyClient.UnwrapKey(keyEncryptAlgorithm, value));
+        }
+
+        internal PSKeyOperationResult WrapKey(string managedHsmName, string keyName, string keyVersion, string wrapAlgorithm, byte[] value)
+        {
+            var key = GetKey(managedHsmName, keyName, keyVersion);
+            var cryptographyClient = CreateCryptographyClient(key.Id);
+            KeyWrapAlgorithm keyWrapAlgorithm = new KeyWrapAlgorithm(wrapAlgorithm);
+            return WrapKey(cryptographyClient, keyWrapAlgorithm, value);
+        }
+
+        private PSKeyOperationResult WrapKey(CryptographyClient cryptographyClient, KeyWrapAlgorithm keyEncryptAlgorithm, byte[] value)
+        {
+            return new PSKeyOperationResult(cryptographyClient.WrapKey(keyEncryptAlgorithm, value));
+        }
+
         internal PSKeyVaultKey RecoverKey(string managedHsmName, string keyName)
         {
             if (string.IsNullOrEmpty(managedHsmName))
@@ -290,6 +418,35 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             return new PSKeyVaultKey(recoveredKey, this._uriHelper, isHsm: true);
         }
 
+        internal PSKeyVaultKey RestoreKey(string managedHsmName, string inputBlobPath)
+        {
+            if (string.IsNullOrEmpty(managedHsmName))
+                throw new ArgumentNullException(nameof(managedHsmName));
+            if (string.IsNullOrEmpty(inputBlobPath))
+                throw new ArgumentNullException(nameof(inputBlobPath));
+
+            var client = CreateKeyClient(managedHsmName);
+
+            return RestoreKey(client, inputBlobPath);
+        }
+
+        private PSKeyVaultKey RestoreKey(KeyClient client, string inputBlobPath)
+        {
+            var backupBlob = File.ReadAllBytes(inputBlobPath);
+
+            KeyVaultKey keyBundle;
+            try
+            {
+                keyBundle = client.RestoreKeyBackupAsync(backupBlob).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+
+            return new PSKeyVaultKey(keyBundle, this._uriHelper, isHsm: true);
+        }
+
         internal PSKeyVaultKey UpdateKey(string managedHsmName, string keyName, string keyVersion, PSKeyVaultKeyAttributes keyAttributes)
         {
             if (string.IsNullOrEmpty(managedHsmName))
@@ -306,12 +463,17 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
 
         private PSKeyVaultKey UpdateKey(KeyClient client, string keyName, string keyVersion, PSKeyVaultKeyAttributes keyAttributes)
         {
-            KeyVaultKey keyBundle = client.GetKeyAsync(keyName, keyVersion).GetAwaiter().GetResult();
-            KeyProperties keyProperties = keyBundle.Properties;
-            keyProperties.Enabled = keyAttributes.Enabled;
-            keyProperties.ExpiresOn = keyAttributes.Expires;
-            keyProperties.NotBefore = keyAttributes.NotBefore;
+            KeyVaultKey keyBundle = null;
 
+            // Update updatable properties
+            KeyProperties keyProperties = new KeyProperties(_uriHelper.CreateaMagedHsmKeyUri(client.VaultUri, keyName, keyVersion))
+            {
+                Enabled = keyAttributes.Enabled,
+                ExpiresOn = keyAttributes.Expires,
+                NotBefore = keyAttributes.NotBefore,
+                ReleasePolicy = keyAttributes.ReleasePolicy?.ToKeyReleasePolicy()
+            };
+            
             if (keyAttributes.Tags != null)
             {
                 keyProperties.Tags.Clear();
@@ -323,8 +485,7 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
 
             try
             {
-                keyBundle = client.UpdateKeyPropertiesAsync(keyProperties, keyAttributes.KeyOps?.Cast<KeyOperation>().ToList())
-                    .GetAwaiter().GetResult();
+                keyBundle = client.UpdateKeyProperties(keyProperties, keyAttributes.KeyOps?.Select(op => new KeyOperation(op)));
             }
             catch (Exception ex)
             {
@@ -507,10 +668,240 @@ namespace Microsoft.Azure.Commands.KeyVault.Track2Models
             }
         }
 
-        private Exception GetInnerException(Exception exception)
+        public byte[] GetRandomNumberBytes(string managedHsmName, int count)
         {
-            while (exception.InnerException != null) exception = exception.InnerException;
-            return exception;
+            if (string.IsNullOrEmpty(managedHsmName))
+                throw new ArgumentNullException(nameof(managedHsmName));
+            
+            var client = CreateKeyClient(managedHsmName);
+            return client.GetRandomBytes(count);
         }
+
+        #endregion
+
+        #region Key rotation
+        internal PSKeyVaultKey RotateKey(string managedHsmName, string keyName)
+        {
+            var client = CreateKeyClient(managedHsmName);
+            return RotateKey(client, keyName);
+        }
+
+        private PSKeyVaultKey RotateKey(KeyClient client, string keyName)
+        {
+            return new PSKeyVaultKey(client.RotateKey(keyName), _uriHelper, isHsm: true);
+        }
+
+        internal PSKeyRotationPolicy GetKeyRotationPolicy(string managedHsmName, string keyName)
+        {
+            var client = CreateKeyClient(managedHsmName);
+            return GetKeyRotationPolicy(client, managedHsmName, keyName);
+        }
+
+        private PSKeyRotationPolicy GetKeyRotationPolicy(KeyClient client, string managedHsmName, string keyName)
+        {
+            return new PSKeyRotationPolicy(client.GetKeyRotationPolicy(keyName), managedHsmName, keyName);
+        }
+
+        internal PSKeyRotationPolicy SetKeyRotationPolicy(PSKeyRotationPolicy psKeyRotationPolicy)
+        {
+            var client = CreateKeyClient(psKeyRotationPolicy.VaultName);
+            var policy = new KeyRotationPolicy()
+            {
+                ExpiresIn = psKeyRotationPolicy.ExpiresIn,
+                LifetimeActions = { }
+            };
+
+            psKeyRotationPolicy.LifetimeActions?.ForEach(
+                psKeyRotationLifetimeAction => policy.LifetimeActions.Add(
+                    new KeyRotationLifetimeAction(new KeyRotationPolicyAction(psKeyRotationLifetimeAction.Action))
+                    {
+                        TimeAfterCreate = psKeyRotationLifetimeAction.TimeAfterCreate,
+                        TimeBeforeExpiry = psKeyRotationLifetimeAction.TimeBeforeExpiry
+                    }
+                ));
+
+            return SetKeyRotationPolicy(client, psKeyRotationPolicy.VaultName, psKeyRotationPolicy.KeyName, policy);
+        }
+
+        private PSKeyRotationPolicy SetKeyRotationPolicy(KeyClient client, string managedHsmName, string keyName, KeyRotationPolicy keyRotationPolicy)
+        {
+            return new PSKeyRotationPolicy(client.UpdateKeyRotationPolicy(keyName, keyRotationPolicy), managedHsmName, keyName);
+        }
+        #endregion
+
+        #region Full backup restore
+        public KeyVaultBackupResult BackupHsm(string hsmName, Uri blobStorageUri, string sasToken)
+        {
+            var client = CreateBackupClient(hsmName);
+            var backup = client.StartBackup(blobStorageUri, sasToken);
+            KeyVaultBackupResult result;
+            try
+            {
+                result = backup.WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult().Value;
+            }
+            catch
+            {
+                throw;
+            }
+            return result;
+        }
+
+        public void RestoreHsm(string hsmName, Uri folderUri, string sasToken)
+        {
+            var client = CreateBackupClient(hsmName);
+            var restore = client.StartRestore(folderUri, sasToken);
+            try
+            {
+                restore.WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
+        public void SelectiveRestoreHsm(string hsmName, string keyName, Uri folderUri, string sasToken)
+        {
+            var client = CreateBackupClient(hsmName);
+            try
+            {
+                client.StartSelectiveKeyRestore(keyName, folderUri, sasToken)
+                    .WaitForCompletionAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+            }
+            catch
+            {
+                throw;
+            }
+        }
+        #endregion
+
+        #region RBAC
+        public PSKeyVaultRoleDefinition[] GetHsmRoleDefinitions(string hsmName, string scope)
+        {
+            var client = CreateRbacClient(hsmName);
+            return client.GetRoleDefinitions(new KeyVaultRoleScope(scope)).Select(roleDefinition => new PSKeyVaultRoleDefinition(roleDefinition)).ToArray();
+        }
+
+        internal PSKeyVaultRoleDefinition CreateOrUpdateHsmRoleDefinition(string hsmName, string scope, PSKeyVaultRoleDefinition role)
+        {
+            CreateOrUpdateRoleDefinitionOptions createOptions;
+            if (string.IsNullOrEmpty(role.Name))
+            {
+                createOptions = new CreateOrUpdateRoleDefinitionOptions(new KeyVaultRoleScope(scope));
+            }
+            else
+            {
+                createOptions = new CreateOrUpdateRoleDefinitionOptions(new KeyVaultRoleScope(scope), Guid.Parse(role.Name));
+            }
+            createOptions.RoleName = role.RoleName;
+            createOptions.Description = role.Description;
+            role.AssignableScopes.ForEach(x => createOptions.AssignableScopes.Add(x));
+            role.Permissions.ForEach(x => createOptions.Permissions.Add(x.ToSdkType()));
+            var client = CreateRbacClient(hsmName);
+            var roleResponse = client.CreateOrUpdateRoleDefinitionAsync(createOptions, default).ConfigureAwait(false).GetAwaiter().GetResult().Value;
+            return new PSKeyVaultRoleDefinition(roleResponse);
+        }
+
+        internal PSKeyVaultRoleAssignment[] GetHsmRoleAssignments(string hsmName, string scope)
+        {
+            var client = CreateRbacClient(hsmName);
+            return client.GetRoleAssignments(new KeyVaultRoleScope(scope)).Select(roleAssignment => new PSKeyVaultRoleAssignment(roleAssignment, hsmName)).ToArray();
+        }
+
+        internal PSKeyVaultRoleAssignment GetHsmRoleAssignment(string hsmName, string scope, string name)
+        {
+            var client = CreateRbacClient(hsmName);
+            var roleAssignment = client.GetRoleAssignment(new KeyVaultRoleScope(scope), name);
+            return new PSKeyVaultRoleAssignment(roleAssignment, hsmName);
+        }
+
+        internal PSKeyVaultRoleAssignment CreateHsmRoleAssignment(string hsmName, string scope, string roleDefinitionId, string principalId)
+        {
+            var client = CreateRbacClient(hsmName);
+            var roleAssignment = client.CreateRoleAssignment(new KeyVaultRoleScope(scope), roleDefinitionId, principalId);
+            return new PSKeyVaultRoleAssignment(roleAssignment, hsmName);
+        }
+
+        internal void RemoveHsmRoleAssignment(string hsmName, string scope, string roleAssignmentName)
+        {
+            var client = CreateRbacClient(hsmName);
+            client.DeleteRoleAssignment(new KeyVaultRoleScope(scope), roleAssignmentName);
+        }
+        internal void RemoveHsmRoleDefinition(string hsmName, string scope, string roleDefinitionName)
+        {
+            var client = CreateRbacClient(hsmName);
+            client.DeleteRoleDefinitionAsync(new KeyVaultRoleScope(scope), Guid.Parse(roleDefinitionName)).ConfigureAwait(false).GetAwaiter().GetResult();
+        }
+        #endregion
+
+        #region Setting
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="managedHsmName"></param>
+        /// <param name="settingName">The name of the account setting</param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        internal PSKeyVaultSetting GetSetting(string managedHsmName, string settingName)
+        {
+            if (string.IsNullOrEmpty(managedHsmName))
+                throw new ArgumentNullException("managedHsmName");
+            if (string.IsNullOrEmpty(settingName))
+                throw new ArgumentNullException("settingName");
+
+            var client = CreateKeyVaultSettingsClient(managedHsmName);
+            try
+            {
+                return new PSKeyVaultSetting(client.GetSetting(settingName), managedHsmName);
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+        }
+
+        internal IEnumerable<PSKeyVaultSetting> GetSettings(string managedHsmName)
+        {
+            if (string.IsNullOrEmpty(managedHsmName))
+                throw new ArgumentNullException("managedHsmName");
+            var client = CreateKeyVaultSettingsClient(managedHsmName);
+            try
+            {
+                GetSettingsResult result = client.GetSettings();
+                return null == result ? new List<PSKeyVaultSetting>() : 
+                    result.Settings?.Select(s => new PSKeyVaultSetting(s, managedHsmName));
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+        }
+
+        internal PSKeyVaultSetting UpdateSetting(PSKeyVaultSetting psSettingParams)
+        {
+            if (string.IsNullOrEmpty(psSettingParams?.HsmName))
+                throw new ArgumentNullException("managedHsmName");
+            if (null == psSettingParams?.Value)
+                throw new ArgumentNullException("settingValue");
+
+            var client = CreateKeyVaultSettingsClient(psSettingParams.HsmName);
+            try
+            {
+                if (bool.TryParse(psSettingParams.Value, out var result))
+                {
+                    return new PSKeyVaultSetting(client.UpdateSetting(new KeyVaultSetting(psSettingParams.Name, result)), psSettingParams.HsmName);
+                }
+                else
+                {
+                    throw new AzPSArgumentException("Only supports updating KeyVaultSetting.Value as boolean", "KeyVaultSettingValue");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw GetInnerException(ex);
+            }
+        }
+        #endregion
     }
 }

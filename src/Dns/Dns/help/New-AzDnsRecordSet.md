@@ -1,8 +1,8 @@
-﻿---
+---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Dns.dll-Help.xml
 Module Name: Az.Dns
 ms.assetid: 45DF71E0-77E1-4D20-AD09-2C06680F659F
-online version: https://docs.microsoft.com/en-us/powershell/module/az.dns/new-azdnsrecordset
+online version: https://learn.microsoft.com/powershell/module/az.dns/new-azdnsrecordset
 schema: 2.0.0
 ---
 
@@ -17,28 +17,48 @@ Creates a DNS record set.
 ```
 New-AzDnsRecordSet -Name <String> -ZoneName <String> -ResourceGroupName <String> -Ttl <UInt32>
  -RecordType <RecordType> [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>] [-Overwrite]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### AliasFields
 ```
 New-AzDnsRecordSet -Name <String> -ZoneName <String> -ResourceGroupName <String> [-Ttl <UInt32>]
  -RecordType <RecordType> -TargetResourceId <String> [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>]
- [-Overwrite] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-Overwrite] [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
+```
+
+### TmFields
+```
+New-AzDnsRecordSet -Name <String> -ZoneName <String> -ResourceGroupName <String> -Ttl <UInt32>
+ -RecordType <RecordType> -TrafficManagerProfileId <String> [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>]
+ [-Overwrite] [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ### Object
 ```
 New-AzDnsRecordSet -Name <String> -Zone <DnsZone> -Ttl <UInt32> -RecordType <RecordType>
  [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>] [-Overwrite]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### AliasObject
 ```
 New-AzDnsRecordSet -Name <String> -Zone <DnsZone> [-Ttl <UInt32>] -RecordType <RecordType>
  -TargetResourceId <String> [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>] [-Overwrite]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### TmObject
+```
+New-AzDnsRecordSet -Name <String> -Zone <DnsZone> -Ttl <UInt32> -RecordType <RecordType>
+ -TrafficManagerProfileId <String> [-Metadata <Hashtable>] [-DnsRecords <DnsRecordBase[]>] [-Overwrite]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -54,22 +74,22 @@ If a matching **RecordSet** already exists (same name and record type), you must
 ## EXAMPLES
 
 ### Example 1: Create a RecordSet of type A
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -IPv4Address 1.2.3.4
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -IPv4Address 1.2.3.4
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 
 # When creating a RecordSet containing a single record, the above sequence can also be condensed into a single line:
 
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords (New-AzDnsRecordConfig -IPv4Address 1.2.3.4)
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords (New-AzDnsRecordConfig -IPv4Address 1.2.3.4)
 
 # To create a record set containing multiple records, use New-AzDnsRecordConfig to add each record to the $Records array,
 # then call New-AzDnsRecordSet, as follows:
 
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -IPv4Address 1.2.3.4
-PS C:\> $Records += New-AzDnsRecordConfig -IPv4Address 5.6.7.8
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+$Records = @()
+$Records += New-AzDnsRecordConfig -IPv4Address 1.2.3.4
+$Records += New-AzDnsRecordConfig -IPv4Address 5.6.7.8
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This example creates a **RecordSet** named www in the zone myzone.com.
@@ -77,10 +97,10 @@ The record set is of type A and has a TTL of 1 hour (3600 seconds).
 It contains a single DNS record.
 
 ### Example 2: Create a RecordSet of type AAAA
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Ipv6Address 2001:db8::1
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "www" -RecordType AAAA -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Ipv6Address 2001:db8::1
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType AAAA -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This example creates a **RecordSet** named www in the zone myzone.com.
@@ -89,10 +109,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 3: Create a RecordSet of type CNAME
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Cname www.contoso.com
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "www" -RecordType CNAME -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Cname www.contoso.com
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType CNAME -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This example creates a **RecordSet** named www in the zone myzone.com.
@@ -101,10 +121,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 4: Create a RecordSet of type MX
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Exchange "mail.microsoft.com" -Preference 5
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "mail" -RecordType MX -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Exchange "mail.microsoft.com" -Preference 5
+$RecordSet = New-AzDnsRecordSet -Name "mail" -RecordType MX -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named www in the zone myzone.com.
@@ -113,10 +133,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 5: Create a RecordSet of type NS
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Nsdname ns1-01.azure-dns.com
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "ns1" -RecordType NS -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Nsdname ns1-01.azure-dns.com
+$RecordSet = New-AzDnsRecordSet -Name "ns1" -RecordType NS -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named ns1 in the zone myzone.com.
@@ -125,10 +145,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 6: Create a RecordSet of type PTR
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Ptrdname www.contoso.com
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "4" -RecordType PTR -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "3.2.1.in-addr.arpa" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Ptrdname www.contoso.com
+$RecordSet = New-AzDnsRecordSet -Name "4" -RecordType PTR -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "3.2.1.in-addr.arpa" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named 4 in the zone 3.2.1.in-addr.arpa.
@@ -137,10 +157,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 7: Create a RecordSet of type SRV
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Priority 0 -Weight 5 -Port 8080 -Target sipservice.contoso.com
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "_sip._tcp" -RecordType SRV -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Priority 0 -Weight 5 -Port 8080 -Target sipservice.contoso.com
+$RecordSet = New-AzDnsRecordSet -Name "_sip._tcp" -RecordType SRV -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named _sip._tcp in the zone myzone.com.
@@ -150,10 +170,10 @@ The service (sip) and the protocol (tcp) are specified as part of the record set
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 8: Create a RecordSet of type TXT
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Value "This is a TXT Record"
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "text" -RecordType TXT -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Value "This is a TXT Record"
+$RecordSet = New-AzDnsRecordSet -Name "text" -RecordType TXT -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named text in the zone myzone.com.
@@ -162,10 +182,10 @@ It contains a single DNS record.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 9: Create a RecordSet at the zone apex
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Ipv4Address 1.2.3.4
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "@" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Ipv4Address 1.2.3.4
+$RecordSet = New-AzDnsRecordSet -Name "@" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** at the apex (or root) of the zone myzone.com.
@@ -175,10 +195,10 @@ This is a constraint of the DNS standards; it is not a limitation of Azure DNS.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 10: Create a wildcard Record Set
-```
-PS C:\> $Records = @()
-PS C:\> $Records += New-AzDnsRecordConfig -Ipv4Address 1.2.3.4
-PS C:\> $RecordSet = New-AzDnsRecordSet -Name "*" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
+```powershell
+$Records = @()
+$Records += New-AzDnsRecordConfig -Ipv4Address 1.2.3.4
+$RecordSet = New-AzDnsRecordSet -Name "*" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords $Records
 ```
 
 This command creates a **RecordSet** named * in the zone myzone.com.
@@ -186,8 +206,8 @@ This is a wildcard record set.
 To create a **RecordSet** using only one line of pn_PowerShell_short, or to create a record set with multiple records, see Example 1.
 
 ### Example 11: Create an empty record set
-```
-PS C:\>$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords @()
+```powershell
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords @()
 ```
 
 This command creates a **RecordSet** named www in the zone myzone.com.
@@ -195,13 +215,22 @@ The record set is of type A and has a TTL of 1 hour (3600 seconds).
 This is an empty record set, which acts as a placeholder to which you can later add records.
 
 ### Example 12: Create a record set and suppress all confirmation
-```
-PS C:\>$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords (New-AzDnsRecordConfig -Ipv4Address 1.2.3.4) -Confirm:$False -Overwrite
+```powershell
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -TTL 3600 -ZoneName "myzone.com" -DnsRecords (New-AzDnsRecordConfig -Ipv4Address 1.2.3.4) -Confirm:$False -Overwrite
 ```
 
 This command creates a **RecordSet**.
 The *Overwrite* parameter ensures that this record set overwrites any pre-existing record set with the same name and type (existing records in that record set are lost).
 The *Confirm* parameter with a value of $False suppresses the confirmation prompt.
+
+### Example 13: Create a record set with a Traffic Manager profile (TMLink)
+```powershell
+$RecordSet = New-AzDnsRecordSet -Name "www" -RecordType A -ResourceGroupName "MyResourceGroup" -ZoneName "myzone.com" -Ttl 3600 -TrafficManagerProfileId "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/MyResourceGroup/providers/Microsoft.Network/trafficManagerProfiles/myprofile"
+```
+
+This command creates a **RecordSet** named www in the zone myzone.com linked to an Azure Traffic Manager profile (TMLink).
+The *TrafficManagerProfileId* parameter accepts the full ARM resource Id of a Traffic Manager profile.
+This is an empty record set, which acts as a placeholder to which you can later add records.
 
 ## PARAMETERS
 
@@ -290,6 +319,7 @@ Valid values are:
 - AAAA
 - CNAME
 - MX
+- NAPTR
 - NS
 - PTR
 - SRV
@@ -300,7 +330,7 @@ SOA records are created automatically when the zone is created and cannot be cre
 Type: Microsoft.Azure.Management.Dns.Models.RecordType
 Parameter Sets: (All)
 Aliases:
-Accepted values: A, AAAA, CAA, CNAME, MX, NS, PTR, SOA, SRV, TXT
+Accepted values: A, Aaaa, CAA, Cname, MX, NS, PTR, SOA, SRV, TXT, Tlsa, DS, Naptr
 
 Required: True
 Position: Named
@@ -316,7 +346,7 @@ Alternatively, you can specify the zone and resource group by passing in a DNS Z
 
 ```yaml
 Type: System.String
-Parameter Sets: Fields, AliasFields
+Parameter Sets: Fields, AliasFields, TmFields
 Aliases:
 
 Required: True
@@ -332,6 +362,23 @@ Alias Target Resource Id.
 ```yaml
 Type: System.String
 Parameter Sets: AliasFields, AliasObject
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -TrafficManagerProfileId
+Specifies the full resource Id of an Azure Traffic Manager profile to create a TMLink record set.
+This links the DNS record set to a Traffic Manager profile, enabling traffic management capabilities.
+This parameter is mutually exclusive with *TargetResourceId*.
+  
+```yaml
+Type: System.String
+Parameter Sets: TmFields, TmObject
 Aliases:
 
 Required: True
@@ -368,13 +415,25 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
+```yaml
+Type: System.UInt32
+Parameter Sets: TmFields, TmObject
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByPropertyName)
+Accept wildcard characters: False
+```
+
 ### -Zone
 Specifies the DnsZone in which to create the **RecordSet**.
 Alternatively, you can specify the zone using the *ZoneName* and *ResourceGroupName* parameters.
 
 ```yaml
 Type: Microsoft.Azure.Commands.Dns.DnsZone
-Parameter Sets: Object, AliasObject
+Parameter Sets: Object, AliasObject, TmObject
 Aliases:
 
 Required: True
@@ -391,7 +450,7 @@ Alternatively, you can specify the zone and resource group by passing in a DNS Z
 
 ```yaml
 Type: System.String
-Parameter Sets: Fields, AliasFields
+Parameter Sets: Fields, AliasFields, TmFields
 Aliases:
 
 Required: True
@@ -433,7 +492,7 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 

@@ -10,10 +10,6 @@
       "_justification": "Documentation with non-live passwords in sample connection strings"
     },
     {
-      "file": "src\\DeploymentManager\\DeploymentManager.Test\\SessionRecords\\Microsoft.Azure.Commands.DeploymentManager.Test.ScenarioTests.DeploymentManagerTests\\EndToEndFunctionalTests.json",
-      "_justification": "Expired test session storage SAS"
-    },
-    {
       "file": "src\\Compute\\Compute.Test\\Templates\\tstorgnztn-validator.pem",
       "_justification": "Legitimate test certificate file"
     },
@@ -92,6 +88,10 @@
     {
       "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.ApplicationGatewayTests\\TestApplicationGatewayCRUD2.json",
       "_justification": "Legitimate test session record"
+    },
+    {
+      "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.ApplicationGatewayTests\\TestApplicationGatewayCRUDWithMutualAuthentication.json",
+      "_justification": "Legitimate test session record for mutual TLS (mTLS) scenarios; contains PFX-formatted client and server test certificates recorded during the Application Gateway mTLS Passthrough test (added by PR #30158). All certificates are ephemeral test data; no live credentials."
     },
     {
       "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.NetworkWatcherAPITests\\TestTroubleshoot.json",
@@ -470,6 +470,14 @@
       "_justification": "Legitimate test certificate file"
     },
     {
+      "file": "src\\Network\\Network.Test\\ScenarioTests\\Data\\VpnGatewayoutboundcert.pfx",
+      "_justification": "Legitimate test certificate file"
+    },
+    {
+      "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.VirtualNetworkGatewayConnectionTests\\TestVirtualNetworkGatewayConnectionWithCertificateAuth.json",
+      "_justification": "Legitimate test session record, resources are deleted after the test run in Record mode."
+    },
+    {
       "file": "src\\Relay\\Relay.Test\\ScenarioTests\\RelayAuthorizationRulesTests.ps1",
       "_justification": "The Authorization rule is deleted Rule is"
     },
@@ -554,6 +562,10 @@
       "_justification": "Test resource is deleted"
     },
     {
+      "file": "src\\HDInsight\\HDInsight.Test\\SessionRecords\\Commands.HDInsight.Test.ScenarioTests.HDInsightAzureMonitorTests\\TestAzureMonitorRelatedCommands.json",
+      "_justification": "Test resource is deleted"
+    },
+    {
       "file": "src\\HDInsight\\HDInsight.Test\\SessionRecords\\Commands.HDInsight.Test.ScenarioTests.HDInsightSetGatewayCredentialTest\\TestSetGatewayCredential.json",
       "_justification": "Test resource is deleted"
     },
@@ -607,6 +619,14 @@
     },
     {
       "file": "src\\HDInsight\\HDInsight.Test\\SessionRecords\\Commands.HDInsight.Test.ScenarioTests.HDInsightClusterTests\\TestCreateClusterWithComputeIsolation.json",
+      "_justification": "Test resource is deleted"
+    },
+    {
+      "file": "src\\HDInsight\\HDInsight.Test\\SessionRecords\\Commands.HDInsight.Test.ScenarioTests.HDInsightClusterTests\\TestCreateClusterWithAvailabilityZones.json",
+      "_justification": "Test resource is deleted"
+    },
+    {
+      "file": "src\\HDInsight\\HDInsight.Test\\SessionRecords\\Commands.HDInsight.Test.ScenarioTests.HDInsightClusterTests\\TestCreateClusterWithPrivateLinkConfiguration.json",
       "_justification": "Test resource is deleted"
     },
     {
@@ -780,6 +800,10 @@
     {
       "file": "src\\DataMigration\\DataMigration.Test\\SessionRecords\\Microsoft.Azure.Commands.ScenarioTest.DmsTest.ServiceTests\\TestValidateMigrationInputSqlSqlDbMiSync.json",
       "_justification": "Legitimate session record, Key will be revoked after test"
+    },
+    {
+      "file": "src\\DataMigration\\DataMigration.Autorest\\test\\Remove-AzDataMigrationToSqlDb.Recording.json",
+      "_justification": "Legitimate session record, Resources will be deleted after test"
     },
     {
       "file": "src\\RedisCache\\RedisCache\\help\\Export-AzRedisCache.md",
@@ -1106,6 +1130,10 @@
       "_justification": "Test resource is deleted"
     },
     {
+      "file": "src\\CloudService\\test\\New-AzCloudService.Recording.json",
+      "_justification": "Test resource is deleted"
+    },
+    {
       "file": "src\\TimeSeriesInsights\\test\\env.json",
       "_justification": "Test resource is deleted"
     },
@@ -1290,12 +1318,104 @@
       "_justification": "storage account deleted after the test run"
     },
     {
+      "file": "src\\Synapse\\Synapse.Test\\SessionRecords\\Microsoft.Azure.Commands.Synapse.Test.ScenarioTests.VulnerabilityAssessmentTests\\TestVulnerabilityAssessmentScanConvertTest.json",
+      "_justification": "Vulnerability Assessment Scan Convert Tests"
+    },
+    {
+      "file": "src\\Synapse\\Synapse.Test\\SessionRecords\\Microsoft.Azure.Commands.Synapse.Test.ScenarioTests.VulnerabilityAssessmentTests\\TestVulnerabilityAssessmentScanRecordGetListTest.json",
+      "_justification": "Vulnerability Assessment Record Get List Tests"
+    },
+    {
       "file": "\\src\\RedisEnterpriseCache\\test\\Get-AzRedisEnterpriseCacheDatabaseKey.Recording.json",
       "_justification": "Legitimate session record. Test resource is deleted."
     },
     {
       "file": "\\src\\RedisEnterpriseCache\\test\\New-AzRedisEnterpriseCacheDatabaseKey.Recording.json",
       "_justification": "Legitimate session record. Test resource is deleted."
+    },
+    {
+      "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.CortexTests\\TestVpnSiteLinkConnectionGetIkeSa.json",
+      "_justification": "Generated test resource group, deleted after test execution"
+    },
+    {
+      "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.CortexTests\\TestVpnConnectionPacketCapture.json",
+      "_justification": "Generated test resource group, deleted after test execution"
+    },
+    {
+      "file": "src\\Network\\Network.Test\\SessionRecords\\Commands.Network.Test.ScenarioTests.CortexTests\\TestVpnGatewayPacketCapture.json",
+      "_justification": "Generated test resource group, deleted after test execution"
+    },
+    {
+      "file": "src\\Network\\Network.Test\\ScenarioTests\\CortexTests.ps1",
+      "_justification": "Generated test resource groups are deleted after test execution"
+    },
+    {
+      "file": "\\src\\Resources\\Resources.Test\\SessionRecords\\Microsoft.Azure.Commands.Resources.Test.ScenarioTests.DeploymentTests\\TestWhatIfWithQueryString.json",
+      "_justification": "Legitimate session record. Test resources, keys and tokens are deleted."
+    },
+    {
+      "file": "src\\Batch\\Batch.Test\\SessionRecords\\Microsoft.Azure.Commands.Batch.Test.ScenarioTests.BatchAccountTests\\TestBatchAccountEndToEnd.json",
+      "_justification": "Legitimate session record. Test resources, keys and tokens are deleted."
+    },
+    {
+      "file": "tools\\TestFx\\Live\\LiveTestUtility.psm1",
+      "_justification": "Legitimate test session record, keys are deleted."
+    },
+    {
+      "file": "src\\Resources\\MSGraph.Autorest\\exports\\ProxyCmdletDefinitions.ps1",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "generated\\Resources\\MSGraph.Autorest\\exports\\ProxyCmdletDefinitions.ps1",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\Resources\\MSGraph.Autorest\\exports\\New-AzADUser.ps1",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "generated\\Resources\\MSGraph.Autorest\\exports\\New-AzADUser.ps1",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\RecoveryServices\\RecoveryServices.Backup.Providers\\Providers\\IaasVmPsBackupProvider.cs",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\DataBox\\DataBox.Autorest\\test\\New-AzDataBoxJob.Tests.ps1",
+      "_justification": "The test is for a scenario where the customer chooses to use a password of their choice. There are validations in place for the password. So having it as *** will cause the test to fail"
+    },
+    {
+      "file": "src\\DataBox\\DataBox.Autorest\\test\\New-AzDataBoxJob.Recording.json",
+      "_justification": "Recording of the test New-AzDataBoxJob.Tests.ps1, which is also a part of the cred scan supression."
+    },
+    {
+      "file": "src\\EventHub\\EventHub.Autorest\\test\\New-AzEventHubKey.Recording.json",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\EventHub\\EventHub.Autorest\\test\\env.json",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\EventHub\\EventHub.Autorest\\test\\Get-AzEventHubKey.Recording.json",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\EventHub\\EventHub.Autorest\\test\\New-AzEventHubGeoDRConfiguration.Recording.json",
+      "_justification": "False positive, there are no cred in this file."
+    },
+    {
+      "file": "src\\ContainerRegistry\\ContainerRegistry.Autorest\\test\\Connect-AzContainerRegistry.Unit.Tests.ps1",
+      "_justification": "Synthetic usernames and passwords used in offline credential-handling unit tests. Docker is mocked; no live credentials are present."
+    },
+    {
+      "file": "tools\\Az.Tools.Validator\\data\\names.json",
+      "_justification": "Maps Az cmdlet names to their modules. Names such as Add-AzVMSecret and Update-AzNetAppFilesAccountLdapBindPassword are falsely recognized as secrets."
+    },
+    {
+      "file": "tools\\Az.Tools.Validator\\Az.Tools.Validator.Test\\SafetyTests.cs",
+      "_justification": "A made-up value the tests put in scripts to check that the validator never outputs script values. It isn't a credential."
     }
   ]
 }

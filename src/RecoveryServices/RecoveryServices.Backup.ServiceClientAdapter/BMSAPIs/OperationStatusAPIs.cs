@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,6 +16,7 @@ using Microsoft.Azure.Management.RecoveryServices.Backup.Models;
 using Newtonsoft.Json;
 using RestAzureNS = Microsoft.Rest.Azure;
 using ServiceClientModel = Microsoft.Azure.Management.RecoveryServices.Backup.Models;
+using CrrModel = Microsoft.Azure.Management.RecoveryServices.Backup.CrossRegionRestore.Models;
 
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClientAdapterNS
 {
@@ -25,6 +26,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets result of a generic operation on the protected item using the operation ID
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns>Operation status response returned by the service</returns>
         public RestAzureNS.AzureOperationResponse<ServiceClientModel.OperationStatus>
             GetProtectedItemOperationStatus(
@@ -38,17 +41,36 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
                 operationId).Result;
         }
 
+        public RestAzureNS.AzureOperationResponse<ServiceClientModel.OperationStatus>
+            GetScopedProtectedItemOperationStatus(
+                string containerName,
+                string protectedItemName,
+                string operationId,
+                string vaultName = null,
+                string resourceGroupName = null)
+        {
+            return BmsAdapter.Client.ProtectedItemOperationStatuses.GetWithHttpMessagesAsync(
+                resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                vaultName ?? BmsAdapter.GetResourceName(),
+                AzureFabricName,
+                containerName,
+                protectedItemName,
+                operationId,
+                cancellationToken: BmsAdapter.CmdletCancellationToken).Result;
+        }
+
         /// <summary>
         /// Gets status of a generic operation on the protected item using the operation ID
         /// </summary>
+        /// <param name="secondaryRegion">secondary region where to trigger the restore</param>
         /// <param name="operationId">ID of the operation in progress</param>
         /// <returns>Operation status response returned by the service</returns>
-        public RestAzureNS.AzureOperationResponse<ServiceClientModel.OperationStatus>
+        public RestAzureNS.AzureOperationResponse<CrrModel.OperationStatus>
             GetCrrOperationStatus(
                 string secondaryRegion,
                 string operationId)
         {
-            return BmsAdapter.Client.CrrOperationStatus.GetWithHttpMessagesAsync(
+            return CrrAdapter.Client.CrrOperationStatus.GetWithHttpMessagesAsync(
                 secondaryRegion,
                 operationId).Result;
         }
@@ -58,6 +80,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// </summary>
         /// <param name="policyName">Name of the policy associated with the operation</param>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public RestAzureNS.AzureOperationResponse<ServiceClientModel.OperationStatus>
             GetProtectionPolicyOperationStatus(
@@ -67,8 +91,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
                 string resourceGroupName = null)
         {
             return BmsAdapter.Client.ProtectionPolicyOperationStatuses.GetWithHttpMessagesAsync(
-                vaultName ?? BmsAdapter.GetResourceName(),
                 resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                vaultName ?? BmsAdapter.GetResourceName(),
                 policyName,
                 operationId).Result;
         }
@@ -77,6 +101,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets result of the refresh operation on the protection container using the operation ID
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public RestAzureNS.AzureOperationResponse GetContainerRefreshOrInquiryOperationResult(
             string operationId,
@@ -97,6 +123,9 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets result of the refresh operation on the protection container using the operation ID
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="containerName">Name of the container which this item belongs to</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public RestAzureNS.AzureOperationResponse<ServiceClientModel.ProtectionContainerResource>
             GetRegisterContainerOperationResult(
@@ -109,8 +138,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
                 .Client
                 .ProtectionContainerOperationResults
                 .GetWithHttpMessagesAsync(
-                    vaultName ?? BmsAdapter.GetResourceName(),
                     resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                    vaultName ?? BmsAdapter.GetResourceName(),
                     AzureFabricName,
                     containerName,
                     operationId).Result;
@@ -120,6 +149,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets status of prepare data move operation on the source vault 
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public RestAzureNS.AzureOperationResponse<ServiceClientModel.OperationStatus>
             GetDataMoveOperationStatus(
@@ -128,8 +159,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
             string resourceGroupName = null)
         {
             return BmsAdapter.Client.GetOperationStatusWithHttpMessagesAsync(
-                                vaultName,
-                                resourceGroupName,
+                                resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                                vaultName ?? BmsAdapter.GetResourceName(),
                                 operationId).Result;
         }
 
@@ -137,16 +168,18 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets correlationId result of prepare data move operation on the source vault 
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
-        public ServiceClientModel.PrepareDataMoveResponse
+        public PrepareDataMoveResponse
             GetPrepareDataMoveOperationResult(
             string operationId,
             string vaultName = null,
             string resourceGroupName = null)
         {
-            var prepareResponseBase = BmsAdapter.Client.BMSPrepareDataMoveOperationResult.BeginGetWithHttpMessagesAsync(
-                                vaultName,
-                                resourceGroupName,
+            var prepareResponseBase = BmsAdapter.Client.BmsPrepareDataMoveOperationResult.GetWithHttpMessagesAsync(
+                                resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                                vaultName ?? BmsAdapter.GetResourceName(),
                                 operationId).Result.Body;
 
             var prepareResponseSerialized = JsonConvert.SerializeObject(prepareResponseBase);
@@ -159,6 +192,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
         /// Gets result of the cancel operation on the job using the operation ID
         /// </summary>
         /// <param name="operationId">ID of the operation in progress</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public RestAzureNS.AzureOperationResponse GetCancelJobOperationResult(
             string operationId,
@@ -166,8 +201,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClient
             string resourceGroupName = null)
         {
             return BmsAdapter.Client.JobOperationResults.GetWithHttpMessagesAsync(
-                vaultName ?? BmsAdapter.GetResourceName(),
                 resourceGroupName ?? BmsAdapter.GetResourceGroupName(),
+                vaultName ?? BmsAdapter.GetResourceName(),
                 AzureFabricName,
                 operationId).Result;
         }

@@ -12,16 +12,15 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
-
 using Azure.Core;
-using Azure.Identity;
 
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.PowerShell.Authenticators.Factories;
+
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Microsoft.Azure.PowerShell.Authenticators
 {
@@ -39,16 +38,26 @@ namespace Microsoft.Azure.PowerShell.Authenticators
             var msiParameters = parameters as ManagedServiceIdentityParameters;
 
             var scopes = new[] { GetResourceId(msiParameters.ResourceId, msiParameters.Environment) };
-            var requestContext = new TokenRequestContext(scopes);
+            var requestContext = new TokenRequestContext(scopes, isCaeEnabled: true);
             var userAccountId = SystemMsiNameRegex.IsMatch(msiParameters.Account.Id) ? null : msiParameters.Account.Id;
 
             AzureSession.Instance.TryGetComponent(nameof(AzureCredentialFactory), out AzureCredentialFactory azureCredentialFactory);
             AzureSession.Instance.TryGetComponent(nameof(MsalAccessTokenAcquirerFactory), out MsalAccessTokenAcquirerFactory msalAccessTokenAcquirerFactory);
 
             var identityCredential = azureCredentialFactory.CreateManagedIdentityCredential(userAccountId);
+
+            CollectTelemetry(identityCredential);
+
             var msalAccessTokenAcquirer = msalAccessTokenAcquirerFactory.CreateMsalAccessTokenAcquirer();
-            return msalAccessTokenAcquirer.GetAccessTokenAsync(identityCredential, requestContext, cancellationToken,
-                msiParameters.TenantId, msiParameters.Account.Id);
+            var parametersLog = $"- TenantId:'{msiParameters.TenantId}', Scopes:'{string.Join(",", scopes)}', UserId:'{userAccountId}'";
+            return msalAccessTokenAcquirer.GetAccessTokenAsync(
+                                nameof(ManagedServiceIdentityAuthenticator),
+                                parametersLog,
+                                identityCredential,
+                                requestContext,
+                                cancellationToken,
+                                msiParameters.TenantId,
+                                msiParameters.Account.Id);
         }
 
         public override bool CanAuthenticate(AuthenticationParameters parameters)

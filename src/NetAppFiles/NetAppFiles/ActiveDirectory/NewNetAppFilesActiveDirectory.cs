@@ -28,6 +28,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Security;
 using Microsoft.WindowsAzure.Commands.Common;
+using Microsoft.Rest.Azure;
 
 namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
 {
@@ -85,7 +86,7 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
 
         [Parameter(
             Mandatory = false,
-            HelpMessage = "Username of Active Directory domain administrator")]
+            HelpMessage = "A domain user account with permission to create machine accounts")]
         [ValidateNotNullOrEmpty]
         public string Username { get; set; }
 
@@ -103,7 +104,7 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
 
         [Parameter(
             Mandatory = false,
-            HelpMessage = "kdc server IP addresses for the active directory machine. This optional parameter is used only while creating kerberos volume.")]
+            HelpMessage = "kdc server IP address for the active directory machine. This optional parameter is used only while creating kerberos volume.")]
         [ValidateNotNullOrEmpty]
         public string KdcIP { get; set; }
         
@@ -112,7 +113,6 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
             HelpMessage = "Users to be added to the Built-in Backup Operator active directory group. A list of unique usernames without domain specifier")]
         [ValidateNotNullOrEmpty]
         public string[] BackupOperator { get; set; }
-
 
         [Parameter(
             Mandatory = false,
@@ -125,7 +125,61 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
             HelpMessage = "Name of the active directory machine. This optional parameter is used only while creating kerberos volume")]
         [ValidateNotNullOrEmpty]
         public string AdName { get; set; }
-        
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Domain Users in the Active directory to be given Security Privilege (Needed for SMB Continuously available shares for SQL). A list of unique usernames without domain specifier")]
+        [ValidateNotNullOrEmpty]
+        public string[] SecurityOperator { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "When AES is enabled, set if AES encryption will be enabled for SMB communication.")]
+        [ValidateNotNullOrEmpty]
+        public SwitchParameter AesEncryption { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "When LDAP over SSL/TLS is enabled, Specifies whether or not the LDAP traffic needs to be signed.")]
+        [ValidateNotNullOrEmpty]
+        public SwitchParameter LdapSigning { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "When LDAP over SSL/TLS is enabled, specifies whether or not the LDAP traffic needs to be secured via TLS.")]
+        [ValidateNotNullOrEmpty]
+        public SwitchParameter LdapOverTLS { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "If enabled, NFS client local users can also (in addition to LDAP users) access the NFS volumes.")]
+        [ValidateNotNullOrEmpty]
+        public SwitchParameter AllowLocalNfsUsersWithLdap { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Domain Users to be added to the Built-in Administrators Active Directory group. A list of unique usernames without domain specifier.")]
+        [ValidateNotNullOrEmpty]
+        public string[] Administrator { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "If enabled, Traffic between the SMB server to Domain Controller (DC) will be encrypted.")]
+        [ValidateNotNullOrEmpty]
+        public SwitchParameter EncryptDCConnection { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "LDAP Search scope options.")]
+        [ValidateNotNullOrEmpty]
+        public PSNetAppFilesLdapSearchScopeOpt LdapSearchScope { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Comma separated list of IPv4 addresses of preferred servers for LDAP client. At most two comma separated IPv4 addresses can be passed.")]
+        [ValidateNotNullOrEmpty]
+        public string[] PreferredServersForLdapClient { get; set; }
+
         [Parameter(
             ParameterSetName = ParentObjectParameterSet,
             Mandatory = true,
@@ -139,7 +193,7 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
             if (ParameterSetName == ParentObjectParameterSet)
             {
                 ResourceGroupName = AccountObject.ResourceGroupName;                
-                var NameParts = AccountObject.Name.Split('/');
+                var NameParts = ResourceIdHelpers.NamePartsFromId(AccountObject.Id);
                 AccountName = NameParts[0];
             }
 
@@ -163,7 +217,16 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
                     OrganizationalUnit = OrganizationalUnit,
                     BackupOperators = BackupOperator,
                     KdcIP = KdcIP,
-                    ServerRootCACertificate = ServerRootCACertificate
+                    ServerRootCaCertificate = ServerRootCACertificate,
+                    SecurityOperators = SecurityOperator,
+                    AesEncryption = AesEncryption,
+                    LdapSigning = LdapSigning,
+                    LdapOverTls = LdapOverTLS,
+                    AllowLocalNfsUsersWithLdap = AllowLocalNfsUsersWithLdap,
+                    Administrators = Administrator,
+                    EncryptDcConnections = EncryptDCConnection,
+                    LdapSearchScope = LdapSearchScope?.ConvertFromPs(),
+                    PreferredServersForLdapClient = PreferredServersForLdapClient is null ? null : string.Join(",", PreferredServersForLdapClient),
                 };
                 if (anfAccount.ActiveDirectories == null)
                 {
@@ -172,11 +235,18 @@ namespace Microsoft.Azure.Commands.NetAppFiles.BackupPolicy
                 anfAccount.ActiveDirectories.Add(activeDirectory);                    
                 var netAppAccountBody = new NetAppAccountPatch()
                 {                        
-                    ActiveDirectories = anfAccount.ActiveDirectories                        
+                    ActiveDirectories = anfAccount.ActiveDirectories.ConvertToPatch()
                 };
-                var updatedAnfAccount = AzureNetAppFilesManagementClient.Accounts.Update(netAppAccountBody, ResourceGroupName, AccountName);
-                var updatedActiveDirectory = updatedAnfAccount.ActiveDirectories.FirstOrDefault<Management.NetApp.Models.ActiveDirectory>(e => e.SmbServerName == SmbServerName);
-                WriteObject(updatedActiveDirectory.ConvertToPs(ResourceGroupName, AccountName));                
+                try
+                {
+                    var updatedAnfAccount = AzureNetAppFilesManagementClient.Accounts.Update(ResourceGroupName, AccountName, netAppAccountBody);
+                    var updatedActiveDirectory = updatedAnfAccount.ActiveDirectories.FirstOrDefault<Management.NetApp.Models.ActiveDirectory>(e => e.SmbServerName == SmbServerName);
+                    WriteObject(updatedActiveDirectory.ConvertToPs(ResourceGroupName, AccountName));                
+                }
+                catch(ErrorResponseException ex)
+                {
+                    throw new CloudException(ex.Body.Error.Message, ex);
+                }
             }
         }
     }

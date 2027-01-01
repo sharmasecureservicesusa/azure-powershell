@@ -1,0 +1,2387 @@
+{
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$PUT+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview+1": {
+    "Request": {
+      "Method": "PUT",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview",
+      "Content": "{\"location\":\"eastus\",\"properties\":{\"administrator\":{\"userName\":\"testadmin\",\"password\":\"[Filtered]\"},\"highAvailability\":{\"targetMode\":\"Disabled\"},\"storage\":{\"sizeGb\":128,\"type\":\"PremiumSSD\"},\"sharding\":{\"shardCount\":1},\"compute\":{\"tier\":\"M30\"},\"encryption\":{\"customerManagedKeyEncryption\":{\"keyEncryptionKeyIdentity\":{\"identityType\":\"UserAssignedIdentity\",\"userAssignedIdentityResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\"},\"keyEncryptionKeyUrl\":\"https://docdbfixturevault.vault.azure.net/keys/fixture-ccbdb70c53525c4aba77\"}},\"serverVersion\":\"8.0\"},\"identity\":{\"type\":\"UserAssigned\",\"userAssignedIdentities\":{\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\":{}}}}",
+      "isContentBase64": false,
+      "Headers": {},
+      "ContentHeaders": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Content-Length": [
+          "1183"
+        ]
+      }
+    },
+    "Response": {
+      "StatusCode": 201,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0005&c=PS8QUERY0042&s=PS8QUERY0092&h=PS8QUERY0070"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0005&c=PS8QUERY0042&s=PS8QUERY0035&h=PS8QUERY0051"
+        ],
+        "request-id": [
+          "3ae7c713-5226-53f6-9b34-ddcbe85afcb6"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-1930b0430bbe5abcada4"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-writes": [
+          "799"
+        ],
+        "x-ms-correlation-request-id": [
+          "c39d6194-a71c-5bb8-a00c-44c986899ac0"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB3:20261209T175637Z:c39d6194-a71c-5bb8-a00c-44c986899ac0"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-c63c51c7b54e5846b2d8"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:56:36 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "2134"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster\",\"name\":\"docdb-fixture-cmkcluster\",\"type\":\"Microsoft.DocumentDB/mongoClusters\",\"tags\":{},\"location\":\"eastus\",\"systemData\":{\"createdAt\":\"2026-12-09T17:56:35.219201Z\",\"createdBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"createdByType\":\"User\",\"lastModifiedAt\":\"2026-12-09T17:56:35.219201Z\",\"lastModifiedBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"lastModifiedByType\":\"User\"},\"properties\":{\"provisioningState\":\"InProgress\",\"clusterStatus\":\"Provisioning\",\"administrator\":{\"userName\":\"testadmin\"},\"serverVersion\":\"8.0\",\"compute\":{\"tier\":\"M30\"},\"storage\":{\"sizeGb\":128,\"type\":\"PremiumSSD\"},\"sharding\":{\"shardCount\":1},\"highAvailability\":{\"targetMode\":\"Disabled\"},\"backup\":{},\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"replica\":{\"role\":\"Primary\"},\"infrastructureVersion\":\"2.0\",\"dataApi\":{\"mode\":\"Disabled\"},\"authConfig\":{\"allowedModes\":[\"NativeAuth\"]},\"createMode\":\"Default\",\"encryption\":{\"customerManagedKeyEncryption\":{\"keyEncryptionKeyIdentity\":{\"identityType\":\"UserAssignedIdentity\",\"userAssignedIdentityResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\"},\"keyEncryptionKeyUrl\":\"https://docdbfixturevault.vault.azure.net/keys/fixture-ccbdb70c53525c4aba77\"}},\"networkBypassMode\":\"None\",\"serviceManagedFailover\":{\"mode\":\"Disabled\"}},\"identity\":{\"type\":\"UserAssigned\",\"userAssignedIdentities\":{\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\":{}}}}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0005&c=PS8QUERY0042&s=PS8QUERY0035&h=PS8QUERY0051+2": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0005&c=PS8QUERY0042&s=PS8QUERY0035&h=PS8QUERY0051",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "2"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0007&c=PS8QUERY0044&s=PS8QUERY0033&h=PS8QUERY0075"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0006&c=PS8QUERY0044&s=PS8QUERY0088&h=PS8QUERY0086"
+        ],
+        "request-id": [
+          "f9505e0a-75a7-5f5d-8976-2ae99616bb5c"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-f5f79e15afae590e9c22"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "ee8a5fac-23bd-55e1-9daf-34f970d6a200"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T175707Z:ee8a5fac-23bd-55e1-9daf-34f970d6a200"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-969ba0efe01b5e0fbeb2"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:57:07 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0006&c=PS8QUERY0044&s=PS8QUERY0088&h=PS8QUERY0086+3": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0006&c=PS8QUERY0044&s=PS8QUERY0088&h=PS8QUERY0086",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "3"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0008&c=PS8QUERY0042&s=PS8QUERY0056&h=PS8QUERY0001"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0008&c=PS8QUERY0042&s=PS8QUERY0058&h=PS8QUERY0072"
+        ],
+        "request-id": [
+          "377282ec-7815-58e2-b924-213f9e4f62ff"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-a5380d535fee57678a7e"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "f28892da-e1fd-54d7-a242-fefd5f69499e"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB2:20261209T175738Z:f28892da-e1fd-54d7-a242-fefd5f69499e"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-9e5bc1e2aa8e58189a60"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:57:38 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0008&c=PS8QUERY0042&s=PS8QUERY0058&h=PS8QUERY0072+4": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0008&c=PS8QUERY0042&s=PS8QUERY0058&h=PS8QUERY0072",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "4"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0009&c=PS8QUERY0042&s=PS8QUERY0061&h=PS8QUERY0034"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0009&c=PS8QUERY0042&s=PS8QUERY0074&h=PS8QUERY0038"
+        ],
+        "request-id": [
+          "0f77d8bb-5897-5349-9782-d07a91ca483b"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-a2782b1f95ed52c09e24"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "98ca8d79-8662-5037-a504-750400352161"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB3:20261209T175808Z:98ca8d79-8662-5037-a504-750400352161"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-3b74940ad88e5f19b696"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:58:08 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0009&c=PS8QUERY0042&s=PS8QUERY0074&h=PS8QUERY0038+5": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0009&c=PS8QUERY0042&s=PS8QUERY0074&h=PS8QUERY0038",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "5"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0011&c=PS8QUERY0043&s=PS8QUERY0071&h=PS8QUERY0047"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0010&c=PS8QUERY0043&s=PS8QUERY0055&h=PS8QUERY0084"
+        ],
+        "request-id": [
+          "ac00eb79-e844-5555-a528-a60cb1f13b31"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-59ffd8a4d84d50c1bf1a"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "401d1598-eca6-5fc1-8631-139b1ca33a11"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T175839Z:401d1598-eca6-5fc1-8631-139b1ca33a11"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-be842043a6075ed59958"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:58:39 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0010&c=PS8QUERY0043&s=PS8QUERY0055&h=PS8QUERY0084+6": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0010&c=PS8QUERY0043&s=PS8QUERY0055&h=PS8QUERY0084",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "6"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0012&c=PS8QUERY0044&s=PS8QUERY0087&h=PS8QUERY0041"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0012&c=PS8QUERY0044&s=PS8QUERY0054&h=PS8QUERY0093"
+        ],
+        "request-id": [
+          "c012bcd5-9752-5cfb-80c9-e3f3126ada8b"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-8e12abdb7a3555bda6f4"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "9ed857c7-8662-5fd3-8bb5-26797035eee0"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB2:20261209T175910Z:9ed857c7-8662-5fd3-8bb5-26797035eee0"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-ea57d742f24a508488f8"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:59:09 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0012&c=PS8QUERY0044&s=PS8QUERY0054&h=PS8QUERY0093+7": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0012&c=PS8QUERY0044&s=PS8QUERY0054&h=PS8QUERY0093",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "7"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0013&c=PS8QUERY0044&s=PS8QUERY0060&h=PS8QUERY0083"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0013&c=PS8QUERY0044&s=PS8QUERY0079&h=PS8QUERY0082"
+        ],
+        "request-id": [
+          "3441ca85-1e56-56c6-ad16-475e03184c3c"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-adeba182197254b58624"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "423b2de3-e48b-54ea-929a-8a60c969d60a"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T175940Z:423b2de3-e48b-54ea-929a-8a60c969d60a"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-be95680ce6915b47b2d3"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 17:59:40 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0013&c=PS8QUERY0044&s=PS8QUERY0079&h=PS8QUERY0082+8": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0013&c=PS8QUERY0044&s=PS8QUERY0079&h=PS8QUERY0082",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "8"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0015&c=PS8QUERY0042&s=PS8QUERY0095&h=PS8QUERY0081"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0014&c=PS8QUERY0042&s=PS8QUERY0066&h=PS8QUERY0096"
+        ],
+        "request-id": [
+          "80a8deb1-aee0-596e-9440-e3ef36c9ba55"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-e7cbab182f475a36af90"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "e0404db7-b02e-58c6-9094-6edcb838c937"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB:20261209T180011Z:e0404db7-b02e-58c6-9094-6edcb838c937"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-7724629f99a9550eaef8"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:00:10 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0014&c=PS8QUERY0042&s=PS8QUERY0066&h=PS8QUERY0096+9": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0014&c=PS8QUERY0042&s=PS8QUERY0066&h=PS8QUERY0096",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "9"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0017&c=PS8QUERY0043&s=PS8QUERY0089&h=PS8QUERY0091"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0016&c=PS8QUERY0043&s=PS8QUERY0099&h=PS8QUERY0097"
+        ],
+        "request-id": [
+          "401977d6-4078-53b4-afd4-cea9fa0d57b9"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-7efc1f55ae395eeebb2b"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "dfa30070-a89b-50e4-9a22-ba47f85d8208"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T180042Z:dfa30070-a89b-50e4-9a22-ba47f85d8208"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-f994f0d24b2c5d25a288"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:00:41 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0016&c=PS8QUERY0043&s=PS8QUERY0099&h=PS8QUERY0097+10": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0016&c=PS8QUERY0043&s=PS8QUERY0099&h=PS8QUERY0097",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "10"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0019&c=PS8QUERY0042&s=PS8QUERY0067&h=PS8QUERY0004"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0018&c=PS8QUERY0042&s=PS8QUERY0036&h=PS8QUERY0002"
+        ],
+        "request-id": [
+          "6c000ff4-0c20-5163-a421-d85e29e1704a"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-a76ebb1386635c12abd7"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "7d2216b5-9205-5a5d-b5ea-cba1dc974ce7"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB2:20261209T180112Z:7d2216b5-9205-5a5d-b5ea-cba1dc974ce7"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-ff32639b445a5479bf59"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:01:12 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0018&c=PS8QUERY0042&s=PS8QUERY0036&h=PS8QUERY0002+11": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0018&c=PS8QUERY0042&s=PS8QUERY0036&h=PS8QUERY0002",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "11"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0020&c=PS8QUERY0044&s=PS8QUERY0052&h=PS8QUERY0073"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0020&c=PS8QUERY0044&s=PS8QUERY0076&h=PS8QUERY0063"
+        ],
+        "request-id": [
+          "6bc31d65-6d23-53bd-a55c-66820377a4f4"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-52afca297932508b8a39"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "a0684c0b-3abd-5d92-917c-7ec60decf49b"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T180143Z:a0684c0b-3abd-5d92-917c-7ec60decf49b"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-5a7812a635ef5a1f8e51"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:01:42 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0020&c=PS8QUERY0044&s=PS8QUERY0076&h=PS8QUERY0063+12": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0020&c=PS8QUERY0044&s=PS8QUERY0076&h=PS8QUERY0063",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "12"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0022&c=PS8QUERY0043&s=PS8QUERY0053&h=PS8QUERY0065"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0021&c=PS8QUERY0043&s=PS8QUERY0068&h=PS8QUERY0046"
+        ],
+        "request-id": [
+          "1020ac4c-9688-5b56-831b-cd0ff2761675"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-40a637a3396350579b98"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "6a3bbbe4-1fb0-52e8-9050-6f634b1fd31a"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T180214Z:6a3bbbe4-1fb0-52e8-9050-6f634b1fd31a"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-5845219fdb7559078b19"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:02:13 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0021&c=PS8QUERY0043&s=PS8QUERY0068&h=PS8QUERY0046+13": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0021&c=PS8QUERY0043&s=PS8QUERY0068&h=PS8QUERY0046",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "13"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0023&c=PS8QUERY0042&s=PS8QUERY0059&h=PS8QUERY0064"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0023&c=PS8QUERY0042&s=PS8QUERY0003&h=PS8QUERY0048"
+        ],
+        "request-id": [
+          "4a81915b-68e6-530a-af47-7d245c63f988"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-beb3076d201a53b893a6"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "fafaffd4-e613-55e4-b780-11aa59efe5d0"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB:20261209T180244Z:fafaffd4-e613-55e4-b780-11aa59efe5d0"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-41241a0abe9d5f498ac9"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:02:44 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0023&c=PS8QUERY0042&s=PS8QUERY0003&h=PS8QUERY0048+14": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0023&c=PS8QUERY0042&s=PS8QUERY0003&h=PS8QUERY0048",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "14"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0024&c=PS8QUERY0042&s=PS8QUERY0085&h=PS8QUERY0000"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0024&c=PS8QUERY0042&s=PS8QUERY0039&h=PS8QUERY0032"
+        ],
+        "request-id": [
+          "044330df-2ff4-5e4a-9860-1b2597d72390"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-cfd3f3f797915f27b51f"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "e90efa02-2ae8-5688-b8e4-f7e52d38c5ca"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB3:20261209T180315Z:e90efa02-2ae8-5688-b8e4-f7e52d38c5ca"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-de80fad30151525c8f0c"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:03:14 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0024&c=PS8QUERY0042&s=PS8QUERY0039&h=PS8QUERY0032+15": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0024&c=PS8QUERY0042&s=PS8QUERY0039&h=PS8QUERY0032",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "15"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0026&c=PS8QUERY0044&s=PS8QUERY0090&h=PS8QUERY0077"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0025&c=PS8QUERY0044&s=PS8QUERY0080&h=PS8QUERY0101"
+        ],
+        "request-id": [
+          "2266117f-0d0c-59b3-a5f5-f6bec059782d"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-9cfb5f4e0f9254e2ac8b"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "9bedf28a-e117-5147-99e0-834d9b7d9f42"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T180345Z:9bedf28a-e117-5147-99e0-834d9b7d9f42"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-d650514454d2543f86fb"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:03:44 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0025&c=PS8QUERY0044&s=PS8QUERY0080&h=PS8QUERY0101+16": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0025&c=PS8QUERY0044&s=PS8QUERY0080&h=PS8QUERY0101",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "16"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0028&c=PS8QUERY0043&s=PS8QUERY0049&h=PS8QUERY0050"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0027&c=PS8QUERY0043&s=PS8QUERY0045&h=PS8QUERY0057"
+        ],
+        "request-id": [
+          "44ac6ce7-4b64-5481-b03c-4031ade0b1f7"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-5dec2463a62356f89067"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "885dcce3-89f2-570e-b777-3acf073e0824"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB3:20261209T180415Z:885dcce3-89f2-570e-b777-3acf073e0824"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-4ef667d9bd3254808fa3"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:04:15 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0027&c=PS8QUERY0043&s=PS8QUERY0045&h=PS8QUERY0057+17": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0027&c=PS8QUERY0043&s=PS8QUERY0045&h=PS8QUERY0057",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "17"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0030&c=PS8QUERY0042&s=PS8QUERY0078&h=PS8QUERY0040"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0029&c=PS8QUERY0042&s=PS8QUERY0100&h=PS8QUERY0062"
+        ],
+        "request-id": [
+          "1737f7e8-20de-517d-a49d-fcc716f42c72"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-15ab6483ec2752618fc0"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "7b7d4744-b021-514e-8d7d-f3c8db206dd4"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB4:20261209T180446Z:7b7d4744-b021-514e-8d7d-f3c8db206dd4"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-bb873aed118c58b189d0"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:04:45 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "302"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"InProgress\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0029&c=PS8QUERY0042&s=PS8QUERY0100&h=PS8QUERY0062+18": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0029&c=PS8QUERY0042&s=PS8QUERY0100&h=PS8QUERY0062",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "18"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Location": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterOperationResults/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0031&c=PS8QUERY0043&s=PS8QUERY0037&h=PS8QUERY0094"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "x-ms-request-id": [
+          "845549cd-9575-5406-ac76-270a1849d863"
+        ],
+        "Azure-AsyncOperation": [
+          "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863?api-version=2026-10-15-preview&t=PS8QUERY0031&c=PS8QUERY0043&s=PS8QUERY0098&h=PS8QUERY0069"
+        ],
+        "request-id": [
+          "7f66feb4-b76c-59cb-8371-dc41ceaf7af7"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-operation-identifier": [
+          "fixture-478bb2a0c4bf501198f1"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-correlation-request-id": [
+          "a6b9dc81-260b-5775-b680-15afa0fd5c21"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS2-FDWEB:20261209T180516Z:a6b9dc81-260b-5775-b680-15afa0fd5c21"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-c67853e2a4f452e3960b"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:05:16 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "301"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.DocumentDB/locations/eastus/mongoClusterAzureAsyncOperation/845549cd-9575-5406-ac76-270a1849d863\",\"name\":\"845549cd-9575-5406-ac76-270a1849d863\",\"status\":\"Succeeded\",\"startTime\":\"2026-12-09 17:56:35 +0000\"}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview+19": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "Authorization": [
+          "[Filtered]"
+        ],
+        "x-ms-unique-id": [
+          "19"
+        ],
+        "x-ms-client-request-id": [
+          "2de7156b-8466-51d5-b28c-d0df6c2c2452"
+        ],
+        "CommandName": [
+          "New-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "New-AzDocumentDBMongoCluster_CreateExpanded"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "request-id": [
+          "5d8878a7-cdc3-5f2e-a566-175abbdaf1ec"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "c2fe184a-a784-5e6e-acd1-0ad2664155d5"
+        ],
+        "x-ms-correlation-request-id": [
+          "c2fe184a-a784-5e6e-acd1-0ad2664155d5"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB2:20261209T180517Z:c2fe184a-a784-5e6e-acd1-0ad2664155d5"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-a9e31ca572bd592da2d2"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:05:16 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "2437"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster\",\"name\":\"docdb-fixture-cmkcluster\",\"type\":\"Microsoft.DocumentDB/mongoClusters\",\"tags\":{},\"location\":\"eastus\",\"systemData\":{\"createdAt\":\"2026-12-09T17:56:35.219201Z\",\"createdBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"createdByType\":\"User\",\"lastModifiedAt\":\"2026-12-09T17:56:35.219201Z\",\"lastModifiedBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"lastModifiedByType\":\"User\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"clusterStatus\":\"Ready\",\"administrator\":{\"userName\":\"testadmin\"},\"serverVersion\":\"8.0\",\"compute\":{\"tier\":\"M30\"},\"storage\":{\"sizeGb\":128,\"type\":\"PremiumSSD\"},\"sharding\":{\"shardCount\":1},\"highAvailability\":{\"targetMode\":\"Disabled\"},\"connectionString\":\"[Filtered]\",\"backup\":{},\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"replica\":{\"role\":\"Primary\"},\"infrastructureVersion\":\"2.0\",\"dataApi\":{\"mode\":\"Disabled\"},\"authConfig\":{\"allowedModes\":[\"NativeAuth\"]},\"createMode\":\"Default\",\"encryption\":{\"customerManagedKeyEncryption\":{\"keyEncryptionKeyIdentity\":{\"identityType\":\"UserAssignedIdentity\",\"userAssignedIdentityResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\"},\"keyEncryptionKeyUrl\":\"https://docdbfixturevault.vault.azure.net/keys/fixture-ccbdb70c53525c4aba77\"}},\"networkBypassMode\":\"None\",\"serviceManagedFailover\":{\"mode\":\"Disabled\"}},\"identity\":{\"type\":\"UserAssigned\",\"userAssignedIdentities\":{\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\":{\"principalId\":\"4e7babae-5ea7-58d1-a7e6-2ae5de3e0316\",\"clientId\":\"96a184c2-1685-54e9-a868-5498dbad6ea6\"}}}}",
+      "isContentBase64": false
+    }
+  },
+  "New-AzDocumentDBMongoClusterCmk+[NoContext]+creates a cluster with customer-managed key encryption at rest+$GET+https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview+20": {
+    "Request": {
+      "Method": "GET",
+      "RequestUri": "https://management.azure.com/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster?api-version=2026-10-15-preview",
+      "Content": null,
+      "isContentBase64": false,
+      "Headers": {
+        "x-ms-unique-id": [
+          "20"
+        ],
+        "x-ms-client-request-id": [
+          "f7b9e0df-559f-59d7-b0e1-685ffe9c5980"
+        ],
+        "CommandName": [
+          "Get-AzDocumentDBMongoCluster"
+        ],
+        "FullCommandName": [
+          "Get-AzDocumentDBMongoCluster_Get"
+        ],
+        "ParameterSetName": [
+          "__AllParameterSets"
+        ],
+        "User-Agent": [
+          "AzurePowershell/v12.4.0",
+          "PSVersion/v7.6.11",
+          "Az.DocumentDB/0.1.0"
+        ],
+        "Authorization": [
+          "[Filtered]"
+        ]
+      },
+      "ContentHeaders": {}
+    },
+    "Response": {
+      "StatusCode": 200,
+      "Headers": {
+        "Cache-Control": [
+          "no-cache"
+        ],
+        "Pragma": [
+          "no-cache"
+        ],
+        "Vary": [
+          "Accept-Encoding"
+        ],
+        "request-id": [
+          "da8a92e2-699a-5db1-bcdc-72452237ddb2"
+        ],
+        "Strict-Transport-Security": [
+          "max-age=31536000; includeSubDomains"
+        ],
+        "X-Frame-Options": [
+          "SAMEORIGIN"
+        ],
+        "X-Content-Type-Options": [
+          "nosniff"
+        ],
+        "X-XSS-Protection": [
+          "1; mode=block"
+        ],
+        "x-download-options": [
+          "noopen"
+        ],
+        "x-permitted-cross-domain-policies": [
+          "none"
+        ],
+        "Referrer-Policy": [
+          "same-origin"
+        ],
+        "Content-Security-Policy": [
+          "default-src 'none'; base-uri 'self'; connect-src 'self' https://login.microsoftonline.com/c3739521-7a10-5bbd-b4c9-9b5363529727/oauth2/v2.0/token https://login.microsoftonline.com/00000000-0000-0000-0000-000000000002/oauth2/v2.0/token; font-src 'self'; form-action 'self'; frame-src 'self' https://login.microsoftonline.com https://microsoft-onmicrosoft-com.access.mcas.ms; img-src 'self'; script-src 'self'; style-src 'self'; upgrade-insecure-requests"
+        ],
+        "x-ms-throttling-version": [
+          "v2"
+        ],
+        "x-ms-ratelimit-remaining-subscription-reads": [
+          "1099"
+        ],
+        "x-ms-request-id": [
+          "73f44383-574f-5345-909a-d15ba830dad7"
+        ],
+        "x-ms-correlation-request-id": [
+          "73f44383-574f-5345-909a-d15ba830dad7"
+        ],
+        "x-ms-routing-request-id": [
+          "EASTUS-FDWEB3:20261209T180517Z:73f44383-574f-5345-909a-d15ba830dad7"
+        ],
+        "X-Cache": [
+          "CONFIG_NOCACHE"
+        ],
+        "X-MSEdge-Ref": [
+          "fixture-a3f33fc6ed2d57678c96"
+        ],
+        "Date": [
+          "Wed, 09 Dec 2026 18:05:16 GMT"
+        ]
+      },
+      "ContentHeaders": {
+        "Content-Length": [
+          "2437"
+        ],
+        "Content-Type": [
+          "application/json; charset=utf-8"
+        ],
+        "Expires": [
+          "-1"
+        ]
+      },
+      "Content": "{\"id\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/docdb-fixture-cmkrg/providers/Microsoft.DocumentDB/mongoClusters/docdb-fixture-cmkcluster\",\"name\":\"docdb-fixture-cmkcluster\",\"type\":\"Microsoft.DocumentDB/mongoClusters\",\"tags\":{},\"location\":\"eastus\",\"systemData\":{\"createdAt\":\"2026-12-09T17:56:35.219201Z\",\"createdBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"createdByType\":\"User\",\"lastModifiedAt\":\"2026-12-09T17:56:35.219201Z\",\"lastModifiedBy\":\"operator-19fbd9a9668751d0@example.invalid\",\"lastModifiedByType\":\"User\"},\"properties\":{\"provisioningState\":\"Succeeded\",\"clusterStatus\":\"Ready\",\"administrator\":{\"userName\":\"testadmin\"},\"serverVersion\":\"8.0\",\"compute\":{\"tier\":\"M30\"},\"storage\":{\"sizeGb\":128,\"type\":\"PremiumSSD\"},\"sharding\":{\"shardCount\":1},\"highAvailability\":{\"targetMode\":\"Disabled\"},\"connectionString\":\"[Filtered]\",\"backup\":{},\"privateEndpointConnections\":[],\"publicNetworkAccess\":\"Enabled\",\"replica\":{\"role\":\"Primary\"},\"infrastructureVersion\":\"2.0\",\"dataApi\":{\"mode\":\"Disabled\"},\"authConfig\":{\"allowedModes\":[\"NativeAuth\"]},\"createMode\":\"Default\",\"encryption\":{\"customerManagedKeyEncryption\":{\"keyEncryptionKeyIdentity\":{\"identityType\":\"UserAssignedIdentity\",\"userAssignedIdentityResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\"},\"keyEncryptionKeyUrl\":\"https://docdbfixturevault.vault.azure.net/keys/fixture-ccbdb70c53525c4aba77\"}},\"networkBypassMode\":\"None\",\"serviceManagedFailover\":{\"mode\":\"Disabled\"}},\"identity\":{\"type\":\"UserAssigned\",\"userAssignedIdentities\":{\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture-58599ac112c35a5f9221/providers/Microsoft.ManagedIdentity/userAssignedIdentities/fixture-2a089d5454165dcf9183\":{\"principalId\":\"4e7babae-5ea7-58d1-a7e6-2ae5de3e0316\",\"clientId\":\"96a184c2-1685-54e9-a868-5498dbad6ea6\"}}}}",
+      "isContentBase64": false
+    }
+  }
+}

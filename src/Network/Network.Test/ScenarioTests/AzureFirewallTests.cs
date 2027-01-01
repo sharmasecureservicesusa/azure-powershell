@@ -37,6 +37,14 @@ namespace Commands.Network.Test.ScenarioTests
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallAfcConfiguration()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallAfcConfiguration");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
         public void TestAzureFirewallCRUDWithZones()
         {
             TestRunner.RunTestScript("Test-AzureFirewallCRUDWithZones");
@@ -64,6 +72,14 @@ namespace Commands.Network.Test.ScenarioTests
         public void TestAzureFirewallVirtualHubCRUD()
         {
             TestRunner.RunTestScript("Test-AzureFirewallVirtualHubCRUD");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallVirtualHubCRUDWithZones()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallVirtualHubCRUDWithZones");
         }
 
         [Fact]
@@ -111,6 +127,159 @@ namespace Commands.Network.Test.ScenarioTests
         public void TestAzureFirewallCRUDWithAllowActiveFTP()
         {
             TestRunner.RunTestScript("Test-AzureFirewallCRUDAllowActiveFTP");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallNoDataPip()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallNoDataPip");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallVirtualHubAllocateDeallocated()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallVirtualHubAllocateDeallocated");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallBasicSku()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallBasicSku");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallManagementNICBasicSku()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallManagementNICBasicSku");
+        }
+        
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDEnableFatFlowLogging()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDEnableFatFlowLogging");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDEnableDnstapLogging()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDEnableDnstapLogging");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallVirtualHubPrivateIPAddress()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallVirtualHubPrivateIPAddress");
+        }
+
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDEnableUDPLogOptimization()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDEnableUDPLogOptimization");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDRouteServerId()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDRouteServerId");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDRouteServerIdHub()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDRouteServerIdHub");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDTcpIdleTimeout()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDTcpIdleTimeout");
+        }
+
+        [Fact(Skip = "Skipped due to LearnedIpPrefixes feature not available in most regions")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestGetAzureFirewallLearnedIpPrefixes()
+        {
+            TestRunner.RunTestScript("Test-GetAzureFirewallLearnedIpPrefixes");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestInvokeAzureFirewallPacketCapture()
+        {
+            TestRunner.RunTestScript("Test-InvokeAzureFirewallPacketCapture");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestInvokeAzureFirewallPacketCaptureOperation()
+        {
+            TestRunner.RunTestScript("Test-InvokeAzureFirewallPacketCaptureOperation");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestByopipAzureHubFirewall()
+        {
+            TestRunner.RunTestScript("Test-InvokeAzureByopipHubFirewall");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAllocateByopipAzureHubFirewall()
+        {
+            TestRunner.RunTestScript("Test-InvokeAzureAllocateByopipHubFirewall");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallAutoscaleConfiguration()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallAutoscaleConfiguration");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.LiveOnly)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallCRUDWithEdgeZone()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallCRUDWithEdgeZone");
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.LiveOnly)]
+        [Trait(Category.Owner, NrpTeamAlias.azurefirewall)]
+        public void TestAzureFirewallEdgeZoneZonesValidation()
+        {
+            TestRunner.RunTestScript("Test-AzureFirewallEdgeZoneZonesValidation");
         }
     }
 }

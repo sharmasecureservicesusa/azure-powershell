@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Batch;
+using Microsoft.Azure.Batch.Common;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -53,11 +54,6 @@ namespace Microsoft.Azure.Commands.Batch.Models
         public PSVirtualMachineConfiguration VirtualMachineConfiguration { get; set; }
 
         /// <summary>
-        /// Pool configuration settings for a pool based on the Azure cloud service platform
-        /// </summary>
-        public PSCloudServiceConfiguration CloudServiceConfiguration { get; set; }
-
-        /// <summary>
         /// The timeout for allocating compute nodes to the pool.
         /// </summary>
         public TimeSpan? ResizeTimeout { get; set; }
@@ -83,14 +79,19 @@ namespace Microsoft.Azure.Commands.Batch.Models
         public string AutoScaleFormula { get; set; }
 
         /// <summary>
-        /// The maximum number of tasks that can run on a compute node.
+        /// The number of task slots for each compute node.
         /// </summary>
-        public int? MaxTasksPerComputeNode { get; set; }
+        public int? TaskSlotsPerNode { get; set; }
 
         /// <summary>
         /// The task scheduling policy.
         /// </summary>
         public PSTaskSchedulingPolicy TaskSchedulingPolicy { get; set; }
+
+        /// <summary>
+        /// The upgrade policy for the pool.
+        /// </summary>
+        public PSUpgradePolicy UpgradePolicy { get; set; }
 
         /// <summary>
         /// Metadata to add to the new pool.
@@ -106,11 +107,6 @@ namespace Microsoft.Azure.Commands.Batch.Models
         /// The start task the compute nodes in the pool will run.
         /// </summary>
         public PSStartTask StartTask { get; set; }
-
-        /// <summary>
-        /// Certificate references for the pool.
-        /// </summary>
-        public PSCertificateReference[] CertificateReferences { get; set; }
 
         /// <summary>
         /// Application package references for the pool.
@@ -132,9 +128,5 @@ namespace Microsoft.Azure.Commands.Batch.Models
         /// </summary>
         public PSUserAccount[] UserAccounts { get; set; }
 
-        /// <summary>
-        /// The list of application licenses the Batch service will make available on each compute node in the pool.
-        /// </summary>
-        public List<string> ApplicationLicenses { get; set; }
     }
 }

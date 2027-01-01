@@ -68,7 +68,7 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
             return SetAuditingPolicyInternal(() =>
             {
                 SqlManagementClient client = GetCurrentSqlClient();
-                AzureOperationResponse<ServerBlobAuditingPolicy> response =
+                var response =
                     client.ServerBlobAuditingPolicies.BeginCreateOrUpdateWithHttpMessagesAsync(
                         resourceGroupName, serverName, policy).Result;
                 return client.GetLongRunningOperationResultAsync(response, null, CancellationToken.None).Result.Response.IsSuccessStatusCode;
@@ -106,7 +106,7 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
             return SetAuditingPolicyInternal(() =>
             {
                 SqlManagementClient client = GetCurrentSqlClient();
-                AzureOperationResponse<ExtendedServerBlobAuditingPolicy> response =
+                var response =
                     client.ExtendedServerBlobAuditingPolicies.BeginCreateOrUpdateWithHttpMessagesAsync(
                     resourceGroupName, serverName, policy).Result;
                 return client.GetLongRunningOperationResultAsync(response, null,
@@ -119,7 +119,7 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
         {
             IServerDevOpsAuditSettingsOperations serverDevOpsAuditPolicies = GetCurrentSqlClient().ServerDevOpsAuditSettings;
 
-            return serverDevOpsAuditPolicies.Get(resourceGroupName, serverName, "default");
+            return serverDevOpsAuditPolicies.Get(resourceGroupName, serverName);
         }
 
         public bool SetDevOpsAuditingPolicy(string resourceGroupName, string serverName,
@@ -132,7 +132,7 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
 
                 AzureOperationResponse<ServerDevOpsAuditingSettings> response =
                     serverDevOpsAuditSettings.BeginCreateOrUpdateWithHttpMessagesAsync(
-                        resourceGroupName, serverName, "default", policy).Result;
+                        resourceGroupName, serverName, policy).Result;
                 return client.GetLongRunningOperationResultAsync(response, null, CancellationToken.None).Result.Response.IsSuccessStatusCode;
             });
         }
@@ -197,7 +197,7 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
             }
             catch (AggregateException ex)
             {
-                if (!(ex.InnerException is ErrorResponseException ex1) ||
+                if (!(ex.InnerException is Management.Monitor.Version2018_09_01.Models.ErrorResponseException ex1) ||
                     ex1.Response.StatusCode != System.Net.HttpStatusCode.NotFound)
                 {
                     throw ex.InnerException ?? ex;
@@ -223,11 +223,14 @@ namespace Microsoft.Azure.Commands.Sql.Auditing.Services
         public Guid? AssignServerIdentityIfNotAssigned(string resourceGroupName, string serverName)
         {
             var server = GetCurrentSqlClient().Servers.Get(resourceGroupName, serverName);
-            if (server.Identity == null ||
-                server.Identity.Type != ResourceIdentityType.SystemAssigned.ToString())
+            if (server.Identity == null)
             {
-                server.Identity = ResourceIdentityHelper.GetIdentityObjectFromType(true);
+                server.Identity = ResourceIdentityHelper.GetIdentityObjectFromType(true, ResourceIdentityType.SystemAssigned.ToString(), null, null);
                 server = GetCurrentSqlClient().Servers.CreateOrUpdate(resourceGroupName, serverName, server);
+            }
+            else if (server.Identity.Type != null && server.Identity.Type.Contains("UserAssigned")) 
+            {
+                return null;
             }
 
             return server.Identity.PrincipalId;

@@ -29,7 +29,7 @@ namespace Microsoft.Azure.Commands.Network
         [Parameter(
             Mandatory = true,
             HelpMessage = "Protocol used to send probe")]
-        [ValidateSet("Http", "Https", IgnoreCase = true)]
+        [ValidateSet("Http", "Https" ,"TCP", "TLS", IgnoreCase = true)]
         [ValidateNotNullOrEmpty]
         public string Protocol { get; set; }
 
@@ -40,7 +40,7 @@ namespace Microsoft.Azure.Commands.Network
         public string HostName { get; set; }
 
         [Parameter(
-           Mandatory = true,
+           Mandatory = false,
            HelpMessage = "Relative path of probe. Valid path starts from '/'. Probe is sent to <Protocol>://<host>:<port><path>")]
         [ValidateNotNullOrEmpty]
         public string Path { get; set; }
@@ -81,6 +81,22 @@ namespace Microsoft.Azure.Commands.Network
         public int Port { get; set; }
 
         [Parameter(
+            Mandatory = false,
+            HelpMessage = "Whether to send Proxy Protocol header along with the Health Probe over TCP or TLS protocol. Default value is false.")]
+        public bool? EnableProbeProxyProtocolHeader { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Server name indication for TLS protocol probe.")]
+        [ValidateNotNullOrEmpty]
+        public string ServerNameIndication { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.")]
+        public bool? PickServerNameIndicationFromBackendSettings { get; set; }
+
+        [Parameter(
            Mandatory = false,
            HelpMessage = "Body that must be contained in the health response. Default value is empty")]
         [ValidateNotNullOrEmpty]
@@ -105,6 +121,31 @@ namespace Microsoft.Azure.Commands.Network
             if (this.Port != 0)
             {
                 probe.Port = this.Port;
+            }
+
+            if (this.EnableProbeProxyProtocolHeader.HasValue)
+            {
+                probe.EnableProbeProxyProtocolHeader = this.EnableProbeProxyProtocolHeader.Value;
+            }
+            else
+            {
+                // Default value is false according to the API specification
+                probe.EnableProbeProxyProtocolHeader = false;
+            }
+
+            if (this.ServerNameIndication != null)
+            {
+                probe.ServerNameIndication = this.ServerNameIndication;
+            }
+
+            if (this.PickServerNameIndicationFromBackendSettings.HasValue)
+            {
+                probe.PickServerNameIndicationFromBackendSettings = this.PickServerNameIndicationFromBackendSettings.Value;
+            }
+            else
+            {
+                // Default value is true according to the API specification
+                probe.PickServerNameIndicationFromBackendSettings = true;
             }
 
             probe.Id =

@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -38,10 +38,6 @@ namespace Microsoft.Azure.Commands.Network
         [ValidateNotNullOrEmpty]
         public string Description { get; set; }
 
-        [CmdletParameterBreakingChange(
-            "SourceAddress",
-            ChangeDescription = "This parameter is becoming optional as SourceIpGroup can be provided without this.",
-            IsBecomingMandatory = false)]
         [Parameter(
             Mandatory = true,
             ParameterSetName = AzureFirewallPolicyRuleSourceParameterSets.SourceAddress,
@@ -85,10 +81,23 @@ namespace Microsoft.Azure.Commands.Network
             MNM.AzureFirewallNetworkRuleProtocol.Any,
             MNM.AzureFirewallNetworkRuleProtocol.TCP,
             MNM.AzureFirewallNetworkRuleProtocol.UDP,
-            MNM.AzureFirewallNetworkRuleProtocol.ICMP,
+            MNM.AzureFirewallNetworkRuleProtocol.Icmp,
             IgnoreCase = false)]
         public string[] Protocol { get; set; }
         
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = AzureFirewallPolicyRuleSourceParameterSets.SourceGeoLocation,
+            HelpMessage = "The source geographic location filters (ISO 3166-1 alpha-2 country codes, e.g. \"US\", \"CA\") of the rule")]
+        [ValidateNotNullOrEmpty]
+        public string[] SourceGeoLocation { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The destination geographic location filters (ISO 3166-1 alpha-2 country codes, e.g. \"US\", \"CA\") of the rule")]
+        [ValidateNotNullOrEmpty]
+        public string[] DestinationGeoLocation { get; set; }
+
         public override void Execute()
         {
             base.Execute();
@@ -101,17 +110,45 @@ namespace Microsoft.Azure.Commands.Network
                 }
             }
 
-            // Only one of DestinationAddress/DestinationIpGroup or DestinationFqdns is allowed
-            // Eventually we may want to have exclusitivity with IpGroup too but for now not doing that
-            if (((DestinationAddress != null) || (DestinationIpGroup != null)) && (DestinationFqdn != null))
+            // Source types (SourceAddress, SourceIpGroup, SourceGeoLocation) are mutually exclusive.
+            // Only one source type may be specified per rule (matches NFVRP validation).
+            var sourceTypes = new[]
             {
-                throw new ArgumentException("Both DestinationAddress or DestinationIpGroup and DestinationFqdns not allowed");
+                SourceAddress != null,
+                SourceIpGroup != null,
+                SourceGeoLocation != null
+            };
+
+            if (sourceTypes.Count(x => x) > 1)
+            {
+                throw new ArgumentException("SourceAddresses, SourceIpGroups and SourceGeoLocations are exclusive to each other. Only one source type may be specified per rule.");
             }
 
-            // One of DestinationAddress, DestinationIpGroup or DestinationFqdns must be present
-            if ((DestinationAddress == null) && (DestinationIpGroup == null) && (DestinationFqdn == null))
+            // At least one source type must be present
+            if (!sourceTypes.Any(x => x))
             {
-                throw new ArgumentException("Either DestinationAddress, DestinationIpGroup or DestinationFqdns is required");
+                throw new ArgumentException("Either SourceAddress, SourceIpGroup or SourceGeoLocation is required");
+            }
+
+            // Destination types (DestinationAddress, DestinationIpGroup, DestinationFqdn, DestinationGeoLocation)
+            // are mutually exclusive. Only one destination type may be specified per rule (matches NFVRP validation).
+            var destinationTypes = new[]
+            {
+                DestinationAddress != null,
+                DestinationIpGroup != null,
+                DestinationFqdn != null,
+                DestinationGeoLocation != null
+            };
+
+            if (destinationTypes.Count(x => x) > 1)
+            {
+                throw new ArgumentException("DestinationAddresses, DestinationIpGroups, DestinationFqdns and DestinationGeoLocations are exclusive to each other. Only one destination type may be specified per rule.");
+            }
+
+            // One of DestinationAddress, DestinationIpGroup, DestinationFqdns or DestinationGeoLocation must be present
+            if (!destinationTypes.Any(x => x))
+            {
+                throw new ArgumentException("Either DestinationAddress, DestinationIpGroup, DestinationFqdns or DestinationGeoLocation is required");
             }
 
             var networkRule = new PSAzureFirewallPolicyNetworkRule
@@ -124,7 +161,10 @@ namespace Microsoft.Azure.Commands.Network
                 DestinationIpGroups = this.DestinationIpGroup?.ToList(),
                 DestinationPorts = this.DestinationPort?.ToList(),
                 DestinationFqdns = this.DestinationFqdn?.ToList(),
-                RuleType = "NetworkRule"
+                SourceGeoLocations = this.SourceGeoLocation?.ToList(),
+                DestinationGeoLocations = this.DestinationGeoLocation?.ToList(),
+                RuleType = "NetworkRule",
+                Description = this.Description
             };
 
             WriteObject(networkRule);

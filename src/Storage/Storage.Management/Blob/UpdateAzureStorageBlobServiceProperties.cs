@@ -103,6 +103,23 @@ namespace Microsoft.Azure.Commands.Management.Storage
 
         [Parameter(
         Mandatory = false,
+        HelpMessage = "Indicates the duration of changeFeed retention in days. Minimum value is 1 day and maximum value is 146000 days (400 years). Never specify it when enabled changeFeed will get null value in service properties, indicates an infinite retention of the change feed.")]
+        [ValidateNotNullOrEmpty]
+        public int ChangeFeedRetentionInDays
+        {
+            get
+            {
+                return changeFeedRetentionInDays is null ? 0 : changeFeedRetentionInDays.Value;
+            }
+            set
+            {
+                changeFeedRetentionInDays = value;
+            }
+        }
+        private int? changeFeedRetentionInDays = null;
+        
+        [Parameter(
+        Mandatory = false,
         HelpMessage = "Gets or sets versioning is enabled if set to true.")]
         [ValidateNotNullOrEmpty]
         public bool IsVersioningEnabled
@@ -117,6 +134,46 @@ namespace Microsoft.Azure.Commands.Management.Storage
             }
         }
         private bool? isVersioningEnabled = null;
+
+        [Parameter(Mandatory = false,
+            HelpMessage = "Specifies CORS rules for the Blob service.")]
+        [ValidateNotNull]
+        public PSCorsRule[] CorsRule { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Indicates whether static website support is enabled for the specified account.")]
+        [ValidateNotNullOrEmpty]
+        public bool EnableStaticWebsite
+        {
+            get
+            {
+                return enableStaticWebsite is null ? false : enableStaticWebsite.Value;
+            }
+            set
+            {
+                enableStaticWebsite = value;
+            }
+        }
+        private bool? enableStaticWebsite = null;
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The webpage that Azure Storage serves for requests to the root of a website or any subfolder (for example, index.html). The value is case-sensitive.")]
+        [ValidateNotNull]
+        public string StaticWebsiteIndexDocument { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The absolute path where the default index file is present. This absolute path is mutually exclusive to IndexDocument and it is case-sensitive.")]
+        [ValidateNotNull]
+        public string StaticWebsiteDefaultIndexDocumentPath { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "The absolute path to a webpage that Azure Storage serves for requests that don't correspond to an existing file. Only a single custom 404 page is supported in each static website.")]
+        [ValidateNotNull]
+        public string StaticWebsiteErrorDocument404Path { get; set; }
 
         public override void ExecuteCmdlet()
         {
@@ -148,10 +205,61 @@ namespace Microsoft.Azure.Commands.Management.Storage
                 {
                     serviceProperties.ChangeFeed = new ChangeFeed();
                     serviceProperties.ChangeFeed.Enabled = enableChangeFeed;
+                    if (this.changeFeedRetentionInDays != null)
+                    {
+                        serviceProperties.ChangeFeed.RetentionInDays = this.changeFeedRetentionInDays;
+                    }
+                }
+                else
+                {
+                    if (this.changeFeedRetentionInDays != null)
+                    {
+                        throw new ArgumentException("ChangeFeed RetentionInDays can only be specified when enable Changefeed.", "ChangeFeedRetentionInDays");
+                    }
                 }
                 if (isVersioningEnabled != null)
                 {
                     serviceProperties.IsVersioningEnabled = isVersioningEnabled;
+                }
+
+                if (this.CorsRule != null)
+                {
+                    PSCorsRules corsRules = new PSCorsRules
+                    {
+                        CorsRulesProperty = this.CorsRule
+                    };
+                    serviceProperties.Cors = corsRules.ParseCorsRules();
+                }
+
+                if (this.enableStaticWebsite != null)
+                {
+                    serviceProperties.StaticWebsite = new StaticWebsite();
+                    serviceProperties.StaticWebsite.Enabled = this.enableStaticWebsite.Value;
+
+                    if (this.StaticWebsiteIndexDocument != null)
+                    {
+                        serviceProperties.StaticWebsite.IndexDocument = this.StaticWebsiteIndexDocument;
+                    }
+                    
+                    if (this.StaticWebsiteDefaultIndexDocumentPath != null)
+                    {
+                        serviceProperties.StaticWebsite.DefaultIndexDocumentPath = this.StaticWebsiteDefaultIndexDocumentPath;
+                    }
+                    
+                    if (this.StaticWebsiteErrorDocument404Path != null)
+                    {
+                        serviceProperties.StaticWebsite.ErrorDocument404Path = this.StaticWebsiteErrorDocument404Path;
+                    }
+                }
+                else
+                {
+                    // If EnableStaticWebsite is not specified, check if any static website properties are provided
+                    if (this.StaticWebsiteIndexDocument != null ||
+                        this.StaticWebsiteDefaultIndexDocumentPath != null ||
+                        this.StaticWebsiteErrorDocument404Path != null)
+                    {
+                        throw new ArgumentException("StaticWebsite properties can only be specified when EnableStaticWebsite is set.");
+                    }
                 }
 
                 serviceProperties = this.StorageClient.BlobServices.SetServiceProperties(this.ResourceGroupName, this.StorageAccountName, serviceProperties);

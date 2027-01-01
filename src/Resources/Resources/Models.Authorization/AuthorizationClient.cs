@@ -12,18 +12,20 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using Hyak.Common;
 using Microsoft.Azure.Commands.ActiveDirectory;
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+using Microsoft.Azure.Commands.Resources.Helper;
 using Microsoft.Azure.Management.Authorization;
 using Microsoft.Azure.Management.Authorization.Models;
-using Microsoft.Rest.Azure;
+using Microsoft.Rest.Azure.OData;
+
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Management.Automation;
 using System.Net;
+
 using ProjectResources = Microsoft.Azure.Commands.Resources.Properties.Resources;
 
 namespace Microsoft.Azure.Commands.Resources.Models.Authorization
@@ -61,6 +63,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Gets a single role definition by the role Id guid.
         /// </summary>
         /// <param name="roleId">RoleId guid</param>
+        /// <param name="scope">The scope of the role definition</param>
         public PSRoleDefinition GetRoleDefinition(Guid roleId, string scope)
         {
             return AuthorizationManagementClient.RoleDefinitions.Get(scope, roleId.ToString()).ToPSRoleDefinition();
@@ -72,12 +75,22 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Otherwise  will fetch Roledefinitions with provided name
         /// </summary>
         /// <param name="name">The role name</param>
+        /// <param name="scope">The scope of the role definition</param>
+        /// <param name="first"></param>
+        /// <param name="skip"></param>
         /// <returns>The matched role Definitions</returns>
         public IEnumerable<PSRoleDefinition> FilterRoleDefinitions(string name, string scope, ulong first = ulong.MaxValue, ulong skip = 0)
         {
-            Rest.Azure.OData.ODataQuery<RoleDefinitionFilter> odataFilter = new Rest.Azure.OData.ODataQuery<RoleDefinitionFilter>(item => item.RoleName == name);
-            return AuthorizationManagementClient.RoleDefinitions.List(scope, odataFilter)
-                  .Select(r => r.ToPSRoleDefinition());
+            ODataQuery<RoleDefinitionFilter> odataFilter = new ODataQuery<RoleDefinitionFilter>(item => item.RoleName == name);
+            try
+            {
+                return AuthorizationManagementClient.RoleDefinitions.List(scope, odataFilter)
+                      .Select(r => r.ToPSRoleDefinition());
+            }
+            catch (ErrorResponseException ex)
+            {
+                throw AuthorizationErrorResponseExceptionHelper.CreateDescriptiveException(ex);
+            }
         }
 
         public IEnumerable<PSRoleDefinition> FilterRoleDefinitions(FilterRoleDefinitionOptions options)
@@ -100,12 +113,12 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
 
 
         /// <summary>
-        /// Fetches all existing role Definitions.
+        /// Fetches all existing role Definitions under scope. Please notice that if scope is null, this method will not return custom role.
         /// </summary>
         /// <returns>role Definitions</returns>
-        public IEnumerable<PSRoleDefinition> GetAllRoleDefinitionsAtScopeAndBelow(string scope, ulong first = ulong.MaxValue, ulong skip = 0)
+        public IEnumerable<PSRoleDefinition> ListRoleDefinitionsForScope(string scope, ulong first = ulong.MaxValue, ulong skip = 0)
         {
-            var odataQuery = new Rest.Azure.OData.ODataQuery<RoleDefinitionFilter>();
+            var odataQuery = new ODataQuery<RoleDefinitionFilter>();
             return AuthorizationManagementClient.RoleDefinitions.List(scope ?? string.Empty, odataQuery)
                 .Select(r => r.ToPSRoleDefinition());
         }
@@ -116,7 +129,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// <returns>The custom role Definitions</returns>
         public IEnumerable<PSRoleDefinition> FilterRoleDefinitionsByCustom(string scope, ulong first = ulong.MaxValue, ulong skip = 0)
         {
-            var odataQuery = new Rest.Azure.OData.ODataQuery<RoleDefinitionFilter>(filter => filter.Type == AuthorizationClientExtensions.CustomRole);
+            var odataQuery = new ODataQuery<RoleDefinitionFilter>(filter => filter.Type == AuthorizationClientExtensions.CustomRole);
             return AuthorizationManagementClient.RoleDefinitions.List(scope, odataQuery: odataQuery)
                 .Select(r => r.ToPSRoleDefinition());
         }
@@ -125,18 +138,28 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Creates new role assignment.
         /// </summary>
         /// <param name="parameters">The create parameters</param>
+        /// <param name="roleAssignmentId">The name of the role assignment. It can be any valid GUID.</param>
         /// <returns>The created role assignment object</returns>
         public PSRoleAssignment CreateRoleAssignment(FilterRoleAssignmentsOptions parameters, Guid roleAssignmentId = default(Guid))
         {
-            PSADObject asignee = ActiveDirectoryClient.GetADObject(parameters.ADObjectFilter);
+            var assigneeID = parameters.ADObjectFilter?.Id;
+            var assigneeObjectType = parameters.ADObjectFilter?.ObjectType;
 
-            if (asignee == null)
+            if (string.IsNullOrWhiteSpace(assigneeObjectType) || string.IsNullOrWhiteSpace(assigneeID))
             {
-                throw new ArgumentException(ProjectResources.NoADObjectFound);
+                try
+                {
+                    var assigneeObject = ActiveDirectoryClient.GetADObject(parameters.ADObjectFilter);
+                    assigneeID = assigneeID ?? assigneeObject?.Id;
+                    assigneeObjectType = assigneeObjectType ?? assigneeObject?.Type;
+                }
+                catch (Common.MSGraph.Version1_0.DirectoryObjects.Models.OdataErrorException) when (!string.IsNullOrEmpty(assigneeID))
+                {
+                    // If assigneeID is not null, swallow OdataErrorException
+                }
             }
 
-            string principalId = asignee.Id;
-            string principalType = asignee is PSADUser ? "User" : asignee is PSADServicePrincipal ? "ServicePrincipal" : asignee is PSADGroup ? "Group" : null;
+            string principalId = assigneeID;
             roleAssignmentId = roleAssignmentId == default(Guid) ? Guid.NewGuid() : roleAssignmentId;
             string scope = parameters.Scope;
             string roleDefinitionId = string.IsNullOrEmpty(parameters.RoleDefinitionName)
@@ -145,21 +168,25 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
             parameters.Description = string.IsNullOrWhiteSpace(parameters.Description) ? null : parameters.Description;
             parameters.Condition = string.IsNullOrWhiteSpace(parameters.Condition) ? null : parameters.Condition;
             parameters.ConditionVersion = string.IsNullOrWhiteSpace(parameters.ConditionVersion) ? null : parameters.ConditionVersion;
+
             var createParameters = new RoleAssignmentCreateParameters
             {
-                PrincipalId = principalId.ToString(),
-                PrincipalType = principalType,
+                PrincipalId = principalId,
+                PrincipalType = assigneeObjectType,
                 RoleDefinitionId = roleDefinitionId,
-                CanDelegate = parameters.CanDelegate,
                 Description = parameters.Description,
                 Condition = parameters.Condition,
                 ConditionVersion = parameters.ConditionVersion
             };
 
-            RoleAssignment assignment = AuthorizationManagementClient.RoleAssignments.Create(
-                parameters.Scope, roleAssignmentId.ToString(), createParameters);
-            var PSRoleAssignment = assignment.ToPSRoleAssignment(this, ActiveDirectoryClient);
-            return PSRoleAssignment;
+            try
+            {
+                return AuthorizationManagementClient.RoleAssignments.Create(parameters.Scope, roleAssignmentId.ToString(), createParameters).ToPSRoleAssignment(this, ActiveDirectoryClient);
+            }
+            catch (ErrorResponseException ex)
+            {
+                throw AuthorizationErrorResponseExceptionHelper.CreateDescriptiveException(ex);
+            }
         }
 
         /// <summary>
@@ -167,14 +194,21 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// </summary>
         /// <param name="options">The filtering options</param>
         /// <param name="currentSubscription">The current subscription</param>
+        /// <param name="first"></param>
+        /// <param name="skip"></param>
         /// <returns>The filtered role assignments</returns>
         public List<PSRoleAssignment> FilterRoleAssignments(FilterRoleAssignmentsOptions options, string currentSubscription, ulong first = ulong.MaxValue, ulong skip = 0)
         {
             List<PSRoleAssignment> result = new List<PSRoleAssignment>();
             string principalId = null;
-
             PSADObject adObject = null;
-            Rest.Azure.OData.ODataQuery<RoleAssignmentFilter> odataQuery = null;
+            ODataQuery<RoleAssignmentFilter> odataQuery = null;
+            // Reference:
+            // https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-list-rest
+            // https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin#elevate-access-for-a-global-administrator-1
+            // scope is path variable in REST API. When scope is '/', query '$filter=atScope()' is required, or else it will throw BadRequest.
+            Boolean needsAtScope = "/".Equals(options.Scope) || options.AtScope;
+            Boolean needsFilterPrincipalId = false;
             if (options.ADObjectFilter?.HasFilter ?? false)
             {
                 if (string.IsNullOrEmpty(options.ADObjectFilter.Id) || options.ExpandPrincipalGroups || options.IncludeClassicAdministrators)
@@ -196,55 +230,74 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
                     }
 
                     principalId = adObject.Id.ToString();
-                    odataQuery = new Rest.Azure.OData.ODataQuery<RoleAssignmentFilter>(f => f.AssignedTo(principalId));
+                    if (needsAtScope)
+                    {
+                        odataQuery = new ODataQuery<RoleAssignmentFilter>(f => (f.AtScope() && f.AssignedTo(principalId)));
+                    }
+                    else
+                    {
+                        odataQuery = new ODataQuery<RoleAssignmentFilter>(f => f.AssignedTo(principalId));
+                    }
                 }
                 else
                 {
                     principalId = string.IsNullOrEmpty(options.ADObjectFilter.Id) ? adObject.Id.ToString() : options.ADObjectFilter.Id;
-                    odataQuery = new Rest.Azure.OData.ODataQuery<RoleAssignmentFilter>(f => f.PrincipalId == principalId);
-                }
+                    if (needsAtScope)
+                    {
+                        /* $filter = principalId + eq + '{objectId}' Lists role assignments for a specified user, group, or service principal.
+                         * If you use atScope() and principalId+eq + '{objectId}' together, it will throw exception because the API doesn't allow it.
+                         * objectId could represent a group, so can't use atScope() and assignedTo('{objectId}') as alternative,
+                         * must filter after the results return from server.
+                         */
 
-                if (!string.IsNullOrEmpty(options.Scope))
-                {
-                    var tempResult = AuthorizationManagementClient.RoleAssignments.ListForScope(options.Scope, odataQuery);
-                    result.AddRange(tempResult
-                        .FilterRoleAssignmentsOnRoleId(AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromSubscriptionAndIdAsGuid(currentSubscription, options.RoleDefinitionId))
-                        .ToPSRoleAssignments(this, ActiveDirectoryClient, options.Scope, options.ExcludeAssignmentsForDeletedPrincipals));
-                }
-                else
-                {
-                    var tempResult = AuthorizationManagementClient.RoleAssignments.List(odataQuery);
-                    result.AddRange(tempResult
-                        .FilterRoleAssignmentsOnRoleId(AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromSubscriptionAndIdAsGuid(currentSubscription, options.RoleDefinitionId))
-                        .ToPSRoleAssignments(this, ActiveDirectoryClient, AuthorizationHelper.GetSubscriptionScope(currentSubscription), options.ExcludeAssignmentsForDeletedPrincipals));
-                }
+                        // Only GUIDs are currently supported as ObjectId. If the value is not a GUID, the call and result filtering can be skipped.
+                        if (!Guid.TryParse(principalId, out Guid _))
+                        {
+                           return new List<PSRoleAssignment>();
+                        }
 
-                // Filter out by scope
-                if (!string.IsNullOrEmpty(options.Scope))
-                {
-                    result.RemoveAll(r => !options.Scope.StartsWith(r.Scope, StringComparison.OrdinalIgnoreCase));
+                        odataQuery = new ODataQuery<RoleAssignmentFilter>(f => f.AtScope());
+                        needsFilterPrincipalId = true;
+                    }
+                    else
+                    {
+                        odataQuery = new ODataQuery<RoleAssignmentFilter>(f => f.PrincipalId == principalId);
+                    }
                 }
             }
-            else if (!string.IsNullOrEmpty(options.Scope))
+            else if (needsAtScope)
             {
-                // Filter by scope and above directly
-                var tempResult = AuthorizationManagementClient.RoleAssignments.ListForScope(options.Scope, odataQuery);
-                result.AddRange(tempResult
-                    .FilterRoleAssignmentsOnRoleId(AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromSubscriptionAndIdAsGuid(currentSubscription, options.RoleDefinitionId))
-                    .ToPSRoleAssignments(this, ActiveDirectoryClient, options.Scope, options.ExcludeAssignmentsForDeletedPrincipals));
+                odataQuery = new ODataQuery<RoleAssignmentFilter>(f => f.AtScope());
             }
-            else
-            {
-                var tempResult = AuthorizationManagementClient.RoleAssignments.List(odataQuery);
-                result.AddRange(tempResult
-                     .FilterRoleAssignmentsOnRoleId(AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromSubscriptionAndIdAsGuid(currentSubscription, options.RoleDefinitionId))
-                     .ToPSRoleAssignments(this, ActiveDirectoryClient, AuthorizationHelper.GetSubscriptionScope(currentSubscription), options.ExcludeAssignmentsForDeletedPrincipals));
-            }
+
+            // list role assignments by principalId and scope first
+            var tempResult = string.IsNullOrEmpty(options.Scope) ?
+                AuthorizationManagementClient.RoleAssignments.ListForSubscription(odataQuery) :
+                AuthorizationManagementClient.RoleAssignments.ListForScope(options.Scope, odataQuery);
+
+            // Filter out by RoleId
+            var roleAssignments = tempResult.FilterRoleAssignmentsOnRoleId(AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromSubscriptionAndIdAsGuid(currentSubscription, options.RoleDefinitionId)).ToList();
+
+            // Filter out by RoleDefinitionName
+            result.AddRange(roleAssignments.ToPSRoleAssignments(this, ActiveDirectoryClient, options.Scope ?? AuthorizationHelper.GetSubscriptionScope(currentSubscription)));
 
             if (!string.IsNullOrEmpty(options.RoleDefinitionName))
             {
                 result = result.Where(r => r.RoleDefinitionName?.Equals(options.RoleDefinitionName, StringComparison.OrdinalIgnoreCase) ?? false).ToList();
             }
+
+            if (needsFilterPrincipalId)
+             {
+                if (Guid.TryParse(principalId, out Guid principalAsGuid)){
+                    result = result
+                        .Where(r => Guid.TryParse(r.ObjectId, out Guid objectIdAsGuid) && objectIdAsGuid == principalAsGuid)
+                        .ToList();
+                }
+                else
+                {
+                    result  = new List<PSRoleAssignment>();
+                }
+             }
 
             if (options.IncludeClassicAdministrators)
             {
@@ -284,10 +337,12 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
 
                 result.AddRange(classicAdministratorsAssignments);
             }
+
             if (!string.IsNullOrEmpty(options.RoleAssignmentId))
             {
                 result.RemoveAll(ra => !ra.RoleAssignmentId.EndsWith(options.RoleAssignmentId));
             }
+
             return result;
         }
 
@@ -299,49 +354,52 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// <returns>The updated role assignment.</returns>
         public PSRoleAssignment UpdateRoleAssignment(PSRoleAssignment roleAssignment)
         {
-            string principalType;
+            string principalType = null;
 
             // check added in case Set-AzRoleAssignment is called as a create operation but the user didn't add the object type
-            if (roleAssignment.ObjectType == null)
+            if (string.IsNullOrEmpty(roleAssignment.ObjectType))
             {
-                PSADObject asignee = ActiveDirectoryClient.GetADObject(new ADObjectFilterOptions() { Id = roleAssignment.ObjectId});
-
-                if (asignee == null)
+                try
                 {
-                    throw new ArgumentException("No AD object could be found with current parameters, please confirm the information provided is correct and try again");
+                    var assignee = ActiveDirectoryClient.GetObjectByObjectId(roleAssignment.ObjectId);
+                    principalType = assignee?.Type;
+                }
+                catch
+                {
+                    // Ignore
                 }
 
-                principalType = asignee is PSADUser ? "User" : asignee is PSADServicePrincipal ? "ServicePrincipal" : asignee is PSADGroup ? "Group" : null;
-
-            } else
+            }
+            else
             {
                 principalType = roleAssignment.ObjectType;
             }
 
             string principalId = roleAssignment.ObjectId;
-            var roleAssignmentGuidIndex = roleAssignment.RoleAssignmentId.LastIndexOf("/");
-            var roleAssignmentId = roleAssignmentGuidIndex != -1 ? roleAssignment.RoleAssignmentId.Substring(roleAssignmentGuidIndex + 1) : roleAssignment.RoleAssignmentId;
+            var roleAssignmentId = roleAssignment.RoleAssignmentId.GuidFromFullyQualifiedId();
             string scope = roleAssignment.Scope;
             string roleDefinitionId = AuthorizationHelper.ConstructFullyQualifiedRoleDefinitionIdFromScopeAndIdAsGuid(scope, roleAssignment.RoleDefinitionId);
             var Description = string.IsNullOrWhiteSpace(roleAssignment.Description) ? null : roleAssignment.Description;
             var Condition = string.IsNullOrWhiteSpace(roleAssignment.Condition) ? null : roleAssignment.Condition;
             var ConditionVersion = string.IsNullOrWhiteSpace(roleAssignment.ConditionVersion) ? null : roleAssignment.ConditionVersion;
-
             var createParameters = new RoleAssignmentCreateParameters
             {
                 PrincipalId = principalId.ToString(),
                 RoleDefinitionId = roleDefinitionId,
                 PrincipalType = principalType,
-                CanDelegate = roleAssignment.CanDelegate,
                 Description = Description,
                 Condition = Condition,
                 ConditionVersion = ConditionVersion
             };
 
-            RoleAssignment assignment = AuthorizationManagementClient.RoleAssignments.Create(
-                scope, roleAssignmentId, createParameters);
-            var PSRoleAssignment = assignment.ToPSRoleAssignment(this, ActiveDirectoryClient);
-            return PSRoleAssignment;
+            try
+            {
+                return AuthorizationManagementClient.RoleAssignments.Create(scope, roleAssignmentId, createParameters).ToPSRoleAssignment(this, ActiveDirectoryClient);
+            }
+            catch (ErrorResponseException ex)
+            {
+                throw AuthorizationErrorResponseExceptionHelper.CreateDescriptiveException(ex);
+            }
         }
 
         /// <summary>
@@ -366,21 +424,18 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
             {
                 AuthorizationManagementClient.RoleAssignments.DeleteById(roleAssignments.Single().RoleAssignmentId);
             }
-            else
+            else if (roleAssignments.All(a => a.RoleDefinitionId == roleAssignments.First().RoleDefinitionId))
             {
                 // All assignments are to the same roleDefinition Id.
-                if (roleAssignments.All(a => a.RoleDefinitionId == roleAssignments.First().RoleDefinitionId))
+                foreach (var assignment in roleAssignments)
                 {
-                    foreach (var assignment in roleAssignments)
-                    {
-                        AuthorizationManagementClient.RoleAssignments.DeleteById(assignment.RoleAssignmentId);
-                    }
+                    AuthorizationManagementClient.RoleAssignments.DeleteById(assignment.RoleAssignmentId);
                 }
-                else
-                {
-                    // Assignments to different roleDefintion Ids. This can happen only if roleDefinition name was provided and multiple roles exists with same name.
-                    throw new InvalidOperationException(string.Format(ProjectResources.MultipleRoleDefinitionsFoundWithSameName, options.RoleDefinitionName));
-                }
+            }
+            else
+            {
+                // Assignments to different roleDefintion Ids. This can happen only if roleDefinition name was provided and multiple roles exists with same name.
+                throw new InvalidOperationException(string.Format(ProjectResources.MultipleRoleDefinitionsFoundWithSameName, options.RoleDefinitionName));
             }
 
             return roleAssignments;
@@ -406,7 +461,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Deletes a role definition based on the id.
         /// </summary>
         /// <param name="roleDefinitionId">The role definition id to delete</param>
-        /// <param name="subscriptionId">Current subscription id</param>
+        /// <param name="scope">The scope of the role definition</param>
         /// <returns>The deleted role definition.</returns>
         public PSRoleDefinition RemoveRoleDefinition(Guid roleDefinitionId, string scope)
         {
@@ -425,6 +480,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Deletes a role definition based on the name.
         /// </summary>
         /// <param name="roleDefinitionName">The role definition name.</param>
+        /// <param name="scope">The scope of the role definition</param>
         /// <returns>The deleted role definition.</returns>
         public PSRoleDefinition RemoveRoleDefinition(string roleDefinitionName, string scope)
         {
@@ -491,6 +547,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// Creates a new role definition.
         /// </summary>
         /// <param name="roleDefinition">The role definition to create.</param>
+        /// <param name="roleDefinitionId">The role definition id to create.</param>
         /// <returns>The created role definition.</returns>
         public PSRoleDefinition CreateRoleDefinition(PSRoleDefinition roleDefinition, Guid roleDefinitionId = default(Guid))
         {
@@ -508,28 +565,29 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
         /// <returns>The filtered deny assignments</returns>
         public List<PSDenyAssignment> FilterDenyAssignments(FilterDenyAssignmentsOptions options, string currentSubscription)
         {
-            var result = new List<PSDenyAssignment>();
-            string principalId = null;
-
-            PSADObject adObject = null;
-            Rest.Azure.OData.ODataQuery<DenyAssignmentFilter> odataQuery = null;
-            if (options.DenyAssignmentId != Guid.Empty)
+            // Get a specified deny assignment by DenyAssignmentId
+            if (!string.IsNullOrEmpty(options.DenyAssignmentId) &&
+                (Guid.Empty != options.DenyAssignmentId.GetGuidFromId()))
             {
-                var scope = !string.IsNullOrEmpty(options.Scope) ? options.Scope : AuthorizationHelper.GetSubscriptionScope(currentSubscription);
+                var scope = !string.IsNullOrEmpty(options.Scope) ? options.Scope : AuthorizationHelper.GetScopeFromFullyQualifiedId(options.DenyAssignmentId) ?? AuthorizationHelper.GetSubscriptionScope(currentSubscription);
                 return new List<PSDenyAssignment>
                 {
-                    AuthorizationManagementClient.DenyAssignments.Get(scope, options.DenyAssignmentId.ToString())
-                    .ToPSDenyAssignment(ActiveDirectoryClient, options.ExcludeAssignmentsForDeletedPrincipals)
+                    AuthorizationManagementClient.DenyAssignments.Get(scope, options.DenyAssignmentId.GuidFromFullyQualifiedId()).ToPSDenyAssignment(ActiveDirectoryClient)
                 };
             }
 
+            // Filter deny assignments by given assumptions
+            string principalId = null;
+            PSADObject adObject = null;
+            ODataQuery<DenyAssignmentFilter> odataQuery = null;
+
             if (!string.IsNullOrEmpty(options.DenyAssignmentName))
             {
-                odataQuery = new Rest.Azure.OData.ODataQuery<DenyAssignmentFilter>(item => item.DenyAssignmentName == options.DenyAssignmentName);
+                odataQuery = new ODataQuery<DenyAssignmentFilter>(item => item.DenyAssignmentName == options.DenyAssignmentName);
             }
             else if (options.ADObjectFilter.HasFilter)
             {
-                if (string.IsNullOrEmpty(options.ADObjectFilter.Id) || options.ExpandPrincipalGroups)
+                if (string.IsNullOrEmpty(options.ADObjectFilter.Id))
                 {
                     adObject = ActiveDirectoryClient.GetADObject(options.ADObjectFilter);
 
@@ -542,42 +600,217 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
                 // Filter first by principal
                 if (options.ExpandPrincipalGroups)
                 {
+                    try
+                    {
+                        adObject = adObject ?? ActiveDirectoryClient.GetObjectByObjectId(options.ADObjectFilter.Id);
+                    }
+                    catch (Common.MSGraph.Version1_0.DirectoryObjects.Models.OdataErrorException oe) when (OdataHelper.IsAuthorizationDeniedException(oe))
+                    {
+                        throw new InvalidOperationException(ProjectResources.InSufficientGraphPermission);
+                    }
                     if (!(adObject is PSADUser))
                     {
                         throw new InvalidOperationException(ProjectResources.ExpandGroupsNotSupported);
                     }
 
                     principalId = adObject.Id.ToString();
-                    odataQuery = new Rest.Azure.OData.ODataQuery<DenyAssignmentFilter>(f => f.AssignedTo(principalId));
+                    odataQuery = new ODataQuery<DenyAssignmentFilter>(f => f.AssignedTo(principalId));
                 }
                 else
                 {
                     principalId = string.IsNullOrEmpty(options.ADObjectFilter.Id) ? adObject.Id.ToString() : options.ADObjectFilter.Id;
-                    odataQuery = new Rest.Azure.OData.ODataQuery<DenyAssignmentFilter>(f => f.PrincipalId == principalId);
+                    odataQuery = new ODataQuery<DenyAssignmentFilter>(f => f.PrincipalId == principalId);
                 }
             }
 
-            result.AddRange(this.FilterDenyAssignmentsByScope(options, odataQuery, currentSubscription));
-            return result;
+            return this.FilterDenyAssignmentsByScope(options, odataQuery, currentSubscription);
         }
 
-        private List<PSDenyAssignment> FilterDenyAssignmentsByScope(FilterDenyAssignmentsOptions options, Rest.Azure.OData.ODataQuery<DenyAssignmentFilter> odataQuery, string currentSubscription)
+        private List<PSDenyAssignment> FilterDenyAssignmentsByScope(FilterDenyAssignmentsOptions options, ODataQuery<DenyAssignmentFilter> odataQuery, string currentSubscription)
         {
-            List<PSDenyAssignment> result = null;
-
             if (!string.IsNullOrEmpty(options.Scope))
             {
-                var tempResult = AuthorizationManagementClient.DenyAssignments.ListForScope(options.Scope, odataQuery);
-                result = tempResult.ToPSDenyAssignments(ActiveDirectoryClient, options.ExcludeAssignmentsForDeletedPrincipals).ToList();
-                result.RemoveAll(r => !options.Scope.StartsWith(r.Scope, StringComparison.OrdinalIgnoreCase));
+                return AuthorizationManagementClient.DenyAssignments.ListForScope(options.Scope, odataQuery).ToPSDenyAssignments(ActiveDirectoryClient).ToList();
+            }
+
+            return AuthorizationManagementClient.DenyAssignments.List(odataQuery).ToPSDenyAssignments(ActiveDirectoryClient).ToList();
+        }
+
+        // =====================================================================
+        // Deny Assignment Create/Delete
+        // =====================================================================
+
+        /// <summary>
+        /// Creates a deny assignment at the specified scope.
+        /// </summary>
+        public PSDenyAssignment CreateDenyAssignment(CreateDenyAssignmentOptions options, Guid denyAssignmentId)
+        {
+            if (denyAssignmentId == Guid.Empty)
+            {
+                denyAssignmentId = Guid.NewGuid();
+            }
+
+            var permissions = new List<DenyAssignmentPermission>
+            {
+                new DenyAssignmentPermission
+                {
+                    Actions = options.Actions,
+                    NotActions = options.NotActions,
+                    DataActions = options.DataActions,
+                    NotDataActions = options.NotDataActions
+                }
+            };
+
+            // Build principals list based on mode
+            bool isEveryoneMode = options.PrincipalIds != null
+                && options.PrincipalIds.Count == 1
+                && Guid.TryParse(options.PrincipalIds[0], out Guid principalGuid)
+                && principalGuid == Guid.Empty;
+
+            bool isPerPrincipalMode = options.PrincipalIds != null
+                && options.PrincipalIds.Count > 0
+                && !isEveryoneMode;
+
+            List<DenyAssignmentPrincipal> principals;
+            if (isPerPrincipalMode)
+            {
+                // Per-principal mode: target a specific user or service principal
+                principals = new List<DenyAssignmentPrincipal>
+                {
+                    new DenyAssignmentPrincipal
+                    {
+                        Id = options.PrincipalIds[0],
+                        Type = options.PrincipalTypes != null && options.PrincipalTypes.Count > 0
+                            ? options.PrincipalTypes[0]
+                            : "User"
+                    }
+                };
             }
             else
             {
-                var tempResult = AuthorizationManagementClient.DenyAssignments.List(odataQuery);
-                result = tempResult.ToPSDenyAssignments(ActiveDirectoryClient, options.ExcludeAssignmentsForDeletedPrincipals).ToList();
+                // Everyone mode (default): deny all principals
+                principals = new List<DenyAssignmentPrincipal>
+                {
+                    new DenyAssignmentPrincipal
+                    {
+                        Id = Guid.Empty.ToString(),
+                        Type = "SystemDefined"
+                    }
+                };
             }
 
-            return result;
+            var excludePrincipals = new List<DenyAssignmentPrincipal>();
+            var excludeIds = options.ExcludePrincipalIds ?? new List<string>();
+            var excludeTypes = options.ExcludePrincipalTypes;
+            var defaultType = options.ExcludePrincipalType ?? "User";
+
+            for (int i = 0; i < excludeIds.Count; i++)
+            {
+                string type;
+                if (excludeTypes != null && excludeTypes.Count == 1)
+                {
+                    // Single type broadcasts to all IDs
+                    type = excludeTypes[0];
+                }
+                else if (excludeTypes != null && i < excludeTypes.Count)
+                {
+                    type = excludeTypes[i];
+                }
+                else
+                {
+                    type = defaultType;
+                }
+                excludePrincipals.Add(new DenyAssignmentPrincipal { Id = excludeIds[i], Type = type });
+            }
+
+            var denyAssignment = new DenyAssignment
+            {
+                DenyAssignmentName = options.DenyAssignmentName,
+                Description = options.Description,
+                Permissions = permissions,
+                Principals = principals,
+                ExcludePrincipals = excludePrincipals,
+                DoNotApplyToChildScopes = options.DoNotApplyToChildScopes,
+            };
+
+            var result = AuthorizationManagementClient.DenyAssignments
+                .CreateOrUpdate(options.Scope, denyAssignmentId.ToString(), denyAssignment);
+
+            if (result == null)
+            {
+                throw new InvalidOperationException(
+                    "The service returned an empty response when creating the deny assignment. " +
+                    "Verify that the UserAssignedDenyAssignment feature flag is enabled on the subscription.");
+            }
+
+            return result.ToPSDenyAssignment(ActiveDirectoryClient);
+        }
+
+        /// <summary>
+        /// Removes a deny assignment by its fully qualified ID or by name + scope.
+        /// Idempotent: returns null (without throwing) when no matching deny assignment exists.
+        /// </summary>
+        public PSDenyAssignment RemoveDenyAssignment(string denyAssignmentId, string denyAssignmentName, string scope, string subscriptionId)
+        {
+            PSDenyAssignment toDelete = null;
+
+            if (!string.IsNullOrEmpty(denyAssignmentId))
+            {
+                var resolvedScope = !string.IsNullOrEmpty(scope)
+                    ? scope
+                    : AuthorizationHelper.GetScopeFromFullyQualifiedId(denyAssignmentId)
+                      ?? AuthorizationHelper.GetSubscriptionScope(subscriptionId);
+
+                try
+                {
+                    toDelete = AuthorizationManagementClient.DenyAssignments
+                        .Get(resolvedScope, denyAssignmentId.GuidFromFullyQualifiedId())
+                        .ToPSDenyAssignment(ActiveDirectoryClient);
+                }
+                catch (Microsoft.Rest.Azure.CloudException ex) when (ex.Response?.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    // Idempotent: nothing to delete.
+                    return null;
+                }
+            }
+            else if (!string.IsNullOrEmpty(denyAssignmentName) && !string.IsNullOrEmpty(scope))
+            {
+                var options = new FilterDenyAssignmentsOptions
+                {
+                    DenyAssignmentName = denyAssignmentName,
+                    Scope = scope,
+                };
+                var matches = FilterDenyAssignments(options, subscriptionId);
+                if (matches == null || matches.Count == 0)
+                {
+                    // Idempotent: nothing to delete.
+                    return null;
+                }
+                if (matches.Count > 1)
+                {
+                    throw new InvalidOperationException(
+                        string.Format("Multiple deny assignments named '{0}' found at scope '{1}'. Use -Id to specify which one to remove.",
+                            denyAssignmentName, scope));
+                }
+                toDelete = matches[0];
+            }
+            else
+            {
+                throw new ArgumentException("Either denyAssignmentId or (denyAssignmentName + scope) must be provided.");
+            }
+
+            try
+            {
+                AuthorizationManagementClient.DenyAssignments
+                    .Delete(toDelete.Scope, toDelete.Id.GuidFromFullyQualifiedId());
+            }
+            catch (Microsoft.Rest.Azure.CloudException ex) when (ex.Response?.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                // Idempotent: tolerate a race where the DA was deleted between Get and Delete.
+                return null;
+            }
+
+            return toDelete;
         }
 
         private PSRoleDefinition CreateOrUpdateRoleDefinition(Guid roleDefinitionId, PSRoleDefinition roleDefinition)
@@ -587,16 +820,7 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
             {
                 AssignableScopes = roleDefinition.AssignableScopes,
                 Description = roleDefinition.Description,
-                Permissions = new List<Permission>()
-                    {
-                        new Permission()
-                        {
-                            Actions = roleDefinition.Actions,
-                            NotActions = roleDefinition.NotActions,
-                            DataActions = roleDefinition.DataActions,
-                            NotDataActions = roleDefinition.NotDataActions
-                        }
-                    },
+                Permissions = ToRoleDefinitionPermissions(roleDefinition),
                 RoleName = roleDefinition.Name,
                 RoleType = "CustomRole"
             };
@@ -606,21 +830,41 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
                 roleDef = AuthorizationManagementClient.RoleDefinitions.CreateOrUpdate(
                     roleDefinition.AssignableScopes.First(), roleDefinitionId.ToString(), parameters).ToPSRoleDefinition();
             }
-            catch (Hyak.Common.CloudException ce)
+            catch (ErrorResponseException ex)
             {
-                if (ce.Response.StatusCode == HttpStatusCode.Unauthorized &&
-                    ce.Error.Code.Equals("TenantNotAllowed", StringComparison.InvariantCultureIgnoreCase))
+                if (ex.Response?.StatusCode == HttpStatusCode.Unauthorized &&
+                    ex.Body?.Error?.Code?.Equals("TenantNotAllowed", StringComparison.InvariantCultureIgnoreCase) == true)
                 {
                     throw new InvalidOperationException("The tenant is not currently authorized to create/update Custom role definition. Please refer to http://aka.ms/customrolespreview for more details");
                 }
-
-                throw;
+                throw AuthorizationErrorResponseExceptionHelper.CreateDescriptiveException(ex);
             }
 
             return roleDef;
         }
 
-        private static void ValidateRoleDefinition(PSRoleDefinition roleDefinition)
+        internal static IList<Permission> ToRoleDefinitionPermissions(PSRoleDefinition role)
+        {
+            IList<Permission> permissions = new List<Permission>();
+
+            if (role?.Permissions != null)
+            {
+                foreach (var perm in role.Permissions)
+                {
+                    permissions.Add(new Permission(
+                        perm.Actions ?? new List<string>(),
+                        perm.NotActions ?? new List<string>(),
+                        perm.DataActions ?? new List<string>(),
+                        perm.NotDataActions ?? new List<string>(),
+                        perm.Condition,
+                        perm.ConditionVersion));
+                }
+            }
+
+            return permissions;
+        }
+
+        internal static void ValidateRoleDefinition(PSRoleDefinition roleDefinition)
         {
             if (string.IsNullOrWhiteSpace(roleDefinition.Name))
             {
@@ -637,11 +881,29 @@ namespace Microsoft.Azure.Commands.Resources.Models.Authorization
                 throw new ArgumentException(ProjectResources.InvalidAssignableScopes);
             }
 
-            if ((roleDefinition.Actions == null || !roleDefinition.Actions.Any()) && (roleDefinition.DataActions == null || !roleDefinition.DataActions.Any()))
+            if (roleDefinition.Permissions == null || !roleDefinition.Permissions.Any())
+            {
+                throw new ArgumentException(ProjectResources.InvalidPermissions);
+            }
+
+            if (roleDefinition.Permissions.Any(p => p == null))
+            {
+                throw new ArgumentException(ProjectResources.InvalidPermissions);
+            }
+
+            // The Azure RBAC service currently rejects role definitions with more than one
+            // permission entry (RoleDefinitionMultiplePermissionsNotAllowed). Fail fast
+            // client-side with a descriptive message instead of round-tripping to the service.
+            if (roleDefinition.Permissions.Count > 1)
+            {
+                throw new ArgumentException(ProjectResources.RoleDefinitionMultiplePermissionsNotAllowed);
+            }
+
+            if (roleDefinition.Permissions.Any(p =>
+                (p.Actions == null || !p.Actions.Any()) && (p.DataActions == null || !p.DataActions.Any())))
             {
                 throw new ArgumentException(ProjectResources.InvalidActions);
             }
-
         }
 
         public static void ValidateScope(string scope, bool allowEmpty)

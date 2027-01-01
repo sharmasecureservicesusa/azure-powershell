@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -17,13 +17,16 @@ using Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ServiceClientAdap
 using Microsoft.Azure.Commands.RecoveryServices.Backup.Helpers;
 using Microsoft.Azure.Commands.RecoveryServices.Backup.Properties;
 using Microsoft.Azure.Management.RecoveryServices.Backup.Models;
+using Microsoft.Azure.Management.Internal.Resources.Models;
 using Microsoft.Rest.Azure.OData;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using CmdletModel = Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models;
 using RestAzureNS = Microsoft.Rest.Azure;
 using ServiceClientModel = Microsoft.Azure.Management.RecoveryServices.Backup.Models;
+using CrrModel = Microsoft.Azure.Management.RecoveryServices.Backup.CrossRegionRestore.Models;
 
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
 {
@@ -69,28 +72,51 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
 
             ItemBase itemBase = (ItemBase)ProviderData[ItemParams.Item];
 
-            AzureWorkloadSQLDatabaseProtectedItem item = (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item];
-            AzureVmWorkloadSQLDatabaseProtectedItem properties = new AzureVmWorkloadSQLDatabaseProtectedItem();
-
+            AzureItem item;
+            if (itemBase.WorkloadType == CmdletModel.WorkloadType.SAPHanaDatabase)
+            {
+                item = (AzureWorkloadSAPHanaDatabaseProtectedItem)ProviderData[ItemParams.Item];                
+            }
+            else if (itemBase is AzureWorkloadSQLInstanceProtectedItem)
+            {
+                item = (AzureWorkloadSQLInstanceProtectedItem)ProviderData[ItemParams.Item];
+            }
+            else
+            {
+                item = (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item];                
+            }
+            
             return EnableOrModifyProtection(disableWithRetentionData: true);
 
         }
 
         public RestAzureNS.AzureOperationResponse DisableProtectionWithDeleteData()
-        {
+        {   
             string vaultName = (string)ProviderData[VaultParams.VaultName];
             string vaultResourceGroupName = (string)ProviderData[VaultParams.ResourceGroupName];
             bool deleteBackupData = ProviderData.ContainsKey(ItemParams.DeleteBackupData) ?
                 (bool)ProviderData[ItemParams.DeleteBackupData] : false;
-
+            string auxiliaryAccessToken = ProviderData.ContainsKey(ResourceGuardParams.Token) ? (string)ProviderData[ResourceGuardParams.Token] : null;
             ItemBase itemBase = (ItemBase)ProviderData[ItemParams.Item];
-
-            AzureWorkloadSQLDatabaseProtectedItem item = (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item];
             string containerUri = "";
             string protectedItemUri = "";
-            AzureVmWorkloadSQLDatabaseProtectedItem properties = new AzureVmWorkloadSQLDatabaseProtectedItem();
 
-            ValidateAzureWorkloadSQLDatabaseDisableProtectionRequest(itemBase);
+            AzureItem item;
+            if (itemBase.WorkloadType == CmdletModel.WorkloadType.SAPHanaDatabase)
+            {
+                item = (AzureWorkloadSAPHanaDatabaseProtectedItem)ProviderData[ItemParams.Item];
+                ValidateAzureWorkloadSAPHanaDatabaseDisableProtectionRequest(itemBase);
+            }
+            else if (itemBase is AzureWorkloadSQLInstanceProtectedItem)
+            {
+                item = (AzureWorkloadSQLInstanceProtectedItem)ProviderData[ItemParams.Item];
+                ValidateAzureWorkloadDisableProtectionRequest(itemBase);
+            }
+            else
+            {
+                item = (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item];
+                ValidateAzureWorkloadSQLDatabaseDisableProtectionRequest(itemBase);
+            }
 
             Dictionary<UriEnums, string> keyValueDict = HelperUtils.ParseUri(item.Id);
             containerUri = HelperUtils.GetContainerUri(keyValueDict, item.Id);
@@ -100,11 +126,51 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                                 containerUri,
                                 protectedItemUri,
                                 vaultName: vaultName,
-                                resourceGroupName: vaultResourceGroupName);
+                                resourceGroupName: vaultResourceGroupName,
+                                auxiliaryAccessToken,
+                                item.Id);
+        }
+
+        public RestAzureNS.AzureOperationResponse<ProtectedItemResource> SuspendBackup()
+        {   
+            string vaultName = (string)ProviderData[VaultParams.VaultName];
+            string resourceGroupName = (string)ProviderData[VaultParams.ResourceGroupName];
+
+            ItemBase itemBase = (ItemBase)ProviderData[ItemParams.Item];
+            
+            string auxiliaryAccessToken = ProviderData.ContainsKey(ResourceGuardParams.Token) ? (string)ProviderData[ResourceGuardParams.Token] : null;
+            bool isMUAProtected = true;
+
+            // do validations
+            ValidateAzureWorkloadDisableProtectionRequest(itemBase);
+
+            Dictionary<UriEnums, string> keyValueDict = HelperUtils.ParseUri(itemBase.Id);
+            string containerUri = HelperUtils.GetContainerUri(keyValueDict, itemBase.Id);
+            string protectedItemUri = HelperUtils.GetProtectedItemUri(keyValueDict, itemBase.Id);
+
+            AzureVmWorkloadProtectedItem properties = new AzureVmWorkloadProtectedItem();
+
+            properties.ProtectionState = ProtectionState.BackupsSuspended;
+            properties.SourceResourceId = itemBase.SourceResourceId;
+
+            ProtectedItemResource serviceClientRequest = new ProtectedItemResource()
+            {
+                Properties = properties,
+            };
+
+            return ServiceClientAdapter.CreateOrUpdateProtectedItem(
+                containerUri,
+                protectedItemUri,
+                serviceClientRequest,
+                vaultName: vaultName,
+                resourceGroupName: resourceGroupName,
+                auxiliaryAccessToken,
+                isMUAProtected,
+                true);
         }
 
         public RestAzureNS.AzureOperationResponse<ProtectedItemResource> UndeleteProtection()
-        {
+        {   
             string vaultName = (string)ProviderData[VaultParams.VaultName];
             string resourceGroupName = (string)ProviderData[VaultParams.ResourceGroupName];
             AzureWorkloadSQLDatabaseProtectedItem item = (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item];
@@ -268,47 +334,93 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             bool UseSecondaryRegion = (bool)ProviderData[CRRParams.UseSecondaryRegion];
             PolicyBase policy = (PolicyBase)ProviderData[PolicyParams.ProtectionPolicy];
 
-            // 1. Filter by container
-            List<ProtectedItemResource> protectedItems = AzureWorkloadProviderHelper.ListProtectedItemsByContainer(
+            // Effective workload: prefer explicit -WorkloadType, else derive from the provided policy.
+            CmdletModel.WorkloadType effectiveWorkloadType = (workloadType != 0) ? workloadType :
+                (policy != null ? policy.WorkloadType : 0);
+            string dataSourceType = (effectiveWorkloadType == CmdletModel.WorkloadType.SAPHanaDatabase) ? DataSourceType.SAPHanaDatabase :
+                (effectiveWorkloadType == CmdletModel.WorkloadType.MSSQLInstance) ? DataSourceType.SQLInstance : DataSourceType.SQLDataBase;
+            
+            List<CrrModel.ProtectedItemResource> protectedItemsCrr = null;
+            List<ProtectedItemResource> protectedItems = null;
+            List<ItemBase> itemModels = null;
+            if (UseSecondaryRegion)
+            {                
+                // 1. Filter by container
+                protectedItemsCrr = AzureWorkloadProviderHelper.ListProtectedItemsByContainerCrr(
                 vaultName,
                 resourceGroupName,
                 container,
                 policy,
                 ServiceClientModel.BackupManagementType.AzureWorkload,
-                DataSourceType.SQLDataBase,
-                UseSecondaryRegion);
-
-            List<ProtectedItemResource> protectedItemGetResponses =
-                new List<ProtectedItemResource>();
-
-            // 2. Filter by item name
-            List<ItemBase> itemModels = AzureWorkloadProviderHelper.ListProtectedItemsByItemName(
-                protectedItems,
+                dataSourceType);
+                
+                itemModels = AzureWorkloadProviderHelper.ListProtectedItemsByItemNameCrr(
+                protectedItemsCrr,
                 itemName,
                 vaultName,
                 resourceGroupName,
                 (itemModel, protectedItemGetResponse) =>
                 {
-                    AzureWorkloadSQLDatabaseProtectedItemExtendedInfo extendedInfo = new AzureWorkloadSQLDatabaseProtectedItemExtendedInfo();
-                    var serviceClientExtendedInfo = ((AzureVmWorkloadSQLDatabaseProtectedItem)protectedItemGetResponse.Properties).ExtendedInfo;
-                    if (serviceClientExtendedInfo.OldestRecoveryPoint.HasValue)
+                    AzureItemExtendedInfo extendedInfo = itemModel is AzureWorkloadSQLInstanceProtectedItem ?
+                        (AzureItemExtendedInfo)new AzureWorkloadSQLInstanceProtectedItemExtendedInfo() :
+                        new AzureWorkloadSQLDatabaseProtectedItemExtendedInfo();
+                    var serviceClientItem = (AzureVmWorkloadProtectedItem)protectedItemGetResponse.Properties;
+                    var serviceClientExtendedInfo = serviceClientItem.ExtendedInfo;
+                    if (serviceClientExtendedInfo != null)
                     {
                         extendedInfo.OldestRecoveryPoint = serviceClientExtendedInfo.OldestRecoveryPoint;
+                        extendedInfo.PolicyState = serviceClientExtendedInfo.PolicyState;
+                        extendedInfo.RecoveryPointCount = serviceClientExtendedInfo.RecoveryPointCount ?? 0;
                     }
-                    extendedInfo.PolicyState = serviceClientExtendedInfo.PolicyState.ToString();
-                    extendedInfo.RecoveryPointCount =
-                        (int)(serviceClientExtendedInfo.RecoveryPointCount.HasValue ?
-                            serviceClientExtendedInfo.RecoveryPointCount : 0);
-                    ((AzureWorkloadSQLDatabaseProtectedItem)itemModel).LatestRecoveryPoint = ((AzureVmWorkloadSQLDatabaseProtectedItem)protectedItemGetResponse.Properties).LastRecoveryPoint;
-                    ((AzureWorkloadSQLDatabaseProtectedItem)itemModel).ExtendedInfo = extendedInfo;
-                });
+                    ((AzureItem)itemModel).LatestRecoveryPoint = serviceClientItem.LastRecoveryPoint;
+                    ((AzureItem)itemModel).ExtendedInfo = extendedInfo;
+                });                
+            }
+            else
+            {
+                // 1. Filter by container
+                protectedItems = AzureWorkloadProviderHelper.ListProtectedItemsByContainer(
+                vaultName,
+                resourceGroupName,
+                container,
+                policy,
+                ServiceClientModel.BackupManagementType.AzureWorkload,
+                dataSourceType);
 
+                // 2. Filter by item name
+                itemModels = AzureWorkloadProviderHelper.ListProtectedItemsByItemName(
+                    protectedItems,
+                    itemName,
+                    vaultName,
+                    resourceGroupName,
+                    (itemModel, protectedItemGetResponse) =>
+                    {
+                        var serviceClientExtendedInfo = ((AzureVmWorkloadProtectedItem)protectedItemGetResponse.Properties).ExtendedInfo;
+                        AzureItemExtendedInfo extendedInfo = (itemModel is AzureWorkloadSQLInstanceProtectedItem) ?
+                            (AzureItemExtendedInfo)new AzureWorkloadSQLInstanceProtectedItemExtendedInfo() :
+                            new AzureWorkloadSQLDatabaseProtectedItemExtendedInfo();
+                        if (serviceClientExtendedInfo != null)
+                        {
+                            if (serviceClientExtendedInfo.OldestRecoveryPoint.HasValue)
+                            {
+                                extendedInfo.OldestRecoveryPoint = serviceClientExtendedInfo.OldestRecoveryPoint;
+                            }
+                            extendedInfo.PolicyState = serviceClientExtendedInfo.PolicyState.ToString();
+                            extendedInfo.RecoveryPointCount =
+                                (int)(serviceClientExtendedInfo.RecoveryPointCount.HasValue ?
+                                    serviceClientExtendedInfo.RecoveryPointCount : 0);
+                        }
+                        ((AzureItem)itemModel).LatestRecoveryPoint = ((AzureVmWorkloadProtectedItem)protectedItemGetResponse.Properties).LastRecoveryPoint;
+                        ((AzureItem)itemModel).ExtendedInfo = extendedInfo;
+                    });
+            }
+            
             // 3. Filter by item's Protection Status
             if (protectionStatus != 0)
             {
                 itemModels = itemModels.Where(itemModel =>
                 {
-                    return ((AzureWorkloadSQLDatabaseProtectedItem)itemModel).ProtectionStatus == protectionStatus;
+                    return ((AzureItem)itemModel).ProtectionStatus == protectionStatus;
                 }).ToList();
             }
 
@@ -317,16 +429,19 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             {
                 itemModels = itemModels.Where(itemModel =>
                 {
-                    return ((AzureWorkloadSQLDatabaseProtectedItem)itemModel).ProtectionState == status;
+                    return ((AzureItem)itemModel).ProtectionState == status;
                 }).ToList();
             }
 
             // 5. Filter by workload type
             if (workloadType != 0)
             {
+                // SQL Instance protected items carry WorkloadType MSSQL; compare against that.
+                CmdletModel.WorkloadType compareWorkloadType =
+                    (workloadType == CmdletModel.WorkloadType.MSSQLInstance) ? CmdletModel.WorkloadType.MSSQL : workloadType;
                 itemModels = itemModels.Where(itemModel =>
                 {
-                    return itemModel.WorkloadType == workloadType;
+                    return itemModel.WorkloadType == compareWorkloadType;
                 }).ToList();
             }
 
@@ -377,17 +492,16 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             DateTime? expiryDateTime = (DateTime?)ProviderData[ItemParams.ExpiryDateTimeUTC];
             string backupType = ProviderData[ItemParams.BackupType].ToString();
             bool enableCompression = (bool)ProviderData[ItemParams.EnableCompression];
-            AzureWorkloadSQLDatabaseProtectedItem azureWorkloadProtectedItem = item as AzureWorkloadSQLDatabaseProtectedItem;
             BackupRequestResource triggerBackupRequest = new BackupRequestResource();
             AzureWorkloadBackupRequest azureWorkloadBackupRequest = new AzureWorkloadBackupRequest();
-            azureWorkloadBackupRequest.RecoveryPointExpiryTimeInUTC = expiryDateTime;
+            azureWorkloadBackupRequest.RecoveryPointExpiryTimeInUtc = expiryDateTime;
             azureWorkloadBackupRequest.BackupType = backupType;
             azureWorkloadBackupRequest.EnableCompression = enableCompression;
             triggerBackupRequest.Properties = azureWorkloadBackupRequest;
 
             return ServiceClientAdapter.TriggerBackup(
-               IdUtils.GetValueByName(azureWorkloadProtectedItem.Id, IdUtils.IdNames.ProtectionContainerName),
-               IdUtils.GetValueByName(azureWorkloadProtectedItem.Id, IdUtils.IdNames.ProtectedItemName),
+               IdUtils.GetValueByName(item.Id, IdUtils.IdNames.ProtectionContainerName),
+               IdUtils.GetValueByName(item.Id, IdUtils.IdNames.ProtectedItemName),
                triggerBackupRequest,
                vaultName: vaultName,
                resourceGroupName: vaultResourceGroupName);
@@ -400,15 +514,24 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             string vaultLocation = (string)ProviderData[VaultParams.VaultLocation];
             RecoveryConfigBase wLRecoveryConfigBase =
                 (RecoveryConfigBase)ProviderData[RestoreWLBackupItemParams.WLRecoveryConfig];
-
             AzureWorkloadRecoveryConfig wLRecoveryConfig =
                 (AzureWorkloadRecoveryConfig)ProviderData[RestoreWLBackupItemParams.WLRecoveryConfig];
             RestoreRequestResource triggerRestoreRequest = new RestoreRequestResource();
-
             bool useSecondaryRegion = (bool)ProviderData[CRRParams.UseSecondaryRegion];
             String secondaryRegion = useSecondaryRegion ? (string)ProviderData[CRRParams.SecondaryRegion] : null;
+            string rehydrateDuration = ProviderData.ContainsKey(RecoveryPointParams.RehydrateDuration) ?
+                ProviderData[RecoveryPointParams.RehydrateDuration].ToString() : "15";
+            string rehydratePriority = ProviderData.ContainsKey(RecoveryPointParams.RehydratePriority) ?
+                ProviderData[RecoveryPointParams.RehydratePriority].ToString() : null;
+            string auxiliaryAccessToken = ProviderData.ContainsKey(ResourceGuardParams.Token) ? (string)ProviderData[ResourceGuardParams.Token] : null;
+            bool isMUAOperation = ProviderData.ContainsKey(ResourceGuardParams.IsMUAOperation) ? (bool)ProviderData[ResourceGuardParams.IsMUAOperation] : false;
 
-            if (wLRecoveryConfig.RecoveryPoint.ContainerName != null && wLRecoveryConfig.FullRP == null)
+            // Route to the point-in-time request when a point in time is supplied. SQL Instance snapshot
+            // point-in-time restore passes the actual snapshot recovery point (its id goes in the request
+            // URL) together with -PointInTime (the log replay target in the body), so a real recovery point
+            // with ContainerName set must still produce an AzureWorkloadSQLPointInTimeRestoreRequest.
+            bool hasPointInTime = wLRecoveryConfig.PointInTime != default(DateTime);
+            if (wLRecoveryConfig.RecoveryPoint.ContainerName != null && wLRecoveryConfig.FullRP == null && !hasPointInTime)
             {
                 AzureWorkloadSQLRestoreRequest azureWorkloadSQLRestoreRequest =
                     new AzureWorkloadSQLRestoreRequest();
@@ -421,16 +544,37 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 azureWorkloadSQLRestoreRequest.RecoveryType =
                     string.Compare(wLRecoveryConfig.RestoreRequestType, "Original WL Restore") == 0 ?
                     RecoveryType.OriginalLocation : RecoveryType.AlternateLocation;
+
+                bool isInstanceSnapshotRestore =
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "SnapshotAttachAndRecover") == 0 ||
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "SnapshotAttach") == 0 ||
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "RecoveryUsingSnapshot") == 0;
                 if (azureWorkloadSQLRestoreRequest.RecoveryType == RecoveryType.AlternateLocation)
                 {
                     azureWorkloadSQLRestoreRequest.TargetInfo = new TargetRestoreInfo()
                     {
                         OverwriteOption = string.Compare(wLRecoveryConfig.OverwriteWLIfpresent, "No") == 0 ?
                         OverwriteOptions.FailOnConflict : OverwriteOptions.Overwrite,
-                        DatabaseName = wLRecoveryConfig.TargetInstance + "/" + wLRecoveryConfig.RestoredDBName,
+                        // SQL Instance snapshot restore targets the instance; the database name defaults to
+                        // "<targetInstance>/*_restored_<timestamp>" and can be overridden verbatim via
+                        // -TargetInstanceDatabaseName (e.g. "mssqlserver/*_lh_20261012_230309").
+                        DatabaseName = isInstanceSnapshotRestore ?
+                            (string.IsNullOrEmpty(wLRecoveryConfig.TargetInstanceDatabaseName) ?
+                                wLRecoveryConfig.TargetInstance + "/" + wLRecoveryConfig.RestoredDBName :
+                                wLRecoveryConfig.TargetInstanceDatabaseName) :
+                            wLRecoveryConfig.TargetInstance + "/" + wLRecoveryConfig.RestoredDBName,
                         ContainerId = wLRecoveryConfig.ContainerId
                     };
                     azureWorkloadSQLRestoreRequest.AlternateDirectoryPaths = wLRecoveryConfig.targetPhysicalPath;
+
+                    if (wLRecoveryConfig.TargetVirtualMachineId != null && wLRecoveryConfig.TargetVirtualMachineId != "")
+                    {
+                        azureWorkloadSQLRestoreRequest.TargetVirtualMachineId = wLRecoveryConfig.TargetVirtualMachineId;
+                    }
+                    else
+                    {
+                        throw new ArgumentException(Resources.TargetVirtualMachineIdRequiredException);
+                    }                    
                 }
                 if (wLRecoveryConfig.RecoveryMode == "FileRecovery")
                 {
@@ -441,6 +585,17 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                         OverwriteOptions.FailOnConflict : OverwriteOptions.Overwrite,
                         ContainerId = wLRecoveryConfig.ContainerId,
                         TargetDirectoryForFileRestore = wLRecoveryConfig.FilePath
+                    };
+                }
+                if (isInstanceSnapshotRestore)
+                {
+                    ApplyInstanceSnapshotRestoreDetails(azureWorkloadSQLRestoreRequest, wLRecoveryConfig);
+                }
+                if (wLRecoveryConfig.DisksToDetachOnClash != null && wLRecoveryConfig.DisksToDetachOnClash.Count > 0)
+                {
+                    azureWorkloadSQLRestoreRequest.SnapshotRestoreParameters = new SnapshotRestoreParameters()
+                    {
+                        DisksToDetachOnClash = wLRecoveryConfig.DisksToDetachOnClash
                     };
                 }
                 triggerRestoreRequest.Properties = azureWorkloadSQLRestoreRequest;
@@ -458,16 +613,35 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 azureWorkloadSQLPointInTimeRestoreRequest.RecoveryType =
                     string.Compare(wLRecoveryConfig.RestoreRequestType, "Original WL Restore") == 0 ?
                     RecoveryType.OriginalLocation : RecoveryType.AlternateLocation;
+
+                bool isInstancePitSnapshotRestore =
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "SnapshotAttachAndRecover") == 0 ||
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "SnapshotAttach") == 0 ||
+                    string.Compare(wLRecoveryConfig.RecoveryMode, "RecoveryUsingSnapshot") == 0;
                 if (azureWorkloadSQLPointInTimeRestoreRequest.RecoveryType == RecoveryType.AlternateLocation)
                 {
                     azureWorkloadSQLPointInTimeRestoreRequest.TargetInfo = new TargetRestoreInfo()
                     {
                         OverwriteOption = string.Compare(wLRecoveryConfig.OverwriteWLIfpresent, "No") == 0 ?
                         OverwriteOptions.FailOnConflict : OverwriteOptions.Overwrite,
-                        DatabaseName = wLRecoveryConfig.TargetInstance + "/" + wLRecoveryConfig.RestoredDBName,
+                        // SQL Instance snapshot restore targets the instance; the database name defaults to
+                        // "<targetInstance>/*_restored_<timestamp>" and can be overridden verbatim via
+                        // -TargetInstanceDatabaseName (e.g. "mssqlserver/*_lh_20261013_011600").
+                        DatabaseName = isInstancePitSnapshotRestore && !string.IsNullOrEmpty(wLRecoveryConfig.TargetInstanceDatabaseName) ?
+                            wLRecoveryConfig.TargetInstanceDatabaseName :
+                            wLRecoveryConfig.TargetInstance + "/" + wLRecoveryConfig.RestoredDBName,
                         ContainerId = wLRecoveryConfig.ContainerId
                     };
                     azureWorkloadSQLPointInTimeRestoreRequest.AlternateDirectoryPaths = wLRecoveryConfig.targetPhysicalPath;
+
+                    if (wLRecoveryConfig.TargetVirtualMachineId != null && wLRecoveryConfig.TargetVirtualMachineId != "")
+                    {
+                        azureWorkloadSQLPointInTimeRestoreRequest.TargetVirtualMachineId = wLRecoveryConfig.TargetVirtualMachineId;
+                    }
+                    else
+                    {
+                        throw new ArgumentException(Resources.TargetVirtualMachineIdRequiredException);
+                    }
                 }
 
                 if (wLRecoveryConfig.RecoveryMode == "FileRecovery")
@@ -483,6 +657,17 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 }
 
                 azureWorkloadSQLPointInTimeRestoreRequest.PointInTime = wLRecoveryConfig.PointInTime;
+                if (isInstancePitSnapshotRestore)
+                {
+                    ApplyInstanceSnapshotRestoreDetails(azureWorkloadSQLPointInTimeRestoreRequest, wLRecoveryConfig);
+                }
+                if (wLRecoveryConfig.DisksToDetachOnClash != null && wLRecoveryConfig.DisksToDetachOnClash.Count > 0)
+                {
+                    azureWorkloadSQLPointInTimeRestoreRequest.SnapshotRestoreParameters = new SnapshotRestoreParameters()
+                    {
+                        DisksToDetachOnClash = wLRecoveryConfig.DisksToDetachOnClash
+                    };
+                }
                 triggerRestoreRequest.Properties = azureWorkloadSQLPointInTimeRestoreRequest;
             }
 
@@ -491,14 +676,27 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 AzureRecoveryPoint rp = (AzureRecoveryPoint)wLRecoveryConfig.RecoveryPoint;
 
                 // get access token
-                CrrAccessToken accessToken = ServiceClientAdapter.GetCRRAccessToken(rp, secondaryRegion, vaultName: vaultName, resourceGroupName: resourceGroupName);
+                CrrModel.CrrAccessToken accessToken = ServiceClientAdapter.GetCRRAccessToken(rp, secondaryRegion, vaultName: vaultName, resourceGroupName: resourceGroupName, ServiceClientModel.BackupManagementType.AzureWorkload);
 
-                // AzureWorkload  CRR Request
+                // AzureWorkload CRR Request
                 Logger.Instance.WriteDebug("Triggering Restore to secondary region: " + secondaryRegion);
 
-                CrossRegionRestoreRequest crrRestoreRequest = new CrossRegionRestoreRequest();
+                CrrModel.CrossRegionRestoreRequest crrRestoreRequest = new CrrModel.CrossRegionRestoreRequest();
                 crrRestoreRequest.CrossRegionRestoreAccessDetails = accessToken;
-                crrRestoreRequest.RestoreRequest = triggerRestoreRequest.Properties;
+                                
+                // convert restore request to CRR restore request
+                if (triggerRestoreRequest.Properties.GetType().Name.Equals("AzureWorkloadSQLPointInTimeRestoreRequest"))
+                {
+                    var restoreRequestSerialized = JsonConvert.SerializeObject(triggerRestoreRequest.Properties);
+                    CrrModel.AzureWorkloadSQLPointInTimeRestoreRequest restoreRequestForSecondaryRegion = JsonConvert.DeserializeObject<CrrModel.AzureWorkloadSQLPointInTimeRestoreRequest>(restoreRequestSerialized);
+                    crrRestoreRequest.RestoreRequest = restoreRequestForSecondaryRegion;
+                }
+                else if(triggerRestoreRequest.Properties.GetType().Name.Equals("AzureWorkloadSQLRestoreRequest"))
+                {
+                    var restoreRequestSerialized = JsonConvert.SerializeObject(triggerRestoreRequest.Properties);
+                    CrrModel.AzureWorkloadSQLRestoreRequest restoreRequestForSecondaryRegion = JsonConvert.DeserializeObject<CrrModel.AzureWorkloadSQLRestoreRequest>(restoreRequestSerialized);
+                    crrRestoreRequest.RestoreRequest = restoreRequestForSecondaryRegion;
+                }
 
                 // storage account location isn't required in case of workload restore
                 var response = ServiceClientAdapter.RestoreDiskSecondryRegion(
@@ -509,16 +707,48 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             }
             else
             {
+                #region Rehydrate Restore 
+                CmdletModel.AzureWorkloadRecoveryPoint rp =  (CmdletModel.AzureWorkloadRecoveryPoint)wLRecoveryConfig.RecoveryPoint;
+
+                if(rp.RecoveryPointTier == RecoveryPointTier.VaultArchive && rehydratePriority == null)
+                {
+                    throw new ArgumentException(Resources.InvalidRehydration); 
+                }
+
+                if (rp.RecoveryPointTier == RecoveryPointTier.VaultArchive && rehydratePriority != null)
+                {
+                    var azureWorkloadRestoreRequestSerialized = JsonConvert.SerializeObject(triggerRestoreRequest.Properties);
+                    
+                    if (triggerRestoreRequest.Properties.GetType().Equals("AzureWorkloadSQLPointInTimeRestoreRequest"))
+                    {
+                        Logger.Instance.WriteWarning("Rehydrate restore isn't supported for AzureWorkloadSQLPointInTimeRestore ");                        
+                    }
+                    else
+                    {
+                        AzureWorkloadSQLRestoreWithRehydrateRequest azureWorkloadRestoreRequestDeSerialized = JsonConvert.DeserializeObject<AzureWorkloadSQLRestoreWithRehydrateRequest>(azureWorkloadRestoreRequestSerialized);
+                        azureWorkloadRestoreRequestDeSerialized.RecoveryPointRehydrationInfo = new RecoveryPointRehydrationInfo();
+                        azureWorkloadRestoreRequestDeSerialized.RecoveryPointRehydrationInfo.RehydrationRetentionDuration = "P" + rehydrateDuration + "D"; // P <val> D
+                        azureWorkloadRestoreRequestDeSerialized.RecoveryPointRehydrationInfo.RehydrationPriority = rehydratePriority;
+                        triggerRestoreRequest.Properties = azureWorkloadRestoreRequestDeSerialized;
+                    }
+                }
+                #endregion
+
+                // check for MUA
+                bool isMUAProtected = isMUAOperation;
+
                 var response = ServiceClientAdapter.RestoreDisk(
                 (AzureRecoveryPoint)wLRecoveryConfig.RecoveryPoint,
                 "LocationNotRequired",
                 triggerRestoreRequest,
                 vaultName: vaultName,
                 resourceGroupName: resourceGroupName,
-                vaultLocation: vaultLocation);
+                vaultLocation: vaultLocation,
+                auxiliaryAccessToken,
+                isMUAProtected);
+
                 return response;
-            }          
-            
+            }
         }
 
         private RestAzureNS.AzureOperationResponse<ProtectionPolicyResource> CreateorModifyPolicy()
@@ -527,21 +757,21 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             string resourceGroupName = (string)ProviderData[VaultParams.ResourceGroupName];
             string policyName = ProviderData.ContainsKey(PolicyParams.PolicyName) ?
                 (string)ProviderData[PolicyParams.PolicyName] : null;
-            RetentionPolicyBase retentionPolicy =
-                ProviderData.ContainsKey(PolicyParams.RetentionPolicy) ?
-                (RetentionPolicyBase)ProviderData[PolicyParams.RetentionPolicy] :
-                null;
-            SchedulePolicyBase schedulePolicy =
-                ProviderData.ContainsKey(PolicyParams.SchedulePolicy) ?
-                (SchedulePolicyBase)ProviderData[PolicyParams.SchedulePolicy] :
-                null;
-            PolicyBase policy =
-                ProviderData.ContainsKey(PolicyParams.ProtectionPolicy) ?
-                (PolicyBase)ProviderData[PolicyParams.ProtectionPolicy] :
-                null;
-            bool fixForInconsistentItems = ProviderData.ContainsKey(PolicyParams.FixForInconsistentItems) ?
-                (bool)ProviderData[PolicyParams.FixForInconsistentItems] : false;
+            
+            RetentionPolicyBase retentionPolicy = ProviderData.ContainsKey(PolicyParams.RetentionPolicy) ? (RetentionPolicyBase)ProviderData[PolicyParams.RetentionPolicy] : null;
+            SchedulePolicyBase schedulePolicy = ProviderData.ContainsKey(PolicyParams.SchedulePolicy) ? (SchedulePolicyBase)ProviderData[PolicyParams.SchedulePolicy] : null;
+            PolicyBase policy = ProviderData.ContainsKey(PolicyParams.ProtectionPolicy) ? (PolicyBase)ProviderData[PolicyParams.ProtectionPolicy] : null;           
+
+            bool fixForInconsistentItems = ProviderData.ContainsKey(PolicyParams.FixForInconsistentItems) ? (bool)ProviderData[PolicyParams.FixForInconsistentItems] : false;
+
             ProtectionPolicyResource serviceClientRequest = new ProtectionPolicyResource();
+
+            string auxiliaryAccessToken = ProviderData.ContainsKey(ResourceGuardParams.Token) ? (string)ProviderData[ResourceGuardParams.Token] : null;
+            bool isMUAOperation = ProviderData.ContainsKey(ResourceGuardParams.IsMUAOperation) ? (bool)ProviderData[ResourceGuardParams.IsMUAOperation] : false;
+            ProtectionPolicyResource existingPolicy = ProviderData.ContainsKey(PolicyParams.ExistingPolicy) ? (ProtectionPolicyResource)ProviderData[PolicyParams.ExistingPolicy] : null;
+
+            CmdletModel.TieringPolicy tieringDetails = ProviderData.ContainsKey(PolicyParams.TieringPolicy) ? (CmdletModel.TieringPolicy)ProviderData[PolicyParams.TieringPolicy] : null;
+            bool isSmartTieringEnabled = ProviderData.ContainsKey(PolicyParams.IsSmartTieringEnabled) ? (bool)ProviderData[PolicyParams.IsSmartTieringEnabled] : false;
 
             if (policy != null)
             {
@@ -550,19 +780,20 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 Logger.Instance.WriteDebug("Validation of Protection Policy is successful");
 
                 // RetentionPolicy and SchedulePolicy both should not be empty
-                if (retentionPolicy == null && schedulePolicy == null)
+                if (retentionPolicy == null && schedulePolicy == null && tieringDetails == null)
                 {
                     if (fixForInconsistentItems == false)
                     {
                         throw new ArgumentException(Resources.BothRetentionAndSchedulePoliciesEmpty);
                     }
                     AzureVmWorkloadProtectionPolicy azureVmWorkloadModifyPolicy = new AzureVmWorkloadProtectionPolicy();
-                    azureVmWorkloadModifyPolicy.Settings = new Settings("UTC",
+                    azureVmWorkloadModifyPolicy.Settings = new Settings(((CmdletModel.SimpleSchedulePolicy)((AzureVmWorkloadPolicy)policy).FullBackupSchedulePolicy).ScheduleRunTimeZone,
                         ((AzureVmWorkloadPolicy)policy).IsCompression,
                         ((AzureVmWorkloadPolicy)policy).IsCompression);
                     azureVmWorkloadModifyPolicy.WorkLoadType = ConversionUtils.GetServiceClientWorkloadType(policy.WorkloadType.ToString());
+                    azureVmWorkloadModifyPolicy.VMWorkloadPolicyType = ((AzureVmWorkloadPolicy)policy).VMWorkloadPolicyType;
                     azureVmWorkloadModifyPolicy.SubProtectionPolicy = new List<SubProtectionPolicy>();
-                    azureVmWorkloadModifyPolicy.SubProtectionPolicy = PolicyHelpers.GetServiceClientSubProtectionPolicy((AzureVmWorkloadPolicy)policy);
+                    azureVmWorkloadModifyPolicy.SubProtectionPolicy = PolicyHelpers.GetServiceClientSubProtectionPolicy((AzureVmWorkloadPolicy)policy, isSmartTieringEnabled);
                     azureVmWorkloadModifyPolicy.MakePolicyConsistent = true;
                     serviceClientRequest.Properties = azureVmWorkloadModifyPolicy;
                 }
@@ -586,22 +817,36 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                     AzureWorkloadProviderHelper.CopyScheduleTimeToRetentionTimes(
                         (CmdletModel.LongTermRetentionPolicy)((AzureVmWorkloadPolicy)policy).FullBackupRetentionPolicy,
                         (CmdletModel.SimpleSchedulePolicy)((AzureVmWorkloadPolicy)policy).FullBackupSchedulePolicy);
-                    Logger.Instance.WriteDebug("Copy of RetentionTime from with SchedulePolicy to RetentionPolicy is successful");
+                    Logger.Instance.WriteDebug("Copy of RetentionTime from SchedulePolicy to RetentionPolicy is successful");
 
                     // Now validate both RetentionPolicy and SchedulePolicy matches or not
-                    PolicyHelpers.ValidateLongTermRetentionPolicyWithSimpleRetentionPolicy(
+                    PolicyHelpers.ValidateLongTermRetentionPolicyWithSimpleSchedulePolicy(
                         (CmdletModel.LongTermRetentionPolicy)((AzureVmWorkloadPolicy)policy).FullBackupRetentionPolicy,
                         (CmdletModel.SimpleSchedulePolicy)((AzureVmWorkloadPolicy)policy).FullBackupSchedulePolicy);
                     Logger.Instance.WriteDebug("Validation of Retention policy with Schedule policy is successful");
+                                        
+                    if (tieringDetails != null)
+                    {
+                        PolicyHelpers.ValidateFullBackupRetentionPolicyWithTieringPolicy((CmdletModel.LongTermRetentionPolicy)((AzureVmWorkloadPolicy)policy).FullBackupRetentionPolicy, tieringDetails);
+                        AzureWorkloadProviderHelper.GetUpdatedTieringPolicy(policy, tieringDetails);
+                        Logger.Instance.WriteDebug("Validation of Tiering policy is successful");
+                    }
+                    else if (((AzureVmWorkloadPolicy)policy).FullBackupTieringPolicy != null)
+                    {
+                        PolicyHelpers.ValidateFullBackupRetentionPolicyWithTieringPolicy((CmdletModel.LongTermRetentionPolicy)((AzureVmWorkloadPolicy)policy).FullBackupRetentionPolicy, ((AzureVmWorkloadPolicy)policy).FullBackupTieringPolicy, true);
+                    }
+
+                    string timeZone = (((CmdletModel.SimpleSchedulePolicy)((AzureVmWorkloadPolicy)policy).FullBackupSchedulePolicy).ScheduleRunTimeZone != null) ? ((CmdletModel.SimpleSchedulePolicy)((AzureVmWorkloadPolicy)policy).FullBackupSchedulePolicy).ScheduleRunTimeZone  : "UTC";
 
                     // construct Service Client policy request
                     AzureVmWorkloadProtectionPolicy azureVmWorkloadProtectionPolicy = new AzureVmWorkloadProtectionPolicy();
-                    azureVmWorkloadProtectionPolicy.Settings = new Settings("UTC",
+                    azureVmWorkloadProtectionPolicy.Settings = new Settings(timeZone,
                         ((AzureVmWorkloadPolicy)policy).IsCompression,
                         ((AzureVmWorkloadPolicy)policy).IsCompression);
                     azureVmWorkloadProtectionPolicy.WorkLoadType = ConversionUtils.GetServiceClientWorkloadType(policy.WorkloadType.ToString());
+                    azureVmWorkloadProtectionPolicy.VMWorkloadPolicyType = ((AzureVmWorkloadPolicy)policy).VMWorkloadPolicyType;
                     azureVmWorkloadProtectionPolicy.SubProtectionPolicy = new List<SubProtectionPolicy>();
-                    azureVmWorkloadProtectionPolicy.SubProtectionPolicy = PolicyHelpers.GetServiceClientSubProtectionPolicy((AzureVmWorkloadPolicy)policy);
+                    azureVmWorkloadProtectionPolicy.SubProtectionPolicy = PolicyHelpers.GetServiceClientSubProtectionPolicy((AzureVmWorkloadPolicy)policy, isSmartTieringEnabled);
                     serviceClientRequest.Properties = azureVmWorkloadProtectionPolicy;
                 }
             }
@@ -611,7 +856,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 (CmdletModel.WorkloadType)ProviderData[PolicyParams.WorkloadType];
 
                 // do validations
-                ValidateAzureWorkloadWorkloadType(workloadType);
+                ValidateAzureVmWorkloadType(workloadType);
                 AzureWorkloadProviderHelper.ValidateSQLSchedulePolicy(schedulePolicy);
                 Logger.Instance.WriteDebug("Validation of Schedule policy is successful");
 
@@ -625,29 +870,76 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 Logger.Instance.WriteDebug("Copy of RetentionTime from with SchedulePolicy to RetentionPolicy is successful");
 
                 // Now validate both RetentionPolicy and SchedulePolicy together
-                PolicyHelpers.ValidateLongTermRetentionPolicyWithSimpleRetentionPolicy(
+                PolicyHelpers.ValidateLongTermRetentionPolicyWithSimpleSchedulePolicy(
                                     (SQLRetentionPolicy)retentionPolicy,
                                     (SQLSchedulePolicy)schedulePolicy);
                 Logger.Instance.WriteDebug("Validation of Retention policy with Schedule policy is successful");
 
+                // validate tiering policy
+                PolicyHelpers.ValidateFullBackupRetentionPolicyWithTieringPolicy(((SQLRetentionPolicy)retentionPolicy).FullBackupRetentionPolicy, tieringDetails);
+                Logger.Instance.WriteDebug("Validation of Retention policy with Tiering policy is successful");
+
+                string timeZone = (((SQLSchedulePolicy)schedulePolicy).FullBackupSchedulePolicy.ScheduleRunTimeZone != null) ? ((SQLSchedulePolicy)schedulePolicy).FullBackupSchedulePolicy.ScheduleRunTimeZone : "UTC";
+
                 // construct Service Client policy request            
                 AzureVmWorkloadProtectionPolicy azureVmWorkloadProtectionPolicy = new AzureVmWorkloadProtectionPolicy();
-                azureVmWorkloadProtectionPolicy.Settings = new Settings("UTC",
+                azureVmWorkloadProtectionPolicy.Settings = new Settings(timeZone, 
                     ((SQLSchedulePolicy)schedulePolicy).IsCompression,
                     ((SQLSchedulePolicy)schedulePolicy).IsCompression);
                 azureVmWorkloadProtectionPolicy.WorkLoadType = ConversionUtils.GetServiceClientWorkloadType(workloadType.ToString());
+                bool isSnapshotInstancePolicy = workloadType == CmdletModel.WorkloadType.MSSQLInstance;
+                if (isSnapshotInstancePolicy)
+                {
+                    azureVmWorkloadProtectionPolicy.VMWorkloadPolicyType = VMWorkloadPolicyType.SnapshotV2;
+                }
                 azureVmWorkloadProtectionPolicy.SubProtectionPolicy = new List<SubProtectionPolicy>();
                 azureVmWorkloadProtectionPolicy.SubProtectionPolicy = PolicyHelpers.GetServiceClientSubProtectionPolicy(
                                                     (SQLRetentionPolicy)retentionPolicy,
-                                                    (SQLSchedulePolicy)schedulePolicy);
+                                                    (SQLSchedulePolicy)schedulePolicy, tieringDetails, isSmartTieringEnabled, isSnapshotInstancePolicy);
+
+                if (isSnapshotInstancePolicy)
+                {
+                    string backupSnapshotResourceGroup = ProviderData.ContainsKey(PolicyParams.BackupSnapshotResourceGroup) ?
+                        (string)ProviderData[PolicyParams.BackupSnapshotResourceGroup] : null;
+                    int? instantRpRetentionRangeInDays = ProviderData.ContainsKey(PolicyParams.InstantRPRetentionRangeInDays) ?
+                        (int?)ProviderData[PolicyParams.InstantRPRetentionRangeInDays] : null;
+                    string userAssignedIdentityId = ProviderData.ContainsKey(PolicyParams.UserAssignedIdentityId) ?
+                        (string)ProviderData[PolicyParams.UserAssignedIdentityId] : null;
+
+                    if (!string.IsNullOrEmpty(backupSnapshotResourceGroup) ||
+                        instantRpRetentionRangeInDays != null ||
+                        !string.IsNullOrEmpty(userAssignedIdentityId))
+                    {
+                        SubProtectionPolicy snapshotFullSubPolicy = azureVmWorkloadProtectionPolicy.SubProtectionPolicy
+                            .FirstOrDefault(subPolicy => string.Compare(subPolicy.PolicyType, "SnapshotFull") == 0);
+                        if (snapshotFullSubPolicy != null)
+                        {
+                            snapshotFullSubPolicy.SnapshotBackupAdditionalDetails = new SnapshotBackupAdditionalDetails()
+                            {
+                                InstantRpRetentionRangeInDays = instantRpRetentionRangeInDays,
+                                InstantRpDetails = backupSnapshotResourceGroup,
+                                UserAssignedManagedIdentityDetails = BuildUserAssignedManagedIdentityDetails(userAssignedIdentityId)
+                            };
+                        }
+                    }
+                }
                 serviceClientRequest.Properties = azureVmWorkloadProtectionPolicy;
+            }
+
+            // check for MUA
+            bool isMUAProtected = false;
+            if (existingPolicy != null)
+            {
+                isMUAProtected = AzureWorkloadProviderHelper.checkMUAForModifyPolicy(existingPolicy, serviceClientRequest, isMUAOperation);
             }
 
             return ServiceClientAdapter.CreateOrUpdateProtectionPolicy(
                 policyName = policyName ?? policy.Name,
                 serviceClientRequest,
                 vaultName: vaultName,
-                resourceGroupName: resourceGroupName);
+                resourceGroupName: resourceGroupName,
+                auxiliaryAccessToken,
+                isMUAProtected);
         }
 
         private RestAzureNS.AzureOperationResponse<ProtectedItemResource> EnableOrModifyProtection(bool disableWithRetentionData = false)
@@ -665,10 +957,64 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
 
             ItemBase itemBase = ProviderData.ContainsKey(ItemParams.Item) ?
                 (ItemBase)ProviderData[ItemParams.Item] : null;
-            AzureWorkloadSQLDatabaseProtectedItem item = ProviderData.ContainsKey(ItemParams.Item) ?
+
+            AzureItem item;
+            AzureVmWorkloadProtectedItem properties;
+            List<string> childDatabaseNameList = ProviderData.ContainsKey(ItemParams.ChildDatabaseNameList) &&
+                ProviderData[ItemParams.ChildDatabaseNameList] != null ?
+                new List<string>((string[])ProviderData[ItemParams.ChildDatabaseNameList]) : null;
+            bool isSqlInstanceItem = itemBase is AzureWorkloadSQLInstanceProtectedItem;
+            bool isSqlInstanceSnapshotProtection = (policy != null && policy.WorkloadType == CmdletModel.WorkloadType.MSSQLInstance)
+                || isSqlInstanceItem;
+            if (itemBase != null && itemBase.WorkloadType == CmdletModel.WorkloadType.SAPHanaDatabase)
+            {
+                item = ProviderData.ContainsKey(ItemParams.Item) ?
+                (AzureWorkloadSAPHanaDatabaseProtectedItem)ProviderData[ItemParams.Item] : null;
+
+                properties = new AzureVmWorkloadSAPHanaDatabaseProtectedItem();
+            }
+            else if (isSqlInstanceSnapshotProtection)
+            {
+                item = ProviderData.ContainsKey(ItemParams.Item) ?
+                (AzureWorkloadSQLInstanceProtectedItem)ProviderData[ItemParams.Item] : null;
+
+                AzureVmWorkloadSQLInstanceProtectedItem sqlInstanceProperties = new AzureVmWorkloadSQLInstanceProtectedItem();
+                sqlInstanceProperties.ChildDatabaseNameList = childDatabaseNameList;
+                properties = sqlInstanceProperties;
+            }
+            else
+            {
+                item = ProviderData.ContainsKey(ItemParams.Item) ?
                 (AzureWorkloadSQLDatabaseProtectedItem)ProviderData[ItemParams.Item] : null;
 
-            AzureVmWorkloadSQLDatabaseProtectedItem properties = new AzureVmWorkloadSQLDatabaseProtectedItem();
+                properties = new AzureVmWorkloadSQLDatabaseProtectedItem();
+            }
+
+            string auxiliaryAccessToken = ProviderData.ContainsKey(ResourceGuardParams.Token) ? (string)ProviderData[ResourceGuardParams.Token] : null;
+            bool isMUAOperation = ProviderData.ContainsKey(ResourceGuardParams.IsMUAOperation) ? (bool)ProviderData[ResourceGuardParams.IsMUAOperation] : false;
+
+            ProtectionPolicyResource oldPolicy = null;
+            ProtectionPolicyResource newPolicy = null;
+            if (isMUAOperation && item != null && item.PolicyId != null && policy != null && policy.Id != null)
+            {
+                Dictionary<UriEnums, string> keyValueDict = HelperUtils.ParseUri(item.PolicyId);
+                string oldPolicyName = HelperUtils.GetPolicyNameFromPolicyId(keyValueDict, item.PolicyId);
+
+                keyValueDict = HelperUtils.ParseUri(policy.Id);
+                string newPolicyName = HelperUtils.GetPolicyNameFromPolicyId(keyValueDict, policy.Id);
+
+                // fetch old and new Policy 
+                oldPolicy = ServiceClientAdapter.GetProtectionPolicy(
+                    oldPolicyName,
+                    vaultName: vaultName,
+                    resourceGroupName: vaultResourceGroupName);
+
+                newPolicy = ServiceClientAdapter.GetProtectionPolicy(
+                    newPolicyName,
+                    vaultName: vaultName,
+                    resourceGroupName: vaultResourceGroupName);
+            }
+
             string containerUri = "";
             string protectedItemUri = "";
 
@@ -707,6 +1053,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                         keyValueDict, item.Id);
 
                     properties.PolicyId = policy.Id;
+
+                    Logger.Instance.WriteDebug("Successfully parsed Item URI");
                 }
             }
 
@@ -715,12 +1063,28 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 Properties = properties
             };
 
+            Logger.Instance.WriteDebug("checking for MUA for modify policy");
+            // check for MUA
+            bool isMUAProtected = false;
+            if (isMUAOperation && oldPolicy != null && newPolicy != null)
+            {
+                isMUAProtected = AzureWorkloadProviderHelper.checkMUAForModifyPolicy(oldPolicy, newPolicy, isMUAOperation);
+            }
+            if (disableWithRetentionData)
+            {
+                isMUAProtected = true;
+            }
+            
+            Logger.Instance.WriteDebug("Entering CreateOrUpdateProtectedItem");
             return ServiceClientAdapter.CreateOrUpdateProtectedItem(
                 containerUri,
                 protectedItemUri,
                 serviceClientRequest,
                 vaultName: vaultName,
-                resourceGroupName: vaultResourceGroupName);
+                resourceGroupName: vaultResourceGroupName,
+                auxiliaryAccessToken,
+                isMUAProtected,
+                disableWithRetentionData);
         }
 
         public void RegisterContainer()
@@ -730,23 +1094,45 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             string containerName = (string)ProviderData[ContainerParams.Name];
             string backupManagementType = (string)ProviderData[ContainerParams.BackupManagementType];
             string workloadType = (string)ProviderData[ContainerParams.ContainerType];
+            string vmResourceGroupName = (string)ProviderData[ContainerParams.ResourceGroupName];
+            string resourceId = (string)ProviderData[ContainerParams.ResourceId];
             ContainerBase containerBase =
                 (ContainerBase)ProviderData[ContainerParams.Container];
             AzureVmWorkloadContainer container = (AzureVmWorkloadContainer)ProviderData[ContainerParams.Container];
 
+            if (container == null && string.IsNullOrEmpty(resourceId))
+            {
+                throw new ArgumentException(Resources.VirtualMachineIdIsEmptyOrNull);
+            }
+
             ProtectionContainerResource protectionContainerResource = null;
 
             //Trigger Discovery
-            ODataQuery<BMSRefreshContainersQueryObject> queryParam = new ODataQuery<BMSRefreshContainersQueryObject>(
-                q => q.BackupManagementType
-                    == ServiceClientModel.BackupManagementType.AzureWorkload);
+            string containerSubscriptionId = ProviderData.ContainsKey(ContainerParams.ContainerSubscriptionId) ?
+                (string)ProviderData[ContainerParams.ContainerSubscriptionId] : null;
+            ODataQuery<BMSRefreshContainersQueryObject> queryParam = string.IsNullOrEmpty(containerSubscriptionId) ?
+                new ODataQuery<BMSRefreshContainersQueryObject>(
+                    q => q.BackupManagementType == ServiceClientModel.BackupManagementType.AzureWorkload) :
+                new ODataQuery<BMSRefreshContainersQueryObject>(
+                    q => q.BackupManagementType == ServiceClientModel.BackupManagementType.AzureWorkload &&
+                         q.ContainerSubscriptionId == containerSubscriptionId);
             AzureWorkloadProviderHelper.RefreshContainer(vaultName, vaultResourceGroupName, queryParam);
 
             List<ProtectableContainerResource> unregisteredVmContainers =
                     GetUnRegisteredVmContainers(vaultName, vaultResourceGroupName);
-            ProtectableContainerResource unregisteredVmContainer = unregisteredVmContainers.Find(
-                vmContainer => string.Compare(vmContainer.Name.Split(';').Last(),
-                containerName, true) == 0);
+
+            Logger.Instance.WriteDebug("containerName: "+ containerName + ",  vmResourceGroupName: " + vmResourceGroupName
+                + ", unregisteredVMContainers.Count: " + unregisteredVmContainers?.Count);
+
+            ProtectableContainerResource unregisteredVmContainer = container == null ? unregisteredVmContainers.Find(
+                vmContainer => {
+                    bool resourceIdMatch = string.Equals(vmContainer.Properties?.ContainerId, resourceId,
+                        StringComparison.OrdinalIgnoreCase);
+
+                    Logger.Instance.WriteDebug("Unregistered Container Name: " + vmContainer.Name + ", resourceIdMatch: " + resourceIdMatch);
+
+                    return resourceIdMatch;
+                }) : null;
 
             if (unregisteredVmContainer != null || container != null)
             {
@@ -767,8 +1153,39 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             }
             else
             {
-                throw new ArgumentException(string.Format(Resources.AzureWorkloadAlreadyRegisteredException));
+                throw new ArgumentException(string.Format(Resources.AzureWorkloadContainerNotDiscovered, resourceId));
             }
+        }
+
+        public void UndeleteContainer()
+        {
+            string vaultName = (string)ProviderData[VaultParams.VaultName];
+            string vaultResourceGroupName = (string)ProviderData[VaultParams.ResourceGroupName];
+            string containerName = (string)ProviderData[ContainerParams.Name];
+            string backupManagementType = (string)ProviderData[ContainerParams.BackupManagementType];
+            string workloadType = (string)ProviderData[ContainerParams.ContainerType];           
+
+            AzureVmWorkloadContainer container = (AzureVmWorkloadContainer)ProviderData[ContainerParams.Container];
+            string[] parseContainer = container.Name.Split(';');
+            string friendlyName = parseContainer[parseContainer.Length - 1];
+
+            ProtectionContainerResource protectionContainerResource = null;         
+
+            protectionContainerResource =
+                    new ProtectionContainerResource(container.Id, container.Name);
+
+            AzureVMAppContainerProtectionContainer azureVMAppContainer = new AzureVMAppContainerProtectionContainer(
+                friendlyName: friendlyName,
+                backupManagementType: backupManagementType,
+                sourceResourceId: container.SourceResourceId,
+                operationType: "Rehydrate");
+
+            protectionContainerResource.Properties = azureVMAppContainer;
+
+            AzureWorkloadProviderHelper.UndeleteContainer(container.Name,
+            protectionContainerResource,
+            vaultName,
+            vaultResourceGroupName);            
         }
 
         public List<PointInTimeBase> GetLogChains()
@@ -789,12 +1206,27 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
             ValidateAzureWorkloadContainerType(itemBase.ContainerType);
         }
 
+        private void ValidateAzureWorkloadSAPHanaDatabaseDisableProtectionRequest(ItemBase itemBase)
+        {
+
+            if (itemBase == null || itemBase.GetType() != typeof(AzureWorkloadSAPHanaDatabaseProtectedItem))
+            {
+                throw new ArgumentException(string.Format(Resources.InvalidProtectionPolicyException,
+                                            typeof(AzureWorkloadSAPHanaDatabaseProtectedItem).ToString()));
+            }
+
+            ValidateAzureVmWorkloadType(itemBase.WorkloadType);
+            ValidateAzureWorkloadContainerType(itemBase.ContainerType);
+        }
+
         private void ValidateAzureVmWorkloadType(CmdletModel.WorkloadType type)
         {
-            if (type != CmdletModel.WorkloadType.MSSQL)
+            if (type != CmdletModel.WorkloadType.MSSQL && type != CmdletModel.WorkloadType.SAPHanaDatabase &&
+                type != CmdletModel.WorkloadType.MSSQLInstance)
             {
+                string expectedWorkloadType = CmdletModel.WorkloadType.MSSQL.ToString() + ", " + CmdletModel.WorkloadType.MSSQLInstance.ToString() + " or " + CmdletModel.WorkloadType.SAPHanaDatabase.ToString();
                 throw new ArgumentException(string.Format(Resources.UnExpectedWorkLoadTypeException,
-                                            CmdletModel.WorkloadType.MSSQL.ToString(),
+                                            expectedWorkloadType,
                                             type.ToString()));
             }
         }
@@ -807,6 +1239,96 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                                             CmdletModel.ContainerType.AzureVMAppContainer.ToString(),
                                             type.ToString()));
             }
+        }
+
+        /// <summary>
+        /// Applies the SQL Instance snapshot-specific restore fields (recovery mode, target resource group,
+        /// user-assigned managed identity, SnapshotAttach target info trimming, and customer-supplied drive
+        /// remapping) to a SQL restore request. Shared by the full restore and point-in-time restore paths
+        /// (AzureWorkloadSQLPointInTimeRestoreRequest derives from AzureWorkloadSQLRestoreRequest).
+        /// </summary>
+        private void ApplyInstanceSnapshotRestoreDetails(
+            AzureWorkloadSQLRestoreRequest request,
+            AzureWorkloadRecoveryConfig wLRecoveryConfig)
+        {
+            string resolvedRecoveryMode = string.IsNullOrEmpty(wLRecoveryConfig.RecoveryMode) ?
+                "SnapshotAttachAndRecover" : wLRecoveryConfig.RecoveryMode;
+            request.RecoveryMode = resolvedRecoveryMode;
+            if (!string.IsNullOrEmpty(wLRecoveryConfig.TargetResourceGroupName))
+            {
+                request.TargetResourceGroupName = wLRecoveryConfig.TargetResourceGroupName;
+            }
+            request.UserAssignedManagedIdentityDetails =
+                BuildUserAssignedManagedIdentityDetails(wLRecoveryConfig.UserAssignedIdentityId);
+
+            // SnapshotAttach only mounts the snapshot disks; it does not recover a database, so the
+            // targetInfo carries only the containerId (plus an optional targetDirectoryMapping), no
+            // databaseName / overwriteOption. Original location restore does not pass targetInfo at all
+            // (the ALR branch sets it for ALR).
+            if (string.Compare(resolvedRecoveryMode, "SnapshotAttach") == 0 && request.TargetInfo != null)
+            {
+                request.TargetInfo = new TargetRestoreInfo()
+                {
+                    ContainerId = request.TargetInfo.ContainerId,
+                    TargetDirectoryMapping = wLRecoveryConfig.TargetDirectoryMapping
+                };
+            }
+
+            // The customer supplies the target drive paths (source volume path -> target path) on the
+            // recovery config for snapshot restore. Only send the volume remappings that have a target
+            // path set; both original and alternate location restore support drive remapping on clash.
+            // ShouldUseAlternateTargetLocation stays driven by the restore target (original vs. alternate
+            // location) and is not affected by drive remapping.
+            if (wLRecoveryConfig.targetPhysicalPath != null)
+            {
+                List<SQLDataDirectoryMapping> remappedPaths = wLRecoveryConfig.targetPhysicalPath
+                    .Where(p => !string.IsNullOrEmpty(p.TargetPath)).ToList();
+                if (remappedPaths.Count > 0)
+                {
+                    request.AlternateDirectoryPaths = remappedPaths;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the full user-assigned managed identity details (ARM id, name, clientId, principalId)
+        /// by resolving the identity resource via ARM. The service validates clientId/principalId, so they
+        /// are looked up from the identity's ARM id rather than being inferred.
+        /// </summary>
+        /// <param name="identityArmId">ARM id of the user-assigned managed identity.</param>
+        /// <returns>Populated UserAssignedManagedIdentityDetails, or null when no identity is provided.</returns>
+        private UserAssignedManagedIdentityDetails BuildUserAssignedManagedIdentityDetails(string identityArmId)
+        {
+            if (string.IsNullOrEmpty(identityArmId))
+            {
+                return null;
+            }
+
+            GenericResource identityResource = ServiceClientAdapter.GetUserAssignedIdentityResource(identityArmId);
+            string clientId = null;
+            string principalId = null;
+            if (identityResource != null && identityResource.Properties != null)
+            {
+                Newtonsoft.Json.Linq.JObject identityProperties = Newtonsoft.Json.Linq.JObject.FromObject(identityResource.Properties);
+                clientId = (string)identityProperties["clientId"];
+                principalId = (string)identityProperties["principalId"];
+            }
+
+            if (string.IsNullOrEmpty(clientId) || string.IsNullOrEmpty(principalId))
+            {
+                throw new ArgumentException(string.Format(Resources.AzureWorkloadSQLInstanceSnapshotIdentityResolutionFailed, identityArmId));
+            }
+
+            return new UserAssignedManagedIdentityDetails()
+            {
+                IdentityArmId = identityArmId,
+                IdentityName = identityArmId.Split('/').Last(),
+                UserAssignedIdentityProperties = new UserAssignedIdentityProperties()
+                {
+                    ClientId = clientId,
+                    PrincipalId = principalId
+                }
+            };
         }
 
         private void ValidateAzureWorkloadBackupManagementType(
@@ -844,32 +1366,22 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                                             typeof(AzureVmWorkloadPolicy).ToString()));
             }
 
-            ValidateAzureWorkloadWorkloadType(policy.WorkloadType);
+            ValidateAzureVmWorkloadType(policy.WorkloadType);
 
             // call validation
             policy.Validate();
         }
 
-        private void ValidateAzureWorkloadWorkloadType(CmdletModel.WorkloadType type)
-        {
-            if (type != CmdletModel.WorkloadType.MSSQL)
-            {
-                throw new ArgumentException(string.Format(Resources.UnExpectedWorkLoadTypeException,
-                                            CmdletModel.WorkloadType.MSSQL.ToString(),
-                                            type.ToString()));
-            }
-        }
-
         private void ValidateAzureWorkloadDisableProtectionRequest(ItemBase itemBase)
         {
 
-            if (itemBase == null || itemBase.GetType() != typeof(AzureWorkloadSQLDatabaseProtectedItem))
+            if (itemBase == null || (itemBase.GetType() != typeof(AzureWorkloadSQLDatabaseProtectedItem) && itemBase.GetType() != typeof(AzureWorkloadSAPHanaDatabaseProtectedItem) && itemBase.GetType() != typeof(AzureWorkloadSQLInstanceProtectedItem)))
             {
                 throw new ArgumentException(string.Format(Resources.InvalidProtectionPolicyException,
                                             typeof(AzureWorkloadSQLDatabaseProtectedItem).ToString()));
             }
 
-            ValidateAzureWorkloadWorkloadType(itemBase.WorkloadType);
+            ValidateAzureVmWorkloadType(itemBase.WorkloadType);
             ValidateAzureWorkloadContainerType(itemBase.ContainerType);
         }
     }

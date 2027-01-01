@@ -12,10 +12,11 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Extensions;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.Implementation;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkClient;
 using Microsoft.Azure.Commands.ResourceManager.Cmdlets.SdkModels;
-using Microsoft.Azure.Management.ResourceManager.Models;
+using Microsoft.Azure.Management.Resources.Models;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
 using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
 using Moq;
@@ -30,7 +31,7 @@ using System.Linq;
 using System.Collections;
 using FluentAssertions;
 using ProvisioningState = Microsoft.Azure.Commands.ResourceManager.Cmdlets.Entities.ProvisioningState;
-using Microsoft.Azure.Management.ResourceManager;
+using Microsoft.Azure.Management.Resources;
 using Newtonsoft.Json.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,7 +44,7 @@ namespace Microsoft.Azure.Commands.Resources.Test
     {
         private NewAzureResourceGroupDeploymentCmdlet cmdlet;
 
-        private Mock<ResourceManagerSdkClient> resourcesClientMock;
+        private Mock<NewResourceManagerSdkClient> resourcesClientMock;
 
         private Mock<ITemplateSpecsClient> templateSpecsClientMock;
 
@@ -57,13 +58,17 @@ namespace Microsoft.Azure.Commands.Resources.Test
 
         private string lastDeploymentName = "oldfooDeployment";
 
+        private string queryString = "foo";
+
         private Dictionary<string, string> deploymentTags = Enumerable.Range(0, 2).ToDictionary(i => $"tagname{i}", i => $"tagvalue{i}");
 
         private string templateFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Resources\sampleTemplateFile.json");
 
+        private string templateUri = "http://mytemplate.com";
+
         public NewAzureResourceGroupDeploymentCommandTests(ITestOutputHelper output)
         {
-            resourcesClientMock = new Mock<ResourceManagerSdkClient>();
+            resourcesClientMock = new Mock<NewResourceManagerSdkClient>();
 
             templateSpecsClientMock = new Mock<ITemplateSpecsClient>();
             templateSpecsClientMock.SetupAllProperties();
@@ -76,7 +81,7 @@ namespace Microsoft.Azure.Commands.Resources.Test
             cmdlet = new NewAzureResourceGroupDeploymentCmdlet()
             {
                 CommandRuntime = commandRuntimeMock.Object,
-                ResourceManagerSdkClient = resourcesClientMock.Object,
+                NewResourceManagerSdkClient = resourcesClientMock.Object,
                 TemplateSpecsClient = templateSpecsClientMock.Object
             };
         }
@@ -317,7 +322,7 @@ namespace Microsoft.Azure.Commands.Resources.Test
                 : templateFile; // Windows based (already valid)
 
             var templateContentForTest = File.ReadAllText(normalizedTemplateFilePath);
-            var template = JsonConvert.DeserializeObject<TemplateFile>(templateContentForTest);
+            var template = templateContentForTest.FromJson<TemplateFile>();
 
             templateSpecsVersionOperationsMock.Setup(f => f.GetWithHttpMessagesAsync(
                     templateSpecRGName,
@@ -335,7 +340,7 @@ namespace Microsoft.Azure.Commands.Resources.Test
                         id: templateSpecId,
                         name: templateSpecVersion,
                         type: "Microsoft.Resources/templateSpecs/versions",
-                        template: JObject.Parse(templateContentForTest)
+                        mainTemplate: JObject.Parse(templateContentForTest)
                     );
 
                     return Task.Factory.StartNew(() =>
@@ -355,6 +360,72 @@ namespace Microsoft.Azure.Commands.Resources.Test
             dynamicParams.Should().NotBeNull();
             dynamicParams.Count().Should().Be(template.Parameters.Count);
             dynamicParams.Keys.Should().Contain(template.Parameters.Keys);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void CreatesNewDeploymentUsingQueryStringParam()
+        {
+            PSDeploymentCmdletParameters expectedParameters = new PSDeploymentCmdletParameters()
+            {
+                TemplateFile = templateUri,
+                DeploymentName = deploymentName,
+                QueryString = queryString,
+                Tags = new Dictionary<string, string>(this.deploymentTags)
+            };
+            PSDeploymentCmdletParameters actualParameters = new PSDeploymentCmdletParameters();
+            PSResourceGroupDeployment expected = new PSResourceGroupDeployment()
+            {
+                Mode = DeploymentMode.Incremental,
+                DeploymentName = deploymentName,
+                CorrelationId = "123",
+                Outputs = new Dictionary<string, DeploymentVariable>()
+                {
+                    { "Variable1", new DeploymentVariable() { Value = "true", Type = "bool" } },
+                    { "Variable2", new DeploymentVariable() { Value = "10", Type = "int" } },
+                    { "Variable3", new DeploymentVariable() { Value = "hello world", Type = "string" } }
+                },
+                Parameters = new Dictionary<string, DeploymentVariable>()
+                {
+                    { "Parameter1", new DeploymentVariable() { Value = "true", Type = "bool" } },
+                    { "Parameter2", new DeploymentVariable() { Value = "10", Type = "int" } },
+                    { "Parameter3", new DeploymentVariable() { Value = "hello world", Type = "string" } }
+                },
+                ProvisioningState = ProvisioningState.Succeeded.ToString(),
+                ResourceGroupName = resourceGroupName,
+                TemplateLink = new TemplateLink()
+                {
+                    ContentVersion = "1.0",
+                    Uri = "http://mytemplate.com",
+                    QueryString = "foo"
+                },
+                Timestamp = new DateTime(2014, 2, 13)
+            };
+            resourcesClientMock.Setup(f => f.ExecuteResourceGroupDeployment(
+                It.IsAny<PSDeploymentCmdletParameters>()))
+                .Returns(expected)
+                .Callback((PSDeploymentCmdletParameters p) => { actualParameters = p; });
+
+            cmdlet.ResourceGroupName = resourceGroupName;
+            cmdlet.Name = expectedParameters.DeploymentName;
+            cmdlet.TemplateUri = expectedParameters.TemplateFile;
+            cmdlet.QueryString = expectedParameters.QueryString;
+            cmdlet.Tag = new Hashtable(this.deploymentTags);
+
+            cmdlet.ExecuteCmdlet();
+
+            actualParameters.DeploymentName.Should().Equals(expectedParameters.DeploymentName);
+            actualParameters.TemplateFile.Should().Equals(expectedParameters.TemplateFile);
+            actualParameters.QueryString.Should().Equals(expectedParameters.QueryString);
+            actualParameters.TemplateParameterObject.Should().NotBeNull();
+            actualParameters.OnErrorDeployment.Should().BeNull();
+            actualParameters.Tags.Should().NotBeNull();
+
+            var differenceTags = actualParameters.Tags
+                .Where(entry => expectedParameters.Tags[entry.Key] != entry.Value);
+            differenceTags.Should().BeEmpty();
+
+            commandRuntimeMock.Verify(f => f.WriteObject(expected), Times.Once());
         }
     }
 }

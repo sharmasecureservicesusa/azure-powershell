@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
 {
     /// <summary>
-    /// This class implements provider intialization based on workload
+    /// This class implements provider initialization based on workload
     /// and backup management type.
     /// </summary>
     public class PsBackupProviderManager
@@ -73,7 +73,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                     }
                     break;
                 case ContainerType.Windows:
-                    if (backupManagementType == BackupManagementType.MARS)
+                    if (backupManagementType == BackupManagementType.MAB)
                     {
                         providerType = PsBackupProviderTypes.Mab;
                     }
@@ -172,6 +172,9 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                 case WorkloadType.MSSQL:
                     providerType = PsBackupProviderTypes.AzureWorkload;
                     break;
+                case WorkloadType.MSSQLInstance:
+                    providerType = PsBackupProviderTypes.AzureWorkload;
+                    break;
                 default:
                     throw new ArgumentException(
                         string.Format(Resources.BackupManagementTypeRequiredForWorkloadType,
@@ -232,7 +235,10 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.ProviderModel
                     }
                     psProviderType = PsBackupProviderTypes.AzureFiles;
                     break;
+                // same case for SAPHANA and MSSQL
+                case WorkloadType.SAPHanaDatabase:
                 case WorkloadType.MSSQL:
+                case WorkloadType.MSSQLInstance:
                     if (backupManagementType.HasValue &&
                         backupManagementType != BackupManagementType.AzureWorkload)
                     {

@@ -65,64 +65,32 @@ namespace Microsoft.Azure.Commands.Profile.Context
 
         void DisableAutosave(IAzureSession session, bool writeAutoSaveFile, out ContextAutosaveSettings result)
         {
-            string tokenPath = Path.Combine(session.TokenCacheDirectory, session.TokenCacheFile);
-            result = new ContextAutosaveSettings
-            {
-                Mode = ContextSaveMode.Process
-            };
+            result = ContextAutosaveSettings.FromAzureSession(session, ContextSaveMode.Process);
 
             FileUtilities.DataStore = session.DataStore;
             session.ARMContextSaveMode = ContextSaveMode.Process;
 
-            PowerShellTokenCacheProvider cacheProvider;
-            MemoryStream memoryStream = null;
             if (AzureSession.Instance.TryGetComponent(
                     PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey,
                     out PowerShellTokenCacheProvider originalTokenCacheProvider))
             {
                 if(originalTokenCacheProvider is SharedTokenCacheProvider)
                 {
-                    cacheProvider = new InMemoryTokenCacheProvider();
                     var token = originalTokenCacheProvider.ReadTokenData();
-                    if (token != null && token.Length > 0)
-                    {
-                        memoryStream = new MemoryStream(token);
-                    }
-                    cacheProvider.UpdateTokenDataWithoutFlush(token);
-                    cacheProvider.FlushTokenData();
+                    //must explicitly use type PowerShellTokenCacheProvider
+                    PowerShellTokenCacheProvider cacheProvider = new InMemoryTokenCacheProvider(token);
                     AzureSession.Instance.RegisterComponent(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey, () => cacheProvider, true);
                 }
-                else
-                {
-                    cacheProvider = originalTokenCacheProvider;
-                }
-            }
-            else
-            {
-                cacheProvider = new InMemoryTokenCacheProvider();
             }
 
-            PowerShellTokenCache newTokenCache = null;
-            if(AzureSession.Instance.TryGetComponent(nameof(PowerShellTokenCache), out PowerShellTokenCache tokenCache))
-            {
-                if(!tokenCache.IsPersistentCache)
-                {
-                    newTokenCache = tokenCache;
-                }
-                else
-                {
-                    newTokenCache = memoryStream == null ? null : PowerShellTokenCache.Deserialize(memoryStream);
-                }
-            }
-
-            if(newTokenCache == null)
-            {
-                newTokenCache = cacheProvider.GetTokenCache();
-            }
-            AzureSession.Instance.RegisterComponent(nameof(PowerShellTokenCache), () => newTokenCache, true);
             if(AzureSession.Instance.TryGetComponent(AuthenticatorBuilder.AuthenticatorBuilderKey, out IAuthenticatorBuilder builder))
             {
                 builder.Reset();
+            }
+
+            if (AzureSession.Instance.TryGetComponent(AzKeyStore.Name, out AzKeyStore keystore))
+            {
+                keystore.DisableSyncToStorage();
             }
 
             if (writeAutoSaveFile)

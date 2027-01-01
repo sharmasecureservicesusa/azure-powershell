@@ -14,36 +14,29 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using Microsoft.Azure.Commands.ServiceFabric.Commands;
 using Microsoft.Azure.Commands.ServiceFabric.Common;
-using Microsoft.Azure.ServiceManagement.Common.Models;
-using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.ScenarioTest;
-using Microsoft.WindowsAzure.Commands.Test.Utilities.Common;
 using Xunit;
 using Xunit.Abstractions;
 
 namespace Microsoft.Azure.Commands.ServiceFabric.Test.ScenarioTests
 {
     [TestCaseOrderer("Microsoft.Azure.Commands.ServiceFabric.Test.ScenarioTests.PriorityOrderer", "Microsoft.Azure.Commands.ServiceFabric.Test")]
-    public class TestServiceFabric : RMTestBase
+    public class TestServiceFabric : ServiceFabricTestRunner
     {
-        public XunitTracingInterceptor _logger;
-
-        public TestServiceFabric(ITestOutputHelper output)
+        public TestServiceFabric(ITestOutputHelper output) : base(output)
         {
-            _logger = new XunitTracingInterceptor(output);
-            XunitTracingInterceptor.AddToContext(_logger);
-
-            AddAzureRmServiceFabricNodeType.dontRandom = true;
+            //AddAzureRmServiceFabricNodeType.dontRandom = true;
             ServiceFabricCommonCmdletBase.WriteVerboseIntervalInSec = 0;
             ServiceFabricCmdletBase.RunningTest = true;
             ServiceFabricCmdletBase.NewCreatedKeyVaultWaitTimeInSec = 0;
             //change the thumbprint in the common.ps1 file as well
-            ServiceFabricCmdletBase.TestThumbprint = "9ED6D1B225C63DC653CB0D9E16CFD7F799785FAC";
+            ServiceFabricCmdletBase.TestThumbprint = "4D59A08F0039D124316D89680F89024C9E5EC9C4";
             ServiceFabricCmdletBase.TestCommonNameCACert = "azurermsfcntest.southcentralus.cloudapp.azure.com";
             ServiceFabricCmdletBase.TestCommonNameAppCert = "AzureRMSFTestCertApp";
-            ServiceFabricCmdletBase.TestThumbprintAppCert = "3B892D25432FDA538F54B1EADD0B28BA82C488CC";
+            ServiceFabricCmdletBase.TestThumbprintAppCert = "D9BAB3CC41F5EA798DD086402C1A4EDADEB42B2A";
             ServiceFabricCmdletBase.TestAppCert = false;
         }
 
@@ -51,112 +44,84 @@ namespace Microsoft.Azure.Commands.ServiceFabric.Test.ScenarioTests
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestUpdateAzureRmServiceFabricDurability()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-UpdateAzureRmServiceFabricDurability");
+            TestRunner.RunTestScript("Test-UpdateAzureRmServiceFabricDurability");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestUpdateAzureRmServiceFabricReliability()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-UpdateAzureRmServiceFabricReliability");
+            TestRunner.RunTestScript("Test-UpdateAzureRmServiceFabricReliability");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSetAzureRmServiceFabricUpgradeType()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-SetAzureRmServiceFabricUpgradeType");
+            TestRunner.RunTestScript("Test-SetAzureRmServiceFabricUpgradeType");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSetAzureRmServiceFabricSettings()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-SetAzureRmServiceFabricSettings");
+            TestRunner.RunTestScript("Test-SetAzureRmServiceFabricSettings");
         }
 
         [Fact, TestPriority(1)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestRemoveAzureRmServiceFabricSettings()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricSettings");
-        }
-
-        [Fact, TestPriority(0)]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestAddAzureRmServiceFabricClusterCertificateCNNotAllowed()
-        {
-            TestController.NewInstance.RunPsTest(_logger, "Test-AddAzureRmServiceFabricClusterCertificateCNNotAllowed");
-        }
-
-        [Fact, TestPriority(0)]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestAddAzureRmServiceFabricClusterCertificate()
-        {
-            TestController.NewInstance.RunPsTest(_logger, "Test-AddAzureRmServiceFabricClusterCertificate");
-        }
-
-        [Fact, TestPriority(1)]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestRemoveAzureRmServiceFabricClusterCertificate()
-        {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricClusterCertificate");
-        }
-
-        [Fact, TestPriority(2)]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        public void TestRemoveAzureRmServiceFabricClusterCertificateNotAllowed()
-        {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricClusterCertificateNotAllowed");
+            TestRunner.RunTestScript("Test-RemoveAzureRmServiceFabricSettings");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestAddAzureRmServiceFabricClientCertificate()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-AddAzureRmServiceFabricClientCertificate");
+            TestRunner.RunTestScript("Test-AddAzureRmServiceFabricClientCertificate");
         }
 
         [Fact, TestPriority(1)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestRemoveAzureRmServiceFabricClientCertificate()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricClientCertificate");
+            TestRunner.RunTestScript("Test-RemoveAzureRmServiceFabricClientCertificate");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestNewAzureRmServiceFabricCluster()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-NewAzureRmServiceFabricCluster");
+            TestRunner.RunTestScript("Test-NewAzureRmServiceFabricCluster");
         }
 
         [Fact, TestPriority(0)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestNewAzureRmServiceFabricClusterCNCert()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-NewAzureRmServiceFabricClusterCNCert");
+            TestRunner.RunTestScript("Test-NewAzureRmServiceFabricClusterCNCert");
         }
 
         [Fact, TestPriority(4)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestAddAzureRmServiceFabricNode()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-AddAzureRmServiceFabricNode");
+            TestRunner.RunTestScript("Test-AddAzureRmServiceFabricNode");
         }
 
         [Fact, TestPriority(5)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestRemoveAzureRmServiceFabricNode()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricNode");
+            TestRunner.RunTestScript("Test-RemoveAzureRmServiceFabricNode");
         }
 
         [Fact, TestPriority(2)]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestAddAzureRmServiceFabricNodeType()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-AddAzureRmServiceFabricNodeType");
+            TestRunner.RunTestScript("Test-AddAzureRmServiceFabricNodeType");
         }
 
         [Fact, TestPriority(6)]
@@ -164,7 +129,14 @@ namespace Microsoft.Azure.Commands.ServiceFabric.Test.ScenarioTests
         [Trait("Re-record", "ClientRuntime changes")]
         public void TestRemoveAzureRmServiceFabricNodeType()
         {
-            TestController.NewInstance.RunPsTest(_logger, "Test-RemoveAzureRmServiceFabricNodeType");
+            TestRunner.RunTestScript("Test-RemoveAzureRmServiceFabricNodeType");
+        }
+
+        [Fact, TestPriority(0)]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestUpdateAzureRmServiceFabricVmImage()
+        {
+            TestRunner.RunTestScript("Test-UpdateAzureRmServiceFabricVmImage");
         }
 
         [Fact, TestPriority(0)]
@@ -179,11 +151,54 @@ namespace Microsoft.Azure.Commands.ServiceFabric.Test.ScenarioTests
             Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
             Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
 
-            string linuxTemplateDirectory = Path.Combine(assemblyFolder, Constants.LinuxTemplateRelativePath);
-            templateFilePath = Path.Combine(linuxTemplateDirectory, Constants.TemplateFileName);
-            parameterFilePath = Path.Combine(linuxTemplateDirectory, Constants.ParameterFileName);
+            string ubuntu16TemplateDirectory = Path.Combine(assemblyFolder, Constants.UbuntuServer16TemplateRelativePath);
+            templateFilePath = Path.Combine(ubuntu16TemplateDirectory, Constants.TemplateFileName);
+            parameterFilePath = Path.Combine(ubuntu16TemplateDirectory, Constants.ParameterFileName);
             Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
             Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
+
+            string ubuntu18TemplateDirectory = Path.Combine(assemblyFolder, Constants.UbuntuServer18TemplateRelativePath);
+            templateFilePath = Path.Combine(ubuntu18TemplateDirectory, Constants.TemplateFileName);
+            parameterFilePath = Path.Combine(ubuntu18TemplateDirectory, Constants.ParameterFileName);
+            Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
+            Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
+
+            string ubuntu20TemplateDirectory = Path.Combine(assemblyFolder, Constants.UbuntuServer20TemplateRelativePath);
+            templateFilePath = Path.Combine(ubuntu20TemplateDirectory, Constants.TemplateFileName);
+            parameterFilePath = Path.Combine(ubuntu20TemplateDirectory, Constants.ParameterFileName);
+            Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
+            Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
+
+            string ubuntu22TemplateDirectory = Path.Combine(assemblyFolder, Constants.UbuntuServer22TemplateRelativePath);
+            templateFilePath = Path.Combine(ubuntu22TemplateDirectory, Constants.TemplateFileName);
+            parameterFilePath = Path.Combine(ubuntu22TemplateDirectory, Constants.ParameterFileName);
+            Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
+            Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
+
+            string ubuntu24TemplateDirectory = Path.Combine(assemblyFolder, Constants.UbuntuServer24TemplateRelativePath);
+            templateFilePath = Path.Combine(ubuntu24TemplateDirectory, Constants.TemplateFileName);
+            parameterFilePath = Path.Combine(ubuntu24TemplateDirectory, Constants.ParameterFileName);
+            Assert.True(File.Exists(templateFilePath), string.Format("file not found: {0}", templateFilePath));
+            Assert.True(File.Exists(parameterFilePath), string.Format("file not found: {0}", parameterFilePath));
+        }
+
+        [Fact, TestPriority(0)]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void AllOperatingSystemsHaveSkuMapping()
+        {
+            var cmdlet = new NewAzureRmServiceFabricCluster();
+            var allOsValues = Enum.GetValues(typeof(Models.OperatingSystem)).Cast<Models.OperatingSystem>();
+
+            foreach (var os in allOsValues)
+            {
+                Assert.True(
+                    cmdlet.OsToVmSkuString.ContainsKey(os),
+                    string.Format("OperatingSystem.{0} is missing from OsToVmSkuString dictionary", os));
+
+                Assert.False(
+                    string.IsNullOrEmpty(cmdlet.OsToVmSkuString[os]),
+                    string.Format("OperatingSystem.{0} has null or empty SKU value", os));
+            }
         }
     }
 }

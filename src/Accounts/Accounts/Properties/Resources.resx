@@ -149,7 +149,7 @@
     <comment>{0} is tenant, {1} is subscription</comment>
   </data>
   <data name="CommonTenantAuthFailed" xml:space="preserve">
-    <value>Could not authenticate your user account {0} with the common tenant. Please login again using Connect-AzAccount.</value>
+    <value>Could not authenticate your user account {0} with the common tenant. Please log in again using Connect-AzAccount.</value>
   </data>
   <data name="ContextCannotBeNull" xml:space="preserve">
     <value>Context cannot be null.  Please log in using Connect-AzAccount.</value>
@@ -339,10 +339,10 @@
     <value>To create an access token credential, you must provide an access token account.</value>
   </data>
   <data name="UnableToAqcuireToken" xml:space="preserve">
-    <value>Unable to acquire token for tenant '{0}'</value>
+    <value>Unable to acquire token for tenant '{0}' with error '{1}'</value>
   </data>
   <data name="UnableToLogin" xml:space="preserve">
-    <value>Could not authenticate user account '{0}' with tenant '{1}'. Subscriptions in this tenant will not be listed. Please login again using Connect-AzAccount to view the subscriptions in this tenant.</value>
+    <value>Could not authenticate user account '{0}' with tenant '{1}'. Subscriptions in this tenant will not be listed. Please log in again using Connect-AzAccount to view the subscriptions in this tenant.</value>
   </data>
   <data name="UnknownEnvironment" xml:space="preserve">
     <value>Unable to find environment with name '{0}'</value>
@@ -404,7 +404,7 @@
     <value>Must supply Subscription Id and Tenant Id when using -SkipValidation</value>
   </data>
   <data name="RunLoginCmdlet" xml:space="preserve">
-    <value>Run Connect-AzAccount to login.</value>
+    <value>Run Connect-AzAccount to log in.</value>
   </data>
   <data name="CannotCreateContext" xml:space="preserve">
     <value>Cannot create a context for subscription with id '{0}'.</value>
@@ -424,10 +424,16 @@
     <value>Unable to set profile because environment variable '${0}' is null.</value>
   </data>
   <data name="ServicePrincipalWarning" xml:space="preserve">
-    <value>The provided service principal secret will be included in the '{0}' file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections.</value>
+    <value>The provided service principal secret or certificate password will be included in the '{0}' file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections.</value>
+  </data>
+  <data name="ClientAssertionWarning" xml:space="preserve">
+    <value>The provided client id and assertion will be included in the '{0}' file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections.</value>
   </data>
   <data name="MSITenantDomainNotFound" xml:space="preserve">
     <value>Please ensure that the managed service identity found on this machine has proper permissions to the provided tenant domain.</value>
+  </data>
+  <data name="MSITenantMismatch" xml:space="preserve">
+    <value>The current context is using Managed Identity authentication, which is scoped to tenant '{0}'. The requested -TenantId '{1}' does not match the current tenant and cannot be used. Remove the -TenantId parameter, or use Connect-AzAccount with a different authentication method to target a different tenant.</value>
   </data>
   <data name="ServicePrincipalTenantDomainNotFound" xml:space="preserve">
     <value>Please ensure that the provided service principal '{0}' is found in the provided tenant domain.</value>
@@ -448,7 +454,7 @@
     <value>Unable to import authentication information into the global cache.  Please try executing the command again.</value>
   </data>
   <data name="PasswordNotSupported" xml:space="preserve">
-    <value>Username + Password authentication is not supported in PowerShell Core.  Please use device code authentication for interactive log in, or Service Principal authentication for script log in.</value>
+    <value>Username + Password authentication is not supported in PowerShell Core.  Please use device code authentication for interactive login, or Service Principal authentication for script login.</value>
   </data>
   <data name="HybridProfileDescription" xml:space="preserve">
     <value>A snapshot of the Service API versions in AzureStack, Azure Sovereign clouds, and the Azure Global Cloud.</value>
@@ -490,7 +496,7 @@
     <value>Removing public environment is not supported.</value>
   </data>
   <data name="InvalidAzureContext" xml:space="preserve">
-    <value>The context is invalid. Please login using Connect-AzAccount.</value>
+    <value>The context is invalid. Please log in using Connect-AzAccount.</value>
   </data>
   <data name="AutosaveNotSupportedWithSuggestion" xml:space="preserve">
     <value>Context autosave is not supported in current environment. Please disable it using 'Disable-AzContextSave'.</value>
@@ -527,5 +533,114 @@
   </data>
   <data name="InteractiveAuthNotSupported" xml:space="preserve">
     <value>Interactive authentication is not supported in this session, please run cmdlet 'Connect-AzAccount -UseDeviceAuthentication'.</value>
+  </data>
+  <data name="PreviewFunctionMessage" xml:space="preserve">
+    <value>This function is in preview. It may not be available in the selected subscription.</value>
+  </data>
+  <data name="TokenCachePersistenceCheckError" xml:space="preserve">
+    <value>Persistence check fails due to unknown error</value>
+  </data>
+  <data name="SubscriptionNotFouldPleaseCheckConfig" xml:space="preserve">
+    <value>If a subscription is not specified, please check the configs by `Get-AzConfig`.</value>
+  </data>
+  <data name="CommandNotFoundAzureRM" xml:space="preserve">
+    <value>The command {0} is in the AzureRM PowerShell module, which is outdated. See {1} for instructions to migrate to Az.</value>
+    <comment>0: command name; 1: link to AzureRM migration guide</comment>
+  </data>
+  <data name="CommandNotFoundDeprecated" xml:space="preserve">
+    <value>The command {0} has been deprecated in {1}.</value>
+    <comment>0: deprecated command name; 1: release name</comment>
+  </data>
+  <data name="CommandNotFoundReplaced" xml:space="preserve">
+    <value>The command {0} has been deprecated and replaced by {1} in {2}.</value>
+    <comment>0: deprecated command name; 1: command that replaced the deprecated one; 2: release name</comment>
+  </data>
+  <data name="SeeMigrationGuide" xml:space="preserve">
+    <value>Please refer to the migration guide {0}.</value>
+    <comment>0: link to migration guide</comment>
+  </data>
+  <data name="CommandNotFoundFuzzyStringPlural" xml:space="preserve">
+    <value>{0} is not found. The most similar Azure PowerShell commands are:</value>
+    <comment>0: command name</comment>
+  </data>
+  <data name="CommandNotFoundFuzzyStringSingle" xml:space="preserve">
+    <value>{0} is not found. The most similar Azure PowerShell command is:</value>
+    <comment>0: command name</comment>
+  </data>
+  <data name="AzureRMToAzMigrationGuideLink" xml:space="preserve">
+    <value>https://go.microsoft.com/fwlink/?linkid=2202029</value>
+  </data>
+  <data name="CommandNotFoundModuleNotInstalled" xml:space="preserve">
+    <value>The command {0} is part of Azure PowerShell module "{1}" and it is not installed. Run "Install-Module {1}" to install it.</value>
+    <comment>0: command being not found; 1: its module</comment>
+  </data>
+  <data name="KeyStoreLoadingError" xml:space="preserve">
+    <value>KeyStore cannot be loaded from storage. Please check the keystore file integrity or system compatibility. The functions relate to context autosaving may be affected.</value>
+  </data>
+  <data name="InvalidOpenIDConfigUri" xml:space="preserve">
+    <value>The uri is invalid: {0}</value>
+  </data>
+  <data name="OpenIDConfigResponseError" xml:space="preserve">
+    <value>Failed to query tenant information by domain name: unable to find the 'issuer' from the OpenID configuration response: {0}.</value>
+  </data>
+  <data name="TenantIdNotFoundinIssuer" xml:space="preserve">
+    <value>Failed to parse tenant ID from issuer {0}.</value>
+  </data>
+  <data name="OpenIDAbsoluteUriMessage" xml:space="preserve">
+    <value>Uri of OpenID Configuration Doc for {0}: {1}</value>
+  </data>
+  <data name="OpenIDConfigurationDocInJsonMessage" xml:space="preserve">
+    <value>OpenID configuration doc in Json: {0}</value>
+  </data>
+  <data name="TenantDomainToTenantIdMessage" xml:space="preserve">
+    <value>The input domain is {0} and the tenant Id is {1}</value>
+  </data>
+  <data name="ProfileCredentialsWriteWarning" xml:space="preserve">
+    <value>Personally identifiable information and confidential data may be written to the file located at '{0}'. Please ensure that appropriate access controls are assigned to the saved file.</value>
+  </data>
+  <data name="DoNotIgnoreInformationIfUserDeviceAuth" xml:space="preserve">
+    <value>Please do not set InformationAction or $InformationPreference to Ignore if you want to use device code authentication.</value>
+  </data>
+  <data name="PleaseSelectAccount" xml:space="preserve">
+    <value>Please select the account you want to log in with.</value>
+  </data>
+  <data name="RetrievingSubscription" xml:space="preserve">
+    <value>Retrieving subscriptions for the selection...</value>
+  </data>
+  <data name="PleaseSelectSubscription" xml:space="preserve">
+    <value>Please type a number to select a subscription.</value>
+  </data>
+  <data name="SelectedSubscriptionOutOfRange" xml:space="preserve">
+    <value>Selected subscription is out of range, please type a correct number.</value>
+  </data>
+  <data name="SelectTenantAndSubscription" xml:space="preserve">
+    <value>Select a tenant and subscription: </value>
+  </data>
+  <data name="SelectTenantAndSubscriptionWithDefaultValue" xml:space="preserve">
+    <value>Select a tenant and subscription (type a number or Enter to accept default): </value>
+  </data>
+  <data name="TenantAndSubscriptionSelection" xml:space="preserve">
+    <value>[Tenant and subscription selection]</value>
+  </data>
+  <data name="TypedSubscriptionNotNumber" xml:space="preserve">
+    <value>Typed subscription is not a number.</value>
+  </data>
+  <data name="AnnouncementsHeader" xml:space="preserve">
+    <value>[Announcements]</value>
+  </data>
+  <data name="AnnouncementsMessage" xml:space="preserve">
+    <value>With the new Azure PowerShell login experience, you can select the subscription you want to use more easily. Learn more about it and its configuration at https://go.microsoft.com/fwlink/?linkid=2271909.</value>
+  </data>
+  <data name="ReportIssue" xml:space="preserve">
+    <value>If you encounter any problem, please open an issue at: https://aka.ms/azpsissue</value>
+  </data>
+  <data name="RopcDeprecationPublicCloud" xml:space="preserve">
+    <value>Starting {0}, MFA will be gradually enforced for Azure public cloud. The authentication with username and password in the command line is not supported with MFA. Consider using one of the compatible authentication methods. For more details, see https://go.microsoft.com/fwlink/?linkid=2276971</value>
+  </data>
+  <data name="RopcDeprecationSovereignClouds" xml:space="preserve">
+    <value>Using authentication with username and password in the command line is strongly discouraged. Consider using one of the recommended authentication methods. For more details, see https://go.microsoft.com/fwlink/?linkid=2276971</value>
+  </data>
+  <data name="InvalidClaimsChallenge" xml:space="preserve">
+    <value>Invalid claims challenge format. It should be a valid base64 encoded string.</value>
   </data>
 </root>

@@ -10,13 +10,13 @@
     <ModuleName>Az.Tools.Predictor</ModuleName>
     <ArtifactFolder>$(RepoArtifacts)Tools</ArtifactFolder>
     <ModuleSolutionFile>$(ModuleName).sln</ModuleSolutionFile>
-    <TestFramework>Net5.0</TestFramework>
+    <TestFramework>net8.0</TestFramework>
     <TestOutputDirectory>$(RepoArtifacts)/TestResults/$(ModuleName)</TestOutputDirectory>
   </PropertyGroup>
 
   <Target Name="Clean">
     <Message Text="Clean artifacts folder" />
-    <RemoveDir Directories="$(ArtifactFolder)/$(ModuleName)" />
+    <RemoveDir Directories="$(ArtifactFolder)" />
     <RemoveDir Directories="$(TestOutputDirectory)" />
   </Target>
 
@@ -29,6 +29,10 @@
     <Exec Command="dotnet --version" />
 
     <Exec Command="dotnet $(BuildAction) $(ModuleSolutionFile) -c $(Configuration)" />
+  </Target>
+
+  <Target Name="GenerateHelp">
+    <Exec Command="$(PowerShellCoreCommandPrefix) &quot;$(RepoTools)/$(ModuleName)/GenerateHelp.ps1 -ArtifactFolder $(ArtifactFolder) -HelpFolder $(RepoTools)/$(ModuleName)/help -ModuleName $(ModuleName) -ErrorAction Stop &quot;" />
   </Target>
 
   <Target Name="Test" DependsOnTargets="Build">
@@ -44,6 +48,6 @@
 
   <Target Name="Package" Condition="'$(Configuration)' == 'Release'">
     <Message Text="Package $(ModuleName)" />
-    <Exec Command="$(PowerShellCoreCommandPrefix) &quot;$(RepoTools)/PublishToolsModule.ps1 -RepositoryLocation $(ArtifactFolder) -PublishLocation $(ArtifactFolder) -ModuleName $(ModuleName)&quot;" />
+    <Exec Command="$(PowerShellCoreCommandPrefix) &quot;&amp;'$(RepoTools)/PublishToolsModule.ps1' -RepositoryLocation '$(ArtifactFolder)' -PublishLocation '$(ArtifactFolder)' -ModuleName $(ModuleName) -ErrorAction Stop &quot;" />
   </Target>
 </Project>

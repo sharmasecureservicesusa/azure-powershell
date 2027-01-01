@@ -76,33 +76,29 @@ namespace Microsoft.Azure.Commands.Profile.Context
                 throw new PSInvalidOperationException(string.Format("'{0}' is not a valid path. You cannot enable context autosave without a valid token cache path", tokenPath));
             }
 
-            result = new ContextAutosaveSettings
-            {
-                CacheDirectory = session.TokenCacheDirectory,
-                CacheFile = session.TokenCacheFile,
-                ContextDirectory = session.ARMProfileDirectory,
-                ContextFile = session.ARMProfileFile,
-                Mode = ContextSaveMode.CurrentUser
-            };
+            result = ContextAutosaveSettings.FromAzureSession(session, ContextSaveMode.CurrentUser);
 
             FileUtilities.DataStore = session.DataStore;
             session.ARMContextSaveMode = ContextSaveMode.CurrentUser;
 
-            AzureSession.Instance.TryGetComponent(nameof(PowerShellTokenCache), out PowerShellTokenCache originalTokenCache);
-            var stream = new MemoryStream();
-            originalTokenCache.Serialize(stream);
-            var tokenData = stream.ToArray();
-            //must use explicit interface type PowerShellTokenCacheProvider below instead of var, otherwise could not retrieve registered component
-            PowerShellTokenCacheProvider cacheProvider = new SharedTokenCacheProvider();
-            if (tokenData != null && tokenData.Length > 0)
+            AzureSession.Instance.TryGetComponent(nameof(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey), out PowerShellTokenCacheProvider originalCacheProvider);
+            if(originalCacheProvider is InMemoryTokenCacheProvider inMemoryTokenCacheProvider)
             {
-                cacheProvider.UpdateTokenDataWithoutFlush(tokenData);
-                cacheProvider.FlushTokenData();
+                var tokenData = inMemoryTokenCacheProvider.ReadTokenData();
+                //must use explicit interface type PowerShellTokenCacheProvider below instead of var, otherwise could not retrieve registered component
+                PowerShellTokenCacheProvider newCacheProvider = new SharedTokenCacheProvider();
+                if (tokenData != null && tokenData.Length > 0)
+                {
+                    newCacheProvider.UpdateTokenDataWithoutFlush(tokenData);
+                    newCacheProvider.FlushTokenData();
+                }
+                AzureSession.Instance.RegisterComponent(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey, () => newCacheProvider, true);
             }
-            var tokenCache = cacheProvider.GetTokenCache();
-            AzureSession.Instance.RegisterComponent(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey, () => cacheProvider, true);
-            AzureSession.Instance.RegisterComponent(nameof(PowerShellTokenCache), () => tokenCache, true);
 
+            if (AzureSession.Instance.TryGetComponent(AzKeyStore.Name, out AzKeyStore keystore))
+            {
+                keystore.EnableSyncToStorage();
+            }
 
             if (writeAutoSaveFile)
             {

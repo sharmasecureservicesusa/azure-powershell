@@ -73,12 +73,20 @@ namespace Microsoft.Azure.Commands.Network
         [Parameter(
             Mandatory = false,
             HelpMessage = "Min for the scale units for this ExpressRouteGateway.")]
+        [ValidateRange(1, 100)]
         public uint MinScaleUnits { get; set; }
 
         [Parameter(
             Mandatory = false,
             HelpMessage = "Max for the scale units for this ExpressRouteGateway.")]
+        [ValidateRange(1, 100)]
         public uint MaxScaleUnits { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Determines whether this gateway should accept traffic from other VNets")]
+        public bool? AllowNonVirtualWanTraffic { get; set; }
 
         [Parameter(
             Mandatory = false,
@@ -116,7 +124,7 @@ namespace Microsoft.Azure.Commands.Network
                 throw new PSArgumentException(Properties.Resources.ExpressRouteGatewayNotFound);
             }
 
-            if (this.MinScaleUnits > 0 && this.MaxScaleUnits > 0)
+            if (this.MinScaleUnits > 0 || this.MaxScaleUnits > 0)
             {
                 if (this.MinScaleUnits > this.MaxScaleUnits)
                 {
@@ -125,6 +133,11 @@ namespace Microsoft.Azure.Commands.Network
 
                 existingExpressRouteGateway.AutoScaleConfiguration.Bounds.Min = Convert.ToInt32(this.MinScaleUnits);
                 existingExpressRouteGateway.AutoScaleConfiguration.Bounds.Max = Convert.ToInt32(this.MaxScaleUnits);
+            }
+
+            if (AllowNonVirtualWanTraffic.HasValue)
+            {
+                existingExpressRouteGateway.AllowNonVirtualWanTraffic = AllowNonVirtualWanTraffic.Value;
             }
 
             ConfirmAction(

@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,6 +20,7 @@ using Microsoft.Azure.Commands.Compute.Common;
 using CM = Microsoft.Azure.Commands.Compute.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Management.Compute.Models;
+using Microsoft.WindowsAzure.Commands.Utilities.Common;
 
 namespace Microsoft.Azure.Commands.Compute
 {
@@ -99,6 +100,7 @@ namespace Microsoft.Azure.Commands.Compute
             Position = 6,
             ValueFromPipelineByPropertyName = true,
             HelpMessage = HelpMessages.VMDataDiskCreateOption)]
+        [PSArgumentCompleter("Attach", "Empty", "FromImage", "Copy", "Restore")]
         public string CreateOption { get; set; }
 
         [Alias("SourceImage")]
@@ -139,6 +141,37 @@ namespace Microsoft.Azure.Commands.Compute
             ValueFromPipelineByPropertyName = false)]
         public SwitchParameter WriteAccelerator { get; set; }
 
+        [Parameter(ValueFromPipelineByPropertyName = true)]
+        [ValidateNotNullOrEmpty]
+        [PSArgumentCompleter("Detach", "Delete")]
+        public string DeleteOption { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "ARM ID of snapshot or disk restore point from which to create a disk.")]
+        [ValidateNotNullOrEmpty]
+        public string SourceResourceId { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Specifies the Read-Write IOPS for the managed disk when StorageAccountType is UltraSSD_LRS or PremiumV2_LRS.")]
+        public long? DiskIOPSReadWrite { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Specifies the bandwidth in MB per second for the managed disk when StorageAccountType is UltraSSD_LRS or PremiumV2_LRS.")]
+        public long? DiskMBpsReadWrite { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Specifies the storage fault domain alignment type for the data disk. Valid values are 'Aligned' and 'BestEffortAligned'. Only valid for VMs within a VMSS Flex; CRP returns BadRequest for standalone VMs.")]
+        [PSArgumentCompleter("Aligned", "BestEffortAligned")]
+        public string StorageFaultDomainAlignment { get; set; }
+
         public override void ExecuteCmdlet()
         {
             if (this.ParameterSetName.Equals(VmNormalDiskParameterSet))
@@ -169,7 +202,15 @@ namespace Microsoft.Azure.Commands.Compute
                     Image = string.IsNullOrEmpty(this.SourceImageUri) ? null : new VirtualHardDisk
                     {
                         Uri = this.SourceImageUri
-                    }
+                    },
+                    DeleteOption = this.DeleteOption,
+                    SourceResource = string.IsNullOrEmpty(this.SourceResourceId) ? null : new ApiEntityReference 
+                    { 
+                        Id = this.SourceResourceId 
+                    },
+                    DiskIOPSReadWrite = this.DiskIOPSReadWrite,
+                    DiskMBpsReadWrite = this.DiskMBpsReadWrite,
+                    StorageFaultDomainAlignment = this.IsParameterBound(c => c.StorageFaultDomainAlignment) ? this.StorageFaultDomainAlignment : null
                 });
 
                 this.VM.StorageProfile = storageProfile;
@@ -206,7 +247,15 @@ namespace Microsoft.Azure.Commands.Compute
                     Lun = this.Lun.GetValueOrDefault(),
                     CreateOption = this.CreateOption,
                     ManagedDisk = SetManagedDisk(this.ManagedDiskId, this.DiskEncryptionSetId, this.StorageAccountType),
-                    WriteAcceleratorEnabled = this.WriteAccelerator.IsPresent
+                    WriteAcceleratorEnabled = this.WriteAccelerator.IsPresent,
+                    DeleteOption = this.DeleteOption,
+                    SourceResource = string.IsNullOrEmpty(this.SourceResourceId) ? null : new ApiEntityReference
+                    {
+                        Id = this.SourceResourceId
+                    },
+                    DiskIOPSReadWrite = this.DiskIOPSReadWrite,
+                    DiskMBpsReadWrite = this.DiskMBpsReadWrite,
+                    StorageFaultDomainAlignment = this.IsParameterBound(c => c.StorageFaultDomainAlignment) ? this.StorageFaultDomainAlignment : null
                 });
 
                 this.VM.StorageProfile = storageProfile;

@@ -12,24 +12,30 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using Microsoft.Azure.ServiceManagement.Common.Models;
 using Microsoft.WindowsAzure.Commands.Common;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Management.Automation;
 using System.Text.RegularExpressions;
 
 namespace Microsoft.Azure.Commands.ContainerRegistry
 {
+    using PowerShell = System.Management.Automation.PowerShell;
+
     [Cmdlet("Connect", ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "ContainerRegistry", DefaultParameterSetName = WithoutNameAndPasswordParameterSet)]
     [OutputType(typeof(bool))]
     public class ConnectAzureContainerRegistry : ContainerRegistryCmdletBase
     {
+        protected const string WithoutNameAndPasswordParameterSet = "WithoutNameAndPasswordParameterSet";
+        protected const string WithNameAndPasswordParameterSet = "WithNameAndPasswordParameterSet";
+
         [Parameter(Mandatory = true, HelpMessage = "Azure Container Registry Name.", ParameterSetName = WithoutNameAndPasswordParameterSet)]
         [Parameter(Mandatory = true, HelpMessage = "Azure Container Registry Name.", ParameterSetName = WithNameAndPasswordParameterSet)]
+        [Alias("RegistryName")]
         [ValidateNotNullOrEmpty]
+        [ValidatePattern(ContainerRegistryDataPlaneClient.RegistryNamePattern)]
         public string Name { get; set; }
 
         [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = "User Name For Azure Container Registry.", ParameterSetName = WithNameAndPasswordParameterSet)]
@@ -40,8 +46,9 @@ namespace Microsoft.Azure.Commands.ContainerRegistry
         [ValidateNotNullOrEmpty]
         public string Password { get; set; }
 
-        private RecordingTracingInterceptor _httpTracingInterceptor { get; set; }
-
+        [Parameter(Mandatory = false, ParameterSetName = WithoutNameAndPasswordParameterSet)]
+        [Parameter(Mandatory = false, ParameterSetName = WithNameAndPasswordParameterSet)]
+        public SwitchParameter ExposeToken { get; set; }
         protected override void InitDebuggingFilter()
         {
             AddDebuggingFilter(new Regex("(\\s*access_token\\s*=\\s*)[^\"]+"));
@@ -60,8 +67,40 @@ namespace Microsoft.Azure.Commands.ContainerRegistry
                 this.Password = this.RegistryDataPlaneClient.GetRefreshToken();
             }
 
-            string LoginScript = string.Format("'{2}' | docker login {0} -u {1} --password-stdin", this.RegistryDataPlaneClient.GetEndPoint(), this.UserName, this.Password);
-            WriteObject(this.ExecuteScript<object>(LoginScript));
+            if (ExposeToken) {
+                WriteWarning("You can perform manual login using the provided access token, for example: 'docker login <loginServer> -u 00000000-0000-0000-0000-000000000000 -p <accessToken>'");
+                var cred = new
+                {
+                    loginServer = this.RegistryDataPlaneClient.GetEndPoint(),
+                    accessToken = this.Password.ConvertToSecureString()
+                };
+                WriteObject(cred);
+            } else
+            {
+                using (var powershell = PowerShell.Create(RunspaceMode.CurrentRunspace))
+                {
+                    powershell.AddCommand("docker")
+                        .AddArgument("login")
+                        .AddArgument(this.RegistryDataPlaneClient.GetEndPoint())
+                        .AddArgument("-u")
+                        .AddArgument(this.UserName)
+                        .AddArgument("--password-stdin");
+                    var output = powershell.Invoke<object>(new[] { this.Password });
+                    foreach (var error in powershell.Streams.Error)
+                    {
+                        WriteError(error);
+                    }
+                    foreach (var verbose in powershell.Streams.Verbose)
+                    {
+                        WriteVerbose(verbose.Message);
+                    }
+                    foreach (var warning in powershell.Streams.Warning)
+                    {
+                        WriteWarning(warning.Message);
+                    }
+                    WriteObject(new List<object>(output));
+                }
+            }
         }
     }
 }

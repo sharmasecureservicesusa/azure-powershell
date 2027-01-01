@@ -17,28 +17,35 @@ using Xunit;
 
 namespace Microsoft.Azure.Commands.NetAppFiles.Test.ScenarioTests.ScenarioTest
 {
-    public class BackupTests
+    public class BackupTests : NetAppFilesTestRunner
     {
-        private ServiceManagement.Common.Models.XunitTracingInterceptor _logger;
-
-        public BackupTests(Xunit.Abstractions.ITestOutputHelper output)
+        public BackupTests(Xunit.Abstractions.ITestOutputHelper output) : base(output)
         {
-            _logger = new ServiceManagement.Common.Models.XunitTracingInterceptor(output);
-            ServiceManagement.Common.Models.XunitTracingInterceptor.AddToContext(_logger);
         }
 
         [Fact]
+        //[Fact(Skip = "Backups has been deprecated, new backup API is in 2023-05-01-preview")]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestBackupCrud()
         {
-            TestController.NewInstance.RunPowerShellTest(_logger, "Test-BackupCrud");
+            TestRunner.RunTestScript("Test-BackupCrud");
         }
 
         [Fact]
+        //[Fact(Skip = "Backups has been deprecated, new backup API is in 2023-05-01-preview")]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestBackupPipelines()
         {
-            TestController.NewInstance.RunPowerShellTest(_logger, "Test-BackupPipelines");
+            TestRunner.RunTestScript("Test-BackupPipelines");
         }
+
+        //[Fact(Skip = "Backups has been deprecated, new backup API is in 2023-05-01-preview")]
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestVolumeBackupStatusCrud()
+        {
+            TestRunner.RunTestScript("Test-VolumeBackupStatus");
+        }
+
     }
 }

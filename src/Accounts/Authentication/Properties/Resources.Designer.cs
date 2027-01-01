@@ -19,7 +19,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -115,7 +115,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to User Interaction is required to authenticate this user. Please authenticate using the log in dialog. In PowerShell, execute Connect-AzAccount..
+        ///   Looks up a localized string similar to User Interaction is required to authenticate this user. Please authenticate using the login dialog. In PowerShell, execute Connect-AzAccount..
         /// </summary>
         public static string AdalUserInteractionRequired {
             get {
@@ -124,7 +124,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No account found in the context. Please login using Connect-AzAccount..
+        ///   Looks up a localized string similar to No account found in the context. Please log in using Connect-AzAccount..
         /// </summary>
         public static string ArmAccountNotFound {
             get {
@@ -156,6 +156,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         public static string AuthenticationClientFactoryNotRegistered {
             get {
                 return ResourceManager.GetString("AuthenticationClientFactoryNotRegistered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fail to push authentication telemetry record, please check the CmdletcContext with Id {0}..
+        /// </summary>
+        public static string AuthenticationTelemetryRecordPushError {
+            get {
+                return ResourceManager.GetString("AuthenticationTelemetryRecordPushError", resourceCulture);
             }
         }
         
@@ -223,6 +232,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Set it to true to disable both instance discovery and authority validation. This functionality is intended for use in scenarios where the metadata endpoint cannot be reached, such as in private clouds or Azure Stack. It is crucial to ensure that the configured authority host is valid and trustworthy..
+        /// </summary>
+        public static string DisableInstanceDiscoveryWarning {
+            get {
+                return ResourceManager.GetString("DisableInstanceDiscoveryWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Environment name needs to be specified.
         /// </summary>
         public static string EnvironmentNameNeedsToBeSpecified {
@@ -250,6 +268,46 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Authentication failed against tenant {0}. User interaction is required. This may be due to the conditional access policy settings such as multi-factor authentication (MFA). If you need to access subscriptions in that tenant, please rerun &apos;Connect-AzAccount&apos; with additional parameter &apos;-TenantId {0}&apos;..
+        /// </summary>
+        public static string ErrorMessageMsalInteractionRequiredWithTid {
+            get {
+                return ResourceManager.GetString("ErrorMessageMsalInteractionRequiredWithTid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}
+        ///
+        ///Run the cmdlet below to authenticate interactively; additional parameters may be added as needed.
+        ///
+        ///Connect-AzAccount -Tenant (Get-AzContext).Tenant.Id -ClaimsChallenge &quot;{1}&quot;.
+        /// </summary>
+        public static string ErrorMessageOfClaimsChallengeRequired {
+            get {
+                return ResourceManager.GetString("ErrorMessageOfClaimsChallengeRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Authentication failed against resource {0}. User interaction is required. This may be due to the conditional access policy settings such as multi-factor authentication (MFA). Please rerun &apos;Connect-AzAccount&apos; with additional parameter &apos;-AuthScope {0}&apos;..
+        /// </summary>
+        public static string ErrorMsgMsalInteractionRequiredWithResourceID {
+            get {
+                return ResourceManager.GetString("ErrorMsgMsalInteractionRequiredWithResourceID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The scope of authenticating for SSH is not set. Please run &quot;Set-AzEnvironment -Name {0} -SshAuthScope ...&quot; to set it first..
+        /// </summary>
+        public static string ErrorSshAuthScopeNotSet {
+            get {
+                return ResourceManager.GetString("ErrorSshAuthScopeNotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Your Microsoft Azure credential in the Windows PowerShell session has expired. Please log in again. In PowerShell, execute Connect-AzAccount..
         /// </summary>
         public static string ExpiredRefreshToken {
@@ -268,11 +326,119 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to INITIALIZATION: Failed to migrate MSAL token cache of the legacy name with error : {0}.
+        /// </summary>
+        public static string FailedToMigrateMsalCacheWithLegayName {
+            get {
+                return ResourceManager.GetString("FailedToMigrateMsalCacheWithLegayName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File path is not valid.
         /// </summary>
         public static string FilePathIsNotValid {
             get {
                 return ResourceManager.GetString("FilePathIsNotValid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, Azure PowerShell will check for updates automatically and display a hint message when an update is available. The default value is true..
+        /// </summary>
+        public static string HelpMessageOfCheckForUpgrade {
+            get {
+                return ResourceManager.GetString("HelpMessageOfCheckForUpgrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subscription name or GUID. Sets the default context for Azure PowerShell when logging in without specifying a subscription..
+        /// </summary>
+        public static string HelpMessageOfDefaultSubscriptionForLogin {
+            get {
+                return ResourceManager.GetString("HelpMessageOfDefaultSubscriptionForLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set it to true to disable both instance discovery and authority validation. This functionality is intended for use in scenarios where the metadata endpoint cannot be reached, such as in private clouds or Azure Stack. The process of instance discovery entails retrieving authority metadata from https://login.microsoft.com/ to validate the authority. By setting this to true, the validation of the authority is disabled. As a result, it is crucial to ensure that the configured authority host is valid and trustwo [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string HelpMessageOfDisableInstanceDiscovery {
+            get {
+                return ResourceManager.GetString("HelpMessageOfDisableInstanceDiscovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controls if warning messages for breaking changes are displayed or suppressed. When enabled, a breaking change warning is displayed when executing cmdlets with breaking changes in a future release..
+        /// </summary>
+        public static string HelpMessageOfDisplayBreakingChangeWarnings {
+            get {
+                return ResourceManager.GetString("HelpMessageOfDisplayBreakingChangeWarnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, Azure PowerShell displays recommendations on regions which may reduce your costs..
+        /// </summary>
+        public static string HelpMessageOfDisplayRegionIdentified {
+            get {
+                return ResourceManager.GetString("HelpMessageOfDisplayRegionIdentified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, a warning message will be displayed when the cmdlet output contains secrets. Learn more at https://go.microsoft.com/fwlink/?linkid=2258844.
+        /// </summary>
+        public static string HelpMessageOfDisplaySecretsWarning {
+            get {
+                return ResourceManager.GetString("HelpMessageOfDisplaySecretsWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, Azure PowerShell cmdlets send telemetry data to Microsoft to improve the customer experience. For more information, see our privacy statement: https://aka.ms/privacy.
+        /// </summary>
+        public static string HelpMessageOfEnableDataCollection {
+            get {
+                return ResourceManager.GetString("HelpMessageOfEnableDataCollection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, error records will be written to ~/.Azure/ErrorRecords..
+        /// </summary>
+        public static string HelpMessageOfEnableErrorRecordsPersistence {
+            get {
+                return ResourceManager.GetString("HelpMessageOfEnableErrorRecordsPersistence", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, you are prompted infrequently to participate in user experience surveys for Azure PowerShell..
+        /// </summary>
+        public static string HelpMessageOfEnableInterceptSurvey {
+            get {
+                return ResourceManager.GetString("HelpMessageOfEnableInterceptSurvey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When enabled, Web Account Manager (WAM) will be the default interactive login experience. It will fall back to using the browser if the platform does not support WAM. For more details please refer to https://go.microsoft.com/fwlink/?linkid=2272007.
+        /// </summary>
+        public static string HelpMessageOfEnableWamLogin {
+            get {
+                return ResourceManager.GetString("HelpMessageOfEnableWamLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only active when authenticating interactively, allows the user to choose the subscription and tenant used in subsequent commands. Possible values ad &apos;On&apos; (Default) and &apos;Off&apos;. &apos;On&apos; requires user&apos;s input. &apos;Off&apos; will use the first tenant and subscription returned by Azure, can change without notice and lead to command execution in an unwanted context (not recommended)..
+        /// </summary>
+        public static string HelpMessageOfLoginExperienceV2 {
+            get {
+                return ResourceManager.GetString("HelpMessageOfLoginExperienceV2", resourceCulture);
             }
         }
         
@@ -466,7 +632,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No subscription found in the context.  Please ensure that the credentials you provided are authorized to access an Azure subscription, then run Connect-AzAccount to login..
+        ///   Looks up a localized string similar to No subscription found in the context.  Please ensure that the credentials you provided are authorized to access an Azure subscription, then run Connect-AzAccount to log in..
         /// </summary>
         public static string NoSubscriptionInContext {
             get {
@@ -475,7 +641,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No tenant found in the context.  Please ensure that the credentials you provided are authorized to access an Azure subscription, then run Connect-AzAccount to login..
+        ///   Looks up a localized string similar to No tenant found in the context.  Please ensure that the credentials you provided are authorized to access an Azure subscription, then run Connect-AzAccount to log in..
         /// </summary>
         public static string NoTenantInContext {
             get {
@@ -516,6 +682,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         public static string PublishSettingsFileRealmFormat {
             get {
                 return ResourceManager.GetString("PublishSettingsFileRealmFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selecting “{0}” may reduce your costs. The region you’ve selected may cost more for the same services. You can disable this message in the future with the command “Update-AzConfig -DisplayRegionIdentified $false”. Learn more at https://go.microsoft.com/fwlink/?linkid=2225665.
+        /// </summary>
+        public static string RecommendationMessageForLocation {
+            get {
+                return ResourceManager.GetString("RecommendationMessageForLocation", resourceCulture);
             }
         }
         
@@ -565,6 +740,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AzKeyStore is locked. Please try again after a while..
+        /// </summary>
+        public static string StorageLockConflicts {
+            get {
+                return ResourceManager.GetString("StorageLockConflicts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The subscription id {0} doesn&apos;t exist..
         /// </summary>
         public static string SubscriptionIdNotFoundMessage {
@@ -606,6 +790,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         public static string SuccessfullyLaunchedBrowser {
             get {
                 return ResourceManager.GetString("SuccessfullyLaunchedBrowser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You may need to log in again after updating &quot;{0}&quot;..
+        /// </summary>
+        public static string SwitchLoginMethodWarning {
+            get {
+                return ResourceManager.GetString("SwitchLoginMethodWarning", resourceCulture);
             }
         }
         
@@ -768,6 +961,24 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Properties {
         public static string x86InProgramFiles {
             get {
                 return ResourceManager.GetString("x86InProgramFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Account type &apos;{0}&apos; is not supported for SSH certificate generation. Supported types are: User, ServicePrincipal..
+        /// </summary>
+        public static string UnsupportedAccountTypeForSshCertificate {
+            get {
+                return ResourceManager.GetString("UnsupportedAccountTypeForSshCertificate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No credential (client secret or certificate) found for the Service Principal. Please re-authenticate using Connect-AzAccount with -CertificateThumbprint, -CertificatePath, or a client secret..
+        /// </summary>
+        public static string ServicePrincipalCredentialNotFound {
+            get {
+                return ResourceManager.GetString("ServicePrincipalCredentialNotFound", resourceCulture);
             }
         }
     }

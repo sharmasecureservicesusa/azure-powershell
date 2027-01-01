@@ -1,51 +1,69 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.dll-Help.xml
+external help file: Az.ContainerRegistry-help.xml
 Module Name: Az.ContainerRegistry
-online version: https://docs.microsoft.com/en-us/powershell/module/az.containerregistry/update-azcontainerregistrywebhook
+online version: https://learn.microsoft.com/powershell/module/az.containerregistry/update-azcontainerregistrywebhook
 schema: 2.0.0
 ---
 
 # Update-AzContainerRegistryWebhook
 
 ## SYNOPSIS
-Updates a container registry webhook.
+Update a webhook with the specified parameters.
 
 ## SYNTAX
 
-### ResourceIdParameterSet (Default)
+### UpdateExpanded (Default)
 ```
-Update-AzContainerRegistryWebhook [-Uri <Uri>] [-Action <String[]>] [-Header <Hashtable>] [-Tag <Hashtable>]
- [-Status <String>] [-Scope <String>] -ResourceId <String> [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
-```
-
-### NameResourceGroupParameterSet
-```
-Update-AzContainerRegistryWebhook [-Name] <String> [-ResourceGroupName] <String> [-RegistryName] <String>
- [-Uri <Uri>] [-Action <String[]>] [-Header <Hashtable>] [-Tag <Hashtable>] [-Status <String>]
- [-Scope <String>] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] [-Action <String[]>] [-CustomHeader <Hashtable>] [-Scope <String>]
+ [-ServiceUri <String>] [-Status <String>] [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
-### WebhookObjectParameterSet
+### UpdateViaJsonString
 ```
-Update-AzContainerRegistryWebhook [-Uri <Uri>] [-Action <String[]>] -Webhook <PSContainerRegistryWebhook>
- [-Header <Hashtable>] [-Tag <Hashtable>] [-Status <String>] [-Scope <String>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Update-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] -JsonString <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaJsonFilePath
+```
+Update-AzContainerRegistryWebhook -Name <String> -RegistryName <String> -ResourceGroupName <String>
+ [-SubscriptionId <String>] -JsonFilePath <String> [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityRegistryExpanded
+```
+Update-AzContainerRegistryWebhook -Name <String> -RegistryInputObject <IContainerRegistryIdentity>
+ [-Action <String[]>] [-CustomHeader <Hashtable>] [-Scope <String>] [-ServiceUri <String>] [-Status <String>]
+ [-Tag <Hashtable>] [-DefaultProfile <PSObject>] [-AsJob] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### UpdateViaIdentityExpanded
+```
+Update-AzContainerRegistryWebhook -InputObject <IContainerRegistryIdentity> [-Action <String[]>]
+ [-CustomHeader <Hashtable>] [-Scope <String>] [-ServiceUri <String>] [-Status <String>] [-Tag <Hashtable>]
+ [-DefaultProfile <PSObject>] [-AsJob] [-NoWait] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The Update-AzContainerRegistryWebhook cmdlet updates a container registry webhook.
+Update a webhook with the specified parameters.
 
 ## EXAMPLES
 
 ### Example 1: Update an existing container registry webhook.
 ```powershell
-PS C:\>Update-AzContainerRegistryWebhook -ResourceGroupName "MyResourceGroup" -RegistryName "MyRegistry" -Name "webhook001" -Uri http://www.bing.com -Action Delete,Push -Header @{SpecialHeader='headerVal'} -Tag @{Key='val'} -Status Enabled -Scope 'foo:*'
+Update-AzContainerRegistryWebhook -ResourceGroupName "MyResourceGroup" -RegistryName "RegistryExample" -Name "webhook001" -Uri http://www.bing.com -Action Delete,Push -Header @{SpecialHeader='headerVal'} -Tag @{Key='val'} -Status Enabled -Scope 'foo:*'
+```
 
-Name            Location   Status     Scope           Actions         Provisioni ServiceUri
-                                                                      ngState
-----            --------   ------     -----           -------         ---------- ----------
-webhook001      westus     enabled    foo:*           {push, delete}  Succeeded
+```output
+Name       Location Status  Scope ProvisioningState
+----       -------- ------  ----- -----------------
+webhook001 eastus2  enabled foo:* Succeeded
 ```
 
 Update an existing container registry webhook.
@@ -53,13 +71,42 @@ Update an existing container registry webhook.
 ## PARAMETERS
 
 ### -Action
-Space separated list of actions that trigger the webhook to post notifications.
+The list of actions that trigger the webhook to post notifications.
 
 ```yaml
 Type: System.String[]
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AsJob
+Run the command as a job
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
 Parameter Sets: (All)
-Aliases: WebhookActions
-Accepted values: delete, push
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -CustomHeader
+Custom headers that will be added to the webhook notifications.
+
+```yaml
+Type: System.Collections.Hashtable
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
+Aliases: Header
 
 Required: False
 Position: Named
@@ -69,12 +116,13 @@ Accept wildcard characters: False
 ```
 
 ### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with azure.
+The DefaultProfile parameter is not functional.
+Use the SubscriptionId parameter when available if executing the cmdlet against a different subscription.
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.Management.Automation.PSObject
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases: AzureRMContext, AzureCredential
 
 Required: False
 Position: Named
@@ -83,15 +131,45 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Header
-Space separated custom headers in 'key\[=value\]' format that will be added to the webhook notifications.
+### -InputObject
+Identity Parameter
 
 ```yaml
-Type: System.Collections.Hashtable
-Parameter Sets: (All)
-Aliases: WebhookHeaders
+Type: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IContainerRegistryIdentity
+Parameter Sets: UpdateViaIdentityExpanded
+Aliases:
 
-Required: False
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -JsonFilePath
+Path of Json file supplied to the Update operation
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateViaJsonFilePath
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -JsonString
+Json string supplied to the Update operation
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateViaJsonString
+Aliases:
+
+Required: True
 Position: Named
 Default value: None
 Accept pipeline input: False
@@ -99,72 +177,107 @@ Accept wildcard characters: False
 ```
 
 ### -Name
-Webhook Name.
+The name of the webhook.
 
 ```yaml
 Type: System.String
-Parameter Sets: NameResourceGroupParameterSet
+Parameter Sets: UpdateExpanded, UpdateViaJsonString, UpdateViaJsonFilePath, UpdateViaIdentityRegistryExpanded
 Aliases: WebhookName, ResourceName
 
 Required: True
-Position: 0
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -NoWait
+Run the command asynchronously
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RegistryInputObject
+Identity Parameter
+
+```yaml
+Type: Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IContainerRegistryIdentity
+Parameter Sets: UpdateViaIdentityRegistryExpanded
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
 ### -RegistryName
-Container Registry Name.
+The name of the container registry.
 
 ```yaml
 Type: System.String
-Parameter Sets: NameResourceGroupParameterSet
+Parameter Sets: UpdateExpanded, UpdateViaJsonString, UpdateViaJsonFilePath
 Aliases: ContainerRegistryName
 
 Required: True
-Position: 2
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
 ### -ResourceGroupName
-Resource Group Name.
+The name of the resource group.
+The name is case insensitive.
 
 ```yaml
 Type: System.String
-Parameter Sets: NameResourceGroupParameterSet
+Parameter Sets: UpdateExpanded, UpdateViaJsonString, UpdateViaJsonFilePath
 Aliases:
 
 Required: True
-Position: 1
+Position: Named
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -ResourceId
-The container registry Webhook resource id
+### -Scope
+The scope of repositories where the event can be triggered.
+For example, 'foo:*' means events for all tags under repository 'foo'.
+'foo:bar' means events for 'foo:bar' only.
+'foo' is equivalent to 'foo:latest'.
+Empty means all events.
 
 ```yaml
 Type: System.String
-Parameter Sets: ResourceIdParameterSet
-Aliases: Id
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
+Aliases:
 
-Required: True
+Required: False
 Position: Named
 Default value: None
-Accept pipeline input: True (ByPropertyName)
+Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Scope
-Webhook scope.
+### -ServiceUri
+The service URI for the webhook to post notifications.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases: WebhookScope
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
+Aliases: Uri
 
 Required: False
 Position: Named
@@ -174,13 +287,12 @@ Accept wildcard characters: False
 ```
 
 ### -Status
-Webhook status
+The status of the webhook at the time the operation was called.
 
 ```yaml
 Type: System.String
-Parameter Sets: (All)
-Aliases: WebhookStatus
-Accepted values: enabled, disabled
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
+Aliases:
 
 Required: False
 Position: Named
@@ -189,48 +301,34 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -SubscriptionId
+The ID of the target subscription.
+The value must be an UUID.
+
+```yaml
+Type: System.String
+Parameter Sets: UpdateExpanded, UpdateViaJsonString, UpdateViaJsonFilePath
+Aliases:
+
+Required: False
+Position: Named
+Default value: (Get-AzContext).Subscription.Id
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Tag
-Space separated tags in 'key\[=value\]' format.
+The tags for the webhook.
 
 ```yaml
 Type: System.Collections.Hashtable
-Parameter Sets: (All)
+Parameter Sets: UpdateExpanded, UpdateViaIdentityRegistryExpanded, UpdateViaIdentityExpanded
 Aliases: Tags
 
 Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Uri
-The service URI for the webhook to post notifications.
-
-```yaml
-Type: System.Uri
-Parameter Sets: (All)
-Aliases: WebhookUri
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Webhook
-Container Registry Webhook Object.
-
-```yaml
-Type: Microsoft.Azure.Commands.ContainerRegistry.PSContainerRegistryWebhook
-Parameter Sets: WebhookObjectParameterSet
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
@@ -250,7 +348,8 @@ Accept wildcard characters: False
 ```
 
 ### -WhatIf
-Shows what would happen if the cmdlet runs. The cmdlet is not run.
+Shows what would happen if the cmdlet runs.
+The cmdlet is not run.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -269,22 +368,12 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### Microsoft.Azure.Commands.ContainerRegistry.PSContainerRegistryWebhook
-
-### System.String
+### Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IContainerRegistryIdentity
 
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.ContainerRegistry.PSContainerRegistryWebhook
+### Microsoft.Azure.PowerShell.Cmdlets.ContainerRegistry.Models.IWebhook
 
 ## NOTES
 
 ## RELATED LINKS
-
-[New-AzContainerRegistryWebhook](New-AzContainerRegistryWebhook.md)
-
-[Get-AzContainerRegistryWebhook](Get-AzContainerRegistryWebhook.md)
-
-[Test-AzContainerRegistryWebhook](Test-AzContainerRegistryWebhook.md)
-
-[Remove-AzContainerRegistryWebhook](Remove-AzContainerRegistryWebhook.md)

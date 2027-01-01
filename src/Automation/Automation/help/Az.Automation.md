@@ -1,9 +1,10 @@
 ---
 Module Name: Az.Automation
 Module Guid: bcea1c70-a32b-48c3-a05c-323e1c02f4d3
-Download Help Link: https://docs.microsoft.com/en-us/powershell/module/az.automation
+Download Help Link: https://learn.microsoft.com/powershell/module/az.automation
 Help Version: 4.0.0.0
 Locale: en-US
+ms.date: 12/01/2026
 ---
 
 # Az.Automation Module
@@ -59,6 +60,12 @@ Gets reports sent from a DSC node to Automation.
 ### [Get-AzAutomationDscOnboardingMetaconfig](Get-AzAutomationDscOnboardingMetaconfig.md)
 Creates meta-configuration .mof files.
 
+### [Get-AzAutomationHybridRunbookWorker](Get-AzAutomationHybridRunbookWorker.md)
+Gets a Hybrid Runbook Worker.
+
+### [Get-AzAutomationHybridRunbookWorkerGroup](Get-AzAutomationHybridRunbookWorkerGroup.md)
+Gets a Hybrid Runbook Worker Group.
+
 ### [Get-AzAutomationHybridWorkerGroup](Get-AzAutomationHybridWorkerGroup.md)
 Gets hybrid runbook worker groups.
 
@@ -74,11 +81,20 @@ Gets the full output of an Automation job output record.
 ### [Get-AzAutomationModule](Get-AzAutomationModule.md)
 Gets metadata for modules from Automation.
 
+### [Get-AzAutomationPython3Package](Get-AzAutomationPython3Package.md)
+Gets a Python3 Package.
+
 ### [Get-AzAutomationRegistrationInfo](Get-AzAutomationRegistrationInfo.md)
 Gets registration information for onboarding a DSC node or hybrid worker to Automation.
 
 ### [Get-AzAutomationRunbook](Get-AzAutomationRunbook.md)
 Gets a runbook.
+
+### [Get-AzAutomationRuntimeEnvironment](Get-AzAutomationRuntimeEnvironment.md)
+Gets a Runtime Environment from Azure Automation.
+
+### [Get-AzAutomationRuntimeEnvironmentPackage](Get-AzAutomationRuntimeEnvironmentPackage.md)
+Gets a Package from a Runtime Environment in Azure Automation.
 
 ### [Get-AzAutomationSchedule](Get-AzAutomationSchedule.md)
 Gets an Automation schedule.
@@ -119,6 +135,9 @@ Imports a MOF document as a DSC node configuration in Automation.
 ### [Import-AzAutomationRunbook](Import-AzAutomationRunbook.md)
 Imports an Automation runbook.
 
+### [Move-AzAutomationHybridRunbookWorker](Move-AzAutomationHybridRunbookWorker.md)
+Moves a runbook worker from one runbook worker group to the other.
+
 ### [New-AzAutomationAccount](New-AzAutomationAccount.md)
 Creates an Automation account.
 
@@ -131,14 +150,29 @@ Creates an Automation connection.
 ### [New-AzAutomationCredential](New-AzAutomationCredential.md)
 Creates an Automation credential.
 
+### [New-AzAutomationHybridRunbookWorker](New-AzAutomationHybridRunbookWorker.md)
+Create a Runbook Worker.
+
+### [New-AzAutomationHybridRunbookWorkerGroup](New-AzAutomationHybridRunbookWorkerGroup.md)
+Creates a Runbook Worker Group.
+
 ### [New-AzAutomationKey](New-AzAutomationKey.md)
 Regenerates registration keys for an Automation account.
 
 ### [New-AzAutomationModule](New-AzAutomationModule.md)
 Imports a module into Automation.
 
+### [New-AzAutomationPython3Package](New-AzAutomationPython3Package.md)
+Add Python3 Package to Automation account
+
 ### [New-AzAutomationRunbook](New-AzAutomationRunbook.md)
 Creates an Automation runbook.
+
+### [New-AzAutomationRuntimeEnvironment](New-AzAutomationRuntimeEnvironment.md)
+Creates a new Runtime Environment in Azure Automation.
+
+### [New-AzAutomationRuntimeEnvironmentPackage](New-AzAutomationRuntimeEnvironmentPackage.md)
+Creates a new Package in a Runtime Environment in Azure Automation.
 
 ### [New-AzAutomationSchedule](New-AzAutomationSchedule.md)
 Creates an Automation schedule.
@@ -147,7 +181,10 @@ Creates an Automation schedule.
 Creates a scheduled azure automation software update configuration.
 
 ### [New-AzAutomationSourceControl](New-AzAutomationSourceControl.md)
-Creates an A Automation source control.
+Creates an Azure Automation source control.
+
+### [New-AzAutomationUpdateManagementAzureQuery](New-AzAutomationUpdateManagementAzureQuery.md)
+Creates an Update Management Azure Query object.
 
 ### [New-AzAutomationVariable](New-AzAutomationVariable.md)
 Creates an Automation variable.
@@ -159,7 +196,7 @@ Creates a webhook for an Automation runbook.
 Publishes a runbook.
 
 ### [Register-AzAutomationDscNode](Register-AzAutomationDscNode.md)
-Registers an Azure virtual machine as a DSC node for an Automation account.
+Registers an Azure virtual machine running Windows OS as a DSC node for an Automation account.
 
 ### [Register-AzAutomationScheduledRunbook](Register-AzAutomationScheduledRunbook.md)
 Associates a runbook to a schedule.
@@ -185,14 +222,29 @@ Removes DSC configurations from Automation.
 ### [Remove-AzAutomationDscNodeConfiguration](Remove-AzAutomationDscNodeConfiguration.md)
 Removes metadata from DSC node configurations in Automation.
 
+### [Remove-AzAutomationHybridRunbookWorker](Remove-AzAutomationHybridRunbookWorker.md)
+Removes a hybrid runbook worker.
+
+### [Remove-AzAutomationHybridRunbookWorkerGroup](Remove-AzAutomationHybridRunbookWorkerGroup.md)
+Removes a hybrid runbook worker group.
+
 ### [Remove-AzAutomationHybridWorkerGroup](Remove-AzAutomationHybridWorkerGroup.md)
 Removes hybrid worker group from Automation.
 
 ### [Remove-AzAutomationModule](Remove-AzAutomationModule.md)
 Removes a module from Automation.
 
+### [Remove-AzAutomationPython3Package](Remove-AzAutomationPython3Package.md)
+Remove a Python3 Package from Automation Account
+
 ### [Remove-AzAutomationRunbook](Remove-AzAutomationRunbook.md)
 Removes a runbook.
+
+### [Remove-AzAutomationRuntimeEnvironment](Remove-AzAutomationRuntimeEnvironment.md)
+Removes a Runtime Environment from Azure Automation.
+
+### [Remove-AzAutomationRuntimeEnvironmentPackage](Remove-AzAutomationRuntimeEnvironmentPackage.md)
+Removes a Package from a Runtime Environment in Azure Automation.
 
 ### [Remove-AzAutomationSchedule](Remove-AzAutomationSchedule.md)
 Deletes an Automation schedule.
@@ -210,7 +262,7 @@ Removes an Automation variable.
 Removes a webhook from an Automation runbook.
 
 ### [Resume-AzAutomationJob](Resume-AzAutomationJob.md)
-Resumes a suspended Automation job.
+Resumes a suspended Automation job (Only applicable for PowerShell Workflow jobs).
 
 ### [Set-AzAutomationAccount](Set-AzAutomationAccount.md)
 Modifies an Automation account.
@@ -227,11 +279,23 @@ Modifies an Automation credential.
 ### [Set-AzAutomationDscNode](Set-AzAutomationDscNode.md)
 Modifies the node configuration that a DSC node is mapped to.
 
+### [Set-AzAutomationHybridRunbookWorkerGroup](Set-AzAutomationHybridRunbookWorkerGroup.md)
+Updates a hybrid runbook worker group.
+
 ### [Set-AzAutomationModule](Set-AzAutomationModule.md)
 Updates a module in Automation.
 
+### [Set-AzAutomationPython3Package](Set-AzAutomationPython3Package.md)
+Update Python3 Package in Automation account
+
 ### [Set-AzAutomationRunbook](Set-AzAutomationRunbook.md)
 Modifies a runbook.
+
+### [Set-AzAutomationRuntimeEnvironment](Set-AzAutomationRuntimeEnvironment.md)
+Updates a Runtime Environment in Azure Automation.
+
+### [Set-AzAutomationRuntimeEnvironmentPackage](Set-AzAutomationRuntimeEnvironmentPackage.md)
+Updates a Package in a Runtime Environment in Azure Automation.
 
 ### [Set-AzAutomationSchedule](Set-AzAutomationSchedule.md)
 Modifies an Automation schedule.
@@ -261,7 +325,7 @@ Stops a DSC Node configuration deployment in Automation. It only stops the curre
 Stops an Automation job.
 
 ### [Suspend-AzAutomationJob](Suspend-AzAutomationJob.md)
-Suspends an Automation job.
+Suspends an Automation job (Only applicable for PowerShell Workflow jobs).
 
 ### [Unregister-AzAutomationDscNode](Unregister-AzAutomationDscNode.md)
 Removes a DSC node from management by an Automation account.

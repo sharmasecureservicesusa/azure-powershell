@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Management.Automation;
@@ -20,6 +21,7 @@ using System.Management.Automation;
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
 using Microsoft.Azure.Commands.Common.Authentication.Models;
+using Microsoft.Azure.Commands.Profile.Common;
 using Microsoft.Azure.Commands.Profile.Models.Core;
 using Microsoft.Azure.Commands.ResourceManager.Common;
 using Microsoft.WindowsAzure.Commands.Utilities.Common;
@@ -34,6 +36,11 @@ namespace Microsoft.Azure.Commands.Profile
     public class GetAzureRMContextCommand : AzureRMCmdlet, IDynamicParameters
     {
         public const string ListAllParameterSet = "ListAllContexts", GetSingleParameterSet = "GetSingleContext";
+
+        [Parameter(Position = 0, Mandatory = false, HelpMessage = "The name of the context", ParameterSetName = GetSingleParameterSet)]
+        [ContextNameCompleter]
+        public string Name { get; set; }
+
         /// <summary>
         /// Gets the current default context.
         /// </summary>
@@ -63,9 +70,9 @@ namespace Microsoft.Azure.Commands.Profile
         [Parameter(Mandatory = false, ParameterSetName = ListAllParameterSet, HelpMessage = "Refresh contexts from token cache")]
         public SwitchParameter RefreshContextFromTokenCache { get; set; }
 
-        protected override void BeginProcessing()
+        protected override bool RequireDefaultContext()
         {
-            // Skip BeginProcessing()
+            return false;
         }
 
         public override void ExecuteCmdlet()
@@ -77,7 +84,7 @@ namespace Microsoft.Azure.Commands.Profile
                     var defaultProfile = DefaultProfile as AzureRmProfile;
                     if (defaultProfile != null && string.Equals(AzureSession.Instance?.ARMContextSaveMode, "CurrentUser"))
                     {
-                        defaultProfile.RefreshContextsFromCache();
+                        defaultProfile.RefreshContextsFromCache(_cmdletContext);
                     }
                 }
                 catch (Exception e)
@@ -97,10 +104,8 @@ namespace Microsoft.Azure.Commands.Profile
                 var profile = DefaultProfile as AzureRmProfile;
                 if (profile != null && profile.Contexts != null)
                 {
-                    foreach (var context in profile.Contexts)
-                    {
-                        WriteContext(context.Value, context.Key);
-                    }
+                    WritePSAzureContext(profile.Contexts.Select(context => ToPSAzureContext(context.Value, context.Key))?.Where(context => null != context) // remove null contexts
+                        ?.OrderBy(context => context?.Tenant?.Id ?? "").ThenBy(context => context?.Subscription?.Name ?? ""));
                 }
 
             }
@@ -124,44 +129,44 @@ namespace Microsoft.Azure.Commands.Profile
             }
         }
 
-        void WriteContext(IAzureContext azureContext, string name)
+        /// <summary>
+        /// Convert AzureContext to PSAzureContext with given name
+        /// Notice that returned context may be null
+        /// </summary>
+        /// <param name="azureContext"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private PSAzureContext ToPSAzureContext(IAzureContext azureContext, string name)
         {
             var context = new PSAzureContext(azureContext);
-            if (name != null)
+            if (null != name && null != context)
             {
                 context.Name = name;
             }
 
+            return context;
+        }
+
+        private void WritePSAzureContext(IEnumerable<PSAzureContext> psAzureContext) => 
+            psAzureContext?.ForEach(context => WritePSAzureContext(context));
+        
+        private void WritePSAzureContext(PSAzureContext psAzureContext)
+        {
+            if (psAzureContext == null) return;
+
             // Don't write the default (empty) context to the output stream
-            if (context.Account == null &&
-                context.Environment == null &&
-                context.Subscription == null &&
-                context.Tenant == null)
+            if (psAzureContext.Account == null &&
+                psAzureContext.Environment == null &&
+                psAzureContext.Subscription == null &&
+                psAzureContext.Tenant == null)
             {
                 return;
             }
 
-            WriteObject(context);
+            WriteObject(psAzureContext);
         }
 
-        public object GetDynamicParameters()
-        {
-            var parameters = new RuntimeDefinedParameterDictionary();
-            AzureRmProfile localProfile = DefaultProfile as AzureRmProfile;
-            if (localProfile != null && localProfile.Contexts != null && localProfile.Contexts.Count > 0)
-            {
-                var nameParameter = new RuntimeDefinedParameter(
-                "Name", typeof(string),
-                    new Collection<Attribute>()
-                    {
-                        new ParameterAttribute { Position =0, Mandatory=false, HelpMessage="The name of the context", ParameterSetName=GetSingleParameterSet },
-                        new ValidateSetAttribute((DefaultProfile as AzureRmProfile).Contexts.Keys.ToArray())
-                    }
-                );
-                parameters.Add(nameParameter.Name, nameParameter);
-            }
-
-            return parameters;
-        }
+        void WriteContext(IAzureContext azureContext, string name) =>
+            WritePSAzureContext(ToPSAzureContext(azureContext, name));
     }
 }

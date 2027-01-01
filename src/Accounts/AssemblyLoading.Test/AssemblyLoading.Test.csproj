@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<PsModuleName>Accounts</PsModuleName>
+	</PropertyGroup>
+
+	<Import Project="$(MSBuildThisFileDirectory)..\..\Az.Test.props" />
+
+	<PropertyGroup>
+		<AssemblyName>Microsoft.Azure.PowerShell.AssemblyLoading.Test</AssemblyName>
+		<RootNamespace>Microsoft.Azure.PowerShell.AssemblyLoading.Test</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\AssemblyLoading\AssemblyLoading.csproj" />
+	  <ProjectReference Include="..\AuthenticationAssemblyLoadContext\AuthenticationAssemblyLoadContext.csproj" />
+	</ItemGroup>
+
+</Project>

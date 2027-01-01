@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -18,7 +18,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Management.Automation;
-using Constants = Microsoft.Azure.Commands.Batch.Utils.Constants;
+using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
+using Microsoft.Azure.Batch.Common;
+using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 
 namespace Microsoft.Azure.Commands.Batch
 {
@@ -29,6 +31,7 @@ namespace Microsoft.Azure.Commands.Batch
         internal const string CloudServiceAutoScaleParameterSet = "CloudServiceAndAutoScale";
         internal const string VirtualMachineTargetDedicatedParameterSet = "VirtualMachineAndTargetDedicated";
         internal const string VirtualMachineAutoScaleParameterSet = "VirtualMachineAndAutoScale";
+        public const string ChangeDesc = "Parameter is being deprecated without being replaced";
 
         [Parameter(Position = 0, Mandatory = true, HelpMessage = "The id of the pool to create.")]
         [ValidateNotNullOrEmpty]
@@ -70,7 +73,12 @@ namespace Microsoft.Azure.Commands.Batch
 
         [Parameter]
         [ValidateNotNullOrEmpty]
-        public int? MaxTasksPerComputeNode { get; set; }
+        [Alias("MaxTasksPerComputeNode")]
+        public int? TaskSlotsPerNode { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The upgrade policy for the pool")]
+        [ValidateNotNullOrEmpty]
+        public PSUpgradePolicy UpgradePolicy { get; set; }
 
         [Parameter]
         [ValidateNotNullOrEmpty]
@@ -79,7 +87,6 @@ namespace Microsoft.Azure.Commands.Batch
         [Parameter]
         [ValidateNotNullOrEmpty]
         public IDictionary Metadata { get; set; }
-
         [Parameter]
         public SwitchParameter InterComputeNodeCommunicationEnabled { get; set; }
 
@@ -89,28 +96,13 @@ namespace Microsoft.Azure.Commands.Batch
 
         [Parameter]
         [ValidateNotNullOrEmpty]
-        [Alias("CertificateReference")]
-        public PSCertificateReference[] CertificateReferences { get; set; }
-
-        [Parameter]
-        [ValidateNotNullOrEmpty]
         [Alias("ApplicationPackageReference")]
         public PSApplicationPackageReference[] ApplicationPackageReferences { get; set; }
-
-        [Parameter]
-        [ValidateNotNullOrEmpty]
-        [Alias("ApplicationLicense")]
-        public List<string> ApplicationLicenses { get; set; }
 
         [Parameter(ParameterSetName = VirtualMachineAutoScaleParameterSet)]
         [Parameter(ParameterSetName = VirtualMachineTargetDedicatedParameterSet)]
         [ValidateNotNullOrEmpty]
         public PSVirtualMachineConfiguration VirtualMachineConfiguration { get; set; }
-
-        [Parameter(ParameterSetName = CloudServiceAutoScaleParameterSet)]
-        [Parameter(ParameterSetName = CloudServiceTargetDedicatedParameterSet)]
-        [ValidateNotNullOrEmpty]
-        public PSCloudServiceConfiguration CloudServiceConfiguration { get; set; }
 
         [Parameter]
         [ValidateNotNullOrEmpty]
@@ -135,18 +127,16 @@ namespace Microsoft.Azure.Commands.Batch
                 TargetLowPriorityComputeNodes = this.TargetLowPriorityComputeNodes,
                 AutoScaleEvaluationInterval = this.AutoScaleEvaluationInterval,
                 AutoScaleFormula = this.AutoScaleFormula,
-                MaxTasksPerComputeNode = this.MaxTasksPerComputeNode,
+                TaskSlotsPerNode = this.TaskSlotsPerNode,
                 TaskSchedulingPolicy = this.TaskSchedulingPolicy,
+                UpgradePolicy = this.UpgradePolicy,
                 Metadata = this.Metadata,
                 InterComputeNodeCommunicationEnabled = this.InterComputeNodeCommunicationEnabled.IsPresent,
                 StartTask = this.StartTask,
-                CertificateReferences = this.CertificateReferences,
                 ApplicationPackageReferences = this.ApplicationPackageReferences,
                 VirtualMachineConfiguration =  this.VirtualMachineConfiguration,
-                CloudServiceConfiguration = this.CloudServiceConfiguration,
                 NetworkConfiguration = this.NetworkConfiguration,
                 UserAccounts = this.UserAccount,
-                ApplicationLicenses = this.ApplicationLicenses,
                 MountConfiguration = this.MountConfiguration
             };
 

@@ -44,6 +44,12 @@ namespace Microsoft.Azure.Commands.Network
         public string Mode { get; set; }
 
         [Parameter(
+            Mandatory = false,
+            HelpMessage = "Intrusion Detection signatures profile"
+        )]
+        public string Profile { get; set; }
+
+        [Parameter(
              Mandatory = false,
              HelpMessage = "List of specific signatures states."
          )]
@@ -55,6 +61,12 @@ namespace Microsoft.Azure.Commands.Network
          )]
         public PSAzureFirewallPolicyIntrusionDetectionBypassTrafficSetting[] BypassTraffic { get; set; }
 
+        [Parameter(
+             Mandatory = false,
+             HelpMessage = "List of IDPS Private IP ranges."
+         )]
+        public string[] PrivateRange { get; set; }
+
         public override void Execute()
         {
             base.Execute();
@@ -64,12 +76,18 @@ namespace Microsoft.Azure.Commands.Network
                 Mode = this.Mode
             };
 
-            if (this.SignatureOverride?.Count() > 0 || this.BypassTraffic?.Count() > 0)
+            if ( this.Profile != null )
+            {
+                intrusionDetection.Profile = this.Profile;
+            }
+
+            if (this.SignatureOverride?.Count() > 0 || this.BypassTraffic?.Count() > 0 || this.PrivateRange?.Count() > 0)
             {
                 intrusionDetection.Configuration = new PSAzureFirewallPolicyIntrusionDetectionConfiguration
                 {
                     SignatureOverrides = this.SignatureOverride?.ToList(),
-                    BypassTrafficSettings = this.BypassTraffic?.ToList()
+                    BypassTrafficSettings = this.BypassTraffic?.ToList(),
+                    PrivateRanges = this.PrivateRange?.ToList()
                 };
             }
 

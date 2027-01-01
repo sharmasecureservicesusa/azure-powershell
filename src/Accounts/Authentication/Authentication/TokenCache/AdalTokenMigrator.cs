@@ -24,7 +24,6 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Authentication.TokenCac
 {
     public class AdalTokenMigrator
     {
-        protected const string PowerShellClientId = "1950a258-227b-4e31-a9cf-717495945fc2";
         private const string TenantsString = "Tenants";
 
         private byte[] AdalToken { get; set; }
@@ -39,10 +38,10 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Authentication.TokenCac
             ContextContainerInitializer = new Lazy<IAzureContextContainer>(getContextContainer);
         }
 
-        public void MigrateFromAdalToMsal()
+        public void MigrateFromAdalToMsal(string tokenCacheFile)
         {
             MsalCacheHelper cacheHelper = null;
-            var builder = PublicClientApplicationBuilder.Create(PowerShellClientId);
+            var builder = PublicClientApplicationBuilder.Create(Constants.PowerShellClientId);
             var clientApplication = builder.Build();
             clientApplication.UserTokenCache.SetBeforeAccess((TokenCacheNotificationArgs args) =>
             {
@@ -54,7 +53,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Authentication.TokenCac
                     }
                     catch (Exception)
                     {
-                        //TODO: 
+                        //TODO:
                     }
                     finally
                     {
@@ -62,7 +61,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Authentication.TokenCac
                         if (!HasRegistered)
                         {
                             HasRegistered = true;
-                            cacheHelper = MsalCacheHelperProvider.GetCacheHelper();
+                            cacheHelper = MsalCacheHelperProvider.GetCacheHelper(tokenCacheFile);
                             cacheHelper.RegisterCache(clientApplication.UserTokenCache);
                         }
                     }
@@ -101,7 +100,11 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Authentication.TokenCac
                         var tenantId = GetTenantId(account.Username);
                         if(!string.IsNullOrEmpty(tenantId))
                         {
-                            clientApplication.AcquireTokenSilent(scopes, account).WithAuthority(environment.ActiveDirectoryAuthority, tenantId).ExecuteAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+                            var uriBuilder = new UriBuilder(environment.ActiveDirectoryAuthority)
+                            {
+                                Path = tenantId
+                            };
+                            clientApplication.AcquireTokenSilent(scopes, account).WithTenantIdFromAuthority(uriBuilder.Uri).ExecuteAsync().ConfigureAwait(false).GetAwaiter().GetResult();
                         }
                     }
                     //TODO: Set HomeAccountId for migration

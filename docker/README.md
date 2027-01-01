@@ -15,11 +15,11 @@ Please follow [Docker's official instructions][install] to install `docker` corr
 
 ## Release
 
-The release containers derive from the [Powershell image][powershell image], and then install the current Az package. Starting with Az 3.6.1 the images are using PowerShell 7, the previous versions are using PowerShell 6.2.4.
+The release containers use .NET 10 SDK images with PowerShell 7 and then install the current Az package. The supported distributions are Alpine 3.24, Azure Linux 3.0 (amd64 and arm64), Debian 13, and Ubuntu 24.04.
 
-[powershell image]: https://hub.docker.com/_/microsoft-powershell
+Microsoft does not publish Debian-based .NET 10 images. The Debian 13 container installs the required native dependencies and copies the .NET SDK and PowerShell from the official Ubuntu 24.04 .NET 10 SDK image.
 
-Azure PowerShell [release notes](https://docs.microsoft.com/en-us/powershell/azure/release-notes-azureps)
+Azure PowerShell [release notes](https://learn.microsoft.com/en-us/powershell/azure/release-notes-azureps)
 
 ## Examples
 
@@ -29,27 +29,12 @@ Azure PowerShell [release notes](https://docs.microsoft.com/en-us/powershell/azu
 docker pull mcr.microsoft.com/azure-powershell
 ```
 
-### Run azure-powershell container 
+### Run azure-powershell container
 
 - To run azure-powershell using a container in an interactive mode:
 
 ```sh
 $ docker run -it mcr.microsoft.com/azure-powershell pwsh 
-```
-
-- To run azure-powershell from using a container in an interactive mode using host authentication: 
-
-    1- Make sure that `$HOME/.Azure` is present on the host (default location) 
-    2- You may need to grant access this location for the docker process.
-
-```sh
-$ docker run -it -v ~/.Azure/AzureRmContext.json:/root/.Azure/AzureRmContext.json -v ~/.Azure/TokenCache.dat:/root/.Azure/TokenCache.dat mcr.microsoft.com/azure-powershell pwsh 
-```
-
-Verify the host authentication:
-
-```sh
-docker run -it --rm -v ~/.Azure/AzureRmContext.json:/root/.Azure/AzureRmContext.json -v ~/.Azure/TokenCache.dat:/root/.Azure/TokenCache.dat mcr.microsoft.com/azure-powershell pwsh -c Get-AzContext
 ```
 
 ### Building image

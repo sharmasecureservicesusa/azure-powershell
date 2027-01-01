@@ -21,6 +21,12 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         VaultLocation,
     }
 
+    public enum ResourceGuardParams
+    {
+        Token,
+        IsMUAOperation,
+    }
+
     public enum ContainerParams
     {
         Vault,
@@ -32,6 +38,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         Status,
         Container,
         FriendlyName,
+        ContainerSubscriptionId,
+        ResourceId,
     }
 
     public enum RecoveryPointParams
@@ -45,7 +53,18 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         TargetLocation,
         KeyFileDownloadLocation,
         FileDownloadLocation,
-        RestorePointQueryType
+        RestorePointQueryType,
+        TargetZone,
+        SourceTier,
+        TargetTier,
+        IsReadyForMove,
+        RehydrateDuration,
+        RehydratePriority,
+        Tier,
+        GetLatestRPOnly,
+        BaseSnapshotRPId,
+        BaseRPDatasourceId,
+        RecoveryMode
     }
 
     public enum RestoreBackupItemParams
@@ -62,7 +81,20 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         RestoreDiskList,
         RestoreOnlyOSDisk,
         RestoreAsUnmanagedDisks,
-        DiskEncryptionSetId
+        DiskEncryptionSetId,
+        RestoreAsManagedDisk,
+        UseSystemAssignedIdentity,
+        UserAssignedIdentityId,
+        RestoreType,
+        TargetVMName,
+        TargetVNetName,
+        TargetVNetResourceGroup,
+        TargetSubnetName,
+        TargetSubscriptionId,
+        RestoreToEdgeZone,
+        DiskAccessOption,
+        TargetDiskAccessId,
+        CVMOsDiskEncryptionSetId
     }
 
     public enum RestoreFSBackupItemParams
@@ -73,7 +105,10 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         TargetStorageAccountName,
         TargetFileShareName,
         TargetFolder,
-        MultipleSourceFilePath
+        MultipleSourceFilePath,
+        IsSystemAssignedIdentity,
+        UserAssignedIdentityArmUrl,
+        TargetSubscriptionId
     }
     public enum RestoreWLBackupItemParams
     {
@@ -106,7 +141,18 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         ProtectionPolicy,
         ResourceGroupName,
         ResourceName,
-        FixForInconsistentItems
+        FixForInconsistentItems,
+        ScheduleRunFrequency,
+        PolicySubType,
+        ExistingPolicy,
+        TieringPolicy,
+        IsSmartTieringEnabled,
+        BackupSnapshotResourceGroup,
+        BackupSnapshotResourceGroupSuffix,
+        SnapshotConsistencyType,
+        BackupTier,
+        InstantRPRetentionRangeInDays,
+        UserAssignedIdentityId
     }
 
     public enum ItemParams
@@ -133,7 +179,14 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         InclusionDisksList,
         ExclusionDisksList,
         ResetExclusionSettings,
-        ExcludeAllDataDisks
+        ExcludeAllDataDisks,
+        ContainerSubscriptionId,
+        AccessType,
+        IsSystemAssignedIdentity,
+        UserAssignedIdentityArmUrl,
+        ForceReregister,
+        ConfirmReregister,
+        ChildDatabaseNameList
     }
 
     public enum ProtectionCheckParams

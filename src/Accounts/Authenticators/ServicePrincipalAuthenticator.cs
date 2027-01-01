@@ -13,17 +13,16 @@
 // ----------------------------------------------------------------------------------
 
 using System;
-using System.Collections.Concurrent;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Threading.Tasks;
 
 using Azure.Core;
 using Azure.Identity;
-
 using Microsoft.Azure.Commands.Common.Authentication;
 using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+using Microsoft.Azure.PowerShell.Authenticators.Factories;
 using Microsoft.Identity.Client;
-using Microsoft.WindowsAzure.Commands.Common;
 
 namespace Microsoft.Azure.PowerShell.Authenticators
 {
@@ -31,7 +30,7 @@ namespace Microsoft.Azure.PowerShell.Authenticators
     {
         private const string AuthenticationFailedMessage = "No certificate thumbprint or secret provided for the given service principal '{0}'.";
 
-        //MSAL doesn't cache Service Principal into msal.cache
+        // MSAL doesn't cache the secret of Service Principal, but it caches access tokens
         public override Task<IAccessToken> Authenticate(AuthenticationParameters parameters, CancellationToken cancellationToken)
         {
             var spParameters = parameters as ServicePrincipalParameters;
@@ -43,40 +42,72 @@ namespace Microsoft.Azure.PowerShell.Authenticators
             var clientId = spParameters.ApplicationId;
             var authority = spParameters.Environment.ActiveDirectoryAuthority;
 
-            var requestContext = new TokenRequestContext(scopes);
+            var requestContext = new TokenRequestContext(scopes, isCaeEnabled: true);
+            // var tokenCachePersistenceOptions = spParameters.TokenCacheProvider.GetTokenCachePersistenceOptions();
+            AzureSession.Instance.TryGetComponent(nameof(AzureCredentialFactory), out AzureCredentialFactory azureCredentialFactory);
 
             var options = new ClientCertificateCredentialOptions()
             {
-                AuthorityHost = new Uri(authority)
+                // commented due to https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/3218
+                // todo: investigate splitting user token cache and app token cache
+                // TokenCachePersistenceOptions = tokenCachePersistenceOptions, // allows MSAL to cache access tokens
+                AuthorityHost = new Uri(authority),
+                SendCertificateChain = spParameters.SendCertificateChain ?? default(bool)
             };
 
+            options.DisableInstanceDiscovery = spParameters.DisableInstanceDiscovery ?? options.DisableInstanceDiscovery;
+            TokenCredential tokenCredential = null;
+            string parametersLog = null;
             if (!string.IsNullOrEmpty(spParameters.Thumbprint))
             {
-                //Service Principal with Certificate
-                var certificate = AzureSession.Instance.DataStore.GetCertificate(spParameters.Thumbprint);
-                ClientCertificateCredential certCredential = new ClientCertificateCredential(tenantId, spParameters.ApplicationId, certificate, options);
-                return MsalAccessToken.GetAccessTokenAsync(
-                    certCredential,
-                    requestContext,
-                    cancellationToken,
-                    spParameters.TenantId,
-                    spParameters.ApplicationId);
+                //Service Principal with Certificate thumbprint
+                var certCertificate = AzureSession.Instance.DataStore.GetCertificate(spParameters.Thumbprint);
+                tokenCredential = azureCredentialFactory.CreateClientCertificateCredential(tenantId, spParameters.ApplicationId, certCertificate, options);
+                parametersLog = $"- Thumbprint:'{spParameters.Thumbprint}', ApplicationId:'{spParameters.ApplicationId}', TenantId:'{tenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{options.AuthorityHost}'";
             }
             else if (spParameters.Secret != null)
             {
-                // service principal with secret
-                var secretCredential = new ClientSecretCredential(tenantId, spParameters.ApplicationId, spParameters.Secret.ConvertToString(), options);
-                return MsalAccessToken.GetAccessTokenAsync(
-                    secretCredential,
-                    requestContext,
-                    cancellationToken,
-                    spParameters.TenantId,
-                    spParameters.ApplicationId);
+                //Service principal with secret
+                var csOptions = new ClientSecretCredentialOptions()
+                {
+                    // TokenCachePersistenceOptions = tokenCachePersistenceOptions, // allows MSAL to cache access tokens
+                    AuthorityHost = new Uri(authority)
+                };
+                csOptions.DisableInstanceDiscovery = spParameters.DisableInstanceDiscovery ?? csOptions.DisableInstanceDiscovery;
+                tokenCredential = azureCredentialFactory.CreateClientSecretCredential(tenantId, spParameters.ApplicationId, spParameters.Secret, csOptions);
+                parametersLog = $"- ApplicationId:'{spParameters.ApplicationId}', TenantId:'{tenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{csOptions.AuthorityHost}'";
+            }
+            else if (!string.IsNullOrEmpty(spParameters.CertificatePath))
+            {
+                if (spParameters.CertificateSecret != null)
+                {
+                    //Service Principal with Certificate file and password
+                    var certCertificate = new X509Certificate2(spParameters.CertificatePath, spParameters.CertificateSecret);
+                    tokenCredential = azureCredentialFactory.CreateClientCertificateCredential(tenantId, spParameters.ApplicationId, certCertificate, options);
+                    parametersLog = $"- CertificatePath(with password):'{spParameters.CertificatePath}', ApplicationId:'{spParameters.ApplicationId}', TenantId:'{tenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{options.AuthorityHost}'";
+                }
+                else
+                {
+                    //Service Principal with Certificate file without password
+                    tokenCredential = azureCredentialFactory.CreateClientCertificateCredential(tenantId, spParameters.ApplicationId, spParameters.CertificatePath, options);
+                    parametersLog = $"- CertificatePath:'{spParameters.CertificatePath}', ApplicationId:'{spParameters.ApplicationId}', TenantId:'{tenantId}', Scopes:'{string.Join(",", scopes)}', AuthorityHost:'{options.AuthorityHost}'";
+                }
             }
             else
             {
                 throw new MsalException(MsalError.AuthenticationFailed, string.Format(AuthenticationFailedMessage, clientId));
             }
+
+            CollectTelemetry(tokenCredential);
+
+            return MsalAccessToken.GetAccessTokenAsync(
+                nameof(ServicePrincipalAuthenticator),
+                parametersLog,
+                tokenCredential,
+                requestContext,
+                cancellationToken,
+                spParameters.TenantId,
+                spParameters.ApplicationId);
         }
 
         public override bool CanAuthenticate(AuthenticationParameters parameters)

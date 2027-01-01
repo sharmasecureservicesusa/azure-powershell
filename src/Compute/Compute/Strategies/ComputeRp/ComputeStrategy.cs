@@ -13,6 +13,7 @@
 // ----------------------------------------------------------------------------------
 
 using Microsoft.Azure.Commands.Common.Strategies;
+using Microsoft.Azure.Commands.Compute.Models;
 using Microsoft.Azure.Management.Compute;
 using Microsoft.Azure.Management.Compute.Models;
 using System;
@@ -30,7 +31,7 @@ namespace Microsoft.Azure.Commands.Compute.Strategies.ComputeRp
             Func<TOperations, GetAsyncParams, Task<TModel>> getAsync,
             Func<TOperations, CreateOrUpdateAsyncParams<TModel>, Task<TModel>> createOrUpdateAsync,
             Func<TModel, int> createTime)
-            where TModel : Resource
+            where TModel : TrackedResource
             => ResourceStrategy.Create(
                 type: new ResourceType(Namespace, provider),
                 getOperations: getOperations,

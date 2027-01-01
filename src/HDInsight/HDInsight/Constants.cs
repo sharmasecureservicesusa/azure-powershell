@@ -16,14 +16,13 @@ namespace Microsoft.Azure.Commands.HDInsight
     internal static class Constants
     {
         public const string Hadoop = "Hadoop";
-
+     
         public static class CommandNames
         {
             public const string AzureHDInsightCluster = "AzureRmHDInsightCluster";
             public const string AzureHDInsightClusterConfig = "AzureRmHDInsightClusterConfig";
             public const string AzureHDInsightClusterSize = "AzureRmHDInsightClusterSize";
             public const string AzureHDInsightHttpServicesAccess = "AzureRmHDInsightHttpServicesAccess";
-            public const string AzureHDInsightRdpServicesAccess = "AzureRmHDInsightRdpServicesAccess";
             public const string AzureHDInsightConfigValues = "AzureRmHDInsightConfigValues";
             public const string AzureHDInsightMetastore = "AzureRmHDInsightMetastore";
             public const string AzureHDInsightScriptAction = "AzureRmHDInsightScriptAction";
@@ -63,6 +62,7 @@ namespace Microsoft.Azure.Commands.HDInsight
             public const string CredentialIsEnabledKey = "restAuthCredential.isEnabled";
             public const string UserNameKey = "restAuthCredential.username";
             public const string PasswordKey = "restAuthCredential.password";
+            public const string EntraUsers  = "restAuthEntraUsers";
         }
 
         public static class StorageConfigurations
@@ -253,6 +253,29 @@ namespace Microsoft.Azure.Commands.HDInsight
             public const string DatabaseNameKey = "database-name";
             public const string DatabaseUserKey = "database-user-name";
             public const string DatabasePasswordKey = "database-user-password";
+        }
+
+        public static class ClusterRoleType
+        {
+            public const string HeadNodeRole = "HEADNODEROLE";
+            public const string WorkerNodeRole = "WORKERNODEROLE";
+            public const string ZookeeperNodeRole = "ZOOKEEPERROLE";
+            public const string EdgeNodeRole = "EDGENODEROLE";
+            public const string KafkaManagementNodeRole = "KAFKAMANAGEMENTNODEROLE";
+            public const string HIBNodeRole = "HIBROLE";
+            public const string AllRole = "*";
+        }
+
+        public static class ClusterType
+        {
+            public const string Hadoop = "HADOOP";
+            public const string Spark = "SPARK";
+            public const string Kafka = "KAFKA";
+            public const string Storm = "STORM";
+            public const string MLService = "MLSERVICE";
+            public const string LLAP = "LLAP";
+            public const string InterActiveHive = "INTERACTIVEHIVE";
+            public const string AllClusterType = "*";
         }
     }
 }

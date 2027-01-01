@@ -117,14 +117,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AddingCertificate" xml:space="preserve">
-    <value>Adding a new certificate with thumbprint {0}. </value>
-  </data>
   <data name="BeginMAMLCall" xml:space="preserve">
     <value>Begin {0} call to RP</value>
-  </data>
-  <data name="CancelCertificateDelete" xml:space="preserve">
-    <value>Canceling deletion of the certificate with thumbprint {0}.</value>
   </data>
   <data name="ChangeOSVersion" xml:space="preserve">
     <value>Changing OS version of pool {0} to {1}.</value>
@@ -185,15 +179,6 @@
   </data>
   <data name="GetAllAccounts" xml:space="preserve">
     <value>Getting all accounts in subscription</value>
-  </data>
-  <data name="GetCertificateByThumbprint" xml:space="preserve">
-    <value>Getting the certificate with thumbprint {0}.</value>
-  </data>
-  <data name="GetCertificatesByFilter" xml:space="preserve">
-    <value>Getting certificates matching the specified OData filter.</value>
-  </data>
-  <data name="GetCertificatesNoFilter" xml:space="preserve">
-    <value>Getting all certificates that have been added to the Batch account.</value>
   </data>
   <data name="GetComputeNodeById" xml:space="preserve">
     <value>Getting compute node "{0}" from pool "{1}".</value>
@@ -300,9 +285,6 @@
   <data name="MissingResGroupName" xml:space="preserve">
     <value>Cannot find resource group name in ID property: {0}</value>
   </data>
-  <data name="NoCertificateData" xml:space="preserve">
-    <value>No certificate data was specified. Supply the path to a certificate file, or provide the raw certificate data.</value>
-  </data>
   <data name="NoComputeNode" xml:space="preserve">
     <value>No compute node was specified. Supply a PSComputeNode object or a pool id and compute node id.</value>
   </data>
@@ -344,12 +326,6 @@
   </data>
   <data name="RemoveBatchAccount" xml:space="preserve">
     <value>Removing batch account ...</value>
-  </data>
-  <data name="RemoveCertificate" xml:space="preserve">
-    <value>Removing certificate ...</value>
-  </data>
-  <data name="RemoveCertificateConfirm" xml:space="preserve">
-    <value>Are you sure you want to remove the certificate with thumbprint {0}?</value>
   </data>
   <data name="RemoveComputeNode" xml:space="preserve">
     <value>Removing compute node(s) from pool...</value>
@@ -482,10 +458,10 @@
     <value>Downloading byte range {0} to {1}</value>
   </data>
   <data name="UsingAadAuth" xml:space="preserve">
-    <value>Using Azure Active Directory authentication to interact with the Batch service. To use shared key authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccountKeys cmdlet.</value>
+    <value>Using Microsoft Entra authentication to interact with the Batch service. To use shared key authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccountKeys cmdlet.</value>
   </data>
   <data name="UsingSharedKeyAuth" xml:space="preserve">
-    <value>Using shared key authentication to interact with the Batch service. Current key in use: {0}. To change keys, set the BatchAccountContext.KeyInUse property. To use Azure Active Directory authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccount cmdlet.</value>
+    <value>Using shared key authentication to interact with the Batch service. Current key in use: {0}. To change keys, set the BatchAccountContext.KeyInUse property. To use Microsoft Entra authentication, supply a BatchAccountContext that was returned from the Get-AzBatchAccount cmdlet.</value>
   </data>
   <data name="GetTaskCounts" xml:space="preserve">
     <value>Getting task counts for job {0}.</value>
@@ -507,5 +483,17 @@
   </data>
   <data name="GetPrivateLinkResourceNoFilter" xml:space="preserve">
     <value>Getting all private link resources in resource group "{0}", account "{0}"</value>
+  </data>
+  <data name="GettingSupportedVirtualMachineSku" xml:space="preserve">
+    <value>Getting all supported virtual machine Skus for location {0}.</value>
+  </data>
+  <data name="GettingSupportedVirtualMachineSkuWithODataParameters" xml:space="preserve">
+    <value>Getting all supported virtual machine Skus for location {0}. MaxResultCount: {1}, Filter: {2}.</value>
+  </data>
+  <data name="GetComputeNodeExtensionByName" xml:space="preserve">
+    <value>Getting compute node extension "{0}" from compute node "{1}" on pool "{2}".</value>
+  </data>
+  <data name="GetComputeNodeExtensions" xml:space="preserve">
+    <value>Getting compute nodes extensions from pool "{0}", compute node {1}.</value>
   </data>
 </root>

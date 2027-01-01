@@ -54,11 +54,12 @@ namespace Microsoft.Azure.Commands.Compute.Automation
                     if (this.ParameterSetName.Equals("FriendMethod"))
                     {
                         bool? skipShutdown = this.SkipShutdown.IsPresent ? (bool?) true : null;
-                        result = VirtualMachineScaleSetsClient.PowerOffWithHttpMessagesAsync(resourceGroupName, vmScaleSetName, skipShutdown, instanceIds).GetAwaiter().GetResult();
+                        result = VirtualMachineScaleSetsClient.PowerOffWithHttpMessagesAsync(resourceGroupName, vmScaleSetName, instanceIds, skipShutdown).GetAwaiter().GetResult();
                     }
                     else
                     {
-                        result = VirtualMachineScaleSetsClient.DeallocateWithHttpMessagesAsync(resourceGroupName, vmScaleSetName, instanceIds).GetAwaiter().GetResult();
+                        bool? hibernate = this.Hibernate.IsPresent ? (bool?)true : null;
+                        result = VirtualMachineScaleSetsClient.DeallocateWithHttpMessagesAsync(resourceGroupName, vmScaleSetName, instanceIds, hibernate).GetAwaiter().GetResult();
                     }
 
                     PSOperationStatusResponse output = new PSOperationStatusResponse
@@ -129,5 +130,11 @@ namespace Microsoft.Azure.Commands.Compute.Automation
 
         [Parameter(Mandatory = false, HelpMessage = "Run cmdlet in the background")]
         public SwitchParameter AsJob { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = "DefaultParameter",
+            HelpMessage = "Hibernate a virtual machine from the VM scale set. This feature is available for VMSS with Flexible OrchestrationMode only.")]
+        public SwitchParameter Hibernate { get; set; }
     }
 }

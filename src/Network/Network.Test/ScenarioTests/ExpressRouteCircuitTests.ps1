@@ -146,6 +146,175 @@ function Test-ExpressRouteCircuitStageCRUD
 
 <#
 .SYNOPSIS
+Tests ExpressRouteCircuit CRUD for a multi-cloud circuit (SkuTier=MultiCloud) using -PartnerAccountId.
+#>
+function Test-ExpressRouteCircuitMultiCloudWithPartnerAccountIdCRUD
+{
+    # Setup
+    $rgname = Get-ResourceGroupName
+    $circuitName = Get-ResourceName
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $location = Get-ProviderLocation "Microsoft.Network/expressRouteCircuits" "West US 2"
+    $partnerAccountId = "123456789"
+
+    try
+    {
+      $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation
+
+      $circuit = New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname `
+          -SkuTier MultiCloud -SkuFamily MeteredData `
+          -ServiceProviderName "aws" -PeeringLocation "uswest2" -BandwidthInMbps 1000 `
+          -PartnerAccountId $partnerAccountId
+
+      $getCircuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+
+      Assert-AreEqual "MultiCloud_MeteredData" $getCircuit.Sku.Name
+      Assert-AreEqual "MultiCloud" $getCircuit.Sku.Tier
+      Assert-AreEqual "MeteredData" $getCircuit.Sku.Family
+      Assert-AreEqual "AWS" $getCircuit.ServiceProviderProperties.ServiceProviderName
+      Assert-AreEqual "uswest2" $getCircuit.ServiceProviderProperties.PeeringLocation
+      Assert-AreEqual $partnerAccountId $getCircuit.PartnerAccountId
+      Assert-NotNull $getCircuit.ActivationKey
+      Assert-AreEqual "Maximum" $getCircuit.ResiliencyLevel
+
+      $delete = Remove-AzExpressRouteCircuit -ResourceGroupName $rgname -name $circuitName -PassThru -Force
+      Assert-AreEqual true $delete
+    }
+    finally
+    {
+      Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Tests ExpressRouteCircuit CRUD for a multi-cloud circuit (SkuTier=MultiCloud) using -ActivationKey.
+#>
+function Test-ExpressRouteCircuitMultiCloudWithActivationKeyCRUD
+{
+    # Setup
+    $rgname = Get-ResourceGroupName
+    $circuitName = Get-ResourceName
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $location = Get-ProviderLocation "Microsoft.Network/expressRouteCircuits" "West US 2"
+    $activationKey = "eyJjb25uZWN0aW9uU2l6ZU1icHMiOjEwMDAsInNoYXJlZENvbm5lY3Rpb25VdWlkIjoiOTE1Nzg2YjAtNjA4Ny00YzNiLThiNjktNDAxOTFkMzMxNDVmIiwiZGVzdGluYXRpb25BY2NvdW50SWQiOiI3ZDc0N2VlZC1iNDRjLTQyNTctOGQ0My1kZjllYmQ5NDU0NmIiLCJ2ZXJzaW9uIjoxLCJkZXN0aW5hdGlvbkVudmlyb25tZW50VXJpIjoiaHR0cHM6Ly9lYXN0dXMyZXVhcC1tdWx0aWNsb3VkLnBhcnRuZXItaW50ZXJjb25uZWN0LmF6dXJlLmNvbS9wcm92aWRlcnMvYXdzL2Vudmlyb25tZW50cy91c2Vhc3QyZXVhcCJ9"
+
+    try
+    {
+      $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation
+
+      $circuit = New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname `
+          -SkuTier MultiCloud -SkuFamily MeteredData `
+          -ServiceProviderName "AWS" -PeeringLocation "uswest2" -BandwidthInMbps 1000 `
+          -ActivationKey $activationKey
+
+      $getCircuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+
+      Assert-AreEqual "MultiCloud_MeteredData" $getCircuit.Sku.Name
+      Assert-AreEqual "MultiCloud" $getCircuit.Sku.Tier
+      Assert-AreEqual "AWS" $getCircuit.ServiceProviderProperties.ServiceProviderName
+      Assert-NotNull $getCircuit.ActivationKey
+      Assert-AreEqual "Maximum" $getCircuit.ResiliencyLevel
+
+      $delete = Remove-AzExpressRouteCircuit -ResourceGroupName $rgname -name $circuitName -PassThru -Force
+      Assert-AreEqual true $delete
+    }
+    finally
+    {
+      Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Verifies that passing both -PartnerAccountId and -ActivationKey together fails with a client-side error.
+#>
+function Test-ExpressRouteCircuitMultiCloudMutualExclusion
+{
+    $rgname = Get-ResourceGroupName
+    $circuitName = Get-ResourceName
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $location = Get-ProviderLocation "Microsoft.Network/expressRouteCircuits" "West US 2"
+
+    try
+    {
+      $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation
+
+      Assert-ThrowsContains {
+          New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname `
+              -SkuTier MultiCloud -SkuFamily MeteredData `
+              -ServiceProviderName "AWS" -PeeringLocation "uswest2" -BandwidthInMbps 500 `
+              -PartnerAccountId "123456789012" -ActivationKey "dGVzdC1hY3RpdmF0aW9uLWtleQ=="
+      } "mutually exclusive"
+    }
+    finally
+    {
+      Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Tests provisioning an ExpressRouteCircuit on an ExpressRouteLag resource and verifies the
+circuit -> LAG reference and the read-only LAG -> circuits back-reference.
+#>
+function Test-ExpressRouteCircuitOnExpressRouteLagCRUD
+{
+    # Setup
+    $rgname = Get-ResourceGroupName
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $lagName = Get-ResourceName
+    $circuitName = Get-ResourceName
+    $lagResourceType = "Microsoft.Network/expressRouteLags"
+    $lagLocation = Get-ProviderLocation $lagResourceType
+    $location = Get-ProviderLocation "Microsoft.Network/expressRouteCircuits"
+    $peeringLocation = "OnPrem"
+    $encapsulation = "QinQ"
+    $lagBandwidthInGbps = 10
+    $numberOfPorts = 3
+    $lacpTimer = "fast"
+    $minimumActivePortsRequired = 2
+    $circuitBandwidthInGbps = 5.0
+
+    try
+    {
+      $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation
+
+      # Create the ExpressRouteLag the circuit will be provisioned on
+      $lag = New-AzExpressRouteLag -ResourceGroupName $rgname -Name $lagName -Location $lagLocation -PeeringLocation $peeringLocation -Encapsulation $encapsulation -BandwidthInGbps $lagBandwidthInGbps -NumberOfPorts $numberOfPorts -MinimumActivePortsRequired $minimumActivePortsRequired -LacpTimer $lacpTimer
+      Assert-NotNull $lag
+
+      # Create the ExpressRouteCircuit on the ExpressRouteLag
+      $circuit = New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname `
+          -SkuTier Standard -SkuFamily MeteredData `
+          -ExpressRouteLag $lag -BandwidthInGbps $circuitBandwidthInGbps
+      Assert-NotNull $circuit
+
+      # Verify the circuit references the LAG
+      $getCircuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+      Assert-NotNull $getCircuit.ExpressRouteLag
+      Assert-AreEqual $lag.Id $getCircuit.ExpressRouteLag.Id
+      Assert-AreEqual $circuitBandwidthInGbps $getCircuit.BandwidthInGbps
+
+      # Verify the LAG surfaces the read-only back-reference to the circuit
+      $getLag = Get-AzExpressRouteLag -ResourceGroupName $rgname -Name $lagName
+      Assert-NotNull $getLag.Circuits
+      Assert-True { ($getLag.Circuits | Where-Object { $_.Id -eq $getCircuit.Id }) -ne $null }
+
+      $delete = Remove-AzExpressRouteCircuit -ResourceGroupName $rgname -Name $circuitName -PassThru -Force
+      Assert-AreEqual true $delete
+
+      $delete = Remove-AzExpressRouteLag -ResourceGroupName $rgname -Name $lagName -PassThru -Force
+      Assert-AreEqual true $delete
+    }
+    finally
+    {
+      Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
 Tests ExpressRouteCircuitCRUD.
 #>
 function Test-ExpressRouteCircuitCRUD
@@ -458,6 +627,153 @@ function Test-ExpressRouteCircuitMicrosoftPeeringCRUD
 
 <#
 .SYNOPSIS
+Tests express route microsoft peering prefix validation
+#>
+function Test-ExpressRouteCircuitMicrosoftPeeringPrefixValidationCRUD
+{
+    # Setup
+    $rgname = Get-ResourceGroupName
+    $circuitName = Get-ResourceName
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $location = "centraluseuap"
+
+    try 
+    {
+        # Create the resource group
+        $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation    
+        # Create the ExpressRouteCircuit with peering
+        $advertisedPublicPrefixesV4 = "11.2.3.4/30";
+        $peering = New-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering -PeeringType MicrosoftPeering -PeerASN 33 -PrimaryPeerAddressPrefix "192.171.1.0/30" -SecondaryPeerAddressPrefix "192.171.2.0/30" -VlanId 224 -MicrosoftConfigAdvertisedPublicPrefixes @($advertisedPublicPrefixesV4) -MicrosoftConfigCustomerAsn 1000 -MicrosoftConfigRoutingRegistryName AFRINIC -LegacyMode $true 
+        $circuit = New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname -SkuTier Premium -SkuFamily MeteredData  -ServiceProviderName "bvtcustomerixp01" -PeeringLocation "boydton 1 dc" -BandwidthInMbps 200 -Peering $peering
+        
+        # Verify the peering
+        Assert-AreEqual "MicrosoftPeering" $circuit.Peerings[0].Name
+        Assert-AreEqual "MicrosoftPeering" $circuit.Peerings[0].PeeringType
+        Assert-AreEqual "192.171.1.0/30" $circuit.Peerings[0].PrimaryPeerAddressPrefix
+        Assert-AreEqual "192.171.2.0/30" $circuit.Peerings[0].SecondaryPeerAddressPrefix
+        Assert-AreEqual "224" $circuit.Peerings[0].VlanId
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig
+        Assert-AreEqual "1000" $circuit.Peerings[0].MicrosoftPeeringConfig.CustomerASN
+        Assert-AreEqual "AFRINIC" $circuit.Peerings[0].MicrosoftPeeringConfig.RoutingRegistryName
+        Assert-AreEqual 1 @($circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixes).Count
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixesState
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV4 $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+        
+        # Get prefix info from circuit
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        $prefixInfo = Get-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv4 -Prefix $advertisedPublicPrefixesV4
+        
+        # Verify prefix Info
+        Assert-NotNull $prefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV4 $prefixInfo.Prefix
+
+        # Update prefix validation Info
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        Set-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv4 -Prefix $advertisedPublicPrefixesV4 -Signature "Signature1"
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+
+        # Verify prefix Info
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV4 $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+        Assert-AreEqual "Signature1" $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Signature
+
+        # Remove prefix validation Info
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        Remove-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv4 -Prefix $advertisedPublicPrefixesV4
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+
+        # Verify prefix Info
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+
+        # Add new prefix validation Info
+        Add-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv4 -Prefix $advertisedPublicPrefixesV4 -Signature "Signature2"
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+
+         # Verify prefix Info
+        Assert-NotNull $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV4 $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+        Assert-AreEqual "Signature2" $circuit.Peerings[0].MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Signature
+
+        # Set a new IPv6 peering
+        $primaryPeerAddressPrefixV6 = "fc00::/126";
+        $secondaryPeerAddressPrefixV6 = "fc00::/126";
+        $customerAsnV6 = 2000;
+        $routingRegistryNameV6 = "RADB";
+        $advertisedPublicPrefixesV6 = "fc02::1/128";
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname | Set-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering -PeeringType MicrosoftPeering -PeerASN 44 -PrimaryPeerAddressPrefix $primaryPeerAddressPrefixV6 -SecondaryPeerAddressPrefix $secondaryPeerAddressPrefixV6 -VlanId 555 -MicrosoftConfigAdvertisedPublicPrefixes @($advertisedPublicPrefixesV6) -MicrosoftConfigCustomerAsn $customerAsnV6 -MicrosoftConfigRoutingRegistryName $routingRegistryNameV6 -PeerAddressType IPv6 | Set-AzExpressRouteCircuit 
+        $p = $circuit | Get-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering
+        
+        Assert-AreEqual "MicrosoftPeering" $p.Name
+        Assert-AreEqual "MicrosoftPeering" $p.PeeringType
+        Assert-AreEqual "44" $p.PeerASN
+        Assert-AreEqual $primaryPeerAddressPrefixV6 $p.Ipv6PeeringConfig.PrimaryPeerAddressPrefix
+        Assert-AreEqual $secondaryPeerAddressPrefixV6 $p.Ipv6PeeringConfig.SecondaryPeerAddressPrefix
+        Assert-AreEqual "555" $p.VlanId
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig
+        Assert-AreEqual $customerAsnV6 $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.CustomerASN
+        Assert-AreEqual $routingRegistryNameV6 $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.RoutingRegistryName
+        Assert-AreEqual 1 @($p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixes).Count
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixesState
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV6 $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+
+        # Get prefix info from circuit
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        $prefixInfo = Get-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv6 -Prefix $advertisedPublicPrefixesV6
+        
+        # Verify prefix Info
+        Assert-NotNull $prefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV6 $prefixInfo.Prefix
+
+        # Update prefix validation Info
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        Set-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv6 -Prefix $advertisedPublicPrefixesV6 -Signature "Signature1"
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+        $p = $circuit | Get-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering
+
+        # Verify prefix Info
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV6 $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+        Assert-AreEqual "Signature1" $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Signature
+
+        # Remove prefix validation Info
+        $circuit = Get-AzExpressRouteCircuit -Name $circuitName -ResourceGroupName $rgname
+        Remove-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv6 -Prefix $advertisedPublicPrefixesV6
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+        $p = $circuit | Get-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering
+
+        # Verify prefix Info
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+
+        # Add new prefix validation Info
+        Add-AzExpressRouteCircuitMicrosoftPeeringPrefixConfig -ExpressRouteCircuit $circuit -PeerAddressType IPv6 -Prefix $advertisedPublicPrefixesV6 -Signature "Signature2"
+        Set-AzExpressRouteCircuit -ExpressRouteCircuit $circuit
+        $p = $circuit | Get-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering
+
+        # Verify prefix Info
+        Assert-NotNull $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo
+        Assert-AreEqual $advertisedPublicPrefixesV6 $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Prefix
+        Assert-AreEqual "Signature2" $p.Ipv6PeeringConfig.MicrosoftPeeringConfig.AdvertisedPublicPrefixInfo[0].Signature
+
+        # Delete Peering and Circuit
+        Remove-AzExpressRouteCircuitPeeringConfig -Name MicrosoftPeering -ExpressRouteCircuit $circuit -PeerAddressType All | Set-AzExpressRouteCircuit 
+        $delete = Remove-AzExpressRouteCircuit -ResourceGroupName $rgname -name $circuitName -PassThru -Force
+        Assert-AreEqual true $delete
+            
+        $list = Get-AzExpressRouteCircuit -ResourceGroupName $rgname
+        Assert-AreEqual 0 @($list).Count
+
+    }
+    finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
 Tests ExpressRouteCircuitAuthorizationCRUD.
 #>
 function Test-ExpressRouteCircuitAuthorizationCRUD
@@ -519,6 +835,54 @@ function Test-ExpressRouteCircuitAuthorizationCRUD
     finally
     {
     # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Tests retrieving the authorization key for an ExpressRoute circuit authorization.
+#>
+function Test-ExpressRouteCircuitAuthorizationKey
+{
+    # Setup
+    $rgname = Get-ResourceGroupName
+    $circuitName = Get-ResourceName
+    $authorizationName = "testkey"
+    $rglocation = Get-ProviderLocation ResourceManagement
+    $location = Get-ProviderLocation "Microsoft.Network/expressRouteCircuits" "Brazil South"
+
+    try
+    {
+        # Create the resource group
+        $resourceGroup = New-AzResourceGroup -Name $rgname -Location $rglocation
+
+        # Create the ExpressRouteCircuit with an authorization
+        $authorization = New-AzExpressRouteCircuitAuthorization -Name $authorizationName
+        $circuit = New-AzExpressRouteCircuit -Name $circuitName -Location $location -ResourceGroupName $rgname -SkuTier Standard -SkuFamily MeteredData -ServiceProviderName "equinix" -PeeringLocation "Silicon Valley" -BandwidthInMbps 500 -Authorization $authorization
+
+        #verification
+        Assert-AreEqual $circuitName $circuit.Name
+        Assert-AreEqual 1 @($circuit.Authorizations).Count
+        Assert-AreEqual $authorizationName $circuit.Authorizations[0].Name
+
+        # get the authorization key by name
+        $key = Get-AzExpressRouteCircuitAuthorizationKey -ResourceGroupName $rgname -CircuitName $circuitName -Name $authorizationName
+        Assert-NotNull $key
+        Assert-NotNull $key.AuthorizationKey
+
+        # get the authorization key from the circuit object (pipeline)
+        $keyFromObject = $circuit | Get-AzExpressRouteCircuitAuthorizationKey -Name $authorizationName
+        Assert-NotNull $keyFromObject
+        Assert-AreEqual $key.AuthorizationKey $keyFromObject.AuthorizationKey
+
+        # Delete Circuit
+        $delete = Remove-AzExpressRouteCircuit -ResourceGroupName $rgname -name $circuitName -PassThru -Force
+        Assert-AreEqual true $delete
+    }
+    finally
+    {
+        # Cleanup
         Clean-ResourceGroup $rgname
     }
 }

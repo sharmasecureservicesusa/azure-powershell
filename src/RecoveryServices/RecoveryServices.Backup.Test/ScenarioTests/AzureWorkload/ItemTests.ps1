@@ -22,6 +22,76 @@ $resourceIdForFileDB = $resourceId
 $policyName = "HourlyLogBackup"
 $instanceName = "sqlinstance;mssqlserver"
 
+function Test-AzureVmWorkloadCrossRegionRestore
+{
+	$resourceGroupName = "hiagarg"
+	$vaultId = "/subscriptions/38304e13-357e-405e-9e9a-220351dcce8c/resourceGroups/hiagarg/providers/Microsoft.RecoveryServices/vaults/hiagaVault"
+	$sourceDBName = "master"
+	$location = "centraluseuap"
+	$recoveryPointId = "159973507264917" # $rp[1].RecoveryPointId
+	$itemName = "SQLDataBase;mssqlserver;master"
+	$containerNameSubstr = "sql-pstest-vm2"
+
+
+	$targetResourceGroup = "clitest-rg-donotuse"
+	$targetVault = "clitest-vault-secondary-donotuse"
+	$targetDBName = "model_restored_08_12_2023_1745"
+	$overwrite = "Yes"
+
+	try
+	{   
+		$secvault = Get-AzRecoveryServicesVault -ResourceGroupName $targetResourceGroup -Name $targetVault
+		$item = Get-AzRecoveryServicesBackupItem -BackupManagementType AzureWorkload -WorkloadType MSSQL -VaultId $vaultId -UseSecondaryRegion | Where-Object { $_.Name -eq $itemName -and $_.ContainerName -match $containerNameSubstr}
+
+		$rp = Get-AzRecoveryServicesBackupRecoveryPoint -Item $item[0] -VaultId $vaultId -UseSecondaryRegion -RecoveryPointId $recoveryPointId
+
+		$seccontainer =  Get-AzRecoveryServicesBackupContainer -ContainerType AzureVMAppContainer -VaultId $secvault.ID
+		$secitem = Get-AzRecoveryServicesBackupItem -Container $seccontainer -VaultId $secvault.ID -WorkloadType MSSQL
+
+		$targetInstance = Get-AzRecoveryServicesBackupProtectableItem -WorkloadType MSSQL -ItemType SQLInstance -VaultId $secvault.ID		 
+
+		$workloadConfig = Get-AzRecoveryServicesBackupWorkloadRecoveryConfig -RecoveryPoint $rp[0] -TargetItem $targetInstance -AlternateWorkloadRestore -VaultId $vaultId -TargetContainer $seccontainer[0] -UseSecondaryRegion
+
+		$workloadConfig.RestoredDBName = $targetDBName
+		$workloadConfig.OverwriteWLIfpresent = $overwrite
+
+		$crrJob = Restore-AzRecoveryServicesBackupItem -WLRecoveryConfig $workloadConfig -VaultId $vaultID -RestoreToSecondaryRegion -VaultLocation $location
+  
+		while($crrJob.Status -eq "InProgress"){
+			Start-TestSleep -Seconds 12
+			$crrJob = Get-AzRecoveryServicesBackupJobDetail -VaultId $vaultId -UseSecondaryRegion -JobId $crrJob.JobId -VaultLocation $location
+		}
+
+		Assert-True {$crrJob.Status -eq "Completed"}
+	}
+	finally	
+	{						
+		# no cleanup
+	}
+}
+
+function Test-AzureVmWorkloadCrossSubscriptionRestore
+{
+	$resourceGroupName = "sqlcontainer-pstest-rg"
+	$vaultName = "sqlcontainer-pstest-vault"
+	$location = "centraluseuap"
+
+	try
+	{
+		$vault = Get-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName
+		Assert-True { $vault.Properties.RestoreSettings.CrossSubscriptionRestoreSettings.CrossSubscriptionRestoreState -eq "Enabled" }
+
+		# Disable/Enable CSR state
+		$vault = Update-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName -CrossSubscriptionRestoreState Disabled
+		Assert-True { $vault.Properties.RestoreSettings.CrossSubscriptionRestoreSettings.CrossSubscriptionRestoreState -eq "Disabled" }
+	}
+	finally	
+	{						
+		$vault = Update-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName -CrossSubscriptionRestoreState Enabled
+		Assert-True { $vault.Properties.RestoreSettings.CrossSubscriptionRestoreSettings.CrossSubscriptionRestoreState -eq "Enabled" }
+	}
+}
+
 function Test-AzureVmWorkloadProtectableItem
 {
 	try
@@ -261,33 +331,33 @@ function Test-AzureVmWorkloadEnableAutoProtectableItem
 
 function Test-AzureVmWorkloadBackupProtectionItem
 {
+	$resourceGroupName = "sql-p0bvt-longhaul-eacan"
+	$vaultName = "DBBVTLongHaulTestVault"
+	$sourceDBName = "model"
+	$serverName = "p0-sqllonghaul"
+	$instanceName = "MSSQLSERVER"
+
 	try
-	{
+	{   
+		# test trigger adhoc backup
 		$vault = Get-AzRecoveryServicesVault -ResourceGroupName $resourceGroupName -Name $vaultName
-		$container = Register-AzRecoveryServicesBackupContainer `
-			-ResourceId $resourceId `
-			-BackupManagementType AzureWorkload `
-			-WorkloadType MSSQL `
-			-VaultId $vault.ID `
-			-Force
 
-		Enable-Protection $vault $container
+		$item = @(Get-AzRecoveryServicesBackupItem -BackupManagementType AzureWorkload -WorkloadType MSSQL -VaultId $vault.ID -DeleteState NotDeleted |
+			Where-Object { $_.ServerName -eq $serverName -and $_.ParentName -eq $instanceName -and $_.FriendlyName -eq $sourceDBName })
 
-		$item = Get-AzRecoveryServicesBackupItem `
-			-VaultId $vault.ID `
-			-Container $container `
-			-WorkloadType MSSQL;
+		Assert-AreEqual $item.Count 1
+		Assert-AreEqual $item[0].ProtectionState "Protected"
 
 		$backupJob = Backup-AzRecoveryServicesBackupItem `
 			-VaultId $vault.ID `
-			-Item $item `
+			-Item $item[0] `
 			-BackupType "Full" | Wait-AzRecoveryServicesBackupJob -VaultId $vault.ID
 
 		Assert-True { $backupJob.Status -eq "Completed" }
 	}
 	finally
 	{
-		Cleanup-Vault $vault $item $container
+		# no cleanup
 	}
 }
 
@@ -463,7 +533,7 @@ function Test-AzureVmWorkloadFullRestore
 			-Item $item | Get-AzRecoveryServicesBackupWorkloadRecoveryConfig `
 				-VaultId $vault.ID `
 				-TargetItem $protectableInstances[0] `
-				–AlternateWorkloadRestore | Restore-AzRecoveryServicesBackupItem `
+				-AlternateWorkloadRestore | Restore-AzRecoveryServicesBackupItem `
 					-VaultId $vault.ID | Wait-AzureRmRecoveryServicesBackupJob -VaultId $vault.ID
 		
 		Assert-True { $restoreJob1.Status -eq "Completed" }
@@ -471,7 +541,7 @@ function Test-AzureVmWorkloadFullRestore
 		$restoreConfig2 = Get-AzRecoveryServicesBackupWorkloadRecoveryConfig `
 			-VaultId $vault.ID `
 			-RecoveryPoint $recoveryPoint[0] `
-			–OriginalWorkloadRestore;
+			-OriginalWorkloadRestore;
 
 		Assert-NotNull $restoreConfig2
 
@@ -506,7 +576,7 @@ function Test-AzureVmWorkloadFullRestore
 			-PointInTime $recoveryLogChain[0].StartTime.AddMinutes(1) `
 			-Item $item[0] `
 			-TargetItem $protectableInstances[0] `
-			–AlternateWorkloadRestore;
+			-AlternateWorkloadRestore;
 
 		Assert-NotNull $restoreConfig3
 
@@ -520,7 +590,7 @@ function Test-AzureVmWorkloadFullRestore
 			-VaultId $vault.ID `
 			-PointInTime $recoveryLogChain[0].StartTime.AddMinutes(1) `
 			-Item $item[0] `
-			–OriginalWorkloadRestore;
+			-OriginalWorkloadRestore;
 
 		Assert-NotNull $restoreConfig4
 
@@ -595,7 +665,7 @@ function Test-AzureVmWorkloadFullRestoreWithFiles
 			-Item $item | Get-AzRecoveryServicesBackupWorkloadRecoveryConfig `
 				-VaultId $vault.ID `
 				-TargetItem $protectableInstances[0] `
-				–AlternateWorkloadRestore | Restore-AzRecoveryServicesBackupItem `
+				-AlternateWorkloadRestore | Restore-AzRecoveryServicesBackupItem `
 					-VaultId $vault.ID | Wait-AzureRmRecoveryServicesBackupJob -VaultId $vault.ID
 		
 		Assert-True { $restoreJob1.Status -eq "Completed" }

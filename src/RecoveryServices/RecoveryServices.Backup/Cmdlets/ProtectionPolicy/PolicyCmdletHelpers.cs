@@ -57,6 +57,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
         /// </summary>
         /// <param name="policyName">Name of the policy to be fetched</param>
         /// <param name="serviceClientAdapter">Service client adapter with which to make calls</param>
+        /// <param name="vaultName"></param>
+        /// <param name="resourceGroupName"></param>
         /// <returns></returns>
         public static ProtectionPolicyResource GetProtectionPolicyByName(
             string policyName,
@@ -77,15 +79,30 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets
             catch (AggregateException exception)
             {
                 // if http response is NotFound - then ignore and return NULL response
-                if (exception.InnerException != null && exception.InnerException is CloudException)
+                if (exception.InnerException is CloudException cloudEx)
                 {
-                    var cloudEx = exception.InnerException as CloudException;
                     if (cloudEx.Response != null)
                     {
                         if (cloudEx.Response.StatusCode != SystemNet.HttpStatusCode.NotFound)
                         {
                             Logger.Instance.WriteDebug("CloudException Response statusCode: " +
                                                         cloudEx.Response.StatusCode);
+                            throw;
+                        }
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                else if (exception.InnerException is ErrorResponseException responseEx)
+                {
+                    if (responseEx.Response != null)
+                    {
+                        if (responseEx.Response.StatusCode != SystemNet.HttpStatusCode.NotFound)
+                        {
+                            Logger.Instance.WriteDebug("ErrorResponseException Response statusCode: " +
+                                                        responseEx.Response.StatusCode);
                             throw;
                         }
                     }

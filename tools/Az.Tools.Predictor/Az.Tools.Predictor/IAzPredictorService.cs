@@ -14,8 +14,9 @@
 
 using System.Collections.Generic;
 using System.Management.Automation.Language;
-using System.Management.Automation.Subsystem;
+using System.Management.Automation.Subsystem.Prediction;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Microsoft.Azure.PowerShell.Tools.AzPredictor
 {
@@ -29,16 +30,19 @@ namespace Microsoft.Azure.PowerShell.Tools.AzPredictor
         /// </summary>
         /// <param name="context">User input context from PSReadLine.</param>
         /// <param name="suggestionCount">The number of suggestion to return.</param>
-        /// <param name="cancellationToken">The cancellation token</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         /// <param name="maxAllowedCommandDuplicate">The maximum amount of the same commnds in the list of predictions.</param>
-        /// <returns>The suggestions for <paramref name="context"/>. The maximum number of suggestions is <paramref name="suggestionCount"/>. A null will be returned if there the user input context isn't valid/supported at all.</returns>
+        /// <returns>The suggestions for <paramref name="context"/>. The maximum number of suggestions is <paramref name="suggestionCount"/>.</returns>
         public CommandLineSuggestion GetSuggestion(PredictionContext context, int suggestionCount, int maxAllowedCommandDuplicate, CancellationToken cancellationToken);
 
         /// <summary>
         /// Requests predictions, given a command string.
         /// </summary>
         /// <param name="commands">A list of commands.</param>
-        public void RequestPredictions(IEnumerable<string> commands);
+        /// <param name="requestId">The guid to correlate the telemetry event and the http request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <returns>Null when no request is made. The boolean values indicates a request is made and whether it's successful.</returns>
+        public Task<(bool, CommandLineSummary)?> RequestPredictionsAsync(IEnumerable<string> commands, string requestId, CancellationToken cancellationToken);
 
         /// <summary>
         /// Record the history from PSReadLine.
@@ -47,8 +51,8 @@ namespace Microsoft.Azure.PowerShell.Tools.AzPredictor
         public void RecordHistory(CommandAst history);
 
         /// <summary>
-        /// Return true if command is part of known set of Az cmdlets, false otherwise.
+        /// Return true if command of the name is part of known set of Az cmdlets, false otherwise.
         /// </summary>
-        public bool IsSupportedCommand(string cmd);
+        public bool IsSupportedCommand(string commandName);
     }
 }

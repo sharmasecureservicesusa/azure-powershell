@@ -55,14 +55,14 @@ function Create-VM(
 
 		$UserName='demouser'
 		$PasswordString = $(Get-RandomSuffix 12)
-		$Password=$PasswordString| ConvertTo-SecureString -Force -AsPlainText
+		$Password=$PasswordString + "Aa." | ConvertTo-SecureString -Force -AsPlainText
 		$Credential=New-Object PSCredential($UserName,$Password)
 
 		$tags = @{"MabUsed"="Yes"}
 		$tags += @{"Owner"="sarath"}
 		$tags += @{"Purpose"="PSTest"}
 		$tags += @{"AutoShutDown"="No"}
-		$tags += @{"DeleteBy"="05-2020"}
+		$tags += @{"DeleteBy"="06-2022"}
 
 		$vmConfig = New-AzVMConfig -VMName $vmName -VMSize Standard_D1_v2 | `
 			Set-AzVMOperatingSystem -Windows -ComputerName $vmName -Credential $Credential | `
@@ -141,7 +141,7 @@ function Create-UnmanagedVM(
 		$tags += @{"Owner"="sarath"}
 		$tags += @{"Purpose"="PSTest"}
 		$tags += @{"AutoShutDown"="No"}
-		$tags += @{"DeleteBy"="05-2020"}
+		$tags += @{"DeleteBy"="06-2022"}
 
 		$sa = Get-AzStorageAccount -ResourceGroupName $resourceGroupName -Name $saname
 		$diskName = "mydisk"
@@ -231,20 +231,37 @@ function Delete-Vault($vault)
 		}
 	}
 
-	Remove-AzRecoveryServicesVault -Vault $vault
+	try {
+		$remove = Remove-AzRecoveryServicesVault -Vault $vault
+	}
+	catch {
+		if ($_.Exception.Message -like "*NotFound*" -or $_.Exception.Message -like "*not found*") {
+			# Vault not found - continue silently as it's already deleted
+			Write-Verbose "Vault $($vault.Name) not found - already deleted or doesn't exist"
+		}
+		else {
+			# Re-throw other errors
+			throw
+		}
+	}
 }
 
-<# 
-.SYNOPSIS
-Sleeps but only during recording.
-#>
- 
-function Start-TestSleep($milliseconds)
+function Delete-VM(
+	[string] $rgName,
+	[string] $vmName)
 {
-    if ([Microsoft.Azure.Test.HttpRecorder.HttpMockServer]::Mode -ne [Microsoft.Azure.Test.HttpRecorder.HttpRecorderMode]::Playback)
-    {
-        Start-Sleep -Milliseconds $milliseconds
-    }
+	Remove-AzVM -ResourceGroupName $rgName -Name $vmName -Force
+}
+
+function Delete-AllDisks(
+	[string] $resourceGroupName,
+	[string] $diskName)
+{
+	$disks = Get-AzDisk -ResourceGroupName $resourceGroupName | where { $_.Name -match $diskName }
+
+	foreach ($disk in $disks){
+		Remove-AzDisk -ResourceGroupName $resourceGroupName -DiskName $disk.Name -Force
+	}
 }
 
 function Enable-Protection(
@@ -253,7 +270,7 @@ function Enable-Protection(
 	[string] $resourceGroupName = "")
 {
     # Sleep to give the service time to add the default policy to the vault
-    Start-TestSleep 5000
+    Start-TestSleep -Seconds 5
 	$container = Get-AzRecoveryServicesBackupContainer `
 		-VaultId $vault.ID `
 		-ContainerType AzureVM `
@@ -264,11 +281,24 @@ function Enable-Protection(
 		$resourceGroupName = $vm.ResourceGroupName
 	}
 
-	if ($container -eq $null)
+	if ($container -eq $null -or $container.Status -ne "Registered")
 	{
 		$policy = Get-AzRecoveryServicesBackupProtectionPolicy `
 			-VaultId $vault.ID `
 			-Name "DefaultPolicy";
+
+		if($container -ne $null -and $container.Status -eq "SoftDeleted"){
+			$item = Get-AzRecoveryServicesBackupItem `
+			  -VaultId $vault.ID `
+			  -Container $container `
+			  -WorkloadType AzureVM `
+			  -Name $vm.Name
+
+			if ($item.ProtectionState -eq "ProtectionStopped")
+			{
+				Undo-AzRecoveryServicesBackupItemDeletion -Item $item -VaultId $vault.ID -Force
+			}
+		}
 	
 		Enable-AzRecoveryServicesBackupProtection `
 			-VaultId $vault.ID `
@@ -287,6 +317,30 @@ function Enable-Protection(
 		-Container $container `
 		-WorkloadType AzureVM `
 		-Name $vm.Name
+
+	if ($item -eq $null -or $item.ProtectionState -eq "ProtectionStopped")
+	{
+		if ($item.ProtectionState -eq "ProtectionStopped")
+		{
+			Undo-AzRecoveryServicesBackupItemDeletion -Item $item -VaultId $vault.ID -Force
+		}
+
+		$policy = Get-AzRecoveryServicesBackupProtectionPolicy `
+			-VaultId $vault.ID `
+			-Name "DefaultPolicy";
+
+		Enable-AzRecoveryServicesBackupProtection `
+			-VaultId $vault.ID `
+			-Policy $policy `
+			-Name $vm.Name `
+			-ResourceGroupName $resourceGroupName | Out-Null
+
+		$item = Get-AzRecoveryServicesBackupItem `
+		-VaultId $vault.ID `
+		-Container $container `
+		-WorkloadType AzureVM `
+		-Name $vm.Name
+	}
 
 	return $item
 }

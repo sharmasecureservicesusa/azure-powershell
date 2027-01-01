@@ -12,19 +12,22 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Hyak.Common;
+using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
+using Microsoft.Azure.Commands.Common.Authentication.Abstractions.Interfaces;
+using Microsoft.Azure.Commands.Common.Authentication.Authentication;
+using Microsoft.Azure.Commands.Common.Authentication.Properties;
+using Microsoft.Azure.Commands.Common.Authentication.Utilities;
+using Microsoft.Azure.Commands.Common.Exceptions;
+using Microsoft.Azure.Commands.ResourceManager.Common;
+using Microsoft.Identity.Client;
+using Microsoft.Rest;
+using Microsoft.WindowsAzure.Commands.Common;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security;
 using System.Threading.Tasks;
-
-using Hyak.Common;
-
-using Microsoft.Azure.Commands.Common.Authentication.Abstractions;
-using Microsoft.Azure.Commands.Common.Authentication.Authentication;
-using Microsoft.Azure.Commands.Common.Authentication.Properties;
-using Microsoft.Azure.Commands.Common.Exceptions;
-using Microsoft.Identity.Client;
-using Microsoft.Rest;
 
 namespace Microsoft.Azure.Commands.Common.Authentication.Factories
 {
@@ -36,14 +39,18 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             DefaultMSILoginUri = "http://169.254.169.254/metadata/identity/oauth2/token",
             DefaultBackupMSILoginUri = "http://localhost:50342/oauth2/token";
 
+        public const string TokenCacheParameterName = "tokenCache";
+        public const string ResourceIdParameterName = "resourceId";
+        public const string CmdletContextParameterName = "cmdletContext";
+        public const string ClaimsChallengeParameterName = "claimsChallenge";
+
         public AuthenticationFactory()
         {
             _getKeyStore = () =>
             {
-                IServicePrincipalKeyStore keyStore = null;
-                if (!AzureSession.Instance.TryGetComponent(ServicePrincipalKeyStore.Name, out keyStore))
+                if (!AzureSession.Instance.TryGetComponent(AzKeyStore.Name, out AzKeyStore keyStore))
                 {
-                    keyStore = new ServicePrincipalKeyStore();
+                    keyStore = null;
                 }
 
                 return keyStore;
@@ -61,9 +68,9 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             };
         }
 
-        private Func<IServicePrincipalKeyStore> _getKeyStore;
-        private IServicePrincipalKeyStore _keyStore;
-        public IServicePrincipalKeyStore KeyStore
+        private readonly Func<AzKeyStore> _getKeyStore;
+        private AzKeyStore _keyStore;
+        public AzKeyStore KeyStore
         {
             get
             {
@@ -82,91 +89,20 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
 
         private Func<IAuthenticatorBuilder> _getAuthenticator;
         internal IAuthenticatorBuilder Builder => _getAuthenticator();
-       
+
         public ITokenProvider TokenProvider { get; set; }
 
         /// <summary>
-        /// 
+        /// Authenticates an Azure account, service principal, or managed identity against Entra ID and obtains an access token.
         /// </summary>
-        /// <param name="account"></param>
-        /// <param name="environment"></param>
-        /// <param name="tenant"></param>
-        /// <param name="password"></param>
-        /// <param name="promptBehavior"></param>
-        /// <param name="promptAction"></param>
-        /// <param name="tokenCache"></param>
-        /// <param name="resourceId"></param>
-        /// <returns></returns>
-        public IAccessToken Authenticate(
-            IAzureAccount account,
-            IAzureEnvironment environment,
-            string tenant,
-            SecureString password,
-            string promptBehavior,
-            Action<string> promptAction,
-            IAzureTokenCache tokenCache,
-            string resourceId = AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId)
-        {
-            IAccessToken token = null;
-
-            PowerShellTokenCacheProvider tokenCacheProvider;
-            if (!AzureSession.Instance.TryGetComponent(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey, out tokenCacheProvider))
-            {
-                throw new NullReferenceException(Resources.AuthenticationClientFactoryNotRegistered);
-            }
-
-            Task<IAccessToken> authToken;
-            var processAuthenticator = Builder.Authenticator;
-            var retries = 5;
-            while (retries-- > 0)
-            {
-                try
-                {
-                    while (processAuthenticator != null && processAuthenticator.TryAuthenticate(GetAuthenticationParameters(tokenCacheProvider, account, environment, tenant, password, promptBehavior, promptAction, tokenCache, resourceId), out authToken))
-                    {
-                        token = authToken?.ConfigureAwait(false).GetAwaiter().GetResult();
-                        if (token != null)
-                        {
-                            // token.UserId is null when getting tenant token in ADFS environment
-                            account.Id = token.UserId ?? account.Id;
-                            if (!string.IsNullOrEmpty(token.HomeAccountId))
-                            {
-                                account.SetProperty(AzureAccount.Property.HomeAccountId, token.HomeAccountId);
-                            }
-                            break;
-                        }
-
-                        processAuthenticator = processAuthenticator.Next;
-                    }
-                }
-                catch (Exception e)
-                {
-                    if (!IsTransientException(e) || retries == 0)
-                    {
-                        throw;
-                    }
-
-                    TracingAdapter.Information(string.Format("[AuthenticationFactory] Exception caught when calling TryAuthenticate, retrying authentication - Exception message: '{0}'", e.Message));
-                    continue;
-                }
-
-                break;
-            }
-
-            return token;
-        }
-
-        private static bool IsTransientException(Exception e)
-        {
-            var msalException = e.InnerException as MsalServiceException;
-            if(msalException != null)
-            {
-                return msalException.ErrorCode == MsalError.RequestTimeout ||
-                    msalException.ErrorCode == MsalError.ServiceNotAvailable;
-            }
-            return false;
-        }
-
+        /// <param name="account">The Azure account to authenticate.</param>
+        /// <param name="environment">The Azure environment to authenticate against.</param>
+        /// <param name="tenant">The tenant ID or name to authenticate with.</param>
+        /// <param name="password">The password for the account, if applicable.</param>
+        /// <param name="promptBehavior">The prompt behavior to use during authentication.</param>
+        /// <param name="promptAction">Action to execute when a prompt is required.</param>
+        /// <param name="resourceId">The resource identifier to authenticate for.</param>
+        /// <returns>An access token for the authenticated principal.</returns>
         public IAccessToken Authenticate(
             IAzureAccount account,
             IAzureEnvironment environment,
@@ -184,6 +120,216 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                 promptAction,
                 null,
                 resourceId);
+        }
+
+        /// <summary>
+        /// Authenticates an Azure account, service principal, or managed identity against Entra ID and obtains an access token.
+        /// </summary>
+        /// <param name="account">The Azure account to authenticate.</param>
+        /// <param name="environment">The Azure environment to authenticate against.</param>
+        /// <param name="tenant">The tenant ID or name to authenticate with.</param>
+        /// <param name="password">The password for the account, if applicable.</param>
+        /// <param name="promptBehavior">The prompt behavior to use during authentication.</param>
+        /// <param name="promptAction">Action to execute when a prompt is required.</param>
+        /// <param name="tokenCache">The token cache to use for caching authentication results.</param>
+        /// <param name="resourceId">The resource identifier to authenticate for.</param>
+        /// <returns>An access token for the authenticated principal.</returns>
+        public IAccessToken Authenticate(
+            IAzureAccount account,
+            IAzureEnvironment environment,
+            string tenant,
+            SecureString password,
+            string promptBehavior,
+            Action<string> promptAction,
+            IAzureTokenCache tokenCache,
+            string resourceId = AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId)
+        {
+            var optionalParameters = new Dictionary<string, object>()
+            {
+                { TokenCacheParameterName, tokenCache },
+                { ResourceIdParameterName, resourceId }
+            };
+            return Authenticate(account, environment, tenant, password, promptBehavior, promptAction, optionalParameters);
+        }
+
+        /// <summary>
+        /// Authenticates an Azure account, service principal, or managed identity against Entra ID and obtains an access token.
+        /// This method supports claims challenge for conditional access scenarios and various authentication flows based on account type.
+        /// </summary>
+        /// <param name="account">The Azure account to authenticate.</param>
+        /// <param name="environment">The Azure environment to authenticate against.</param>
+        /// <param name="tenant">The tenant ID or name to authenticate with.</param>
+        /// <param name="password">The password for the account, if applicable.</param>
+        /// <param name="promptBehavior">The prompt behavior to use during authentication.</param>
+        /// <param name="promptAction">Action to execute when a prompt is required.</param>
+        /// <param name="optionalParameters">Dictionary of optional parameters that may include:
+        /// <list type="bullet">
+        ///   <item><description>tokenCache (IAzureTokenCache): The token cache to use for caching authentication results.</description></item>
+        ///   <item><description>resourceId (string): The resource identifier to authenticate for.</description></item>
+        ///   <item><description>claimsChallenge (string): Claims challenge token from a previous authentication attempt requiring additional claims.</description></item>
+        ///   <item><description>cmdletContext (ICmdletContext): Context for the cmdlet executing the authentication.</description></item>
+        /// </list>
+        /// </param>
+        /// <returns>An access token for the authenticated principal.</returns>
+        public IAccessToken Authenticate(
+            IAzureAccount account,
+            IAzureEnvironment environment,
+            string tenant,
+            SecureString password,
+            string promptBehavior,
+            Action<string> promptAction,
+            IDictionary<string, object> optionalParameters)
+        {
+            var resourceId = AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId;
+            string claimsChallenge = null;
+            IAzureTokenCache tokenCache = null;
+            ICmdletContext cmdletContext = null;
+            AuthenticationTelemetry authenticationTelemetry = null;
+            
+            if (optionalParameters != null)
+            {
+                if (optionalParameters.ContainsKey(ResourceIdParameterName))
+                {
+                    resourceId = optionalParameters[ResourceIdParameterName] as string;
+                }
+
+                if (optionalParameters.ContainsKey(ClaimsChallengeParameterName))
+                {
+                    claimsChallenge = optionalParameters[ClaimsChallengeParameterName] as string;
+                }
+
+                if (optionalParameters.ContainsKey(TokenCacheParameterName))
+                {
+                    tokenCache = optionalParameters[TokenCacheParameterName] as IAzureTokenCache;
+                }
+
+                if (AzureSession.Instance.TryGetComponent(AuthenticationTelemetry.Name, out authenticationTelemetry))
+                {
+                    if (optionalParameters.ContainsKey(CmdletContextParameterName))
+                    {
+                        cmdletContext = optionalParameters[CmdletContextParameterName] as ICmdletContext;
+                    }
+                }
+            }
+
+            PowerShellTokenCacheProvider tokenCacheProvider;
+            if (!AzureSession.Instance.TryGetComponent(PowerShellTokenCacheProvider.PowerShellTokenCacheProviderKey, out tokenCacheProvider))
+            {
+                throw new NullReferenceException(Resources.AuthenticationClientFactoryNotRegistered);
+            }
+
+            Task<IAccessToken> authToken;
+            var processAuthenticator = Builder.Authenticator;
+            var retries = 5;
+            var authParamters = GetAuthenticationParameters(tokenCacheProvider, account, environment, tenant, password, promptBehavior, promptAction, claimsChallenge, tokenCache, resourceId);
+
+            IAccessToken token = null;
+            while (retries-- > 0)
+            {
+                try
+                {
+                    while (processAuthenticator != null && processAuthenticator.TryAuthenticate(authParamters, out authToken))
+                    {
+                        token = authToken?.GetAwaiter().GetResult();
+                        if (token != null)
+                        {
+                            // token.UserId is null when getting tenant token in ADFS environment
+                            account.Id = token.UserId ?? account.Id;
+                            if (!string.IsNullOrEmpty(token.HomeAccountId))
+                            {
+                                account.SetProperty(AzureAccount.Property.HomeAccountId, token.HomeAccountId);
+                            }
+                            if (cmdletContext!= null)
+                            {
+                                if (!authenticationTelemetry.PushDataRecord(cmdletContext, new AuthTelemetryRecord(Builder.Authenticator.GetDataForTelemetry(), true)))
+                                {
+                                    TracingAdapter.Information(string.Format(Resources.AuthenticationTelemetryRecordPushError, (cmdletContext?.CmdletId) ?? "Unknown"));
+                                }
+                            }
+
+                            break;
+                        }
+
+                        processAuthenticator = processAuthenticator.Next;
+                    }
+                }
+                catch (Exception e)
+                {
+                    if (!IsTransientException(e) || retries == 0)
+                    {
+                        if (cmdletContext != null)
+                        {
+                            if (!authenticationTelemetry.PushDataRecord(cmdletContext, new AuthTelemetryRecord(Builder.Authenticator.GetDataForTelemetry(), false)))
+                            {
+                                TracingAdapter.Information(string.Format(Resources.AuthenticationTelemetryRecordPushError, (cmdletContext?.CmdletId) ?? "Unknown"));
+                            }
+                        }
+                        var mfaException = AnalyzeMsalException(e, environment, tenant, resourceId);
+                        if (mfaException != null)
+                        {
+                            throw mfaException;
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                    }
+
+                    TracingAdapter.Information(string.Format("[AuthenticationFactory] Exception caught when calling TryAuthenticate, retrying authentication - Exception message: '{0}'", e.Message));
+                    continue;
+                }
+
+                break;
+            }
+            return token;
+        }
+
+        private static bool IsTransientException(Exception e)
+        {
+            var msalException = e.InnerException as MsalServiceException;
+            if (msalException != null)
+            {
+                return msalException.ErrorCode == MsalError.RequestTimeout ||
+                    msalException.ErrorCode == MsalError.ServiceNotAvailable;
+            }
+            return false;
+        }
+
+        private static AzPSAuthenticationFailedException AnalyzeMsalException(Exception exception, IAzureEnvironment environment, string tenantId, string resourceId)
+        {
+            var originalException = exception;
+            while (exception != null)
+            {
+                if (exception is MsalUiRequiredException msalUiRequiredException)
+                {
+                    string errorMessage;
+                    string desensitizedMessage;
+                    if (NeedTenantArmPermission(environment, tenantId, resourceId))
+                    {
+                        errorMessage = string.Format(Resources.ErrorMessageMsalInteractionRequiredWithTid, tenantId);
+                        desensitizedMessage = "MFA is required to access tenant";
+                    }
+                    else
+                    {
+                        errorMessage = string.Format(Resources.ErrorMsgMsalInteractionRequiredWithResourceID, resourceId);
+                        desensitizedMessage = "MFA is required to access resource";
+                    }
+                    return new AzPSAuthenticationFailedException(
+                        errorMessage,
+                        msalUiRequiredException.ErrorCode,
+                        originalException,
+                        desensitizedMessage: desensitizedMessage);
+                }
+                exception = exception.InnerException;
+            }
+
+            return null;
+        }
+
+        private static bool NeedTenantArmPermission(IAzureEnvironment environment, string tenantId, string resourceId)
+        {
+            return !string.IsNullOrEmpty(tenantId) && !string.IsNullOrEmpty(resourceId) &&
+                string.Equals(environment.GetEndpoint(resourceId), environment.GetEndpoint(AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId));
         }
 
         public SubscriptionCloudCredentials GetSubscriptionCloudCredentials(IAzureContext context)
@@ -254,7 +400,6 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                                 null,
                                 ShowDialog.Never,
                                 null,
-                                null,
                                 context.Environment.GetTokenAudience(targetEndpoint));
 
                 TracingAdapter.Information(
@@ -276,13 +421,21 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
         }
 
 
-        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context)
+        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context, ICmdletContext cmdletContext)
         {
-            return GetServiceClientCredentials(context,
-                AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId);
+            return GetServiceClientCredentials(context, AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId, cmdletContext);
         }
 
-        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context, string targetEndpoint)
+        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context, string targetEndpoint, ICmdletContext cmdletContext)
+        {
+            if (context == null)
+            {
+                throw new AzPSApplicationException("Azure context is empty");
+            }
+            return GetServiceClientCredentials(context, targetEndpoint, context.Environment.GetTokenAudience(targetEndpoint), cmdletContext);
+        }
+
+        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context, string targetEndpoint, string resourceId, ICmdletContext cmdletContext)
         {
             if (context.Account == null)
             {
@@ -293,7 +446,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                 case AzureAccount.AccountType.Certificate:
                     throw new NotSupportedException(AzureAccount.AccountType.Certificate.ToString());
                 case AzureAccount.AccountType.AccessToken:
-                    return new RenewingTokenCredential(new ExternalAccessToken (GetEndpointToken(context.Account, targetEndpoint), () => GetEndpointToken(context.Account, targetEndpoint)));
+                    return new RenewingTokenCredential(new ExternalAccessToken(GetEndpointToken(context.Account, targetEndpoint), () => GetEndpointToken(context.Account, targetEndpoint)));
             }
 
 
@@ -325,15 +478,15 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                 switch (context.Account.Type)
                 {
                     case AzureAccount.AccountType.ManagedService:
-                        token = GetManagedServiceToken(
-                                context.Account,
-                                context.Environment,
-                                tenant,
-                            context.Environment.GetTokenAudience(targetEndpoint));
-                        break;
                     case AzureAccount.AccountType.User:
                     case AzureAccount.AccountType.ServicePrincipal:
-                        token = Authenticate(context.Account, context.Environment, tenant, null, ShowDialog.Never, null, context.Environment.GetTokenAudience(targetEndpoint));
+                    case "ClientAssertion":
+                        var optionalParameters = new Dictionary<string, object>()
+                        {
+                            {ResourceIdParameterName, resourceId },
+                            {CmdletContextParameterName, cmdletContext }
+                        };
+                        token = Authenticate(context.Account, context.Environment, tenant, null, ShowDialog.Never, null, optionalParameters);
                         break;
                     default:
                         throw new NotSupportedException(context.Account.Type.ToString());
@@ -346,16 +499,21 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             catch (Exception ex)
             {
                 TracingAdapter.Information(Resources.AdalAuthException, ex.Message);
-                throw new ArgumentException(Resources.InvalidArmContext, ex);
+                throw new AzPSArgumentException(Resources.InvalidArmContext + System.Environment.NewLine + ex.Message, ex);
             }
+        }
+
+        public ServiceClientCredentials GetServiceClientCredentials(string accessToken, Func<string> renew = null)
+        {
+            return new RenewingTokenCredential(new ExternalAccessToken(accessToken, renew));
         }
 
         /// <summary>
         /// Remove a user from token cache.
         /// </summary>
         /// <param name="account"></param>
-        /// <param name="tokenCache">This parameter is no longer used. However to keep the API unchanged it's not removed.</param>
-        public void RemoveUser(IAzureAccount account, IAzureTokenCache tokenCache)
+        /// <param name="environment"></param>
+        public void RemoveUser(IAzureAccount account, IAzureEnvironment environment)
         {
             if (account != null && !string.IsNullOrEmpty(account.Id) && !string.IsNullOrWhiteSpace(account.Type))
             {
@@ -372,7 +530,8 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                     case AzureAccount.AccountType.ServicePrincipal:
                         try
                         {
-                            KeyStore.DeleteKey(account.Id, account.GetTenants().FirstOrDefault());
+                            KeyStore.RemoveSecureString(new ServicePrincipalKey(AzureAccount.Property.ServicePrincipalSecret, account.Id, account.GetTenants().FirstOrDefault()));
+                            KeyStore.RemoveSecureString(new ServicePrincipalKey(AzureAccount.Property.CertificatePassword, account.Id, account.GetTenants().FirstOrDefault()));
                         }
                         catch
                         {
@@ -386,36 +545,6 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                         break;
                 }
             }
-        }
-
-        private IAccessToken GetManagedServiceToken(IAzureAccount account, IAzureEnvironment environment, string tenant, string resourceId)
-        {
-            if (environment == null)
-            {
-                throw new InvalidOperationException("Environment is required for MSI Login");
-            }
-
-            if (!account.IsPropertySet(AzureAccount.Property.MSILoginUri))
-            {
-                account.SetProperty(AzureAccount.Property.MSILoginUri, DefaultMSILoginUri);
-            }
-
-            if (!account.IsPropertySet(AzureAccount.Property.MSILoginUriBackup))
-            {
-                account.SetProperty(AzureAccount.Property.MSILoginUriBackup, DefaultBackupMSILoginUri);
-            }
-
-            if (string.IsNullOrWhiteSpace(tenant))
-            {
-                tenant = environment.AdTenant ?? CommonAdTenant;
-            }
-
-            if (account.IsPropertySet(AuthenticationFactory.AppServiceManagedIdentityFlag))
-            {
-                return new ManagedServiceAppServiceAccessToken(account, environment, GetFunctionsResourceId(resourceId, environment), tenant);
-            }
-
-            return new ManagedServiceAccessToken(account, environment, GetResourceId(resourceId, environment), tenant);
         }
 
         private string GetResourceId(string resourceIdorEndpointName, IAzureEnvironment environment)
@@ -439,13 +568,17 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
         private string GetEndpointToken(IAzureAccount account, string targetEndpoint)
         {
             string tokenKey = AzureAccount.Property.AccessToken;
-            if (string.Equals(targetEndpoint, AzureEnvironment.Endpoint.Graph, StringComparison.OrdinalIgnoreCase))
-            {
-                tokenKey = AzureAccount.Property.GraphAccessToken;
-            }
             if (string.Equals(targetEndpoint, AzureEnvironment.Endpoint.AzureKeyVaultServiceEndpointResourceId, StringComparison.OrdinalIgnoreCase))
             {
                 tokenKey = AzureAccount.Property.KeyVaultAccessToken;
+            }
+            if (string.Equals(targetEndpoint, AzureEnvironment.ExtendedEndpoint.MicrosoftGraphEndpointResourceId, StringComparison.OrdinalIgnoreCase) || string.Equals(targetEndpoint, AzureEnvironment.ExtendedEndpoint.MicrosoftGraphUrl, StringComparison.OrdinalIgnoreCase))
+            {
+                tokenKey = Constants.MicrosoftGraphAccessToken;
+            }
+            if (string.Equals(targetEndpoint, AzureEnvironment.Endpoint.Graph, StringComparison.OrdinalIgnoreCase))
+            {
+                tokenKey = AzureAccount.Property.GraphAccessToken;
             }
             return account.GetProperty(tokenKey);
         }
@@ -459,13 +592,11 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             }
 
             var publicClient = tokenCacheProvider.CreatePublicClient();
-            var accounts = publicClient.GetAccountsAsync()
-                            .ConfigureAwait(false).GetAwaiter().GetResult();
+            var accounts = publicClient.GetAccountsAsync().ConfigureAwait(false).GetAwaiter().GetResult();
             var tokenAccounts = accounts.Where(a => MatchCacheItem(account, a));
             foreach (var tokenAccount in tokenAccounts)
-                {
-                publicClient.RemoveAsync(tokenAccount)
-                                .ConfigureAwait(false).GetAwaiter().GetResult();
+            {
+                publicClient.RemoveAsync(tokenAccount).ConfigureAwait(false).GetAwaiter().GetResult();
             }
         }
 
@@ -491,6 +622,20 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             return result;
         }
 
+        /// <summary>
+        /// Creates the appropriate authentication parameters based on the account type and other inputs.
+        /// </summary>
+        /// <param name="tokenCacheProvider">Provider for token caching.</param>
+        /// <param name="account">The Azure account to authenticate.</param>
+        /// <param name="environment">The Azure environment to authenticate against.</param>
+        /// <param name="tenant">The tenant ID or name to authenticate with.</param>
+        /// <param name="password">The password for the account, if applicable.</param>
+        /// <param name="promptBehavior">The prompt behavior to use during authentication.</param>
+        /// <param name="promptAction">Action to execute when a prompt is required.</param>
+        /// <param name="claimsChallenge">Claims challenge token from a previous authentication attempt.</param>
+        /// <param name="tokenCache">The token cache to use for caching authentication results.</param>
+        /// <param name="resourceId">The resource identifier to authenticate for.</param>
+        /// <returns>Authentication parameters appropriate for the account type.</returns>
         private AuthenticationParameters GetAuthenticationParameters(
             PowerShellTokenCacheProvider tokenCacheProvider,
             IAzureAccount account,
@@ -499,6 +644,7 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
             SecureString password,
             string promptBehavior,
             Action<string> promptAction,
+            string claimsChallenge,
             IAzureTokenCache tokenCache,
             string resourceId = AzureEnvironment.Endpoint.ActiveDirectoryServiceEndpointResourceId)
         {
@@ -509,53 +655,101 @@ namespace Microsoft.Azure.Commands.Common.Authentication.Factories
                     {
                         var homeAccountId = account.GetProperty(AzureAccount.Property.HomeAccountId) ?? "";
 
-                        if (!string.IsNullOrEmpty(account.Id))
+                        if (!string.IsNullOrEmpty(account.Id) && string.IsNullOrEmpty(claimsChallenge))
                         {
-                            return new SilentParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, homeAccountId);
+                            return GetSilentParameters(tokenCacheProvider, account, environment, tenant, tokenCache, resourceId, homeAccountId);
                         }
 
                         if (account.IsPropertySet("UseDeviceAuth"))
                         {
-                            return new DeviceCodeParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, homeAccountId);
+                            return new DeviceCodeParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, homeAccountId, claimsChallenge);
                         }
-                        else if(account.IsPropertySet(AzureAccount.Property.UsePasswordAuth))
+                        else if (account.IsPropertySet(AzureAccount.Property.UsePasswordAuth))
                         {
                             return new UsernamePasswordParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, password, homeAccountId);
                         }
-
-                        return new InteractiveParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, homeAccountId, promptAction);
+                        return GetInteractiveParameters(tokenCacheProvider, account, environment, tenant, promptAction, claimsChallenge, tokenCache, resourceId, homeAccountId);
                     }
 
                     return new UsernamePasswordParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, password, null);
                 case AzureAccount.AccountType.Certificate:
                 case AzureAccount.AccountType.ServicePrincipal:
-                    password = password ?? ConvertToSecureString(account.GetProperty(AzureAccount.Property.ServicePrincipalSecret));
-                    return new ServicePrincipalParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, account.GetProperty(AzureAccount.Property.CertificateThumbprint), password);
+                    bool? sendCertificateChain = null;
+                    var sendCertificateChainStr = account.GetProperty(AzureAccount.Property.SendCertificateChain);
+                    if (!string.IsNullOrWhiteSpace(sendCertificateChainStr))
+                    {
+                        sendCertificateChain = Boolean.Parse(sendCertificateChainStr);
+                    }
+                    password = password ?? account.GetProperty(AzureAccount.Property.ServicePrincipalSecret)?.ConvertToSecureString();
+                    if (password == null)
+                    {
+                        try
+                        {
+                            password = KeyStore.GetSecureString(new ServicePrincipalKey(AzureAccount.Property.ServicePrincipalSecret, account.Id, tenant));
+                        }
+                        catch
+                        {
+                            password = null;
+                        }
+
+                    }
+                    var certificatePassword = account.GetProperty(AzureAccount.Property.CertificatePassword)?.ConvertToSecureString();
+                    if (certificatePassword == null)
+                    {
+                        try
+                        {
+                            certificatePassword = KeyStore.GetSecureString(new ServicePrincipalKey(AzureAccount.Property.CertificatePassword
+                            , account.Id, tenant));
+                        }
+                        catch
+                        {
+                            certificatePassword = null;
+                        }
+                    }
+                    return new ServicePrincipalParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, account.GetProperty(AzureAccount.Property.CertificateThumbprint), account.GetProperty(AzureAccount.Property.CertificatePath),
+                        certificatePassword, password, sendCertificateChain);
                 case AzureAccount.AccountType.ManagedService:
                     return new ManagedServiceIdentityParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account);
                 case AzureAccount.AccountType.AccessToken:
                     return new AccessTokenParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account);
+                case "ClientAssertion":
+                    password = password ?? account.GetProperty("ClientAssertion")?.ConvertToSecureString();
+                    return new ClientAssertionParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, password);
                 default:
                     return null;
             }
         }
 
-        internal SecureString ConvertToSecureString(string password)
+        private static AuthenticationParameters GetInteractiveParameters(PowerShellTokenCacheProvider tokenCacheProvider, IAzureAccount account, IAzureEnvironment environment, string tenant, Action<string> promptAction, string claimsChallenge, IAzureTokenCache tokenCache, string resourceId, string homeAccountId)
         {
-            if (password == null)
-            {
-                return null;
-            }
+            return AzConfigReader.IsWamEnabled(environment.ActiveDirectoryAuthority)
+                ? new InteractiveWamParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.GetProperty("LoginHint"), homeAccountId, promptAction, claimsChallenge) as AuthenticationParameters
+                : new InteractiveParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.GetProperty("LoginHint"), homeAccountId, promptAction, claimsChallenge);
+        }
 
-            var securePassword = new SecureString();
+        private static AuthenticationParameters GetSilentParameters(PowerShellTokenCacheProvider tokenCacheProvider, IAzureAccount account, IAzureEnvironment environment, string tenant, IAzureTokenCache tokenCache, string resourceId, string homeAccountId)
+        {
+            return new SilentParameters(tokenCacheProvider, environment, tokenCache, tenant, resourceId, account.Id, homeAccountId);
+        }
 
-            foreach (char c in password)
-            {
-                securePassword.AppendChar(c);
-            }
+        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context)
+        {
+            return GetServiceClientCredentials(context, AzureCmdletContext.CmdletNone);
+        }
 
-            securePassword.MakeReadOnly();
-            return securePassword;
+        public ServiceClientCredentials GetServiceClientCredentials(IAzureContext context, string targetEndpoint)
+        {
+            return GetServiceClientCredentials(context, targetEndpoint, AzureCmdletContext.CmdletNone);
+        }
+
+        /// <summary>
+        /// Remove a user from token cache.
+        /// </summary>
+        /// <param name="account"></param>
+        /// <param name="tokenCache">This parameter is no longer used. However to keep the API unchanged it's not removed.</param>
+        public void RemoveUser(IAzureAccount account, IAzureTokenCache tokenCache)
+        {
+            RemoveUser(account, environment: null);
         }
     }
 }

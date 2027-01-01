@@ -27,7 +27,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
+        [Trait(Category.Owner, NrpTeamAlias.virtualwan)]
         public void TestVirtualRouterCRUDMinimalParameters()
         {
             TestRunner.RunTestScript(string.Format("Test-VirtualRouterCRUD"));
@@ -35,15 +35,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
-        public void TestRouteServerCRUD()
-        {
-            TestRunner.RunTestScript(string.Format("Test-RouteServerCRUD"));
-        }
-
-        [Fact]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
+        [Trait(Category.Owner, NrpTeamAlias.virtualwan)]
         public void TestVirtualRouterPeerCRUD()
         {
             TestRunner.RunTestScript(string.Format("Test-VirtualRouterPeerCRUD"));
@@ -51,16 +43,7 @@ namespace Commands.Network.Test.ScenarioTests
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
-        public void TestRouteServerPeerCRUD()
-        {
-            TestRunner.RunTestScript(string.Format("Test-RouteServerPeerCRUD"));
-        }
-
-
-        [Fact]
-        [Trait(Category.AcceptanceType, Category.CheckIn)]
-        [Trait(Category.Owner, NrpTeamAlias.pgtm)]
+        [Trait(Category.Owner, NrpTeamAlias.virtualwan)]
         public void TestVirtualRouterPeerRoutes()
         {
             TestRunner.RunTestScript(string.Format("Test-VirtualRouterPeerRoutes"));

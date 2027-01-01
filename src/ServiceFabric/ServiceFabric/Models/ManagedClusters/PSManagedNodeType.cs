@@ -12,32 +12,70 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
-using Microsoft.Azure.Management.ServiceFabric.Models;
+using Microsoft.Azure.Management.ServiceFabricManagedClusters.Models;
 
 namespace Microsoft.Azure.Commands.ServiceFabric.Models
 {
     public class PSManagedNodeType : NodeType
     {
         public PSManagedNodeType(NodeType nodeType)
-            : base(isPrimary: nodeType.IsPrimary,
-                   vmInstanceCount: nodeType.VmInstanceCount,
-                   dataDiskSizeGB: nodeType.DataDiskSizeGB,
-                   id: nodeType.Id,
-                   name: nodeType.Name,
-                   type: nodeType.Type,
-                   tags: nodeType.Tags,
-                   provisioningState: nodeType.ProvisioningState,
-                   placementProperties: nodeType.PlacementProperties,
-                   capacities: nodeType.Capacities,
+            : base(id: nodeType.Id,
+                   additionalDataDisks: nodeType.AdditionalDataDisks,
+                   additionalNetworkInterfaceConfigurations: nodeType.AdditionalNetworkInterfaceConfigurations,
                    applicationPorts: nodeType.ApplicationPorts,
+                   capacities: nodeType.Capacities,
+                   computerNamePrefix: nodeType.ComputerNamePrefix,
+                   dataDiskSizeGb: nodeType.DataDiskSizeGb,
+                   dataDiskType: nodeType.DataDiskType,
+                   dataDiskLetter: nodeType.DataDiskLetter,
+                   dscpConfigurationId: nodeType.DscpConfigurationId,
+                   enableAcceleratedNetworking: nodeType.EnableAcceleratedNetworking,
+                   enableEncryptionAtHost: nodeType.EnableEncryptionAtHost,
+                   enableNodePublicIP: nodeType.EnableNodePublicIP,
+                   enableNodePublicIPv6: nodeType.EnableNodePublicIPv6,
+                   enableOverProvisioning: nodeType.EnableOverProvisioning,
                    ephemeralPorts: nodeType.EphemeralPorts,
-                   vmSize: nodeType.VmSize,
-                   vmImagePublisher: nodeType.VmImagePublisher,
-                   vmImageOffer: nodeType.VmImageOffer,
-                   vmImageSku: nodeType.VmImageSku,
-                   vmImageVersion: nodeType.VmImageVersion,
-                   vmSecrets: nodeType.VmSecrets,
-                   vmExtensions: nodeType.VmExtensions)
+                   evictionPolicy: nodeType.EvictionPolicy,
+                   frontendConfigurations: nodeType.FrontendConfigurations,
+                   hostGroupId: nodeType.HostGroupId,
+                   isPrimary: nodeType.IsPrimary,
+                   isSpotVM: nodeType.IsSpotVM,
+                   isStateless: nodeType.IsStateless,
+                   multiplePlacementGroups: nodeType.MultiplePlacementGroups,
+                   name: nodeType.Name,
+                   natConfigurations: nodeType.NatConfigurations,
+                   natGatewayId: nodeType.NatGatewayId,
+                   networkSecurityRules: nodeType.NetworkSecurityRules,
+                   placementProperties: nodeType.PlacementProperties,
+                   provisioningState: nodeType.ProvisioningState,
+                   securityEncryptionType: nodeType.SecurityEncryptionType,
+                   securityType: nodeType.SecurityType,
+                   secureBootEnabled: nodeType.SecureBootEnabled,
+                   serviceArtifactReferenceId: nodeType.ServiceArtifactReferenceId,
+                   sku: nodeType.Sku,
+                   subnetId: nodeType.SubnetId,
+                   spotRestoreTimeout: nodeType.SpotRestoreTimeout,
+                   tags: nodeType.Tags,
+                   type: nodeType.Type,
+                   useDefaultPublicLoadBalancer: nodeType.UseDefaultPublicLoadBalancer,
+                   useEphemeralOSDisk: nodeType.UseEphemeralOSDisk,
+                   useTempDataDisk: nodeType.UseTempDataDisk,
+                   vmApplications: nodeType.VMApplications,
+                   vmExtensions: nodeType.VMExtensions,
+                   vmImageOffer: nodeType.VMImageOffer,
+                   vmImagePlan: nodeType.VMImagePlan,
+                   vmImagePublisher: nodeType.VMImagePublisher,
+                   vmImageResourceId: nodeType.VMImageResourceId,
+                   vmImageSku: nodeType.VMImageSku,
+                   vmImageVersion: nodeType.VMImageVersion,
+                   vmInstanceCount: nodeType.VMInstanceCount,
+                   vmManagedIdentity: nodeType.VMManagedIdentity,
+                   vmSecrets: nodeType.VMSecrets,
+                   vmSetupActions: nodeType.VMSetupActions,
+                   vmSharedGalleryImageId: nodeType.VMSharedGalleryImageId,
+                   vmSize: nodeType.VMSize,
+                   zoneBalance: nodeType.ZoneBalance,
+                   zones: nodeType.Zones)
         {
         }
     }

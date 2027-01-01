@@ -19,7 +19,7 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -106,6 +106,24 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to [Announcements].
+        /// </summary>
+        internal static string AnnouncementsHeader {
+            get {
+                return ResourceManager.GetString("AnnouncementsHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With the new Azure PowerShell login experience, you can select the subscription you want to use more easily. Learn more about it and its configuration at https://go.microsoft.com/fwlink/?linkid=2271909..
+        /// </summary>
+        internal static string AnnouncementsMessage {
+            get {
+                return ResourceManager.GetString("AnnouncementsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Turning Autosave off because an AzureRmContext was passed as a parameter..
         /// </summary>
         internal static string AutosaveDisabledForContextParameter {
@@ -183,6 +201,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         internal static string AzureProfileMustNotBeNull {
             get {
                 return ResourceManager.GetString("AzureProfileMustNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://go.microsoft.com/fwlink/?linkid=2202029.
+        /// </summary>
+        internal static string AzureRMToAzMigrationGuideLink {
+            get {
+                return ResourceManager.GetString("AzureRMToAzMigrationGuideLink", resourceCulture);
             }
         }
         
@@ -304,6 +331,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The provided client id and assertion will be included in the &apos;{0}&apos; file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections..
+        /// </summary>
+        internal static string ClientAssertionWarning {
+            get {
+                return ResourceManager.GetString("ClientAssertionWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No authentication client factory has been registered, unable to clear the cache..
         /// </summary>
         internal static string ClientFactoryNotRegisteredClear {
@@ -322,7 +358,61 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not authenticate your user account {0} with the common tenant. Please login again using Connect-AzAccount..
+        ///   Looks up a localized string similar to The command {0} is in the AzureRM PowerShell module, which is outdated. See {1} for instructions to migrate to Az..
+        /// </summary>
+        internal static string CommandNotFoundAzureRM {
+            get {
+                return ResourceManager.GetString("CommandNotFoundAzureRM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The command {0} has been deprecated in {1}..
+        /// </summary>
+        internal static string CommandNotFoundDeprecated {
+            get {
+                return ResourceManager.GetString("CommandNotFoundDeprecated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not found. The most similar Azure PowerShell commands are:.
+        /// </summary>
+        internal static string CommandNotFoundFuzzyStringPlural {
+            get {
+                return ResourceManager.GetString("CommandNotFoundFuzzyStringPlural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not found. The most similar Azure PowerShell command is:.
+        /// </summary>
+        internal static string CommandNotFoundFuzzyStringSingle {
+            get {
+                return ResourceManager.GetString("CommandNotFoundFuzzyStringSingle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The command {0} is part of Azure PowerShell module &quot;{1}&quot; and it is not installed. Run &quot;Install-Module {1}&quot; to install it..
+        /// </summary>
+        internal static string CommandNotFoundModuleNotInstalled {
+            get {
+                return ResourceManager.GetString("CommandNotFoundModuleNotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The command {0} has been deprecated and replaced by {1} in {2}..
+        /// </summary>
+        internal static string CommandNotFoundReplaced {
+            get {
+                return ResourceManager.GetString("CommandNotFoundReplaced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not authenticate your user account {0} with the common tenant. Please log in again using Connect-AzAccount..
         /// </summary>
         internal static string CommonTenantAuthFailed {
             get {
@@ -466,6 +556,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please do not set InformationAction or $InformationPreference to Ignore if you want to use device code authentication..
+        /// </summary>
+        internal static string DoNotIgnoreInformationIfUserDeviceAuth {
+            get {
+                return ResourceManager.GetString("DoNotIgnoreInformationIfUserDeviceAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allow Azure PowerShell cmdlets to send data to Microsoft to improve the customer experience.
         /// </summary>
         internal static string EnableDataCollection {
@@ -583,11 +682,20 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The context is invalid. Please login using Connect-AzAccount..
+        ///   Looks up a localized string similar to The context is invalid. Please log in using Connect-AzAccount..
         /// </summary>
         internal static string InvalidAzureContext {
             get {
                 return ResourceManager.GetString("InvalidAzureContext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid claims challenge format. It should be a valid base64 encoded string..
+        /// </summary>
+        internal static string InvalidClaimsChallenge {
+            get {
+                return ResourceManager.GetString("InvalidClaimsChallenge", resourceCulture);
             }
         }
         
@@ -597,6 +705,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         internal static string InvalidEndpointProvided {
             get {
                 return ResourceManager.GetString("InvalidEndpointProvided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The uri is invalid: {0}.
+        /// </summary>
+        internal static string InvalidOpenIDConfigUri {
+            get {
+                return ResourceManager.GetString("InvalidOpenIDConfigUri", resourceCulture);
             }
         }
         
@@ -619,6 +736,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to KeyStore cannot be loaded from storage. Please check the keystore file integrity or system compatibility. The functions relate to context autosaving may be affected..
+        /// </summary>
+        internal static string KeyStoreLoadingError {
+            get {
+                return ResourceManager.GetString("KeyStoreLoadingError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} account in environment &apos;{1}&apos;.
         /// </summary>
         internal static string LoginTarget {
@@ -633,6 +759,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         internal static string MSITenantDomainNotFound {
             get {
                 return ResourceManager.GetString("MSITenantDomainNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The current context is using Managed Service Identity (MSI) authentication which only supports the tenant of the Managed Identity ({0}). The requested TenantId &apos;{1}&apos; does not match and cannot be used. Remove the -TenantId parameter or use Connect-AzAccount with a different authentication method to target a different tenant..
+        /// </summary>
+        internal static string MSITenantMismatch {
+            get {
+                return ResourceManager.GetString("MSITenantMismatch", resourceCulture);
             }
         }
         
@@ -673,6 +808,33 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Uri of OpenID Configuration Doc for {0}: {1}.
+        /// </summary>
+        internal static string OpenIDAbsoluteUriMessage {
+            get {
+                return ResourceManager.GetString("OpenIDAbsoluteUriMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to query tenant information by domain name: unable to find the &apos;issuer&apos; from the OpenID configuration response: {0}..
+        /// </summary>
+        internal static string OpenIDConfigResponseError {
+            get {
+                return ResourceManager.GetString("OpenIDConfigResponseError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OpenID configuration doc in Json: {0}.
+        /// </summary>
+        internal static string OpenIDConfigurationDocInJsonMessage {
+            get {
+                return ResourceManager.GetString("OpenIDConfigurationDocInJsonMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overwrite context &apos;{0}&apos; with context &apos;{1}&apos;.
         /// </summary>
         internal static string OverwriteContextWarning {
@@ -682,11 +844,38 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Username + Password authentication is not supported in PowerShell Core.  Please use device code authentication for interactive log in, or Service Principal authentication for script log in..
+        ///   Looks up a localized string similar to Username + Password authentication is not supported in PowerShell Core.  Please use device code authentication for interactive login, or Service Principal authentication for script login..
         /// </summary>
         internal static string PasswordNotSupported {
             get {
                 return ResourceManager.GetString("PasswordNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please select the account you want to log in with..
+        /// </summary>
+        internal static string PleaseSelectAccount {
+            get {
+                return ResourceManager.GetString("PleaseSelectAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please type a number to select a subscription..
+        /// </summary>
+        internal static string PleaseSelectSubscription {
+            get {
+                return ResourceManager.GetString("PleaseSelectSubscription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This function is in preview. It may not be available in the selected subscription..
+        /// </summary>
+        internal static string PreviewFunctionMessage {
+            get {
+                return ResourceManager.GetString("PreviewFunctionMessage", resourceCulture);
             }
         }
         
@@ -732,6 +921,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         internal static string ProfileArgumentWrite {
             get {
                 return ResourceManager.GetString("ProfileArgumentWrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Personally identifiable information and confidential data may be written to the file located at &apos;{0}&apos;. Please ensure that appropriate access controls are assigned to the saved file..
+        /// </summary>
+        internal static string ProfileCredentialsWriteWarning {
+            get {
+                return ResourceManager.GetString("ProfileCredentialsWriteWarning", resourceCulture);
             }
         }
         
@@ -880,6 +1078,24 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to If you encounter any problem, please open an issue at: https://aka.ms/azpsissue.
+        /// </summary>
+        internal static string ReportIssue {
+            get {
+                return ResourceManager.GetString("ReportIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retrieving subscriptions for the selection....
+        /// </summary>
+        internal static string RetrievingSubscription {
+            get {
+                return ResourceManager.GetString("RetrievingSubscription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Resource Manager context was not properly initialized.  Please load the module again..
         /// </summary>
         internal static string RmProfileNull {
@@ -889,11 +1105,38 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Run Connect-AzAccount to login..
+        ///   Looks up a localized string similar to Starting {0}, MFA will be gradually enforced for Azure public cloud. The authentication with username and password in the command line is not supported with MFA. Consider using one of the compatible authentication methods. For more details, see https://go.microsoft.com/fwlink/?linkid=2276971.
+        /// </summary>
+        internal static string RopcDeprecationPublicCloud {
+            get {
+                return ResourceManager.GetString("RopcDeprecationPublicCloud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Using authentication with username and password in the command line is strongly discouraged. Consider using one of the recommended authentication methods. For more details, see https://go.microsoft.com/fwlink/?linkid=2276971.
+        /// </summary>
+        internal static string RopcDeprecationSovereignClouds {
+            get {
+                return ResourceManager.GetString("RopcDeprecationSovereignClouds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run Connect-AzAccount to log in..
         /// </summary>
         internal static string RunLoginCmdlet {
             get {
                 return ResourceManager.GetString("RunLoginCmdlet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please refer to the migration guide {0}..
+        /// </summary>
+        internal static string SeeMigrationGuide {
+            get {
+                return ResourceManager.GetString("SeeMigrationGuide", resourceCulture);
             }
         }
         
@@ -916,6 +1159,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selected subscription is out of range, please type a correct number..
+        /// </summary>
+        internal static string SelectedSubscriptionOutOfRange {
+            get {
+                return ResourceManager.GetString("SelectedSubscriptionOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Load modules with profile.
         /// </summary>
         internal static string SelectProfileAction {
@@ -930,6 +1182,24 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         internal static string SelectProfileTarget {
             get {
                 return ResourceManager.GetString("SelectProfileTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a tenant and subscription: .
+        /// </summary>
+        internal static string SelectTenantAndSubscription {
+            get {
+                return ResourceManager.GetString("SelectTenantAndSubscription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a tenant and subscription (type a number or Enter to accept default): .
+        /// </summary>
+        internal static string SelectTenantAndSubscriptionWithDefaultValue {
+            get {
+                return ResourceManager.GetString("SelectTenantAndSubscriptionWithDefaultValue", resourceCulture);
             }
         }
         
@@ -1015,7 +1285,7 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The provided service principal secret will be included in the &apos;{0}&apos; file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections..
+        ///   Looks up a localized string similar to The provided service principal secret or certificate password will be included in the &apos;{0}&apos; file found in the user profile ( {1} ). Please ensure that this directory has appropriate protections..
         /// </summary>
         internal static string ServicePrincipalWarning {
             get {
@@ -1078,6 +1348,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to If a subscription is not specified, please check the configs by `Get-AzConfig`..
+        /// </summary>
+        internal static string SubscriptionNotFouldPleaseCheckConfig {
+            get {
+                return ResourceManager.GetString("SubscriptionNotFouldPleaseCheckConfig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Subscription {0} was not found in tenant {1}. Please verify that the subscription exists in this tenant..
         /// </summary>
         internal static string SubscriptionNotFoundError {
@@ -1114,6 +1393,15 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to [Tenant and subscription selection].
+        /// </summary>
+        internal static string TenantAndSubscriptionSelection {
+            get {
+                return ResourceManager.GetString("TenantAndSubscriptionSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not authenticate with tenant {0}. Please ensure that your account has access to this tenant and log in with Connect-AzAccount.
         /// </summary>
         internal static string TenantAuthFailed {
@@ -1141,11 +1429,29 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The input domain is {0} and the tenant Id is {1}.
+        /// </summary>
+        internal static string TenantDomainToTenantIdMessage {
+            get {
+                return ResourceManager.GetString("TenantDomainToTenantIdMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unable to find tenant &apos;{0}&apos;..
         /// </summary>
         internal static string TenantIdNotFound {
             get {
                 return ResourceManager.GetString("TenantIdNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to parse tenant ID from issuer {0}..
+        /// </summary>
+        internal static string TenantIdNotFoundinIssuer {
+            get {
+                return ResourceManager.GetString("TenantIdNotFoundinIssuer", resourceCulture);
             }
         }
         
@@ -1159,6 +1465,24 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Persistence check fails due to unknown error.
+        /// </summary>
+        internal static string TokenCachePersistenceCheckError {
+            get {
+                return ResourceManager.GetString("TokenCachePersistenceCheckError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typed subscription is not a number..
+        /// </summary>
+        internal static string TypedSubscriptionNotNumber {
+            get {
+                return ResourceManager.GetString("TypedSubscriptionNotNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to To create an access token credential, you must provide an access token account..
         /// </summary>
         internal static string TypeNotAccessToken {
@@ -1168,7 +1492,7 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to acquire token for tenant &apos;{0}&apos;.
+        ///   Looks up a localized string similar to Unable to acquire token for tenant &apos;{0}&apos; with error &apos;{1}&apos;.
         /// </summary>
         internal static string UnableToAqcuireToken {
             get {
@@ -1177,7 +1501,7 @@ namespace Microsoft.Azure.Commands.Profile.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not authenticate user account &apos;{0}&apos; with tenant &apos;{1}&apos;. Subscriptions in this tenant will not be listed. Please login again using Connect-AzAccount to view the subscriptions in this tenant..
+        ///   Looks up a localized string similar to Could not authenticate user account &apos;{0}&apos; with tenant &apos;{1}&apos;. Subscriptions in this tenant will not be listed. Please log in again using Connect-AzAccount to view the subscriptions in this tenant..
         /// </summary>
         internal static string UnableToLogin {
             get {

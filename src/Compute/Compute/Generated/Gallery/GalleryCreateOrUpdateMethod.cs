@@ -47,15 +47,105 @@ namespace Microsoft.Azure.Commands.Compute.Automation
                     string galleryName = this.Name;
                     Gallery gallery = new Gallery();
                     gallery.Location = this.Location;
+                    CommunityGalleryInfo communityGalleryInfo = new CommunityGalleryInfo();
+
+                    if ((this.IsParameterBound(c => c.SoftDeleteRetentionPeriodInDays)
+                            || this.IsParameterBound(c => c.SoftDeleteGracePeriodInDays))
+                        && !this.EnableSoftDelete.IsPresent)
+                    {
+                        throw new ArgumentException("Parameters '-SoftDeleteRetentionPeriodInDays' and '-SoftDeleteGracePeriodInDays' require '-EnableSoftDelete'.");
+                    }
+
+                    if (this.EnableSoftDelete.IsPresent)
+                    {
+                        gallery.SoftDeletePolicy = new SoftDeletePolicy(isSoftDeleteEnabled: true);
+                        if (this.IsParameterBound(c => c.SoftDeleteRetentionPeriodInDays))
+                        {
+                            gallery.SoftDeletePolicy.RetentionPeriodInDays = this.SoftDeleteRetentionPeriodInDays;
+                        }
+                        if (this.IsParameterBound(c => c.SoftDeleteGracePeriodInDays))
+                        {
+                            gallery.SoftDeletePolicy.GracePeriodInDays = this.SoftDeleteGracePeriodInDays;
+                        }
+                    }
 
                     if (this.IsParameterBound(c => c.Description))
                     {
                         gallery.Description = this.Description;
                     }
 
+                    if (this.IsParameterBound(c => c.PublisherUri))
+                    {
+                        communityGalleryInfo.PublisherUri = this.PublisherUri;
+                    }
+
+                    if (this.IsParameterBound(c => c.PublisherContact))
+                    {
+                        communityGalleryInfo.PublisherContact = this.PublisherContact;
+                    }
+
+                    if (this.IsParameterBound(c => c.Eula))
+                    {
+                        communityGalleryInfo.Eula = this.Eula;
+                    }
+
+                    if (this.IsParameterBound(c => c.PublicNamePrefix))
+                    {
+                        communityGalleryInfo.PublicNamePrefix = this.PublicNamePrefix;
+                    }
+
+                    if (this.IsParameterBound(c => c.Permission))
+                    {
+                        gallery.SharingProfile = new SharingProfile();
+                        gallery.SharingProfile.Permissions = this.Permission;
+
+                        if (gallery.SharingProfile.Permissions.ToLower() == "community")
+                        {
+                            gallery.SharingProfile.CommunityGalleryInfo = communityGalleryInfo;
+                        }
+                    }
+
+
                     if (this.IsParameterBound(c => c.Tag))
                     {
                         gallery.Tags = this.Tag.Cast<DictionaryEntry>().ToDictionary(ht => (string)ht.Key, ht => (string)ht.Value);
+                    }
+
+                    bool hasSystemAssigned = this.IsParameterBound(c => c.EnableSystemAssignedIdentity) && this.EnableSystemAssignedIdentity.IsPresent;
+                    bool hasUserAssigned = this.IsParameterBound(c => c.UserAssignedIdentity)
+                        && this.UserAssignedIdentity != null
+                        && this.UserAssignedIdentity.Length > 0;
+
+                    if (hasUserAssigned && this.UserAssignedIdentity.Any(id => string.IsNullOrWhiteSpace(id)))
+                    {
+                        throw new ArgumentException("Parameter '-UserAssignedIdentity' does not accept null or empty values.");
+                    }
+
+                    if (hasSystemAssigned || hasUserAssigned)
+                    {
+                        gallery.Identity = new GalleryIdentity();
+
+                        if (hasSystemAssigned && hasUserAssigned)
+                        {
+                            gallery.Identity.Type = ResourceIdentityType.SystemAssignedUserAssigned;
+                        }
+                        else if (hasSystemAssigned)
+                        {
+                            gallery.Identity.Type = ResourceIdentityType.SystemAssigned;
+                        }
+                        else
+                        {
+                            gallery.Identity.Type = ResourceIdentityType.UserAssigned;
+                        }
+
+                        if (hasUserAssigned)
+                        {
+                            gallery.Identity.UserAssignedIdentities = new Dictionary<string, UserAssignedIdentitiesValue>(StringComparer.OrdinalIgnoreCase);
+                            foreach (var id in this.UserAssignedIdentity.Distinct(StringComparer.OrdinalIgnoreCase))
+                            {
+                                gallery.Identity.UserAssignedIdentities[id] = new UserAssignedIdentitiesValue();
+                            }
+                        }
                     }
 
                     var result = GalleriesClient.CreateOrUpdate(resourceGroupName, galleryName, gallery);
@@ -102,6 +192,58 @@ namespace Microsoft.Azure.Commands.Compute.Automation
             Mandatory = false,
             ValueFromPipelineByPropertyName = true)]
         public Hashtable Tag { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "This property allows you to specify the permission of sharing gallery. Possible values are: 'Private', 'Groups' and 'Community'.")]
+        [PSArgumentCompleter("Private","Groups","Community")]
+        public string Permission { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets the link to the publisher website. Visible to all users.")]
+        public string PublisherUri { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets community gallery publisher support email. The email address of the publisher. Visible to all users.")]
+        public string PublisherContact { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets end-user license agreement for community gallery image.")]
+        public string Eula { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets the prefix of the gallery name that will be displayed publicly. Visible to all users.")]
+        public string PublicNamePrefix { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Enables system-assigned managed identity on the gallery.")]
+        public SwitchParameter EnableSystemAssignedIdentity { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "The list of user-assigned managed identity resource IDs to associate with the gallery. The resource IDs are in the form '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'.")]
+        public string[] UserAssignedIdentity { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Enables soft delete for gallery image versions.")]
+        public SwitchParameter EnableSoftDelete { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The number of days a soft-deleted gallery image version is retained.")]
+        public int SoftDeleteRetentionPeriodInDays { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The number of days a simulated hard-deleted gallery image version remains recoverable.")]
+        public int SoftDeleteGracePeriodInDays { get; set; }
+
     }
 
     [Cmdlet(VerbsData.Update, ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "Gallery", DefaultParameterSetName = "DefaultParameter", SupportsShouldProcess = true)]
@@ -134,27 +276,330 @@ namespace Microsoft.Azure.Commands.Compute.Automation
                     }
 
                     Gallery gallery = new Gallery();
+                    GalleryUpdate galleryUpdate = new GalleryUpdate();
+                    CommunityGalleryInfo communityGalleryInfo = new CommunityGalleryInfo();
+                    bool softDeletePolicyBound = this.EnableSoftDelete.IsPresent
+                        || this.DisableSoftDelete.IsPresent
+                        || this.IsParameterBound(c => c.SoftDeleteRetentionPeriodInDays)
+                        || this.IsParameterBound(c => c.SoftDeleteGracePeriodInDays);
+
+                    if (this.EnableSoftDelete.IsPresent && this.DisableSoftDelete.IsPresent)
+                    {
+                        throw new ArgumentException("Parameters '-EnableSoftDelete' and '-DisableSoftDelete' cannot be used together.");
+                    }
 
                     if (this.ParameterSetName == "ObjectParameter")
                     {
                         ComputeAutomationAutoMapperProfile.Mapper.Map<PSGallery, Gallery>(this.InputObject, gallery);
+                        ComputeAutomationAutoMapperProfile.Mapper.Map<PSGallery, GalleryUpdate>(this.InputObject, galleryUpdate);
                     }
                     else
                     {
                         gallery = GalleriesClient.Get(resourceGroupName, galleryName);
                     }
 
+                    if (softDeletePolicyBound)
+                    {
+                        if (this.ParameterSetName == "ObjectParameter")
+                        {
+                            gallery.SoftDeletePolicy = GalleriesClient.Get(resourceGroupName, galleryName).SoftDeletePolicy;
+                        }
+
+                        galleryUpdate.SoftDeletePolicy = new SoftDeletePolicy(
+                            isSoftDeleteEnabled: this.EnableSoftDelete.IsPresent
+                                ? true
+                                : this.DisableSoftDelete.IsPresent
+                                    ? false
+                                    : gallery.SoftDeletePolicy?.IsSoftDeleteEnabled,
+                            retentionPeriodInDays: this.IsParameterBound(c => c.SoftDeleteRetentionPeriodInDays)
+                                ? (int?)this.SoftDeleteRetentionPeriodInDays
+                                : gallery.SoftDeletePolicy?.RetentionPeriodInDays,
+                            gracePeriodInDays: this.IsParameterBound(c => c.SoftDeleteGracePeriodInDays)
+                                ? (int?)this.SoftDeleteGracePeriodInDays
+                                : gallery.SoftDeletePolicy?.GracePeriodInDays);
+                    }
+                    else
+                    {
+                        galleryUpdate.SoftDeletePolicy = null;
+                    }
+
                     if (this.IsParameterBound(c => c.Description))
                     {
-                        gallery.Description = this.Description;
+                        galleryUpdate.Description = this.Description;
+                    }
+
+                    if (this.IsParameterBound(c => c.PublisherUri))
+                    {
+                        communityGalleryInfo.PublisherUri = this.PublisherUri;
+                    }
+
+                    if (this.IsParameterBound(c => c.PublisherContact))
+                    {
+                        communityGalleryInfo.PublisherContact = this.PublisherContact;
+                    }
+
+                    if (this.IsParameterBound(c => c.Eula))
+                    {
+                        communityGalleryInfo.Eula = this.Eula;
+                    }
+
+                    if (this.IsParameterBound(c => c.PublicNamePrefix))
+                    {
+                        communityGalleryInfo.PublicNamePrefix = this.PublicNamePrefix;
                     }
 
                     if (this.IsParameterBound(c => c.Tag))
                     {
-                        gallery.Tags = this.Tag.Cast<DictionaryEntry>().ToDictionary(ht => (string)ht.Key, ht => (string)ht.Value);
+                        galleryUpdate.Tags = this.Tag.Cast<DictionaryEntry>().ToDictionary(ht => (string)ht.Key, ht => (string)ht.Value);
                     }
 
-                    var result = GalleriesClient.CreateOrUpdate(resourceGroupName, galleryName, gallery);
+                    bool hasSystemAssigned = this.IsParameterBound(c => c.EnableSystemAssignedIdentity) && this.EnableSystemAssignedIdentity.IsPresent;
+                    bool hasUserAssigned = this.IsParameterBound(c => c.UserAssignedIdentity) && this.UserAssignedIdentity != null && this.UserAssignedIdentity.Length > 0;
+                    bool disableSystem = this.IsParameterBound(c => c.DisableSystemAssignedIdentity) && this.DisableSystemAssignedIdentity.IsPresent;
+                    bool removeUserBound = this.IsParameterBound(c => c.RemoveUserAssignedIdentity) && this.RemoveUserAssignedIdentity != null && this.RemoveUserAssignedIdentity.Length > 0;
+                    bool removeAllUser = removeUserBound && this.RemoveUserAssignedIdentity.Any(id => string.Equals(id, "All", StringComparison.OrdinalIgnoreCase));
+
+                    if (hasUserAssigned && this.UserAssignedIdentity.Any(id => string.IsNullOrWhiteSpace(id)))
+                    {
+                        throw new ArgumentException("Parameter '-UserAssignedIdentity' does not accept null or empty values.");
+                    }
+
+                    if (removeUserBound && !removeAllUser && this.RemoveUserAssignedIdentity.Any(id => string.IsNullOrWhiteSpace(id)))
+                    {
+                        throw new ArgumentException("Parameter '-RemoveUserAssignedIdentity' does not accept null or empty values.");
+                    }
+
+                    if (hasSystemAssigned && disableSystem)
+                    {
+                        throw new ArgumentException("Parameters '-EnableSystemAssignedIdentity' and '-DisableSystemAssignedIdentity' cannot be used together.");
+                    }
+
+                    if (hasUserAssigned && removeAllUser)
+                    {
+                        throw new ArgumentException("Parameters '-UserAssignedIdentity' and '-RemoveUserAssignedIdentity All' cannot be used together.");
+                    }
+
+                    if (hasSystemAssigned || hasUserAssigned || disableSystem || removeUserBound)
+                    {
+                        galleryUpdate.Identity = new GalleryIdentity();
+
+                        // Merge with the existing identity type on the resource
+                        var existingType = gallery.Identity?.Type;
+                        bool existingHasSystem = existingType == ResourceIdentityType.SystemAssigned
+                            || existingType == ResourceIdentityType.SystemAssignedUserAssigned;
+                        bool existingHasUser = existingType == ResourceIdentityType.UserAssigned
+                            || existingType == ResourceIdentityType.SystemAssignedUserAssigned;
+
+                        bool wantSystem = (hasSystemAssigned || existingHasSystem) && !disableSystem;
+                        bool wantUser = (hasUserAssigned || existingHasUser) && !removeAllUser;
+
+                        if (wantSystem && wantUser)
+                        {
+                            galleryUpdate.Identity.Type = ResourceIdentityType.SystemAssignedUserAssigned;
+                        }
+                        else if (wantSystem)
+                        {
+                            galleryUpdate.Identity.Type = ResourceIdentityType.SystemAssigned;
+                        }
+                        else if (wantUser)
+                        {
+                            galleryUpdate.Identity.Type = ResourceIdentityType.UserAssigned;
+                        }
+                        else
+                        {
+                            galleryUpdate.Identity.Type = ResourceIdentityType.None;
+                        }
+
+                        if (removeAllUser && wantSystem)
+                        {
+                            // Type is SystemAssigned (not None) — explicitly null out all user identities via PATCH
+                            var existingKeys = gallery.Identity?.UserAssignedIdentities?.Keys;
+                            if (existingKeys != null && existingKeys.Count > 0)
+                            {
+                                galleryUpdate.Identity.UserAssignedIdentities = new Dictionary<string, UserAssignedIdentitiesValue>();
+                                foreach (var existingKey in existingKeys)
+                                {
+                                    galleryUpdate.Identity.UserAssignedIdentities[existingKey] = null;
+                                }
+                            }
+                        }
+                        // When type is None, don't include userAssignedIdentities — the API rejects identity ids with type None
+                        else if (hasUserAssigned || (removeUserBound && !removeAllUser))
+                        {
+                            galleryUpdate.Identity.UserAssignedIdentities = new Dictionary<string, UserAssignedIdentitiesValue>(StringComparer.OrdinalIgnoreCase);
+
+                            // Null out specific identities being removed
+                            if (removeUserBound && !removeAllUser)
+                            {
+                                foreach (var id in this.RemoveUserAssignedIdentity.Distinct(StringComparer.OrdinalIgnoreCase))
+                                {
+                                    galleryUpdate.Identity.UserAssignedIdentities[id] = null;
+                                }
+                            }
+
+                            // Append the desired identities
+                            if (hasUserAssigned)
+                            {
+                                foreach (var id in this.UserAssignedIdentity.Distinct(StringComparer.OrdinalIgnoreCase))
+                                {
+                                    galleryUpdate.Identity.UserAssignedIdentities[id] = new UserAssignedIdentitiesValue();
+                                }
+                            }
+                        }
+                    }
+
+                    if (this.IsParameterBound(c => c.Permission))
+                    {
+                        if (galleryUpdate.SharingProfile == null)
+                        {
+                            galleryUpdate.SharingProfile = new SharingProfile();
+                        }
+                        galleryUpdate.SharingProfile.Permissions = this.Permission;
+
+                        if (string.Equals(this.Permission, "community", StringComparison.OrdinalIgnoreCase))
+                        {
+                            galleryUpdate.SharingProfile.CommunityGalleryInfo = communityGalleryInfo;
+                        }
+
+                    }
+                    
+                    SharingUpdate sharingUpdate = new SharingUpdate();
+
+                    bool isSharingOperation = this.Share.IsPresent || this.Community.IsPresent || this.Reset.IsPresent;
+                    if (isSharingOperation)
+                    {
+                        // Sharing operations use a separate API call that does not send galleryUpdate,
+                        // so reject parameters that would be silently discarded.
+                        bool hasNonSharingParams = this.IsParameterBound(c => c.Description)
+                            || this.IsParameterBound(c => c.Tag)
+                            || hasSystemAssigned || hasUserAssigned || disableSystem || removeUserBound
+                            || softDeletePolicyBound;
+
+                        if (hasNonSharingParams)
+                        {
+                            throw new ArgumentException(
+                                "Parameters '-Description', '-Tag', '-EnableSystemAssignedIdentity', '-DisableSystemAssignedIdentity', "
+                                + "'-UserAssignedIdentity', '-RemoveUserAssignedIdentity', '-EnableSoftDelete', '-DisableSoftDelete', "
+                                + "'-SoftDeleteRetentionPeriodInDays', and '-SoftDeleteGracePeriodInDays' cannot be combined with '-Share', '-Community', or '-Reset'. "
+                                + "Please run the sharing update and property update as separate commands.");
+                        }
+                    }
+
+                    if (this.Reset.IsPresent)
+                    {
+                        sharingUpdate.OperationType = "Reset";
+                    }
+                    else if (this.Community.IsPresent)
+                    {
+                        sharingUpdate.OperationType = "EnableCommunity";
+                    }
+                    
+
+                    if (this.Share.IsPresent)
+                    {
+                        if (this.Reset.IsPresent)
+                        {
+                            // if sub or tenant is present return error 
+                            //if (this.IsParameterBound(c => c.Subscription) || this.IsParameterBound(c => c.Tenant) || this.IsParameterBound(c => c.RemoveTenant) || this.IsParameterBound(c => c.RemoveSubscription))
+                            //{
+                            //    throw new Exception("Parameter '-Reset' cannot be used with parameters '-Tenant', '-Subscription' or '-Community'.");
+                            //}
+                            sharingUpdate.OperationType = "Reset";
+                        }
+                        else if (this.IsParameterBound(c => c.Community))
+                        {
+                            if (this.Community.IsPresent)
+                            {
+                                sharingUpdate.OperationType = "EnableCommunity";
+                            }
+                        }
+                        else if (this.IsParameterBound(c => c.Subscription) || this.IsParameterBound(c => c.Tenant) || this.IsParameterBound(c => c.RemoveTenant) || this.IsParameterBound(c => c.RemoveSubscription))
+                        {
+                            if (this.IsParameterBound(c => c.Subscription))
+                            {
+                                if (sharingUpdate.Groups == null)
+                                {
+                                    sharingUpdate.Groups = new List<SharingProfileGroup>();
+                                }
+                                SharingProfileGroup sharingProfile = new SharingProfileGroup();
+                                sharingProfile.Type = "Subscriptions";
+                                sharingProfile.Ids = new List<string>();
+                                foreach (var id in this.Subscription)
+                                {
+                                    sharingProfile.Ids.Add(id);
+                                }
+                                sharingUpdate.Groups.Add(sharingProfile);
+                                sharingUpdate.OperationType = "Add";
+                            }
+                            if (this.IsParameterBound(c => c.Tenant))
+                            {
+                                if (sharingUpdate.Groups == null)
+                                {
+                                    sharingUpdate.Groups = new List<SharingProfileGroup>();
+                                }
+                                SharingProfileGroup sharingProfile = new SharingProfileGroup();
+                                sharingProfile.Type = "AADTenants";
+                                sharingProfile.Ids = new List<string>();
+                                foreach (var id in this.Tenant)
+                                {
+                                    sharingProfile.Ids.Add(id);
+                                }
+                                sharingUpdate.Groups.Add(sharingProfile);
+                                sharingUpdate.OperationType = "Add";
+                            }
+                            if (this.IsParameterBound(c => c.RemoveTenant))
+                            {
+                                if (sharingUpdate.Groups == null)
+                                {
+                                    sharingUpdate.Groups = new List<SharingProfileGroup>();
+                                }
+                                SharingProfileGroup sharingProfile = new SharingProfileGroup();
+                                sharingProfile.Type = "AADTenants";
+                                sharingProfile.Ids = new List<string>();
+                                foreach (var id in this.RemoveTenant)
+                                {
+                                    sharingProfile.Ids.Add(id);
+                                }
+                                sharingUpdate.Groups.Add(sharingProfile);
+                                sharingUpdate.OperationType = "Remove";
+                            }
+                            if (this.IsParameterBound(c => c.RemoveSubscription))
+                            {
+                                if (sharingUpdate.Groups == null)
+                                {
+                                    sharingUpdate.Groups = new List<SharingProfileGroup>();
+                                }
+                                SharingProfileGroup sharingProfile = new SharingProfileGroup();
+                                sharingProfile.Type = "Subscriptions";
+                                sharingProfile.Ids = new List<string>();
+                                foreach (var id in this.RemoveSubscription)
+                                {
+                                    sharingProfile.Ids.Add(id);
+                                }
+                                sharingUpdate.Groups.Add(sharingProfile);
+                                sharingUpdate.OperationType = "Remove";
+                            }
+                        }
+                        else
+                        {
+                            throw new Exception("Parameters '-Subscription', '-Tenant', '-RemoveSubscription', '-RemoveTenant', '-Community' or '-Reset' must be used with '-Share' parameter.");
+                        }
+                    }
+                    else if (this.IsParameterBound(c => c.Subscription) || this.IsParameterBound(c => c.Tenant) || this.IsParameterBound(c => c.RemoveTenant) || this.IsParameterBound(c => c.RemoveSubscription))
+                    {
+                        throw new Exception("Parameters '-Subscription', '-Tenant', '-RemoveSubscription' or '-RemoveTenant'  must be used with '-Share' parameter.");
+                    }
+
+                    Gallery result = new Gallery();
+                    if (this.Share.IsPresent || this.Community.IsPresent || this.Reset.IsPresent)
+                    {
+                        GallerySharingProfileClient.Update(resourceGroupName, galleryName, sharingUpdate);
+                        result = GalleriesClient.Get(resourceGroupName, galleryName, "Permissions");
+                    }
+                    else
+                    {
+                        result = GalleriesClient.Update(resourceGroupName, galleryName, galleryUpdate);
+                    }
                     var psObject = new PSGallery();
                     ComputeAutomationAutoMapperProfile.Mapper.Map<Gallery, PSGallery>(result, psObject);
                     WriteObject(psObject);
@@ -205,5 +650,112 @@ namespace Microsoft.Azure.Commands.Compute.Automation
             Mandatory = false,
             ValueFromPipelineByPropertyName = true)]
         public Hashtable Tag { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "This property allows you to specify the permission of the sharing gallery. Possible values are: 'Private', 'Groups' and 'Community'.")]
+        [PSArgumentCompleter("Private", "Groups", "Community")]
+        public string Permission { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "A list of subscription IDs the gallery is aimed to be shared to.")]
+        public string[] Subscription { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "A list of tenant IDs the gallery is aimed to be shared to.")]
+        public string[] Tenant { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "A list of subscription IDs the gallery will stop sharing to.")]
+        public string[] RemoveSubscription { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "A list of tenant IDs the gallery will stop sharing to.")]
+        public string[] RemoveTenant { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Update sharing profile of the gallery.")]
+        public SwitchParameter Share { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Update sharing profile of the gallery to community.")]
+        public SwitchParameter Community { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Resets the sharing permission of the gallery to 'Private'.")]
+        public SwitchParameter Reset { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets the link to the publisher website. Visible to all users.")]
+        public string PublisherUri { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets community gallery publisher support email. The email address of the publisher. Visible to all users.")]
+        public string PublisherContact { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets end-user license agreement for community gallery image.")]
+        public string Eula { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Gets or sets the prefix of the gallery name that will be displayed publicly. Visible to all users.")]
+        public string PublicNamePrefix { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Enables system-assigned managed identity on the gallery.")]
+        public SwitchParameter EnableSystemAssignedIdentity { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            HelpMessage = "Disables system-assigned managed identity on the gallery.")]
+        public SwitchParameter DisableSystemAssignedIdentity { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "The list of user-assigned managed identity resource IDs to associate with the gallery. The resource IDs are in the form '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'.")]
+        public string[] UserAssignedIdentity { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "The list of user-assigned managed identity resource IDs to remove from the gallery, or 'All' to remove all user-assigned identities.")]
+        public string[] RemoveUserAssignedIdentity { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Enables soft delete for gallery image versions.")]
+        public SwitchParameter EnableSoftDelete { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Disables soft delete for future gallery image version deletions.")]
+        public SwitchParameter DisableSoftDelete { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The number of days a soft-deleted gallery image version is retained.")]
+        public int SoftDeleteRetentionPeriodInDays { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The number of days a simulated hard-deleted gallery image version remains recoverable.")]
+        public int SoftDeleteGracePeriodInDays { get; set; }
     }
 }

@@ -1,4 +1,4 @@
-﻿// ----------------------------------------------------------------------------------
+// ----------------------------------------------------------------------------------
 //
 // Copyright Microsoft Corporation
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +26,6 @@ using MNM = Microsoft.Azure.Management.Network.Models;
 
 namespace Microsoft.Azure.Commands.Network
 {
-    [CmdletOutputBreakingChange(typeof(PSExpressRouteCircuit), DeprecatedOutputProperties = new[] { "AllowGlobalReach" })]
     [Cmdlet("New", ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "ExpressRouteCircuit", SupportsShouldProcess = true, DefaultParameterSetName = "ServiceProvider"),OutputType(typeof(PSExpressRouteCircuit))]
     public class NewAzureExpressRouteCircuitCommand : ExpressRouteCircuitBaseCmdlet
     {
@@ -62,6 +61,7 @@ namespace Microsoft.Azure.Commands.Network
             MNM.ExpressRouteCircuitSkuTier.Premium,
             MNM.ExpressRouteCircuitSkuTier.Basic,
             MNM.ExpressRouteCircuitSkuTier.Local,
+            MNM.ExpressRouteCircuitSkuTier.MultiCloud,
             IgnoreCase = true)]
         public string SkuTier { get; set; }
 
@@ -99,10 +99,30 @@ namespace Microsoft.Azure.Commands.Network
         public PSExpressRoutePort ExpressRoutePort { get; set; }
 
         [Parameter(
+            ParameterSetName = "ExpressRouteLag",
+            Mandatory = true,
+            ValueFromPipeline = true)]
+        public PSExpressRouteLag ExpressRouteLag { get; set; }
+
+        [Parameter(
              ParameterSetName = "ExpressRoutePort",
              Mandatory = true,
              ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+             ParameterSetName = "ExpressRouteLag",
+             Mandatory = true,
+             ValueFromPipelineByPropertyName = true)]
         public double BandwidthInGbps { get; set; }
+
+        [Parameter(
+             ParameterSetName = "ExpressRoutePort",
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+             ParameterSetName = "ExpressRouteLag",
+             Mandatory = false,
+             ValueFromPipelineByPropertyName = true)]
+        public string AuthorizationKey { get; set; }
 
         [Parameter(
             Mandatory = false,
@@ -122,6 +142,20 @@ namespace Microsoft.Azure.Commands.Network
         [ValidateNotNullOrEmpty]
         public bool? AllowClassicOperations { get; set; }
 
+        [Parameter(
+            ParameterSetName = "ServiceProvider",
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Account ID of customer account on partner cloud provider. Mutually exclusive with -ActivationKey.")]
+        public string PartnerAccountId { get; set; }
+
+        [Parameter(
+            ParameterSetName = "ServiceProvider",
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
+            HelpMessage = "Activation Key from partner cloud provider. Mutually exclusive with -PartnerAccountId.")]
+        public string ActivationKey { get; set; }
+
 
         [Parameter(
             Mandatory = false,
@@ -139,6 +173,11 @@ namespace Microsoft.Azure.Commands.Network
 
         public override void Execute()
         {
+            if (!string.IsNullOrEmpty(this.PartnerAccountId) && !string.IsNullOrEmpty(this.ActivationKey))
+            {
+                throw new PSArgumentException("-PartnerAccountId and -ActivationKey are mutually exclusive. Provide one of them, not both.");
+            }
+
             var present = this.IsExpressRouteCircuitPresent(this.ResourceGroupName, this.Name);
             ConfirmAction(
                 Force.IsPresent,
@@ -161,7 +200,7 @@ namespace Microsoft.Azure.Commands.Network
             circuit.Name = this.Name;
             circuit.ResourceGroupName = this.ResourceGroupName;
             circuit.Location = this.Location;
-
+            circuit.AuthorizationKey = this.AuthorizationKey;
             // Construct sku
             if (!string.IsNullOrEmpty(this.SkuTier))
             {
@@ -187,9 +226,26 @@ namespace Microsoft.Azure.Commands.Network
                 circuit.BandwidthInGbps = this.BandwidthInGbps;
             }
 
+            // construct the ExpressRouteLag properties
+            if (this.ExpressRouteLag != null)
+            {
+                circuit.ExpressRouteLag = this.ExpressRouteLag;
+                circuit.BandwidthInGbps = this.BandwidthInGbps;
+            }
+
             circuit.Peerings = this.Peering?.ToList();
             circuit.Authorizations = this.Authorization?.ToList();
             circuit.AllowClassicOperations = this.AllowClassicOperations;
+
+            if (!string.IsNullOrEmpty(this.PartnerAccountId))
+            {
+                circuit.PartnerAccountId = this.PartnerAccountId;
+            }
+
+            if (!string.IsNullOrEmpty(this.ActivationKey))
+            {
+                circuit.ActivationKey = this.ActivationKey;
+            }
 
             // Map to the sdk object
             var circuitModel = NetworkResourceManagerProfile.Mapper.Map<MNM.ExpressRouteCircuit>(circuit);

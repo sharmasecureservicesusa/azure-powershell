@@ -21,6 +21,7 @@ using System.Management.Automation;
 using MNM = Microsoft.Azure.Management.Network.Models;
 using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using System.Collections;
+using Microsoft.Azure.Management.Network.Models;
 
 namespace Microsoft.Azure.Commands.Network
 {
@@ -72,6 +73,12 @@ namespace Microsoft.Azure.Commands.Network
         [Parameter(
             Mandatory = false,
             ValueFromPipelineByPropertyName = true,
+            HelpMessage = "The edge zone of the private endpoint")]
+        public string EdgeZone { get; set; }
+
+        [Parameter(
+            Mandatory = false,
+            ValueFromPipelineByPropertyName = true,
             HelpMessage = "A hashtable which represents resource tags.")]
         public Hashtable Tag { get; set; }
 
@@ -84,6 +91,19 @@ namespace Microsoft.Azure.Commands.Network
             Mandatory = false,
             HelpMessage = "Run cmdlet in the background")]
         public SwitchParameter AsJob { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The application security group")]
+        public PSApplicationSecurityGroup[] ApplicationSecurityGroup { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The private endpoint IP configuration")]
+        public PSPrivateEndpointIPConfiguration[] IpConfiguration { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "The custom network interface name")]
+        public string CustomNetworkInterfaceName { get; set; }
+
+        [Parameter(Mandatory = false, HelpMessage = "Specifies the IP version type for the private IPs of the private endpoint. If not defined, this defaults to IPv4. Allowed values are IPv4, IPv6, or DualStack.")]
+        [ValidateSet("IPv4", "IPv6", "DualStack", IgnoreCase = true)]
+        public string IpVersionType { get; set; }
 
         private PSPrivateEndpoint CreatePSPrivateEndpoint()
         {
@@ -103,7 +123,31 @@ namespace Microsoft.Azure.Commands.Network
             {
                 psPrivateEndpoint.PrivateLinkServiceConnections = this.PrivateLinkServiceConnection.ToList();
             }
-            
+
+            if (!string.IsNullOrEmpty(this.EdgeZone))
+            {
+                psPrivateEndpoint.ExtendedLocation = new PSExtendedLocation(this.EdgeZone);
+            }
+
+            // Add support for new properties ApplicationSecurityGroup, IpConfiguration, CustomNetworkInterfaceName
+            if (this.ApplicationSecurityGroup != null && this.ApplicationSecurityGroup.Length > 0)
+            {
+                psPrivateEndpoint.ApplicationSecurityGroups = this.ApplicationSecurityGroup.ToList();
+            }
+            if (this.IpConfiguration != null && this.IpConfiguration.Length > 0)
+            {
+                psPrivateEndpoint.IpConfigurations = this.IpConfiguration.ToList();
+            }
+            if (this.CustomNetworkInterfaceName != null)
+            {
+                psPrivateEndpoint.CustomNetworkInterfaceName = this.CustomNetworkInterfaceName;
+            }
+            if (!string.IsNullOrEmpty(this.IpVersionType))
+            {
+                psPrivateEndpoint.IpVersionType = this.IpVersionType;
+            }
+
+
             var peModel = NetworkResourceManagerProfile.Mapper.Map<MNM.PrivateEndpoint>(psPrivateEndpoint);
             peModel.Tags = TagsConversionHelper.CreateTagDictionary(Tag, validate: true);
 

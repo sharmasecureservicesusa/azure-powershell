@@ -147,6 +147,25 @@ namespace Microsoft.Azure.Commands.Management.Storage
         [ValidateNotNull]
         public Hashtable Metadata { get; set; }
 
+        [Parameter(Mandatory = false,
+        HelpMessage = "Sets reduction of the access rights for the remote superuser. Possible values include: 'NoRootSquash', 'RootSquash', 'AllSquash'")]
+        [ValidateSet(RootSquashType.NoRootSquash,
+            RootSquashType.RootSquash,
+            RootSquashType.AllSquash,
+            IgnoreCase = true)]
+        public string RootSquash { get; set; }
+
+        [Parameter(HelpMessage = "Name of the Blob Access Point configuration to attach to the container.")]
+        [ValidateNotNullOrEmpty]
+        public string BlobAccessPointConfigurationName { get; set; }
+
+        [Parameter(HelpMessage = "Unique ID of the Blob Access Point configuration.")]
+        [ValidateNotNullOrEmpty]
+        public string BlobAccessPointConfigurationUniqueId { get; set; }
+        
+        [Parameter(HelpMessage = "Enable object level immutability at the container level.", Mandatory = false)]
+        public SwitchParameter EnableImmutableStorageWithVersioning { get; set; }        
+        
         public override void ExecuteCmdlet()
         {
             base.ExecuteCmdlet();
@@ -162,7 +181,28 @@ namespace Microsoft.Azure.Commands.Management.Storage
 
                 Dictionary<string, string> MetadataDictionary = CreateMetadataDictionary(Metadata, validate: true);
 
-                var contaienr =
+                bool? enableNfsV3RootSquash = null;
+                bool? enableNfsV3AllSquash = null;
+                if (this.RootSquash != null)
+                {
+                    if (this.RootSquash.ToLower() == RootSquashType.RootSquash.ToLower())
+                    {
+                        enableNfsV3RootSquash = true;
+                        enableNfsV3AllSquash = false;
+                    }
+                    if (this.RootSquash.ToLower() == RootSquashType.AllSquash.ToLower())
+                    {
+                        enableNfsV3RootSquash = false;
+                        enableNfsV3AllSquash = true;
+                    }
+                    if (this.RootSquash.ToLower() == RootSquashType.NoRootSquash.ToLower())
+                    {
+                        enableNfsV3RootSquash = false;
+                        enableNfsV3AllSquash = false;
+                    }
+                }
+
+                var container =
                     this.StorageClient.BlobContainers.Create(
                             this.ResourceGroupName,
                             this.StorageAccountName,
@@ -171,9 +211,20 @@ namespace Microsoft.Azure.Commands.Management.Storage
                                 defaultEncryptionScope: this.DefaultEncryptionScope,
                                 denyEncryptionScopeOverride: this.preventEncryptionScopeOverride,
                                 publicAccess: (PublicAccess?)this.publicAccess,
-                                metadata: MetadataDictionary));
+                                metadata: MetadataDictionary,
+                                immutableStorageWithVersioning: this.EnableImmutableStorageWithVersioning.IsPresent ? new ImmutableStorageWithVersioning(true) : null,
+                                enableNfsV3RootSquash: enableNfsV3RootSquash,
+                                enableNfsV3AllSquash: enableNfsV3AllSquash,
+                                blobAccessPointConfiguration: BlobAccessPointConfigurationName == null && BlobAccessPointConfigurationUniqueId == null ? null :
+                                    new BlobAccessPointConfigurationConnection(BlobAccessPointConfigurationName, BlobAccessPointConfigurationUniqueId)));
 
-                WriteObject(new PSContainer(contaienr));
+                container =
+                    this.StorageClient.BlobContainers.Get(
+                            this.ResourceGroupName,
+                            this.StorageAccountName,
+                            this.Name);
+
+                WriteObject(new PSContainer(container));
             }
         }
     }

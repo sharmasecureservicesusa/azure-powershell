@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Security.dll-Help.xml
 Module Name: Az.Security
-online version: https://docs.microsoft.com/en-us/powershell/module/az.security/Set-AzSecurityPricing
+online version: https://learn.microsoft.com/powershell/module/az.security/Set-AzSecurityPricing
 schema: 2.0.0
 ---
 
@@ -9,42 +9,55 @@ schema: 2.0.0
 
 ## SYNOPSIS
 
-Enables or disables Azure Defender plans for a subscription in Azure Security Center.
+Enables or disables Microsoft Defender plans for a subscription in Microsoft Defender for Cloud.
+
+> [!NOTE]
+> For CloudPosture (Defender Cloud Security Posture Management), [the agentless extensions](https://techcommunity.microsoft.com/t5/microsoft-defender-for-cloud/enhanced-cloud-security-value-added-with-defender-cspm-s/ba-p/3880746) will not be enabled when using this command. To enable extensions, please use the Azure Policy definition or scripts in the [Microsoft Defender for Cloud Community Repository](https://github.com/Azure/Microsoft-Defender-for-Cloud/tree/main/Policy/Configure-DCSPM-Extensions).
 
 ## SYNTAX
 
 ### SubscriptionLevelResource (Default)
-
-```powershell
-Set-AzSecurityPricing -Name <String> -PricingTier <String> [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+```
+Set-AzSecurityPricing -Name <String> -PricingTier <String> [-SubPlan <String>] [-Extension <String>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### InputObject
-
-```powershell
-Set-AzSecurityPricing -InputObject <PSSecurityPricing> [-DefaultProfile <IAzureContextContainer>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+```
+Set-AzSecurityPricing -InputObject <PSSecurityPricing> [-DefaultProfile <IAzureContextContainer>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 
 Enable or disable any of the Azure Defender plans for a subscription.
 
-For details about Azure Defender and the available plans, see [Introduction to Azure Defender](https://docs.microsoft.com/azure/security-center/azure-defender).
+For details about Azure Defender and the available plans, see [Introduction to Azure Defender](https://learn.microsoft.com/azure/security-center/azure-defender).
 
 ## EXAMPLES
 
 ### Example 1
 
 ```powershell
-PS C:\> Set-AzSecurityPricing -Name "virtualmachines" -PricingTier "Standard"
+Set-AzSecurityPricing -Name "AppServices" -PricingTier "Standard"
+```
+
+### Example 2
+
+```powershell
+Set-AzSecurityPricing -Name "VirtualMachines" -PricingTier "Standard" -SubPlan P2
+```
+
+### Example 3
+
+```powershell
+Set-AzSecurityPricing -Name "CloudPosture" -PricingTier "Standard" -Extension '[{"name":"SensitiveDataDiscovery","isEnabled":"True","additionalExtensionProperties":null},{"name":"ContainerRegistriesVulnerabilityAssessments","isEnabled":"True","additionalExtensionProperties":null},{"name":"AgentlessDiscoveryForKubernetes","isEnabled":"True","additionalExtensionProperties":null},{"name":"AgentlessVmScanning","isEnabled":"True","additionalExtensionProperties":{"ExclusionTags":"[{\"key\":\"Microsoft\",\"value\":\"Defender\"},{\"key\":\"For\",\"value\":\"Cloud\"}]"}}]'
 ```
 
 Enables **Azure Defender for servers** for the subscription.
 
 "Standard" refers to the "On" state for an Azure Defender plan as shown in Azure Security Center's pricing and settings area of the Azure portal.
-
 
 ## PARAMETERS
 
@@ -56,6 +69,21 @@ The credentials, account, tenant, and subscription used for communication with A
 Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
 Parameter Sets: (All)
 Aliases: AzContext, AzureRmContext, AzureCredential
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Extension
+The extensions offered under the plan
+
+```yaml
+Type: System.String
+Parameter Sets: SubscriptionLevelResource
+Aliases:
 
 Required: False
 Position: Named
@@ -112,6 +140,22 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -SubPlan
+
+Sub Plan.
+
+```yaml
+Type: System.String
+Parameter Sets: SubscriptionLevelResource
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -Confirm
 
 Prompts you for confirmation before running the cmdlet.
@@ -145,17 +189,14 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ### Microsoft.Azure.Commands.Security.Models.Pricings.PSSecurityPricing
-
 ## OUTPUTS
 
 ### Microsoft.Azure.Commands.Security.Models.Pricings.PSSecurityPricing
-
 ## NOTES
 
 ## RELATED LINKS

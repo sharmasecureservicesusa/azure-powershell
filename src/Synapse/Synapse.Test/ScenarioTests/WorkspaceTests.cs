@@ -15,76 +15,47 @@
 namespace Microsoft.Azure.Commands.Synapse.Test.ScenarioTests
 {
     using Microsoft.WindowsAzure.Commands.ScenarioTest;
-    using ServiceManagement.Common.Models;
     using Xunit;
 
-    public class WorkspaceTests : SynapseTestBase
+    public class WorkspaceTests : SynapseTestRunner
     {
-        public XunitTracingInterceptor _logger;
-
-        public WorkspaceTests(Xunit.Abstractions.ITestOutputHelper output)
+        public WorkspaceTests(Xunit.Abstractions.ITestOutputHelper output) : base(output)
         {
-            _logger = new XunitTracingInterceptor(output);
-            XunitTracingInterceptor.AddToContext(_logger);
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSynapseWorkspace()
         {
-            SynapseTestBase.NewInstance.RunPsTest(
-                _logger,
-                string.Format(
-                    "Test-SynapseWorkspace -location '{0}'",
-                    SynapseTestBase.ResourceGroupLocation));
+            TestRunner.RunTestScript("Test-SynapseWorkspace");
         }
 
         [Fact(Skip = "Can't call Graph API through Service Principal.")]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSynapseWorkspaceActiveDirectoryAdministrator()
         {
-            string testResourceGroupName = SynapseTestBase.TestResourceGroupName;
-            if (string.IsNullOrEmpty(testResourceGroupName))
-            {
-                testResourceGroupName = nameof(TestResourceGroupName);
-            }
-
-            string testWorkspaceName = SynapseTestBase.TestWorkspaceName;
-            if (string.IsNullOrEmpty(testWorkspaceName))
-            {
-                testWorkspaceName = nameof(TestWorkspaceName);
-            }
-
-            SynapseTestBase.NewInstance.RunPsTest(
-                _logger,
-                string.Format(
-                "Test-SynapseWorkspace-ActiveDirectoryAdministrator -resourceGroupName '{0}' -workspaceName '{1}'",
-                testResourceGroupName,
-                testWorkspaceName));
+            TestRunner.RunTestScript("Test-SynapseWorkspaceActiveDirectoryAdministrator");
         }
 
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void TestSynapseWorkspaceSecurity()
         {
-            string testResourceGroupName = SynapseTestBase.TestResourceGroupName;
-            if (string.IsNullOrEmpty(testResourceGroupName))
-            {
-                testResourceGroupName = nameof(TestResourceGroupName);
-            }
+            TestRunner.RunTestScript("Test-SynapseWorkspaceSecurity");
+        }
 
-            string testWorkspaceName = SynapseTestBase.TestWorkspaceName;
-            if (string.IsNullOrEmpty(testWorkspaceName))
-            {
-                testWorkspaceName = nameof(TestWorkspaceName);
-            }
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestSynapseManagedIdentitySqlControlSetting()
+        {
+            TestRunner.RunTestScript("Test-SynapseManagedIdentitySqlControlSetting");
+        }
 
-            SynapseTestBase.NewInstance.RunPsTest(
-                _logger,
-                string.Format(
-                "Test-SynapseWorkspace-Security -resourceGroupName '{0}' -workspaceName '{1}'",
-                testResourceGroupName,
-                testWorkspaceName));
+        [Fact(Skip = "This test requires to create KeyVault beforehand and calls Graph API.")]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void TestSynapseWorkspaceKey()
+        {
+            TestRunner.RunTestScript("Test-SynapseWorkspaceKey");
         }
     }
 }

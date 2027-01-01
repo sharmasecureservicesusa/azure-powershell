@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Storage.dll-Help.xml
 Module Name: Az.Storage
 ms.assetid: 2B12BC19-EF8F-43F5-AF04-C570FEEA1AE6
-online version: https://docs.microsoft.com/en-us/powershell/module/az.storage/new-azstoragecontainer
+online version: https://learn.microsoft.com/powershell/module/az.storage/new-azstoragecontainer
 schema: 2.0.0
 ---
 
@@ -17,7 +17,8 @@ Creates an Azure storage container.
 ```
 New-AzStorageContainer [-Name] <String> [[-Permission] <BlobContainerPublicAccessType>]
  [-Context <IStorageContext>] [-ServerTimeoutPerRequest <Int32>] [-ClientTimeoutPerRequest <Int32>]
- [-DefaultProfile <IAzureContextContainer>] [-ConcurrentTaskCount <Int32>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-ConcurrentTaskCount <Int32>]
+ [<CommonParameters>]
 ```
 
 ### EncryptionScope
@@ -25,7 +26,8 @@ New-AzStorageContainer [-Name] <String> [[-Permission] <BlobContainerPublicAcces
 New-AzStorageContainer [-Name] <String> [[-Permission] <BlobContainerPublicAccessType>]
  -DefaultEncryptionScope <String> -PreventEncryptionScopeOverride <Boolean> [-Context <IStorageContext>]
  [-ServerTimeoutPerRequest <Int32>] [-ClientTimeoutPerRequest <Int32>]
- [-DefaultProfile <IAzureContextContainer>] [-ConcurrentTaskCount <Int32>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-ConcurrentTaskCount <Int32>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -34,32 +36,35 @@ The **New-AzStorageContainer** cmdlet creates an Azure storage container.
 ## EXAMPLES
 
 ### Example 1: Create an Azure storage container
-```
-PS C:\>New-AzStorageContainer -Name "ContainerName" -Permission Off
+```powershell
+New-AzStorageContainer -Name "ContainerName" -Permission Off
 ```
 
 This command creates a storage container.
 
 ### Example 2: Create multiple Azure storage containers
-```
-PS C:\>"container1 container2 container3".split() | New-AzStorageContainer -Permission Container
+```powershell
+"container1 container2 container3".split() | New-AzStorageContainer -Permission Container
 ```
 
 This example creates multiple storage containers.
 It uses the **Split** method of the .NET **String** class and then passes the names on the pipeline.
 
 ### Example 3: Create an Azure storage container with Encryption Scope
-```
-PS C:\> $container = New-AzStorageContainer  -Name "mycontainer" -DefaultEncryptionScope "myencryptscope" -PreventEncryptionScopeOverride $true 
+<!-- Skip: Output cannot be splitted from code -->
 
-PS C:\> $container.BlobContainerProperties.DefaultEncryptionScope
+
+```
+$container = New-AzStorageContainer  -Name "mycontainer" -DefaultEncryptionScope "myencryptscope" -PreventEncryptionScopeOverride $true 
+
+$container.BlobContainerProperties.DefaultEncryptionScope
 myencryptscope
 
-PS C:\> $container.BlobContainerProperties.PreventEncryptionScopeOverride
+$container.BlobContainerProperties.PreventEncryptionScopeOverride
 True
 ```
 
-This command creates a storage container, with default Encryption Scope as myencryptscope, and prevert blob upload with different Encryption Scope to this container.
+This command creates a storage container, with default Encryption Scope as myencryptscope, and prevent blob upload with different Encryption Scope to this container.
 
 ## PARAMETERS
 
@@ -219,7 +224,7 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
@@ -240,5 +245,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Remove-AzStorageContainer](./Remove-AzStorageContainer.md)
 
 [Set-AzStorageContainerAcl](./Set-AzStorageContainerAcl.md)
-
-

@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.ApiManagement.dll-Help.xml
 Module Name: Az.ApiManagement
-online version: https://docs.microsoft.com/en-us/powershell/module/az.apimanagement/get-azapimanagementnetworkstatus
+online version: https://learn.microsoft.com/powershell/module/az.apimanagement/get-azapimanagementnetworkstatus
 schema: 2.0.0
 ---
 
@@ -30,16 +30,17 @@ Gets the Network status of their Api Management service
 ## EXAMPLES
 
 ### Example 1
+<!-- Skip: Output cannot be splitted from code -->
 ```powershell
-PS D:\github\azure-powershell> Get-AzApiManagementNetworkStatus -ResourceGroupName powershelltest -Name powershellsdkservice
+Get-AzApiManagementNetworkStatus -ResourceGroupName powershelltest -Name powershellsdkservice
 
 Location DnsServers      ConnectivityStatus
 -------- ----------      ------------------
 West US  {168.63.129.16} {apimgmtstaoonqs7wwzjosky.blob.core.windows.net, apimgmtstaoonqs7wwzjosky.file.core.windows.net, apimgmtstaoonqs7wwzjosky.queue.core.windows.net, apimgmtstaoonqs7wwzjosk...
 
 
-PS D:\github\azure-powershell> $networkStatus = Get-AzApiManagementNetworkStatus -ResourceGroupName powershelltest -Name powershellsdkservice
-PS D:\github\azure-powershell> $networkStatus.ConnectivityStatus
+$networkStatus = Get-AzApiManagementNetworkStatus -ResourceGroupName powershelltest -Name powershellsdkservice
+$networkStatus.ConnectivityStatus
 
 
 Name             : apimgmtstaoonqs7wwzjosky.blob.core.windows.net
@@ -71,18 +72,6 @@ Status           : success
 Error            :
 LastUpdated      : 5/2/2019 5:06:41 PM
 LastStatusChange : 1/30/2019 5:31:39 PM
-
-Name             : https://prod3.metrics.nsatc.net:1886/RecoveryService
-Status           : success
-Error            :
-LastUpdated      : 5/2/2019 5:07:11 PM
-LastStatusChange : 4/29/2019 1:31:30 PM
-
-Name             : prod.warmpath.msftcloudes.com
-Status           : success
-Error            :
-LastUpdated      : 5/2/2019 5:06:38 PM
-LastStatusChange : 1/30/2019 5:31:38 PM
 
 Name             : Scm
 Status           : success

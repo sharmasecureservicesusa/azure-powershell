@@ -19,24 +19,34 @@ using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
 using Microsoft.Azure.Commands.NetAppFiles.Common;
 using Microsoft.Azure.Commands.NetAppFiles.Models;
 using Microsoft.Azure.Management.NetApp;
+using Microsoft.Azure.Management.NetApp.Models;
 using System.Globalization;
 using Microsoft.Azure.Commands.NetAppFiles.Helpers;
 using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
+using Microsoft.Rest.Azure;
+using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
+using System;
 
 namespace Microsoft.Azure.Commands.NetAppFiles.Backup
-{
+{    
     [Cmdlet(
         "Remove",
         ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "NetAppFilesBackup",
         SupportsShouldProcess = true,
-        DefaultParameterSetName = FieldsParameterSet), OutputType(typeof(PSNetAppFilesBackupPolicy))]
+        DefaultParameterSetName = FieldsParameterSet), OutputType(typeof(PSNetAppFilesBackup))]
     [Alias("Remove-AnfBackup")]
     public class RemoveAzureRmNetAppFilesBackup : AzureNetAppFilesCmdletBase
     {
+        protected const string AccountBackupFieldsParameterSet = "ByAccountBackupFieldsParameterSet";
+
         [Parameter(
             Mandatory = true,
             ParameterSetName = FieldsParameterSet,
             HelpMessage = "The resource group of the ANF account")]
+        [Parameter(
+            Mandatory = true,
+            HelpMessage = "The name of the ANF backup",
+            ParameterSetName = AccountBackupFieldsParameterSet)]
         [ValidateNotNullOrEmpty]
         [ResourceGroupCompleter()]
         public string ResourceGroupName { get; set; }
@@ -45,6 +55,10 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Backup
             Mandatory = false,
             ParameterSetName = FieldsParameterSet,
             HelpMessage = "The name of the ANF account")]
+        [Parameter(
+            Mandatory = true,
+            HelpMessage = "The name of the ANF backup",
+            ParameterSetName = AccountBackupFieldsParameterSet)]
         [ValidateNotNullOrEmpty]
         [ResourceNameCompleter(
             "Microsoft.NetApp/netAppAccount",
@@ -54,25 +68,13 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Backup
         [Parameter(
             Mandatory = true,
             ParameterSetName = FieldsParameterSet,
-            HelpMessage = "The name of the ANF pool")]
+            HelpMessage = "The name of the ANF BackupVault")]
         [ValidateNotNullOrEmpty]
         [ResourceNameCompleter(
-            "Microsoft.NetApp/netAppAccounts/capacityPools",
+            "Microsoft.NetApp/netAppAccounts/backupVaults",
             nameof(ResourceGroupName),
             nameof(AccountName))]
-        public string PoolName { get; set; }
-
-        [Parameter(
-            Mandatory = false,
-            ParameterSetName = FieldsParameterSet,
-            HelpMessage = "The name of the ANF volume")]
-        [ValidateNotNullOrEmpty]        
-        [ResourceNameCompleter(
-            "Microsoft.NetApp/netAppAccounts/capacityPools/volumes",
-            nameof(ResourceGroupName),
-            nameof(AccountName),
-            nameof(PoolName))]
-        public string VolumeName { get; set; }
+        public string BackupVaultName { get; set; }
 
         [Parameter(
             Mandatory = true,
@@ -85,11 +87,10 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Backup
         [ValidateNotNullOrEmpty]
         [Alias("BackupName")]
         [ResourceNameCompleter(
-            "Microsoft.NetApp/netAppAccounts/backups",
+            "Microsoft.NetApp/netAppAccounts/backupvaults/backups",
             nameof(ResourceGroupName),
             nameof(AccountName),
-            nameof(PoolName),
-            nameof(VolumeName))]
+            nameof(BackupVault))]
         public string Name { get; set; }
 
         [Parameter(
@@ -104,15 +105,15 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Backup
             ParameterSetName = ParentObjectParameterSet,
             Mandatory = true,
             ValueFromPipeline = true,
-            HelpMessage = "The volume object containing the backup to return")]
+            HelpMessage = "The BackupVault object containing the backup to return")]
         [ValidateNotNullOrEmpty]
-        public PSNetAppFilesVolume VolumeObject { get; set; }
+        public PSNetAppFilesBackupVault BackupVaultObject { get; set; }
 
         [Parameter(
             ParameterSetName = ObjectParameterSet,
             Mandatory = true,
             ValueFromPipeline = true,
-            HelpMessage = "The snapshot object to remove")]
+            HelpMessage = "The backup object to remove")]
         [ValidateNotNullOrEmpty]
         public PSNetAppFilesBackup InputObject { get; set; }
 
@@ -123,40 +124,46 @@ namespace Microsoft.Azure.Commands.NetAppFiles.Backup
 
         public override void ExecuteCmdlet()
         {
-            bool success = false;
-
+            bool success = false;            
             if (ParameterSetName == ResourceIdParameterSet)
             {
                 var resourceIdentifier = new ResourceIdentifier(this.ResourceId);
                 ResourceGroupName = resourceIdentifier.ResourceGroupName;
                 var parentResources = resourceIdentifier.ParentResource.Split('/');
                 AccountName = parentResources[1];
-                PoolName = parentResources[3];
-                VolumeName = parentResources[5];
-                Name = resourceIdentifier.ResourceName;
+                BackupVaultName = parentResources[3];
+                Name = resourceIdentifier.ResourceName;                
             }
             else if (ParameterSetName == ObjectParameterSet)
             {
                 ResourceGroupName = InputObject.ResourceGroupName;
-                var NameParts = InputObject.Name.Split('/');
-                AccountName = NameParts[0];
-                PoolName = NameParts[1];
-                VolumeName = NameParts[2];
-                Name = NameParts[3];
+                var NameParts = ResourceIdHelpers.NamePartsFromId(InputObject.Id);
+                AccountName = NameParts[0];                               
+                BackupVaultName = NameParts[1];
+                Name = NameParts[2];
             }
             else if (ParameterSetName == ParentObjectParameterSet)
             {
-                ResourceGroupName = VolumeObject.ResourceGroupName;
-                var NameParts = VolumeObject.Name.Split('/');
+                ResourceGroupName = BackupVaultObject.ResourceGroupName;
+                var NameParts = ResourceIdHelpers.NamePartsFromId(BackupVaultObject.Id);
                 AccountName = NameParts[0];
-                PoolName = NameParts[1];
-                VolumeName = NameParts[2];
+                if (NameParts.Length > 1)
+                {
+                    BackupVaultName = NameParts[1];                    
+                }
             }
 
-            if (ShouldProcess(Name, string.Format(PowerShell.Cmdlets.NetAppFiles.Properties.Resources.CreateResourceMessage, ResourceGroupName)))
+            if (ShouldProcess(Name, string.Format(PowerShell.Cmdlets.NetAppFiles.Properties.Resources.RemoveResourceMessage, ResourceGroupName)))
             {
-                AzureNetAppFilesManagementClient.Backups.Delete(ResourceGroupName, AccountName, backupName: Name, poolName: PoolName, volumeName: VolumeName);
-                success = true;
+                try
+                {
+                    AzureNetAppFilesManagementClient.Backups.Delete(ResourceGroupName, accountName: AccountName, backupVaultName: BackupVaultName, backupName: Name);
+                    success = true;
+                }
+                catch (ErrorResponseException ex)
+                {
+                    throw new CloudException(ex.Body.Error.Message, ex);
+                }
             }
             if (PassThru)
             {

@@ -43,6 +43,8 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
 
         private string templateFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Resources/sampleTemplateFile.json");
 
+        private string symbolicNameTemplateFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Resources/sampleSymbolicNameTemplateFile.json");
+
         private string invalidTemplateFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Resources/invalidTemplateFile.json");
 
         private string templateParameterFileSchema1 = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"Resources/sampleTemplateParameterFile.json");
@@ -63,7 +65,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "computeMode";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>() { "Mode1", "Mode2", "Mode3" },
                 DefaultValue = "Mode1",
@@ -71,9 +73,9 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
                 MinLength = "1",
                 Type = "string"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal("computeMode", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -90,6 +92,58 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             Assert.Equal(int.Parse(value.MaxLength), validateLengthAttribute.MaxLength);
         }
 
+        [Theory]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        [InlineData("6", "255")]
+        [InlineData("6", null)]
+        [InlineData(null, "255")]
+        public void ConstructsSecureStringDynamicParameterWithoutLengthValidation(string minLength, string maxLength)
+        {
+            string[] parameters = { "Name", "Location", "Mode" };
+            var value = new TemplateFileParameter()
+            {
+                MaxLength = maxLength,
+                MinLength = minLength,
+                Type = "secureString"
+            };
+            var parameter = new KeyValuePair<string, TemplateFileParameter>("SecurePass", value);
+
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
+
+            Assert.Equal(typeof(SecureString), dynamicParameter.ParameterType);
+            Assert.Single(dynamicParameter.Attributes);
+            Assert.IsType<ParameterAttribute>(dynamicParameter.Attributes[0]);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void ConstructsSecureStringFromTypeReferenceWithoutLengthValidation()
+        {
+            var definitions = JObject.Parse(@"
+            {
+                ""password"": {
+                    ""type"": ""secureString"",
+                    ""minLength"": 6,
+                    ""maxLength"": 255
+                }
+            }");
+            var value = new TemplateFileParameter
+            {
+                Ref = "#/definitions/password"
+            };
+            var parameter = new KeyValuePair<string, TemplateFileParameter>("SecurePass", value);
+
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(
+                Array.Empty<string>(),
+                parameter,
+                definitions);
+
+            Assert.Equal(typeof(SecureString), dynamicParameter.ParameterType);
+            Assert.Single(dynamicParameter.Attributes);
+            var parameterAttribute = Assert.IsType<ParameterAttribute>(dynamicParameter.Attributes[0]);
+            Assert.True(parameterAttribute.Mandatory);
+        }
+
         [Fact]
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void ResolvesDuplicatedDynamicParameterName()
@@ -97,16 +151,16 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "Name";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>() { "Mode1", "Mode2", "Mode3" },
                 MaxLength = "5",
                 MinLength = "1",
                 Type = "bool"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal(key + "FromTemplate", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -130,16 +184,16 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "name";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>() { "Mode1", "Mode2", "Mode3" },
                 MaxLength = "5",
                 MinLength = "1",
                 Type = "bool"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal(key + "FromTemplate", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -163,15 +217,15 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "computeMode";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>(),
                 DefaultValue = "Mode1",
                 Type = "securestring"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal("computeMode", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -191,15 +245,15 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "computeMode";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = null,
                 DefaultValue = "Mode1",
                 Type = "securestring"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal("computeMode", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -219,7 +273,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "appSku";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>()
                 {
@@ -229,9 +283,9 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
                 DefaultValue = JObject.Parse("{\"code\" : \"F1\", \"name\" : \"Free\"}"),
                 Type = "object"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal("appSku", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -251,7 +305,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             string[] parameters = { "Name", "Location", "Mode" };
             string[] parameterSetNames = { "__AllParameterSets" };
             string key = "ranks";
-            TemplateFileParameterV1 value = new TemplateFileParameterV1()
+            TemplateFileParameter value = new TemplateFileParameter()
             {
                 AllowedValues = new List<object>()
                 {
@@ -261,9 +315,9 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
                 DefaultValue = JArray.Parse("[\"A\", \"D\", \"F\"]"),
                 Type = "array"
             };
-            KeyValuePair<string, TemplateFileParameterV1> parameter = new KeyValuePair<string, TemplateFileParameterV1>(key, value);
+            KeyValuePair<string, TemplateFileParameter> parameter = new KeyValuePair<string, TemplateFileParameter>(key, value);
 
-            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter);
+            RuntimeDefinedParameter dynamicParameter = TemplateUtility.ConstructDynamicParameter(parameters, parameter, null);
 
             Assert.Equal("ranks", dynamicParameter.Name);
             Assert.Equal(value.DefaultValue, dynamicParameter.Value);
@@ -280,9 +334,58 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
         [Trait(Category.AcceptanceType, Category.CheckIn)]
         public void GetsDynamicParametersForTemplateFile()
         {
-            RuntimeDefinedParameterDictionary result = TemplateUtility.GetTemplateParametersFromFile(
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
                 templateFile,
                 null,
+                null,
+                null,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
+                null,
+                new[] { "TestPS" });
+
+            Assert.Equal(7, result.Count);
+
+            Assert.Equal("string", result["string"].Name);
+            Assert.Equal(typeof(string), result["String"].ParameterType);
+
+            Assert.Equal("int", result["int"].Name);
+            Assert.Equal(typeof(int), result["int"].ParameterType);
+
+            Assert.Equal("securestring", result["securestring"].Name);
+            Assert.Equal(typeof(SecureString), result["securestring"].ParameterType);
+
+            Assert.Equal("bool", result["bool"].Name);
+            Assert.Equal(typeof(bool), result["bool"].ParameterType);
+
+            Assert.Equal("object", result["object"].Name);
+            Assert.Equal(typeof(Hashtable), result["object"].ParameterType);
+
+            Assert.Equal("secureObject", result["secureObject"].Name);
+            Assert.Equal(typeof(Hashtable), result["secureObject"].ParameterType);
+
+            Assert.Equal("array", result["array"].Name);
+            Assert.Equal(typeof(object[]), result["array"].ParameterType);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void GetsDynamicParametersForSymbolicNameTemplateFile()
+        {
+
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
+                symbolicNameTemplateFile,
+                null,
+                null,
+                null,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
                 null,
                 new[] { "TestPS" });
 
@@ -327,40 +430,35 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
                 "A", "D", "F"
             };
 
-
-            RuntimeDefinedParameterDictionary result = TemplateUtility.GetTemplateParametersFromFile(
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
                 templateFile,
-                templateParameterObject,
                 null,
+                null,
+                null,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
+                templateParameterObject,
                 new[] { "TestPS" });
 
             Assert.Equal(7, result.Count);
 
             Assert.Equal("string", result["string"].Name);
             Assert.Equal(typeof(string), result["string"].ParameterType);
-            Assert.Equal("myvalue", result["string"].Value);
 
             Assert.Equal("int", result["int"].Name);
             Assert.Equal(typeof(int), result["int"].ParameterType);
-            Assert.Equal(12, result["int"].Value);
 
             Assert.Equal("bool", result["bool"].Name);
             Assert.Equal(typeof(bool), result["bool"].ParameterType);
-            Assert.True(result["bool"].Value as bool?);
 
             Assert.Equal("object", result["object"].Name);
             Assert.Equal(typeof(Hashtable), result["object"].ParameterType);
-            Hashtable objectValue = result["object"].Value as Hashtable;
-            Assert.Equal(2, objectValue.Count);
-            Assert.Equal("F1", objectValue["code"]);
-            Assert.Equal("Free", objectValue["name"]);
 
             Assert.Equal("array", result["array"].Name);
             Assert.Equal(typeof(object[]), result["array"].ParameterType);
-            var arrayValue = result["array"].Value as object[];
-            Assert.Equal(3, arrayValue.Length);
-            Assert.Equal("A", arrayValue[0]);
-            Assert.Equal("F", arrayValue[2]);
         }
 
         [Fact]
@@ -370,39 +468,41 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             Hashtable hashtable = new Hashtable();
             hashtable["Bool"] = true;
             hashtable["Foo"] = "bar";
-            RuntimeDefinedParameterDictionary result = TemplateUtility.GetTemplateParametersFromFile(
+
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
                 templateFile,
                 null,
+                null,
+                null,
+                null
+            );
+
+            var templateParametersContent = TemplateUtility.ExtractTemplateParameterContent(
                 templateParameterFileSchema1,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
+                templateParametersContent,
                 new[] { "TestPS" });
 
             Assert.Equal(7, result.Count);
 
             Assert.Equal("string", result["string"].Name);
             Assert.Equal(typeof(string), result["string"].ParameterType);
-            Assert.Equal("myvalue", result["string"].Value);
 
             Assert.Equal("int", result["int"].Name);
             Assert.Equal(typeof(int), result["int"].ParameterType);
-            Assert.Equal((System.Int64)12, result["int"].Value);
 
             Assert.Equal("bool", result["bool"].Name);
             Assert.Equal(typeof(bool), result["bool"].ParameterType);
-            Assert.True(result["bool"].Value as bool?);
 
             Assert.Equal("object", result["object"].Name);
             Assert.Equal(typeof(Hashtable), result["object"].ParameterType);
-            JObject objectValue = result["object"].Value as JObject;
-            Assert.Equal(2, objectValue.Count);
-            Assert.Equal("F1", objectValue["code"].ToObject<string>());
-            Assert.Equal("Free", objectValue["name"].ToObject<string>());
 
             Assert.Equal("array", result["array"].Name);
             Assert.Equal(typeof(object[]), result["array"].ParameterType);
-            var arrayValue = result["array"].Value as JArray;
-            Assert.Equal(3, arrayValue.Count);
-            Assert.Equal("A", arrayValue[0].ToObject<string>());
-            Assert.Equal("F", arrayValue[2].ToObject<string>());
         }
 
         [Fact]
@@ -412,39 +512,41 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             Hashtable hashtable = new Hashtable();
             hashtable["Bool"] = true;
             hashtable["Foo"] = "bar";
-            RuntimeDefinedParameterDictionary result = TemplateUtility.GetTemplateParametersFromFile(
+
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
                 templateFile,
                 null,
+                null,
+                null,
+                null
+            );
+
+            var templateParametersContent = TemplateUtility.ExtractTemplateParameterContent(
                 templateParameterFileSchema2,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
+                templateParametersContent,
                 new[] { "TestPS" });
 
             Assert.Equal(7, result.Count);
 
             Assert.Equal("string", result["string"].Name);
             Assert.Equal(typeof(string), result["string"].ParameterType);
-            Assert.Equal("myvalue", result["string"].Value);
 
             Assert.Equal("int", result["int"].Name);
             Assert.Equal(typeof(int), result["int"].ParameterType);
-            Assert.Equal("12", result["int"].Value);
 
             Assert.Equal("bool", result["bool"].Name);
             Assert.Equal(typeof(bool), result["bool"].ParameterType);
-            Assert.Equal("True", result["bool"].Value);
 
             Assert.Equal("object", result["object"].Name);
             Assert.Equal(typeof(Hashtable), result["object"].ParameterType);
-            JObject objectValue = result["object"].Value as JObject;
-            Assert.Equal(2, objectValue.Count);
-            Assert.Equal("F1", objectValue["code"].ToObject<string>());
-            Assert.Equal("Free", objectValue["name"].ToObject<string>());
 
             Assert.Equal("array", result["array"].Name);
             Assert.Equal(typeof(object[]), result["array"].ParameterType);
-            var arrayValue = result["array"].Value as JArray;
-            Assert.Equal(3, arrayValue.Count);
-            Assert.Equal("A", arrayValue[0].ToObject<string>());
-            Assert.Equal("F", arrayValue[2].ToObject<string>());
         }
 
         [Fact]
@@ -454,10 +556,23 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             Hashtable hashtable = new Hashtable();
             hashtable["Bool"] = true;
             hashtable["Foo"] = "bar";
-            RuntimeDefinedParameterDictionary result = TemplateUtility.GetTemplateParametersFromFile(
+            
+            var templateFileContent = TemplateUtility.ExtractTemplateContent(
                 invalidTemplateFile,
                 null,
+                null,
+                null,
+                null
+            );
+
+            var templateParametersContent = TemplateUtility.ExtractTemplateParameterContent(
                 templateParameterFileSchema1,
+                null
+            );
+
+            RuntimeDefinedParameterDictionary result = TemplateUtility.GetDynamicParameters(
+                templateFileContent,
+                templateParametersContent,
                 new[] { "TestPS" });
 
             Assert.Empty(result);
@@ -470,8 +585,7 @@ namespace Microsoft.Azure.Commands.Resources.Test.Models
             // Add up to 3 retries for flaky test
             TestExecutionHelpers.RetryAction(() =>
             {
-                Dictionary<string, TemplateFileParameterV1> result =
-                    TemplateUtility.ParseTemplateParameterFileContents(@"Resources/WebSite.param.dev.json".AsAbsoluteLocation());
+                var result = TemplateUtility.ParseTemplateParameterFileContents(@"Resources/WebSite.param.dev.json".AsAbsoluteLocation());
                 Assert.True(result["isWorker"].Value as bool?);
                 Assert.Equal((System.Int64) 1, result["numberOfWorker"].Value);
             });

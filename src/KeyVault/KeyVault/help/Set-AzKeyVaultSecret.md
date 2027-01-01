@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.KeyVault.dll-Help.xml
 Module Name: Az.KeyVault
 ms.assetid: 9FC72DE9-46BB-4CB5-9880-F53756DBE012
-online version: https://docs.microsoft.com/en-us/powershell/module/az.keyvault/set-azkeyvaultsecret
+online version: https://learn.microsoft.com/powershell/module/az.keyvault/set-azkeyvaultsecret
 schema: 2.0.0
 ---
 
@@ -17,14 +17,23 @@ Creates or updates a secret in a key vault.
 ```
 Set-AzKeyVaultSecret [-VaultName] <String> [-Name] <String> [-SecretValue] <SecureString> [-Disable]
  [-Expires <DateTime>] [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### BySecretUri
+```
+Set-AzKeyVaultSecret [-Id] <String> [-SecretValue] <SecureString> [-Disable] [-Expires <DateTime>]
+ [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>] [-DefaultProfile <IAzureContextContainer>]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### InputObject
 ```
 Set-AzKeyVaultSecret [-InputObject] <PSKeyVaultSecretIdentityItem> [-SecretValue] <SecureString> [-Disable]
  [-Expires <DateTime>] [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -36,9 +45,11 @@ cmdlet creates a new version of that secret.
 
 ### Example 1: Modify the value of a secret using default attributes
 ```powershell
-PS C:\> $Secret = ConvertTo-SecureString -String 'Password' -AsPlainText -Force
-PS C:\> Set-AzKeyVaultSecret -VaultName 'Contoso' -Name 'ITSecret' -SecretValue $Secret
+$Secret = ConvertTo-SecureString -String "****" -AsPlainText -Force
+Set-AzKeyVaultSecret -VaultName 'Contoso' -Name 'ITSecret' -SecretValue $Secret
+```
 
+```output
 Vault Name   : Contoso
 Name         : ITSecret
 Version      : 8b5c0cb0326e4350bd78200fac932b51
@@ -60,13 +71,15 @@ secret value becomes the value stored in $Secret.
 
 ### Example 2: Modify the value of a secret using custom attributes
 ```powershell
-PS C:\> $Secret = ConvertTo-SecureString -String 'Password' -AsPlainText -Force
-PS C:\> $Expires = (Get-Date).AddYears(2).ToUniversalTime()
-PS C:\> $NBF =(Get-Date).ToUniversalTime()
-PS C:\> $Tags = @{ 'Severity' = 'medium'; 'IT' = 'true'}
-PS C:\> $ContentType = 'txt'
-PS C:\> Set-AzKeyVaultSecret -VaultName 'Contoso' -Name 'ITSecret' -SecretValue $Secret -Expires $Expires -NotBefore $NBF -ContentType $ContentType -Disable -Tags $Tags
+$Secret = ConvertTo-SecureString -String "****" -AsPlainText -Force
+$Expires = (Get-Date).AddYears(2).ToUniversalTime()
+$NBF =(Get-Date).ToUniversalTime()
+$Tags = @{ 'Severity' = 'medium'; 'IT' = 'true'}
+$ContentType = 'txt'
+Set-AzKeyVaultSecret -VaultName 'Contoso' -Name 'ITSecret' -SecretValue $Secret -Expires $Expires -NotBefore $NBF -ContentType $ContentType -Disable -Tags $Tags
+```
 
+```output
 Vault Name   : Contoso
 Name         : ITSecret
 Version      : a2c150be3ea24dd6b8286986e6364851
@@ -89,6 +102,45 @@ The next commands define custom attributes for the expiry date, tags, and contex
 the attributes in variables.
 The final command modifies values of the secret named ITSecret in the key vault named Contoso, by
 using the values specified previously as variables.
+
+### Example 3: Modify the value of a secret using default attributes (using Uri)
+```powershell
+$Secret = ConvertTo-SecureString -String "****" -AsPlainText -Force
+Set-AzKeyVaultSecret -Id 'https://contoso.vault.azure.net/secrets/ITSecret' -SecretValue $Secret
+```
+
+```output
+Vault Name   : Contoso
+Name         : ITSecret
+Version      : 8b5c0cb0326e4350bd78200fac932b51
+Id           : https://contoso.vault.azure.net:443/secrets/ITSecret/8b5c0cb0326e4350bd78200fac932b51
+Enabled      : True
+Expires      :
+Not Before   :
+Created      : 5/25/2018 6:39:30 PM
+Updated      : 5/25/2018 6:39:30 PM
+Content Type :
+Tags         :
+```
+
+This command sets or updates the value of the secret named secret1 in the Key Vault named Contoso using the secret's URI.
+
+### Example 4: Create a secret in azure key vault by command Set-Secret in module Microsoft.PowerShell.SecretManagement
+```powershell
+# Install module Microsoft.PowerShell.SecretManagement
+Install-Module Microsoft.PowerShell.SecretManagement -Repository PSGallery -AllowPrerelease
+# Register vault for Secret Management
+Register-SecretVault -Name AzKeyVault -ModuleName Az.KeyVault -VaultParameters @{ AZKVaultName = 'test-kv'; SubscriptionId = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' }
+# Set secret for vault AzKeyVault
+$secure = ConvertTo-SecureString -String "****" -AsPlainText -Force
+Set-Secret -Name secureSecret -SecureStringSecret $secure -Vault AzKeyVault
+```
+
+```output
+None
+```
+
+This example sets a secret named `secureSecret` in azure key vault `test-kv` by command `Set-Secret` in module `Microsoft.PowerShell.SecretManagement`.
 
 ## PARAMETERS
 
@@ -150,6 +202,22 @@ Aliases:
 
 Required: False
 Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+The HTTPS URI of the secret, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
+
+```yaml
+Type: System.String
+Parameter Sets: BySecretUri
+Aliases: SecretId
+
+Required: True
+Position: 0
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False

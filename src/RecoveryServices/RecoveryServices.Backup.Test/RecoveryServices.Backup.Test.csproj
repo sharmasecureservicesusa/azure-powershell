@@ -1,28 +1,39 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <PsModuleName>RecoveryServices.Backup</PsModuleName>
-  </PropertyGroup>
+	<PropertyGroup>
+		<PsModuleName>RecoveryServices.Backup</PsModuleName>
+	</PropertyGroup>
 
-  <Import Project="$(MSBuildThisFileDirectory)..\..\Az.Test.props" />
+	<Import Project="$(MSBuildThisFileDirectory)..\..\Az.Test.props" />
 
-  <PropertyGroup>
-    <RootNamespace>$(LegacyAssemblyPrefix)$(PsModuleName)$(AzTestAssemblySuffix)</RootNamespace>
-  </PropertyGroup>
+	<PropertyGroup>
+		<RootNamespace>$(LegacyAssemblyPrefix)$(PsModuleName)$(AzTestAssemblySuffix)</RootNamespace>
+	</PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Azure.Management.Compute" Version="43.0.0-preview" />
-    <PackageReference Include="Microsoft.Azure.Management.Network" Version="20.3.0" />
-    <PackageReference Include="Microsoft.Azure.Management.RecoveryServices" Version="4.3.1-preview" />
-    <PackageReference Include="Microsoft.Azure.Management.RecoveryServices.Backup" Version="4.1.3-preview" />
+    <PackageReference Include="Microsoft.Azure.Management.Compute" Version="61.0.0" />
+    <PackageReference Include="Microsoft.Azure.Management.RecoveryServices" Version="4.3.3-preview" />
+	<PackageReference Include="Microsoft.Azure.Management.RecoveryServices.Backup" Version="5.0.0-preview" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\RecoveryServices.Backup.Models\RecoveryServices.Backup.Models.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\RecoveryServices.Management.Sdk\RecoveryServices.Management.Sdk.csproj" />
+		<ProjectReference Include="..\RecoveryServices.Backup.Management.Sdk\RecoveryServices.Backup.Management.Sdk.csproj" Aliases="global,BackupSdk" />
+		<ProjectReference Include="..\RecoveryServices.Backup.CrossRegionRestore.Management.Sdk\RecoveryServices.Backup.CrossRegionRestore.Management.Sdk.csproj" Aliases="global,CrrSdk" />
+		<ProjectReference Include="..\RecoveryServices.Backup.Models\RecoveryServices.Backup.Models.csproj" />
+		<ProjectReference Include="..\RecoveryServices.Backup.Helpers\RecoveryServices.Backup.Helpers.csproj" />
+		<ProjectReference Include="..\RecoveryServices.Backup.Providers\RecoveryServices.Backup.Providers.csproj" />
+		<ProjectReference Include="..\RecoveryServices.Backup\RecoveryServices.Backup.csproj" />
+		<ProjectReference Include="..\RecoveryServices.Backup.ServiceClientAdapter\RecoveryServices.Backup.ServiceClientAdapter.csproj" />
+		<ProjectReference Include="..\..\Compute\Compute.Helpers\Compute.Helpers.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="ScenarioTests\**\*.ps1" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 
   <ItemGroup>
-    <None Update="ScenarioTests\**\*.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\..\Network\Network.Management.Sdk\Network.Management.Sdk.csproj" />
   </ItemGroup>
 
 </Project>

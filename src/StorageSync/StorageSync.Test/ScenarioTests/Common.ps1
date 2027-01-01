@@ -31,6 +31,21 @@ function Get-StorageTestMode {
     return $testMode
 }
 
+# TODO : Remove this function once testfx do not mock the tenant in playback mode.
+function Get-TenantId {
+
+    $tenantId = $null
+    if ((Get-StorageTestMode) -ne 'Playback') 
+    {
+        $tenantId = (Get-Azcontext).Tenant.Id
+    }
+    else 
+    {
+        $tenantId = [Microsoft.Azure.Commands.StorageSync.Test.Common.StorageSyncTestConstants]::TenantId
+    }
+    return $tenantId
+}
+
 <#
 .SYNOPSIS
 Cleans the created resource groups

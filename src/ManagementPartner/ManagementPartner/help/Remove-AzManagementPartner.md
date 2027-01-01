@@ -1,7 +1,7 @@
-﻿---
+---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.ManagementPartner.dll-Help.xml
 Module Name: Az.ManagementPartner
-online version: https://docs.microsoft.com/en-us/powershell/module/az.managementpartner/remove-azmanagementpartner
+online version: https://learn.microsoft.com/powershell/module/az.managementpartner/remove-azmanagementpartner
 schema: 2.0.0
 ---
 
@@ -24,7 +24,10 @@ Delete the Microsoft Partner Network(MPN) ID of the current authenticated user o
 
 ### Example 1
 ```powershell
-PS C:\>Remove-AzManagementPartner -PartnerId 123457 -PassThru
+Remove-AzManagementPartner -PartnerId 123457 -PassThru
+```
+
+```output
 true
 ```
 
@@ -63,7 +66,7 @@ Accept wildcard characters: False
 ```
 
 ### -PassThru
-{{Fill PassThru Description}}
+Returns an object representing the item with which you are working. By default, this cmdlet does not generate any output.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter

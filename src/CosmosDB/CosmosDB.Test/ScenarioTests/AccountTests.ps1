@@ -1,4 +1,3 @@
-﻿# ----------------------------------------------------------------------------------
 #
 # Copyright Microsoft Corporation
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,25 +13,27 @@
 
 function Test-AccountRelatedCmdlets
 {
-  $rgName = "CosmosDBResourceGroup89"
+  $rgName = "CosmosDBResourceGroup92"
   $location = "East US"
   $locationlist = "East US", "West US"
-  $locationlist2 = "East US", "UK South", "UK West", "South India"
+  $locationlist2 = "East US", "UK South", "UK West", "South India"                                                     
   $locationlist3 = "West US", "East US"
 
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location   $location
 
-  $cosmosDBAccountName = "cosmosdb67"
+  $cosmosDBAccountName = "cosmosdb678904"
 
   #use an existing account with the following information for Account Update Operations
-  $cosmosDBExistingAccountName = "dbaccount27" 
+  $cosmosDBExistingAccountName = "dbaccount30" 
   $existingResourceGroupName = "CosmosDBResourceGroup27"
 
   $IpRule = "201.168.50.1"
   $tags = @{ name = "test"; Shape = "Square"; Color = "Blue"}
   $publicNetworkAccess = "Enabled"
-
-  $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -DefaultConsistencyLevel "BoundedStaleness" -MaxStalenessIntervalInSeconds 10  -MaxStalenessPrefix 20 -Location $location -IpRule $IpRule -Tag $tags -EnableVirtualNetwork  -EnableMultipleWriteLocations  -EnableAutomaticFailover -ApiKind "MongoDB" -PublicNetworkAccess $publicNetworkAccess -EnableFreeTier 0 -EnableAnalyticalStorage 0 -ServerVersion "3.2"
+  $networkAclBypass = "AzureServices"
+  $networkAclBypassResourceId = @("/subscriptions/subId/resourcegroups/rgName/providers/Microsoft.Synapse/workspaces/workspaceName")
+  
+  $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -DefaultConsistencyLevel "BoundedStaleness" -MaxStalenessIntervalInSeconds 10  -MaxStalenessPrefix 20 -Location $location -IpRule $IpRule -Tag $tags -EnableVirtualNetwork  -EnableMultipleWriteLocations  -EnableAutomaticFailover -ApiKind "MongoDB" -PublicNetworkAccess $publicNetworkAccess -EnableFreeTier 0 -EnableAnalyticalStorage 0 -ServerVersion "3.2" -NetworkAclBypass $NetworkAclBypass -BackupRetentionIntervalInHours 16 -BackupIntervalInMinutes 480 -EnableBurstCapacity 1 -MinimalTlsVersion "Tls12" -EnablePerRegionPerPartitionAutoscale 1 -EnablePriorityBasedExecution 1 -DefaultPriorityLevel "Low" -DisableLocalAuth 1
   
   Assert-AreEqual $cosmosDBAccountName $cosmosDBAccount.Name
   Assert-AreEqual "BoundedStaleness" $cosmosDBAccount.ConsistencyPolicy.DefaultConsistencyLevel
@@ -45,6 +46,16 @@ function Test-AccountRelatedCmdlets
   Assert-AreEqual $cosmosDBAccount.ApiProperties.ServerVersion "3.2"
   Assert-AreEqual $cosmosDBAccount.EnableAnalyticalStorage 0
   Assert-AreEqual $cosmosDBAccount.EnableFreeTier 0
+  Assert-AreEqual $cosmosDBAccount.NetworkAclBypass $NetworkAclBypass
+  Assert-AreEqual $cosmosDBAccount.NetworkAclBypassResourceIds.Count 0
+  Assert-AreEqual $cosmosDBAccount.BackupPolicy.BackupIntervalInMinutes 480
+  Assert-AreEqual $cosmosDBAccount.BackupPolicy.BackupRetentionIntervalInHours 16
+  Assert-AreEqual $cosmosDBAccount.EnableBurstCapacity 1
+  Assert-AreEqual $cosmosDBAccount.MinimalTlsVersion "Tls12"
+  Assert-AreEqual $cosmosDBAccount.EnablePerRegionPerPartitionAutoscale 1
+  Assert-AreEqual $cosmosDBAccount.EnablePriorityBasedExecution 1
+  Assert-AreEqual $cosmosDBAccount.DefaultPriorityLevel "Low"
+  Assert-AreEqual $cosmosDBAccount.DisableLocalAuth 1
 
   # create an existing database
   Try {
@@ -54,15 +65,60 @@ function Test-AccountRelatedCmdlets
     Assert-AreEqual $_.Exception.Message ("Resource with Name " + $cosmosDBAccountName + " already exists.")
   }
 
-  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $existingResourceGroupName -Name $cosmosDBExistingAccountName -DefaultConsistencyLevel "BoundedStaleness" -MaxStalenessIntervalInSeconds 10  -MaxStalenessPrefix 20 -IpRule $IpRule -Tag $tags -EnableVirtualNetwork 1 -EnableAutomaticFailover 1 -PublicNetworkAccess $publicNetworkAccess
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -DefaultConsistencyLevel "BoundedStaleness" -MaxStalenessIntervalInSeconds 10  -MaxStalenessPrefix 20 -IpRule $IpRule -Tag $tags -EnableVirtualNetwork 1 -EnableAutomaticFailover 1 -PublicNetworkAccess $publicNetworkAccess -NetworkAclBypassResourceId $networkAclBypassResourceId -EnablePartitionMerge 0 -EnableBurstCapacity 0 -MinimalTlsVersion "Tls12" -EnablePerRegionPerPartitionAutoscale 0 -EnablePriorityBasedExecution 0 -DefaultPriorityLevel "High"
 
-  Assert-AreEqual $cosmosDBExistingAccountName $updatedCosmosDBAccount.Name
+  Assert-AreEqual $cosmosDBAccountName $updatedCosmosDBAccount.Name
   Assert-AreEqual "BoundedStaleness" $updatedCosmosDBAccount.ConsistencyPolicy.DefaultConsistencyLevel
   Assert-AreEqual 10 $updatedCosmosDBAccount.ConsistencyPolicy.MaxIntervalInSeconds
   Assert-AreEqual 20 $updatedCosmosDBAccount.ConsistencyPolicy.MaxStalenessPrefix
   Assert-AreEqual $updatedCosmosDBAccount.EnableAutomaticFailover 1 
   Assert-AreEqual $updatedCosmosDBAccount.IsVirtualNetworkFilterEnabled 1
   Assert-AreEqual $updatedCosmosDBAccount.PublicNetworkAccess $publicNetworkAccess
+  Assert-AreEqual $updatedCosmosDBAccount.NetworkAclBypass $NetworkAclBypass
+  Assert-AreEqual $updatedCosmosDBAccount.NetworkAclBypassResourceIds.Count 1
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupIntervalInMinutes 480
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupRetentionIntervalInHours 16
+  Assert-AreEqual $updatedCosmosDBAccount.EnablePartitionMerge 0
+  Assert-AreEqual $updatedCosmosDBAccount.EnableBurstCapacity 0
+  Assert-AreEqual $updatedCosmosDBAccount.MinimalTlsVersion "Tls12"
+  Assert-AreEqual $updatedCosmosDBAccount.EnablePerRegionPerPartitionAutoscale 0
+  Assert-AreEqual $updatedCosmosDBAccount.EnablePriorityBasedExecution 0
+  Assert-AreEqual $updatedCosmosDBAccount.DefaultPriorityLevel "High"
+
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -EnableBurstCapacity 1
+  Assert-AreEqual $updatedCosmosDBAccount.EnableBurstCapacity 1
+
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -EnablePerRegionPerPartitionAutoscale 1
+  Assert-AreEqual $updatedCosmosDBAccount.EnablePerRegionPerPartitionAutoscale 1
+
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -BackupStorageRedundancy "Geo"
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupIntervalInMinutes 480
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupRetentionIntervalInHours 16
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupStorageRedundancy "Geo"
+
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -BackupStorageRedundancy "Local"
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupIntervalInMinutes 480
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupRetentionIntervalInHours 16
+  Assert-AreEqual $updatedCosmosDBAccount.BackupPolicy.BackupStorageRedundancy "Local"
+
+  # Add capability
+  $capabilities = @("DisableRateLimitingResponses")
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Capabilities $capabilities
+  Assert-NotNull $updatedCosmosDBAccount.Capabilities
+  $capabilityNames = $updatedCosmosDBAccount.Capabilities | ForEach-Object { $_.Name }
+  Assert-AreEqual $true ($capabilityNames -contains "DisableRateLimitingResponses")
+
+  # Update without specifying -Capabilities should leave the property unchanged
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Tag @{ name = "tag1" }
+  Assert-NotNull $updatedCosmosDBAccount.Capabilities
+  $capabilityNames = $updatedCosmosDBAccount.Capabilities | ForEach-Object { $_.Name }
+  Assert-AreEqual $true ($capabilityNames -contains "DisableRateLimitingResponses")
+
+  # Setting -Capabilities to empty array should remove all capabilities from the account
+  $emptyCapabilities = @()
+  $updatedCosmosDBAccount = Update-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Capabilities $emptyCapabilities
+  $capabilityNames = $updatedCosmosDBAccount.Capabilities | ForEach-Object { $_.Name }
+  Assert-AreEqual $false ($capabilityNames -contains "DisableRateLimitingResponses")
 
   $cosmosDBAccountKey = Get-AzCosmosDBAccountKey -Name $cosmosDBAccountName -ResourceGroupName $rgname
   Assert-NotNull $cosmosDBAccountKey
@@ -84,15 +140,17 @@ function Test-AccountRelatedCmdletsUsingRid
 {
   $FailoverPolicy = "UK West", "East US", "UK South", "South India"
   $locationlist2 = "UK South"
-
+  $location = "East US"
   #use an existing account with the following properties
   $cosmosDBExistingAccountName = "dbaccount27" 
-  $existingResourceGroupName = "CosmosDBResourceGroup27"
+  $existingResourceGroupName = "CosmosDBResourceGroup28"
+
+  $resourceGroup = New-AzResourceGroup -ResourceGroupName $existingResourceGroupName  -Location   $location
 
   $IpRule = "201.168.50.1"
   $tags = @{ name = "test"; Shape = "Square"; Color = "Blue"}
 
-  $cosmosDBAccount = Get-AzCosmosDBAccount -ResourceGroupName $existingResourceGroupName -Name $cosmosDBExistingAccountName
+  $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $existingResourceGroupName -Name $cosmosDBExistingAccountName -Location $location  -EnableMultipleWriteLocations  -EnableAutomaticFailover -DisableLocalAuth 1
   $cosmosDBAccountByRid = Get-AzCosmosDBAccount -ResourceId $cosmosDBAccount.Id
 
   Assert-AreEqual $cosmosDBAccountByRid.Name $cosmosDBAccount.Name
@@ -132,11 +190,14 @@ function Test-AccountRelatedCmdletsUsingRid
 function Test-AccountRelatedCmdletsUsingObject
 {
   #use an existing account with the following properties
-  $cosmosDBExistingAccountName = "dbaccount27" 
-  $existingResourceGroupName = "CosmosDBResourceGroup27"
-
+  $cosmosDBExistingAccountName = "dbaccount31" 
+  $existingResourceGroupName = "CosmosDBResourceGroup28"
+  $location = "East US"
   $IpRule = "201.168.50.1"
   $tags = @{ name = "test"; Shape = "Square"; Color = "Blue"}
+
+  $resourceGroup = New-AzResourceGroup -ResourceGroupName $existingResourceGroupName  -Location   $location
+  $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $existingResourceGroupName -Name $cosmosDBExistingAccountName -Location $location  -EnableMultipleWriteLocations  -EnableAutomaticFailover -DisableLocalAuth 1
 
   $cosmosDBAccount = Get-AzCosmosDBAccount -ResourceGroupName $existingResourceGroupName -Name $cosmosDBExistingAccountName
  
@@ -171,15 +232,15 @@ function Test-AccountRelatedCmdletsUsingObject
 
 function Test-AddRegionOperation
 {
-  $rgName = "CosmosDBResourceGroup4"
+  $rgName = "CosmosDBResourceGroup9"
   $location = "East US"
   $locationlist = "East US", "West US"
-  $cosmosDBAccountName = "testupdateregionpowershell"
+  $cosmosDBAccountName = "testupdateregionpowershell11"
   $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgName  -Location $location
 
   try {
       try {  
-      $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Location $location  -EnableMultipleWriteLocations  -EnableAutomaticFailover
+      $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Location $location  -EnableMultipleWriteLocations  -EnableAutomaticFailover -DisableLocalAuth $true
         do 
         {
             $cosmosDBAccount = Get-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName
@@ -190,8 +251,9 @@ function Test-AddRegionOperation
         }
 
     $updatedCosmosDBAccount = Update-AzCosmosDBAccountRegion -ResourceGroupName $rgName -Name $cosmosDBAccountName -Location $locationlist
+    Start-TestSleep -Seconds 60
     $updatedCosmosDBAccount = Get-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName
-    Assert-AreEqual $cosmosDBAccount.Locations.Count $updatedCosmosDBAccount.Locations.Count - 1 
+    Assert-AreEqual $updatedCosmosDBAccount.Locations.Count 2
    }
   finally{
       #unable to delete account immediately after adding region
@@ -202,15 +264,18 @@ function Test-AddRegionOperation
 function Test-PrivateEndpoint
 {
   # Setup
-  $location = "East US"
+  $location = "East US 2"
   $peName = "mype";
   $storageAccount = "xdmsa2";
   $vnetName = "MyVnetPE"
 	
-  $cosmosDBAccountName = "db945" 
+  $cosmosDBAccountName = "db947"
   $rgname = "CosmosDBResourceGroup9507"
 
   try{
+
+      $resourceGroup = New-AzResourceGroup -ResourceGroupName $rgname -Location   $location
+      $cosmosDBAccount = New-AzCosmosDBAccount -ResourceGroupName $rgName -Name $cosmosDBAccountName -Location $location  -EnableMultipleWriteLocations  -EnableAutomaticFailover -DisableLocalAuth $true
       $cosmosDBAccount = Get-AzCosmosDBAccount -ResourceGroupName $rgname -Name $cosmosDBAccountName
       $resourceId = $cosmosDBAccount.Id
 
@@ -248,4 +313,85 @@ function Test-PrivateEndpoint
       Remove-AzPrivateEndpoint -ResourceGroupName $rgname -Name $peName -Force
       Remove-AzVirtualNetwork -Name $vnetName -ResourceGroupName $rgname -Force
   }
+}
+
+
+function Test-AnalyticalStorageSchemaTypeNewAccount
+{
+  $resourceGroupName = "cdbrg-asst1"
+  $accountName = "cdbacct-asst1"
+  $location = "East US 2"
+  $schemaType = "FullFidelity"
+
+  try
+  {
+    New-AzResourceGroup -Name $resourceGroupName -Location $location
+    $account = New-AzCosmosDBAccount -ResourceGroupname $resourceGroupName -Name $accountName -Location $location -AnalyticalStorageSchemaType $schemaType -DisableLocalAuth $true
+    do 
+    {
+        $account = Get-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName
+    } while ($account.ProvisioningState -ne "Succeeded")
+    Assert-AreEqual $account.AnalyticalStorageConfiguration.SchemaType $schemaType
+  }
+  finally
+  {
+    Remove-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName
+    Remove-AzResourceGroup -Name $resourceGroupName
+  }
+}
+
+
+function Test-AnalyticalStorageSchemaTypeUpdateAccount
+{ 
+  $resourceGroupName = "cdbrg-asst3"
+  $accountName = "cdbacct-asst3"
+  $location = "East US 2"
+  $schemaType = "FullFidelity"
+
+  try
+  {
+    New-AzResourceGroup -ResourceGroupName $resourceGroupName -Location $location
+    $account = New-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName -Location $location -DisableLocalAuth $true
+    Assert-AreEqual $account.AnalyticalStorageConfiguration.SchemaType "WellDefined"
+
+    Update-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName -AnalyticalStorageSchemaType $schemaType
+    do 
+    {
+        $account = Get-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName
+    } while ($account.ProvisioningState -ne "Succeeded")
+    Assert-AreEqual $account.AnalyticalStorageConfiguration.SchemaType $schemaType
+  }
+  finally
+  {
+    Remove-AzCosmosDBAccount -ResourceGroupName $resourceGroupName -Name $accountName
+    Remove-AzResourceGroup -Name $resourceGroupName
+  }
+}
+
+function Test-CosmosDBLocations {
+  $locationName = "East US"
+
+  $locationsProperties = Get-AzCosmosDBLocation
+  foreach ($locationProperty in $locationsProperties) {
+    Assert-NotNull $locationProperty.Id
+    Assert-NotNull $locationProperty.Name
+    Assert-NotNull $locationProperty.Type
+    Assert-NotNull $locationProperty.Properties.SupportsAvailabilityZone
+    Assert-NotNull $locationProperty.Properties.IsResidencyRestricted
+    Assert-NotNull $locationProperty.Properties.BackupStorageRedundancies
+    Assert-NotNull $locationProperty.Properties.IsSubscriptionRegionAccessAllowedForRegular
+    Assert-NotNull $locationProperty.Properties.IsSubscriptionRegionAccessAllowedForAz
+    Assert-NotNull $locationProperty.Properties.Status
+  }
+
+  $locationProperties = Get-AzCosmosDBLocation -Location $locationName
+  Assert-NotNull $locationProperties.Id
+  Assert-NotNull $locationProperties.Name
+  Assert-NotNull $locationProperties.Type
+  Assert-NotNull $locationProperties.Properties.SupportsAvailabilityZone
+  Assert-NotNull $locationProperties.Properties.IsResidencyRestricted
+  Assert-NotNull $locationProperties.Properties.BackupStorageRedundancies
+  Assert-NotNull $locationProperty.Properties.IsSubscriptionRegionAccessAllowedForRegular
+  Assert-NotNull $locationProperty.Properties.IsSubscriptionRegionAccessAllowedForAz
+  Assert-NotNull $locationProperty.Properties.Status
 }

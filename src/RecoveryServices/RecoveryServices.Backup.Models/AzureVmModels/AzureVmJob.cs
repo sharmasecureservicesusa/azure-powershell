@@ -12,6 +12,7 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using System;
 using System.Collections.Generic;
 
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
@@ -39,6 +40,11 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         public string DynamicErrorMessage { get; set; }
 
         /// <summary>
+        /// Subscription ID of the VM associated with this job.
+        /// </summary>
+        public string ContainerSubscriptionId { get; set; }
+
+        /// <summary>
         /// Property bag consisting of the some Azure VM specific job details.
         /// </summary>
         public Dictionary<string, string> Properties { get; set; }
@@ -57,5 +63,11 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
     /// <summary>
     /// Azure VM specific job sub-task class.
     /// </summary>
-    public class AzureVmJobSubTask : AzureJobSubTask { }
+    public class AzureVmJobSubTask : AzureJobSubTask {
+        
+        /// <summary>
+        /// sub task duration
+        /// </summary>
+        public TimeSpan? Duration { get; set; }
+    }
 }

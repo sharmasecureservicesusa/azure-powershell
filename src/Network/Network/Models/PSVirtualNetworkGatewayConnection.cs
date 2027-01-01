@@ -41,6 +41,9 @@ namespace Microsoft.Azure.Commands.Network.Models
         [Ps1Xml(Target = ViewControl.Table)]
         public string ConnectionMode { get; set; }
 
+        [Ps1Xml(Target = ViewControl.Table)]
+        public List<PSTunnelConfig> TunnelProperties;
+
         public string SharedKey { get; set; }
 
         [Ps1Xml(Target = ViewControl.Table)]
@@ -72,8 +75,32 @@ namespace Microsoft.Azure.Commands.Network.Models
 
         public bool ExpressRouteGatewayBypass { get; set; }
 
+        public bool EnablePrivateLinkFastPath { get; set; }
+
+        [Ps1Xml(Target = ViewControl.Table)]
+        public string AuthenticationType { get; set; }
+
+        public PSCertificateAuthentication CertificateAuthentication { get; set; }
+
         [Ps1Xml(Target = ViewControl.Table)]
         public string ConnectionProtocol { get; set; }
+
+        [Ps1Xml(Label = "IngressNatRules", Target = ViewControl.Table)]
+        public List<PSResourceId> IngressNatRules { get; set; }
+
+        [Ps1Xml(Label = "EgressNatRules", Target = ViewControl.Table)]
+        public List<PSResourceId> EgressNatRules { get; set; }
+
+        [Ps1Xml(Label = "GatewayCustomBgpIpAddresses", Target = ViewControl.Table)]
+        public List<PSGatewayCustomBgpIpConfiguration> GatewayCustomBgpIpAddresses { get; set; }
+
+        public PSRoutingConfiguration RoutingConfiguration { get; set; }
+
+        [JsonIgnore]
+        public string RoutingConfigurationText
+        {
+            get { return RoutingConfiguration == null ? string.Empty : JsonConvert.SerializeObject(RoutingConfiguration, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
 
         [JsonIgnore]
         public string VirtualNetworkGateway1Text
@@ -103,6 +130,30 @@ namespace Microsoft.Azure.Commands.Network.Models
         public string TunnelConnectionStatusText
         {
             get { return TunnelConnectionStatus == null ? string.Empty : JsonConvert.SerializeObject(TunnelConnectionStatus, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string IngressNatRulesText
+        {
+            get { return IngressNatRules == null ? string.Empty : JsonConvert.SerializeObject(IngressNatRules, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string EgressNatRulesText
+        {
+            get { return IngressNatRules == null ? string.Empty : JsonConvert.SerializeObject(EgressNatRules, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string GatewayCustomBgpIpAddressesText
+        {
+            get { return GatewayCustomBgpIpAddresses == null ? string.Empty : JsonConvert.SerializeObject(GatewayCustomBgpIpAddresses, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
+        }
+
+        [JsonIgnore]
+        public string CertificateAuthenticationText
+        {
+            get { return CertificateAuthentication == null ? string.Empty : JsonConvert.SerializeObject(CertificateAuthentication, Formatting.Indented, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore }); }
         }
     }
 }

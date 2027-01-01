@@ -1,14 +1,14 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Synapse.dll-Help.xml
 Module Name: Az.Synapse
-online version: https://docs.microsoft.com/en-us/powershell/module/az.synapse/remove-azsynapsesqlactivedirectoryadministrator
+online version: https://learn.microsoft.com/powershell/module/az.synapse/remove-azsynapsesqlactivedirectoryadministrator
 schema: 2.0.0
 ---
 
 # Remove-AzSynapseSqlActiveDirectoryAdministrator
 
 ## SYNOPSIS
-Removes an Azure AD administrator for Synapse Analytics Workspace.
+Removes a Microsoft Entra administrator for Synapse Analytics Workspace.
 
 ## SYNTAX
 
@@ -32,16 +32,16 @@ Remove-AzSynapseSqlActiveDirectoryAdministrator -ResourceId <String> [-PassThru]
 ```
 
 ## DESCRIPTION
-The **Remove-AzSynapseSqlActiveDirectoryAdministrator** cmdlet removes an Azure Active Directory (Azure AD) administrator for Azure Synapse Analytics Workspace.
+The **Remove-AzSynapseSqlActiveDirectoryAdministrator** cmdlet removes a Microsoft Entra administrator for Azure Synapse Analytics Workspace.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> Remove-AzSynapseSqlActiveDirectoryAdministrator -WorkspaceName ContosoWorkspace
+Remove-AzSynapseSqlActiveDirectoryAdministrator -WorkspaceName ContosoWorkspace
 ```
 
-This command removes the Azure AD administrator for the workspace named ContosoWorkspace.
+This command removes the Microsoft Entra administrator for the workspace named ContosoWorkspace.
 
 ## PARAMETERS
 

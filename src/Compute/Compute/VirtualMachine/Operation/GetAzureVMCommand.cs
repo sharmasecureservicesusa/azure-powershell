@@ -14,6 +14,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Management.Automation;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,6 +25,7 @@ using Microsoft.Azure.Management.Compute.Models;
 using Microsoft.Azure.Management.Internal.Resources;
 using Microsoft.Rest.Azure;
 using Microsoft.Azure.Management.Authorization.Version2015_07_01;
+using Microsoft.WindowsAzure.Commands.Common.CustomAttributes;
 
 namespace Microsoft.Azure.Commands.Compute
 {
@@ -33,10 +35,11 @@ namespace Microsoft.Azure.Commands.Compute
     {
         protected const string DefaultParamSet = "DefaultParamSet";
         protected const string GetVirtualMachineInResourceGroupParamSet = "GetVirtualMachineInResourceGroupParamSet";
-        protected const string ListNextLinkVirtualMachinesParamSet = "ListNextLinkVirtualMachinesParamSet";
         protected const string ListLocationVirtualMachinesParamSet = "ListLocationVirtualMachinesParamSet";
+        protected const string GetVirtualMachineById = "GetVirtualMachineById";
         private const string InfoNotAvailable = "Info Not Available";
         private const int MaxNumVMforStatus = 100;
+        private InstanceViewTypes UserDataExpand = InstanceViewTypes.UserData;
 
         [Parameter(
            Mandatory = false,
@@ -83,37 +86,57 @@ namespace Microsoft.Azure.Commands.Compute
         public SwitchParameter Status { get; set; }
 
         [Parameter(
-            Mandatory = true,
-            Position = 1,
-            ParameterSetName = ListNextLinkVirtualMachinesParamSet,
-            ValueFromPipelineByPropertyName = true)]
-        [ValidateNotNullOrEmpty]
-        public Uri NextLink { get; set; }
-
-        [Parameter(
             Mandatory = false,
             ParameterSetName = GetVirtualMachineInResourceGroupParamSet,
             ValueFromPipelineByPropertyName = true)]
         [ValidateNotNullOrEmpty]
         public DisplayHintType DisplayHint { get; set; }
+        
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = DefaultParamSet,
+            HelpMessage = "UserData for the VM, which will be Base64 encoded. Customer should not pass any secrets in here.",
+            ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = GetVirtualMachineInResourceGroupParamSet,
+            HelpMessage = "UserData for the VM, which will be Base64 encoded. Customer should not pass any secrets in here.",
+            ValueFromPipelineByPropertyName = true)]
+        [Parameter(
+            Mandatory = false,
+            ParameterSetName = ListLocationVirtualMachinesParamSet,
+            HelpMessage = "UserData for the VM, which will be Base64 encoded. Customer should not pass any secrets in here.",
+            ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter UserData { get; set; }
+
+        [Parameter(
+            Mandatory = true,
+            ParameterSetName = GetVirtualMachineById,
+            HelpMessage = "Id of the VM",
+            ValueFromPipelineByPropertyName = true,
+            ValueFromPipeline = true)]
+        public String ResourceId { get; set; }
+
 
         public override void ExecuteCmdlet()
         {
+
             base.ExecuteCmdlet();
 
             ExecuteClientAction(() =>
             {
+
+                if (this.ParameterSetName.Equals(GetVirtualMachineById))
+                {
+                    this.ResourceGroupName = GetResourceGroupNameId(this.ResourceId);
+                    this.Name = GetResourceNameFromId(this.ResourceId, "Microsoft.Compute/virtualMachines");
+                }
+
                 if (this.ParameterSetName.Equals(ListLocationVirtualMachinesParamSet))
-                {   
+                {
                     ReturnListVMObject(
                         this.VirtualMachineClient.ListByLocationWithHttpMessagesAsync(this.Location).GetAwaiter().GetResult(),
                         this.VirtualMachineClient.ListByLocationNextWithHttpMessagesAsync);
-                }
-                else if (this.NextLink != null)
-                {
-                    ReturnListVMObject(
-                        this.VirtualMachineClient.ListAllNextWithHttpMessagesAsync(this.NextLink.ToString()).GetAwaiter().GetResult(),
-                        this.VirtualMachineClient.ListAllNextWithHttpMessagesAsync);
                 }
                 else if (ShouldListBySubscription(ResourceGroupName, Name))
                 {
@@ -127,6 +150,21 @@ namespace Microsoft.Azure.Commands.Compute
                     {
                         var result = this.VirtualMachineClient.Get(this.ResourceGroupName, this.Name, InstanceViewExpand);
                         WriteObject(result.ToPSVirtualMachineInstanceView(this.ResourceGroupName, this.Name));
+                    }
+                    else if (this.UserData == true)
+                    {
+                        var result = this.VirtualMachineClient.GetWithHttpMessagesAsync(this.ResourceGroupName, this.Name, UserDataExpand)
+                            .GetAwaiter()
+                            .GetResult();
+
+                        var psResult = ComputeAutoMapperProfile.Mapper.Map<PSVirtualMachine>(result);
+                        if (result.Body != null)
+                        {
+                            psResult = ComputeAutoMapperProfile.Mapper.Map(result.Body, psResult);
+                        }
+                        psResult.DisplayHint = this.DisplayHint;
+
+                        WriteObject(psResult);
                     }
                     else
                     {
@@ -223,13 +261,17 @@ namespace Microsoft.Azure.Commands.Compute
                             var psstate = state.ToPSVirtualMachineInstanceView(psItem.ResourceGroupName, psItem.Name);
                             if (psstate != null && psstate.Statuses != null && psstate.Statuses.Count > 1)
                             {
-                                psItem.PowerState = psstate.Statuses[1].DisplayStatus;
+                                var powerStatus = psstate.Statuses.LastOrDefault(s => s.Code.StartsWith("PowerState"));
+                                psItem.PowerState = powerStatus != null ? powerStatus.DisplayStatus : InfoNotAvailable;
                             }
                             else
                             {
                                 psItem.PowerState = InfoNotAvailable;
                             }
                             psItem.MaintenanceRedeployStatus = psstate.MaintenanceRedeployStatus;
+                            psItem.OsName = psstate.OsName;
+                            psItem.OsVersion = psstate.OsVersion;
+                            psItem.HyperVGeneration = psstate.HyperVGeneration;
                         }
                     }
                     psItem.DisplayHint = this.DisplayHint;

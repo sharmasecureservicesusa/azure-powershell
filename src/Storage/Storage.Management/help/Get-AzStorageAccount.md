@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Storage.Management.dll-Help.xml
 Module Name: Az.Storage
 ms.assetid: E53D5040-C1E8-4DC1-8371-F41C00B666E3
-online version: https://docs.microsoft.com/en-us/powershell/module/az.storage/get-azstorageaccount
+online version: https://learn.microsoft.com/powershell/module/az.storage/get-azstorageaccount
 schema: 2.0.0
 ---
 
@@ -37,38 +37,70 @@ The **Get-AzStorageAccount** cmdlet gets a specified Storage account or all of t
 ## EXAMPLES
 
 ### Example 1: Get a specified Storage account
-```
-PS C:\>Get-AzStorageAccount -ResourceGroupName "RG01" -Name "mystorageaccount"
+```powershell
+Get-AzStorageAccount -ResourceGroupName "RG01" -Name "mystorageaccount"
 ```
 
 This command gets the specified Storage account.
 
 ### Example 2: Get all Storage accounts in a resource group
-```
-PS C:\>Get-AzStorageAccount -ResourceGroupName "RG01"
+```powershell
+Get-AzStorageAccount -ResourceGroupName "RG01"
 ```
 
 This command gets all of the Storage accounts in a resource group.
 
 ### Example 3:  Get all Storage accounts in the subscription
-```
-PS C:\>Get-AzStorageAccount
+```powershell
+Get-AzStorageAccount
 ```
 
 This command gets all of the Storage accounts in the subscription.
 
-### Example 4:  Get a Storage accounts with its blob restore status
+### Example 4:  Get a Storage account with its blob restore status
+```powershell
+$account = Get-AzStorageAccount -ResourceGroupName "myresourcegoup" -Name "mystorageaccount" -IncludeBlobRestoreStatus
+
+$account.BlobRestoreStatus
 ```
-PS C:\> $account = Get-AzStorageAccount -ResourceGroupName "myresourcegoup" -StorageAccountName "mystorageaccount" -IncludeBlobRestoreStatus
 
-PS C:\> $account.BlobRestoreStatus
-
+```output
 Status     RestoreId                            FailureReason Parameters.TimeToRestore     Parameters.BlobRanges                 
 ------     ---------                            ------------- ------------------------     ---------------------                 
 InProgress a70cd4a1-f223-4c86-959f-cc13eb4795a8               2020-02-10T13:45:04.7155962Z [container1/blob1 -> container2/blob2]
 ```
 
-This command gets a Storage accounts with its blob restore status, and show the blob restore status.
+This command gets a Storage account with its blob restore status, and show the blob restore status.
+
+### Example 5: Get a Storage account with its geo-replication stats
+```powershell
+$account = Get-AzStorageAccount -ResourceGroupName myresourcegroup -Name myaccount -IncludeGeoReplicationStats
+$account.GeoReplicationStats
+```
+
+```output
+Status                        : Live
+LastSyncTime                  : 10/21/2025 3:42:38 AM
+CanFailover                   : True
+CanPlannedFailover            : True
+PostFailoverRedundancy        : Standard_LRS
+PostPlannedFailoverRedundancy : Standard_GRS
+```
+
+ 
+
+This command gets a Storage account with its geo-replication stats, and shows the geo-replication stats.
+
+### Example 6: Read the IPv6 endpoint publishing preference
+```powershell
+$account = Get-AzStorageAccount -ResourceGroupName "myResourceGroup" -Name "mystorageaccount"
+$account.DualStackEndpointPreference.PublishIpv6Endpoint
+$account.PrimaryEndpoints.Ipv6Endpoints
+```
+
+Reads the IPv6 endpoint publishing preference returned by the service.
+The preference is also available on accounts returned when listing a resource group or subscription.
+When IPv6 endpoint publishing is enabled, PrimaryEndpoints.Ipv6Endpoints contains the published endpoint URLs.
 
 ## PARAMETERS
 
@@ -175,7 +207,7 @@ Accept wildcard characters: False
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
@@ -194,5 +226,3 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [Remove-AzStorageAccount](./Remove-AzStorageAccount.md)
 
 [Set-AzStorageAccount](./Set-AzStorageAccount.md)
-
-

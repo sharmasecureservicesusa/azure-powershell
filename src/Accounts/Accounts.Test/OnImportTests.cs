@@ -43,7 +43,24 @@ namespace Microsoft.Azure.Commands.Profile.Test
             cmdlt.OnImport();
 
             //Verify
-            Assert.Equal(AzureSession.Instance.ARMContextSaveMode, ContextSaveMode.Process);
+            Assert.Equal(ContextSaveMode.Process, AzureSession.Instance.ARMContextSaveMode);
+        }
+
+        [Fact]
+        [Trait(Category.AcceptanceType, Category.CheckIn)]
+        public void PersistenceCheckReturnFalse()
+        {
+            // Setup
+            var cmdlt = new ConnectAzureRmAccountCommand();
+            var mockChecker = new Mock<TokenCachePersistenceChecker>();
+            mockChecker.Setup(f => f.Verify()).Returns(false);
+            cmdlt.TokenCachePersistenceChecker = mockChecker.Object;
+
+            // Act
+            cmdlt.OnImport();
+
+            //Verify
+            Assert.Equal(ContextSaveMode.Process, AzureSession.Instance.ARMContextSaveMode);
         }
     }
 }

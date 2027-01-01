@@ -18,6 +18,36 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+
+## Version 0.13.0
+* Added support for the 2026-11-01 Resource Provider API.
+* Added support for the Serverless SKU.
+* Added `KnowledgeRetrievalMode` to `New-AzSearchService` and `Set-AzSearchService` to configure the agentic retrieval billing plan.
+* Added knowledge retrieval billing-plan information to search service output.
+
+## Version 0.12.1
+* Updated Search service identity casts to explicitly use the Search SDK `Identity` model.
+
+## Version 0.12.0
+* Added ChangeSafety Support
+
+## Version 0.11.0
+* Added support for 2025-05-01 RP API 
+* Added support for ACC compute type option
+* Added support for data exfiltration protection option
+* Added support for network bypass option
+* Added support for NSP configuration GET LIST commands
+
+## Version 0.10.1
+* Upgraded nuget package to signed package.
+
+## Version 0.10.0
+* Added support for semantic search option
+
+## Version 0.9.0
+* Added support for RBAC authentication
+
+## Version 0.8.0
 * Added support for new networking features
 	- Updated dependency for Microsoft.Azure.Management.Search from 3.0.0 to 4.0.0
     - Support for adding IP rules to service

@@ -12,6 +12,7 @@
 // limitations under the License.
 // ----------------------------------------------------------------------------------
 
+using Microsoft.Azure.PowerShell.Tools.AzPredictor.Utilities;
 using System;
 using System.IO;
 using System.Text;
@@ -23,24 +24,9 @@ namespace Microsoft.Azure.PowerShell.Tools.AzPredictor
     /// <summary>
     /// Represents the settings used in AzPredictor.
     /// </summary>
-    sealed class Settings
+    sealed partial class Settings
     {
         private static Settings _instance;
-        private static readonly JsonSerializerOptions _jsonSerializerOptions = new JsonSerializerOptions()
-        {
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        };
-
-        /// <summary>
-        /// The service to get the prediction results back.
-        /// </summary>
-        public string ServiceUri { get; set; }
-
-        /// <summary>
-        /// The number of suggestions to return to PSReadLine.
-        /// </summary>
-        public int? SuggestionCount { get; set; }
-        public int? MaxAllowedCommandDuplicate { get; set; }
 
         private static bool? _isContinueOnTimeout;
         /// <summary>
@@ -79,69 +65,72 @@ namespace Microsoft.Azure.PowerShell.Tools.AzPredictor
         {
             if (Settings._instance == null)
             {
-                var settings = CreateDefaultSettings();
+                Settings settings = new();
                 settings.OverrideSettingsFromProfile();
                 settings.OverrideSettingsFromEnv();
-
                 Settings._instance = settings;
             }
 
             return Settings._instance;
         }
 
-        private static Settings CreateDefaultSettings()
+        /// <summary>
+        /// Gets the settings from the user profile folder.
+        /// </summary>
+        private static Settings GetProfileSettings()
         {
-            var fileInfo = new FileInfo(typeof(Settings).Assembly.Location);
-            var directory = fileInfo.DirectoryName;
-            var settingFilePath = Path.Join(directory, AzPredictorConstants.SettingsFileName);
-            var fileContent = File.ReadAllText(settingFilePath, Encoding.UTF8);
-            var settings = JsonSerializer.Deserialize<Settings>(fileContent, Settings._jsonSerializerOptions);
+            string profileSettingFilePath = Settings.GetProfileSettingsFilePath();
 
-            return settings;
+            if (File.Exists(profileSettingFilePath))
+            {
+                var fileContent = File.ReadAllText(profileSettingFilePath, Encoding.UTF8);
+                return JsonSerializer.Deserialize<Settings>(fileContent, JsonUtilities.DefaultSerializerOptions);
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Gets the file path of the settings in the user profile folder.
+        /// </summary>
+        private static string GetProfileSettingsFilePath()
+        {
+            var userProfileDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string profileDirectoryPath = Path.Join(userProfileDirectory, AzPredictorConstants.AzureProfileDirectoryName);
+            return Path.Join(profileDirectoryPath, AzPredictorConstants.SettingsFileName);
         }
 
         private void OverrideSettingsFromProfile()
         {
-            var userProfileDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            string profileDirectoryPath = Path.Join(userProfileDirectory, AzPredictorConstants.AzureProfileDirectoryName);
-            string profileSettingFilePath = Path.Join(profileDirectoryPath, AzPredictorConstants.SettingsFileName);
-
-            if (File.Exists(profileSettingFilePath))
+            try
             {
-                try
+                var profileSettings = Settings.GetProfileSettings();
+
+                if (profileSettings != null)
                 {
-                    var fileContent = File.ReadAllText(profileSettingFilePath, Encoding.UTF8);
-                    var profileSettings = JsonSerializer.Deserialize<Settings>(fileContent, Settings._jsonSerializerOptions);
-
-                    if (!string.IsNullOrWhiteSpace(profileSettings.ServiceUri))
-                    {
-                        ServiceUri = profileSettings.ServiceUri;
-                    }
-
-                    if (profileSettings.SuggestionCount.HasValue && (profileSettings.SuggestionCount.Value > 0))
-                    {
-                        SuggestionCount = profileSettings.SuggestionCount;
-                    }
-
-                    if (profileSettings.MaxAllowedCommandDuplicate.HasValue && (profileSettings.MaxAllowedCommandDuplicate.Value > 0))
-                    {
-                        this.MaxAllowedCommandDuplicate = profileSettings.MaxAllowedCommandDuplicate;
-                    }
+                    OverrideSettingsFrom(profileSettings);
                 }
-                catch
-                {
-                    // Ignore all the exception and not to update the settings.
-                }
+            }
+            catch (Exception)
+            {
+                // Ignore all exceptions so we still can use the default settings.
             }
         }
 
         private void OverrideSettingsFromEnv()
         {
-            var serviceUri = System.Environment.GetEnvironmentVariable("AzPredictorServiceUri");
-
-            if (!string.IsNullOrWhiteSpace(serviceUri))
+            try
             {
-                ServiceUri = serviceUri;
+                var serviceUri = System.Environment.GetEnvironmentVariable("AzPredictorServiceUri");
+
+                if (!string.IsNullOrWhiteSpace(serviceUri))
+                {
+                    ServiceUri = serviceUri;
+                }
+            }
+            catch (Exception)
+            {
+                // Ignore all the exceptions
             }
         }
     }

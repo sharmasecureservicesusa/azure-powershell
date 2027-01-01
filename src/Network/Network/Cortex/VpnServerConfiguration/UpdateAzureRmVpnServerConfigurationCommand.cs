@@ -15,21 +15,22 @@
 namespace Microsoft.Azure.Commands.Network
 {
     using AutoMapper;
+    using Microsoft.Azure.Commands.Network.Models;
+    using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
+    using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
+    using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
+    using Microsoft.Azure.Management.Network;
+    using Microsoft.Azure.Management.Network.Models;
+    using Microsoft.WindowsAzure.Commands.Common;
     using System;
     using System.Collections;
     using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
     using System.Management.Automation;
     using System.Security;
-    using Microsoft.Azure.Commands.Network.Models;
-    using Microsoft.Azure.Commands.ResourceManager.Common.Tags;
-    using Microsoft.Azure.Management.Network;
-    using Microsoft.WindowsAzure.Commands.Common;
-    using MNM = Microsoft.Azure.Management.Network.Models;
-    using Microsoft.Azure.Commands.ResourceManager.Common.ArgumentCompleters;
-    using System.Linq;
-    using Microsoft.Azure.Management.Internal.Resources.Utilities.Models;
     using System.Security.Cryptography.X509Certificates;
-    using System.IO;
+    using MNM = Microsoft.Azure.Management.Network.Models;
 
     [Cmdlet("Update",
         ResourceManager.Common.AzureRMConstants.AzureRMPrefix + "VpnServerConfiguration",
@@ -244,6 +245,11 @@ namespace Microsoft.Azure.Commands.Network
 
         [Parameter(
             Mandatory = false,
+            HelpMessage = "The list of VpnServerConfigurationPolicyGroups that this P2SVpnGateway needs to have.")]
+        public PSVpnServerConfigurationPolicyGroup[] ConfigurationPolicyGroup { get; set; }
+
+        [Parameter(
+            Mandatory = false,
             HelpMessage = "A hashtable which represents resource tags.")]
         public Hashtable Tag { get; set; }
 
@@ -281,6 +287,28 @@ namespace Microsoft.Azure.Commands.Network
                 throw new PSArgumentException(Properties.Resources.VpnServerConfigurationNotFound);
             }
 
+            // Fetch Radius server secrets using new Post API and backfill before calling PUT.
+            var radiusAuthServers = new List<RadiusAuthServer>();
+            if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes != null && vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Contains(MNM.VpnAuthenticationType.Radius))
+            {
+                radiusAuthServers = (List<RadiusAuthServer>)this.VpnServerConfigurationClient.ListRadiusSecrets(vpnServerConfigurationToUpdate.ResourceGroupName, vpnServerConfigurationToUpdate.Name).Value;
+                if (radiusAuthServers != null && radiusAuthServers.Any())
+                {
+                    if (!string.IsNullOrWhiteSpace(vpnServerConfigurationToUpdate.RadiusServerAddress) && string.IsNullOrWhiteSpace(vpnServerConfigurationToUpdate.RadiusServerSecret))
+                    {
+                        vpnServerConfigurationToUpdate.RadiusServerSecret = radiusAuthServers.Find(radius => radius.RadiusServerAddress == vpnServerConfigurationToUpdate.RadiusServerAddress).RadiusServerSecret ?? "";
+                    }
+
+                    if (vpnServerConfigurationToUpdate.RadiusServers != null && vpnServerConfigurationToUpdate.RadiusServers.Any())
+                    {
+                        foreach (var radiusServer in vpnServerConfigurationToUpdate.RadiusServers)
+                        {
+                            radiusServer.RadiusServerSecret = radiusAuthServers.Find(radius => radius.RadiusServerAddress == radiusServer.RadiusServerAddress).RadiusServerSecret ?? "";
+                        }
+                    }
+                }
+            }
+
             if (this.VpnProtocol != null)
             {
                 vpnServerConfigurationToUpdate.VpnProtocols = new List<string>(this.VpnProtocol);
@@ -294,6 +322,13 @@ namespace Microsoft.Azure.Commands.Network
             if (this.VpnClientIpsecPolicy != null && VpnClientIpsecPolicy.Length != 0)
             {
                 vpnServerConfigurationToUpdate.VpnClientIpsecPolicies = new List<PSIpsecPolicy>(this.VpnClientIpsecPolicy);
+            }
+
+            // Modify the vpnServerConfigurationPolicyGroups
+            if (this.ConfigurationPolicyGroup != null)
+            {
+                vpnServerConfigurationToUpdate.ConfigurationPolicyGroups = new List<PSVpnServerConfigurationPolicyGroup>();
+                vpnServerConfigurationToUpdate.ConfigurationPolicyGroups.AddRange(this.ConfigurationPolicyGroup);
             }
 
             // VpnAuthenticationType = Certificate related validations.
@@ -343,115 +378,133 @@ namespace Microsoft.Azure.Commands.Network
                 vpnServerConfigurationToUpdate.VpnClientRootCertificates = null;
             }
 
-            // VpnAuthenticationType = Radius related validations.
-            if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Contains(MNM.VpnAuthenticationType.Radius))
+            if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes != null)
             {
-                if ((this.RadiusServerList != null && this.RadiusServerList.Count() > 0) && (this.RadiusServerAddress != null || this.RadiusServerSecret != null))
+                if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Contains(MNM.VpnAuthenticationType.Radius))
                 {
-                    throw new ArgumentException("Cannot configure both singular radius server and multiple radius servers at the same time.");
-                }
+                    if ((this.RadiusServerList != null && this.RadiusServerList.Count() > 0) && (this.RadiusServerAddress != null || this.RadiusServerSecret != null))
+                    {
+                        throw new ArgumentException("Cannot configure both singular radius server and multiple radius servers at the same time.");
+                    }
 
-                if (RadiusServerList != null && this.RadiusServerList.Count() > 0)
-                {
-                    vpnServerConfigurationToUpdate.RadiusServers = this.RadiusServerList.ToList();
-                    vpnServerConfigurationToUpdate.RadiusServerAddress = null;
-                    vpnServerConfigurationToUpdate.RadiusServerSecret = null;
+                    if (this.RadiusServerList != null && this.RadiusServerList.Count() > 0)
+                    {
+                        vpnServerConfigurationToUpdate.RadiusServers = this.RadiusServerList.ToList();
+                        vpnServerConfigurationToUpdate.RadiusServerAddress = null;
+                        vpnServerConfigurationToUpdate.RadiusServerSecret = null;
+                    }
+                    else
+                    {
+                        if (this.RadiusServerAddress != null)
+                        {
+                            vpnServerConfigurationToUpdate.RadiusServerAddress = this.RadiusServerAddress;
+                        }
+
+                        if (this.RadiusServerSecret != null)
+                        {
+                            vpnServerConfigurationToUpdate.RadiusServerSecret = SecureStringExtensions.ConvertToString(this.RadiusServerSecret);
+                        }
+
+                        vpnServerConfigurationToUpdate.RadiusServers = null;
+                    }
+
+                    // Read the RadiusServerRootCertificates if present
+                    if (this.RadiusServerRootCertificateFilesList != null)
+                    {
+                        vpnServerConfigurationToUpdate.RadiusServerRootCertificates = new List<PSClientRootCertificate>();
+
+                        foreach (string radiusServerRootCertPath in this.RadiusServerRootCertificateFilesList)
+                        {
+                            X509Certificate2 RadiusServerRootCertificate = new X509Certificate2(radiusServerRootCertPath);
+
+                            PSClientRootCertificate radiusServerRootCert = new PSClientRootCertificate()
+                            {
+                                Name = Path.GetFileNameWithoutExtension(radiusServerRootCertPath),
+                                PublicCertData = Convert.ToBase64String(RadiusServerRootCertificate.Export(X509ContentType.Cert))
+                            };
+
+                            vpnServerConfigurationToUpdate.RadiusServerRootCertificates.Add(radiusServerRootCert);
+                        }
+                    }
+
+                    // Read the RadiusClientRootCertificates if present
+                    if (this.RadiusClientRootCertificateFilesList != null)
+                    {
+                        vpnServerConfigurationToUpdate.RadiusClientRootCertificates = new List<PSClientCertificate>();
+
+                        foreach (string radiusClientRootCertPath in this.RadiusClientRootCertificateFilesList)
+                        {
+                            X509Certificate2 radiusClientRootCertificate = new X509Certificate2(radiusClientRootCertPath);
+
+                            PSClientCertificate radiusClientRootCert = new PSClientCertificate()
+                            {
+                                Name = Path.GetFileNameWithoutExtension(radiusClientRootCertPath),
+                                Thumbprint = radiusClientRootCertificate.Thumbprint
+                            };
+
+                            vpnServerConfigurationToUpdate.RadiusClientRootCertificates.Add(radiusClientRootCert);
+                        }
+                    }
                 }
                 else
                 {
-                    if (this.RadiusServerAddress != null)
-                    {
-                        vpnServerConfigurationToUpdate.RadiusServerAddress = this.RadiusServerAddress;
-                    }
-
-                    if (this.RadiusServerSecret != null)
-                    {
-                        vpnServerConfigurationToUpdate.RadiusServerSecret = SecureStringExtensions.ConvertToString(this.RadiusServerSecret);
-                    }
-
+                    vpnServerConfigurationToUpdate.RadiusServerAddress = null;
+                    vpnServerConfigurationToUpdate.RadiusServerSecret = null;
+                    vpnServerConfigurationToUpdate.RadiusClientRootCertificates = null;
+                    vpnServerConfigurationToUpdate.RadiusServerRootCertificates = null;
                     vpnServerConfigurationToUpdate.RadiusServers = null;
                 }
 
-                // Read the RadiusServerRootCertificates if present
-                if (this.RadiusServerRootCertificateFilesList != null)
+                if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Contains(MNM.VpnAuthenticationType.AAD))
                 {
-                    vpnServerConfigurationToUpdate.RadiusServerRootCertificates = new List<PSClientRootCertificate>();
-
-                    foreach (string radiusServerRootCertPath in this.RadiusServerRootCertificateFilesList)
+                    if (vpnServerConfigurationToUpdate.AadAuthenticationParameters == null)
                     {
-                        X509Certificate2 RadiusServerRootCertificate = new X509Certificate2(radiusServerRootCertPath);
+                        vpnServerConfigurationToUpdate.AadAuthenticationParameters = new PSAadAuthenticationParameters();
+                    }
 
-                        PSClientRootCertificate radiusServerRootCert = new PSClientRootCertificate()
+                    if ((this.AadTenant == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadTenant == null) ||
+                        (this.AadAudience == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadAudience == null) ||
+                        (this.AadIssuer == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadIssuer == null))
+                    {
+                        throw new ArgumentException("All Aad tenant, Aad audience and Aad issuer must be specified if VpnAuthenticationType is being configured as AAD.");
+                    }
+
+                    if (this.AadTenant != null)
+                    {
+                        vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadTenant = this.AadTenant;
+                    }
+                    if (this.AadAudience != null)
+                    {
+                        vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadAudience = this.AadAudience;
+                    }
+                    if (this.AadIssuer != null)
+                    {
+                        vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadIssuer = this.AadIssuer;
+                    }
+
+                    if (vpnServerConfigurationToUpdate.VpnProtocols != null &&
+                        vpnServerConfigurationToUpdate.VpnProtocols.Contains(MNM.VpnClientProtocol.IkeV2) &&
+                        vpnServerConfigurationToUpdate.VpnProtocols.Contains(MNM.VpnClientProtocol.OpenVPN) &&
+                        vpnServerConfigurationToUpdate.VpnProtocols.Count() == 2)
+                    {
+                        // In the case of multi-auth with OpenVPN and IkeV2, block user from configuring with just AAD since AAD is not supported for IkeV2
+                        if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Count() == 1)
                         {
-                            Name = Path.GetFileNameWithoutExtension(radiusServerRootCertPath),
-                            PublicCertData = Convert.ToBase64String(RadiusServerRootCertificate.Export(X509ContentType.Cert))
-                        };
-
-                        vpnServerConfigurationToUpdate.RadiusServerRootCertificates.Add(radiusServerRootCert);
+                            throw new ArgumentException(Properties.Resources.VpnMultiAuthIkev2OpenvpnOnlyAad);
+                        }
+                        else if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Count() > 1)
+                        {
+                            if (!ShouldContinue(Properties.Resources.VpnMultiAuthIkev2OpenvpnAadWarning, Properties.Resources.ConfirmMessage))
+                            {
+                                return;
+                            }
+                        }
                     }
                 }
-
-                // Read the RadiusClientRootCertificates if present
-                if (this.RadiusClientRootCertificateFilesList != null)
+                else
                 {
-                    vpnServerConfigurationToUpdate.RadiusClientRootCertificates = new List<PSClientCertificate>();
-
-                    foreach (string radiusClientRootCertPath in this.RadiusClientRootCertificateFilesList)
-                    {
-                        X509Certificate2 radiusClientRootCertificate = new X509Certificate2(radiusClientRootCertPath);
-
-                        PSClientCertificate radiusClientRootCert = new PSClientCertificate()
-                        {
-                            Name = Path.GetFileNameWithoutExtension(radiusClientRootCertPath),
-                            Thumbprint = radiusClientRootCertificate.Thumbprint
-                        };
-
-                        vpnServerConfigurationToUpdate.RadiusClientRootCertificates.Add(radiusClientRootCert);
-                    }
+                    vpnServerConfigurationToUpdate.AadAuthenticationParameters = null;
                 }
-            }
-            else
-            {
-                vpnServerConfigurationToUpdate.RadiusServerAddress = null;
-                vpnServerConfigurationToUpdate.RadiusServerSecret = null;
-                vpnServerConfigurationToUpdate.RadiusClientRootCertificates = null;
-                vpnServerConfigurationToUpdate.RadiusServerRootCertificates = null;
-                vpnServerConfigurationToUpdate.RadiusServers = null;
-            }
-
-            // VpnAuthenticationType = AAD related validations.
-            if (vpnServerConfigurationToUpdate.VpnAuthenticationTypes.Contains(MNM.VpnAuthenticationType.AAD))
-            {
-                if (vpnServerConfigurationToUpdate.AadAuthenticationParameters == null)
-                {
-                    vpnServerConfigurationToUpdate.AadAuthenticationParameters = new PSAadAuthenticationParameters();
-                }
-
-                if ((this.AadTenant == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadTenant == null) ||
-                    (this.AadAudience == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadAudience == null) ||
-                    (this.AadIssuer == null && vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadIssuer == null))
-                {
-                    throw new ArgumentException("All Aad tenant, Aad audience and Aad issuer must be specified if VpnAuthenticationType is being configured as AAD.");
-                }
-
-                if (this.AadTenant != null)
-                {
-                    vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadTenant = this.AadTenant;
-                }
-                if (this.AadAudience != null)
-                {
-                    vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadAudience = this.AadAudience;
-                }
-                if (this.AadIssuer != null)
-                {
-                    vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadIssuer = this.AadIssuer;
-                }
-            }
-            else
-            {
-                vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadTenant = null;
-                vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadIssuer = null;
-                vpnServerConfigurationToUpdate.AadAuthenticationParameters.AadAudience = null;
             }
 
             ConfirmAction(

@@ -2,7 +2,7 @@
 external help file: Microsoft.Azure.PowerShell.Cmdlets.ResourceManager.dll-Help.xml
 Module Name: Az.Resources
 ms.assetid: 4E5C059B-36F3-41C8-9FDB-69F5318CF39B
-online version: https://docs.microsoft.com/en-us/powershell/module/az.resources/set-azresourcegroup
+online version: https://learn.microsoft.com/powershell/module/az.resources/set-azresourcegroup
 schema: 2.0.0
 ---
 
@@ -16,13 +16,15 @@ Modifies a resource group.
 ### SetByResourceGroupName (Default)
 ```
 Set-AzResourceGroup -Name <String> [-Tag] <Hashtable> [-ApiVersion <String>] [-Pre]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### SetByResourceGroupId
 ```
 Set-AzResourceGroup [-Tag] <Hashtable> -Id <String> [-ApiVersion <String>] [-Pre]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-AcquirePolicyToken]
+ [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -34,19 +36,19 @@ You cannot use this cmdlet to change the name of a resource group.
 ## EXAMPLES
 
 ### Example 1: Apply a tag to a resource group
-```
-PS C:\>Set-AzResourceGroup -Name "ContosoRG" -Tag @{Department="IT"}
+```powershell
+Set-AzResourceGroup -Name "ContosoRG" -Tag @{Department="IT"}
 ```
 
 This command applies a Department tag with a value of IT to a resource group that has no existing tags.
 
 ### Example 2: Add tags to a resource group
-```
-PS C:\>$Tags = (Get-AzResourceGroup -Name "ContosoRG").Tags
-PS C:\> $Tags
-PS C:\> $Tags += @{"Status"="Approved"; "FY2016"=$null}
-PS C:\> Set-AzResourceGroup -Name "ContosoRG" -Tag $Tags
-PS C:> (Get-AzResourceGroup -Name "ContosoRG").Tags
+```powershell
+$Tags = (Get-AzResourceGroup -Name "ContosoRG").Tags
+$Tags
+$Tags += @{"Status"="Approved"; "FY2016"=$null}
+Set-AzResourceGroup -Name "ContosoRG" -Tag $Tags
+(Get-AzResourceGroup -Name "ContosoRG").Tags
 ```
 
 This example adds a Status tag with a value of Approved and an FY2016 tag to a resource group that
@@ -63,8 +65,8 @@ The fifth command gets all of the tags applied to the ContosoRG resource group. 
 that the resource group has the Department tag and the two new tags, Status and FY2015.
 
 ### Example 3: Delete all tags for a resource group
-```
-PS C:\>Set-AzResourceGroup -Name "ContosoRG" -Tag @{}
+```powershell
+Set-AzResourceGroup -Name "ContosoRG" -Tag @{}
 ```
 
 This command specifies the *Tag* parameter with an empty hash table value to delete all tags from
@@ -72,9 +74,39 @@ the ContosoRG resource group.
 
 ## PARAMETERS
 
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -ApiVersion
 Specifies the API version that is supported by the resource Provider.
 You can specify a different version than the default version.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
 
 ```yaml
 Type: System.String

@@ -1,14 +1,14 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.Search.dll-Help.xml
 Module Name: Az.Search
-online version: https://docs.microsoft.com/en-us/powershell/module/az.search/set-azsearchservice
+online version: https://learn.microsoft.com/powershell/module/az.search/set-azsearchservice
 schema: 2.0.0
 ---
 
 # Set-AzSearchService
 
 ## SYNOPSIS
-Update an Azure Cognitive Search service.
+Update an Azure AI Search service.
 
 ## SYNTAX
 
@@ -16,34 +16,46 @@ Update an Azure Cognitive Search service.
 ```
 Set-AzSearchService [-ResourceGroupName] <String> [-Name] <String> [-PartitionCount <Int32>]
  [-ReplicaCount <Int32>] [-PublicNetworkAccess <PSPublicNetworkAccess>] [-IdentityType <PSIdentityType>]
- [-IPRuleList <PSIpRule[]>] [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+ [-IPRuleList <PSIpRule[]>] [-DisableLocalAuth <Boolean>] [-AuthOption <PSAuthOptionName>]
+ [-AadAuthFailureMode <PSAadAuthFailureMode>] [-KnowledgeRetrievalMode <PSKnowledgeRetrievalMode>]
+ [-DataExfiltrationProtectionList <PSDataExfiltrationProtection[]>] [-Bypass <PSSearchBypass>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### InputObjectParameterSet
 ```
 Set-AzSearchService [-InputObject] <PSSearchService> [-PartitionCount <Int32>] [-ReplicaCount <Int32>]
  [-PublicNetworkAccess <PSPublicNetworkAccess>] [-IdentityType <PSIdentityType>] [-IPRuleList <PSIpRule[]>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DisableLocalAuth <Boolean>] [-AuthOption <PSAuthOptionName>] [-AadAuthFailureMode <PSAadAuthFailureMode>]
+ [-KnowledgeRetrievalMode <PSKnowledgeRetrievalMode>]
+ [-DataExfiltrationProtectionList <PSDataExfiltrationProtection[]>] [-Bypass <PSSearchBypass>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ### ResourceIdParameterSet
 ```
 Set-AzSearchService [-ResourceId] <String> [-PartitionCount <Int32>] [-ReplicaCount <Int32>]
  [-PublicNetworkAccess <PSPublicNetworkAccess>] [-IdentityType <PSIdentityType>] [-IPRuleList <PSIpRule[]>]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DisableLocalAuth <Boolean>] [-AuthOption <PSAuthOptionName>] [-AadAuthFailureMode <PSAadAuthFailureMode>]
+ [-KnowledgeRetrievalMode <PSKnowledgeRetrievalMode>]
+ [-DataExfiltrationProtectionList <PSDataExfiltrationProtection[]>] [-Bypass <PSSearchBypass>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [-AcquirePolicyToken] [-ChangeReference <String>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-The **Set-AzSearchService** cmdlet modifies an Azure Cognitive Search service.
+The **Set-AzSearchService** cmdlet modifies an Azure AI Search service.
 
 ## EXAMPLES
 
 ### Example 1
 ```powershell
-PS C:\> Set-AzSearchService -ResourceGroupName "TestAzureSearchPsGroup" -Name "pstestazuresearch01" -PartitionCount 2 -ReplicaCount 2
+Set-AzSearchService -ResourceGroupName "TestAzureSearchPsGroup" -Name "pstestazuresearch01" -PartitionCount 2 -ReplicaCount 2
+```
 
-
+```output
 ResourceGroupName : TestAzureSearchPsGroup
 Name              : pstestazuresearch01
 Id                : /subscriptions/f9b96b36-1f5e-4021-8959-51527e26e6d3/resourceGroups/TestAzureSearchPsGroup/providers/Microsoft.Search/searchServices/pstestazuresearch01
@@ -55,9 +67,112 @@ HostingMode       : Default
 Tags              :
 ```
 
-The example changes partition count and replica count of the Azure Cognitive Search service to 2.
+The example changes partition count and replica count of the Azure AI Search service to 2.
+
+### Example 2: Set the agentic retrieval billing plan
+```powershell
+Set-AzSearchService -ResourceGroupName "TestAzureSearchPsGroup" -Name "pstestazuresearch01" -KnowledgeRetrievalMode Standard
+```
+
+The command selects the standard agentic retrieval billing plan for an existing Azure AI Search service.
+If `KnowledgeRetrievalMode` is omitted, the existing billing plan is preserved.
+Agentic retrieval availability depends on the service SKU and location.
 
 ## PARAMETERS
+
+### -AadAuthFailureMode
+(Optional) What status code to return when failing AAD authentication, if both api key and AAD authentication are allowed for the Azure AI Search service
+
+```yaml
+Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSAadAuthFailureMode]
+Parameter Sets: (All)
+Aliases:
+Accepted values: Http403, Http401WithBearerChallenge
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AcquirePolicyToken
+Acquire an Azure Policy token automatically for this resource operation.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -AuthOption
+(Optional) Whether to only allow API key authentication or both API key authentication and AAD authentication for the Azure AI Search service
+
+```yaml
+Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSAuthOptionName]
+Parameter Sets: (All)
+Aliases:
+Accepted values: ApiKeyOnly, AadOrApiKey
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Bypass
+(Optional) Possible origins of inbound traffic that can bypass the rules defined in the 'ipRules' section
+
+```yaml
+Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSSearchBypass]
+Parameter Sets: (All)
+Aliases:
+Accepted values: None, AzureServices
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ChangeReference
+The change reference resource ID for this resource operation.
+
+```yaml
+Type: System.String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -DataExfiltrationProtectionList
+(Optional) A list of data exfiltration scenarios that are explicitly disallowed for the search service
+
+```yaml
+Type: Microsoft.Azure.Commands.Management.Search.Models.PSDataExfiltrationProtection[]
+Parameter Sets: (All)
+Aliases:
+Accepted values: BlockAll
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### -DefaultProfile
 The credentials, account, tenant, and subscription used for communication with Azure.
@@ -74,13 +189,29 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
+### -DisableLocalAuth
+(Optional) Disable API key authentication for the Azure AI Search service (true/false/null)
+
+```yaml
+Type: System.Nullable`1[System.Boolean]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -IdentityType
-(Optional) Azure Cognitive Search Service Identity (None/SystemAssigned)
+(Optional) Azure AI Search Service Identity (None/SystemAssigned)
 
 ```yaml
 Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSIdentityType]
 Parameter Sets: (All)
 Aliases:
+Accepted values: None, SystemAssigned, UserAssigned, SystemAssignedUserAssigned
 
 Required: False
 Position: Named
@@ -105,12 +236,28 @@ Accept wildcard characters: False
 ```
 
 ### -IPRuleList
-(Optional) Azure Cognitive Search Service IP rules
+(Optional) Azure AI Search Service IP rules
 
 ```yaml
 Type: Microsoft.Azure.Commands.Management.Search.Models.PSIpRule[]
 Parameter Sets: (All)
 Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -KnowledgeRetrievalMode
+(Optional) Billing plan for agentic retrieval (Free/Standard). This configuration is only available for certain Azure AI Search SKUs in certain locations.
+
+```yaml
+Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSKnowledgeRetrievalMode]
+Parameter Sets: (All)
+Aliases:
+Accepted values: Free, Standard
 
 Required: False
 Position: Named
@@ -150,12 +297,13 @@ Accept wildcard characters: False
 ```
 
 ### -PublicNetworkAccess
-(Optional) Azure Cognitive Search Service public network access (Enabled/Disabled)
+(Optional) Azure AI Search Service public network access (Enabled/Disabled)
 
 ```yaml
 Type: System.Nullable`1[Microsoft.Azure.Commands.Management.Search.Models.PSPublicNetworkAccess]
 Parameter Sets: (All)
 Aliases:
+Accepted values: Enabled, Disabled, SecuredByPerimeter
 
 Required: False
 Position: Named

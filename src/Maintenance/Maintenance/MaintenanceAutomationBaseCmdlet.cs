@@ -15,6 +15,8 @@
 using Microsoft.Azure.Commands.Maintenance.Models;
 using Microsoft.Azure.Management.Maintenance;
 using Microsoft.Azure.Management.Maintenance.Models;
+using Microsoft.Azure.Management.ResourceManager.Version2021_01_01.Models;
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,6 +33,51 @@ namespace Microsoft.Azure.Commands.Maintenance
         public override void ExecuteCmdlet()
         {
             base.ExecuteCmdlet();
+        }
+
+        protected static string NormalizeRequiredValue(string value, string parameterName, int? index = null)
+        {
+            string normalizedValue = value?.Trim();
+            if (string.IsNullOrEmpty(normalizedValue))
+            {
+                string valueLocation = index.HasValue ? $" value at index {index.Value}" : string.Empty;
+                throw new PSArgumentException($"The {parameterName} parameter{valueLocation} cannot be null, empty, or whitespace.", parameterName);
+            }
+
+            return normalizedValue;
+        }
+
+        protected void ThrowScheduledEventError(Exception exception, System.Net.HttpStatusCode? statusCode,
+            object body, string serviceCode, string target)
+        {
+            string status = statusCode?.ToString();
+            string message = exception.Message;
+            if (body != null)
+            {
+                message = JsonConvert.SerializeObject(body, Formatting.Indented,
+                    new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            }
+
+            var error = new ErrorRecord(exception,
+                string.IsNullOrWhiteSpace(serviceCode) ? status ?? exception.GetType().Name : serviceCode,
+                ErrorCategory.InvalidOperation, target)
+            {
+                ErrorDetails = new System.Management.Automation.ErrorDetails(
+                    string.IsNullOrEmpty(status) ? message : status + Environment.NewLine + message)
+            };
+            ThrowTerminatingError(error);
+        }
+
+        protected static string NormalizeScheduledEventId(string value, string parameterName, int? index = null)
+        {
+            string normalizedValue = NormalizeRequiredValue(value, parameterName, index);
+            if (!Guid.TryParse(normalizedValue, out _))
+            {
+                string valueLocation = index.HasValue ? $" value at index {index.Value}" : string.Empty;
+                throw new PSArgumentException($"The {parameterName} parameter{valueLocation} must be a valid GUID.", parameterName);
+            }
+
+            return normalizedValue;
         }
 
         protected static PSArgument[] ConvertFromObjectsToArguments(string[] names, object[] objects)
@@ -90,6 +137,22 @@ namespace Microsoft.Azure.Commands.Maintenance
             }
         }
 
+        public IConfigurationAssignmentsForSubscriptionsOperations ConfigurationAssignmentsForSubscriptionsClient
+        {
+            get
+            {
+                return MaintenanceClient.MaintenanceManagementClient.ConfigurationAssignmentsForSubscriptions;
+            }
+        }
+
+        public IConfigurationAssignmentsForResourceGroupOperations ConfigurationAssignmentsForResourceGroupClient
+        {
+            get
+            {
+                return MaintenanceClient.MaintenanceManagementClient.ConfigurationAssignmentsForResourceGroup;
+            }
+        }
+
         public IMaintenanceConfigurationsOperations MaintenanceConfigurationsClient
         {
             get
@@ -111,6 +174,14 @@ namespace Microsoft.Azure.Commands.Maintenance
             get
             {
                 return MaintenanceClient.MaintenanceManagementClient.Updates;
+            }
+        }
+
+        public IScheduledEventsOperations ScheduledEventsClient
+        {
+            get
+            {
+                return MaintenanceClient.MaintenanceManagementClient.ScheduledEvents;
             }
         }
 
@@ -264,6 +335,27 @@ namespace Microsoft.Azure.Commands.Maintenance
             Match m = r.Match(resourceId);
             return m.Success ? m.Groups["version"].Value : null;
         }
+
+        protected static bool IsSubcriptionAssignment(string ResourceGroupName, string ProviderName, string ResourceType, string ResourceName)
+        {
+            if (string.IsNullOrEmpty(ResourceGroupName) && string.IsNullOrEmpty(ProviderName) && string.IsNullOrEmpty(ResourceType) && string.IsNullOrEmpty(ResourceName))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        protected static bool IsResourceGroupAssignment(string ResourceGroupName, string ProviderName, string ResourceType, string ResourceName)
+        {
+            if (string.IsNullOrEmpty(ResourceName) && !string.IsNullOrEmpty(ResourceGroupName) && string.IsNullOrEmpty(ProviderName) && string.IsNullOrEmpty(ResourceType))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
     }
     public static class LocationStringExtensions
     {

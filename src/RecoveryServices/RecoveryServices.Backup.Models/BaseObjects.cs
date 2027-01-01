@@ -16,6 +16,7 @@ using Microsoft.Azure.Commands.RecoveryServices.Backup.Properties;
 using System;
 using System.Collections.Generic;
 using ServiceClientModel = Microsoft.Azure.Management.RecoveryServices.Backup.Models;
+using CrrModel = Microsoft.Azure.Management.RecoveryServices.Backup.CrossRegionRestore.Models;
 
 namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
 {
@@ -166,6 +167,15 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
                 protectedItem.WorkloadType.ToString());
             ContainerName = containerName;
         }
+
+        public ItemContext(CrrModel.ProtectedItem protectedItem,
+            string containerName, ContainerType containerType)
+            : base(containerType, protectedItem.BackupManagementType)
+        {
+            WorkloadType = ConversionUtils.GetPsWorkloadType(
+                protectedItem.WorkloadType.ToString());
+            ContainerName = containerName;
+        }
     }
 
     /// <summary>
@@ -224,11 +234,41 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         /// </summary>
         public string SourceResourceId { get; set; }
 
+        /// <summary>
+        /// Source Scan status of the protected item, indicating whether Microsoft Defender for
+        /// Cloud Source Scan is configured for this item. Mapped from the protected item's
+        /// sourceSideScanInfo.sourceSideScanStatus.
+        /// </summary>
+        public string SourceSideScanStatus { get; set; }
+
+        /// <summary>
+        /// Source Scan threat summary of the protected item. Mapped from the protected item's
+        /// sourceSideScanInfo.sourceSideScanSummary.
+        /// </summary>
+        public string SourceSideScanSummary { get; set; }
+
         public ItemBase(ServiceClientModel.ProtectedItemResource protectedItemResource,
             string containerName, ContainerType containerType)
             : base(protectedItemResource.Properties, containerName, containerType)
         {
             ServiceClientModel.ProtectedItem protectedItem = protectedItemResource.Properties;
+            Name = protectedItemResource.Name;
+            Id = protectedItemResource.Id;
+            LatestRecoveryPoint = protectedItem.LastRecoveryPoint;
+            SourceResourceId = protectedItem.SourceResourceId;
+
+            if (protectedItem.SourceSideScanInfo != null)
+            {
+                SourceSideScanStatus = protectedItem.SourceSideScanInfo.SourceSideScanStatus;
+                SourceSideScanSummary = protectedItem.SourceSideScanInfo.SourceSideScanSummary;
+            }
+        }
+
+        public ItemBase(CrrModel.ProtectedItemResource protectedItemResource,
+            string containerName, ContainerType containerType)
+            : base(protectedItemResource.Properties, containerName, containerType)
+        {
+            CrrModel.ProtectedItem protectedItem = protectedItemResource.Properties;
             Name = protectedItemResource.Name;
             Id = protectedItemResource.Id;
             LatestRecoveryPoint = protectedItem.LastRecoveryPoint;
@@ -287,6 +327,17 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
         /// Fully qualified ARM ID of this recovery point
         /// </summary>
         public string Id { get; set; }
+
+        /// <summary>
+        /// Threat status of this recovery point, mapped from the recovery point's threatStatus.
+        /// </summary>
+        public string ThreatStatus { get; set; }
+
+        /// <summary>
+        /// Threat information associated with this recovery point, mapped from the recovery
+        /// point's threatInfo.
+        /// </summary>
+        public IList<ServiceClientModel.ThreatInfo> ThreatInfo { get; set; }
 
         public RecoveryPointBase()
             : base()
@@ -367,7 +418,7 @@ namespace Microsoft.Azure.Commands.RecoveryServices.Backup.Cmdlets.Models
     }
 
     /// <summary>
-    /// Base class for backup rentention policy.
+    /// Base class for backup retention policy.
     /// </summary>
     public class RetentionPolicyBase : ObjectBase
     {

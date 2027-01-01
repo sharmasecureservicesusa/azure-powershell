@@ -1,55 +1,78 @@
 ---
-external help file: Microsoft.Azure.PowerShell.Cmdlets.FrontDoor.dll-Help.xml
+external help file: Az.FrontDoor-help.xml
 Module Name: Az.FrontDoor
-online version: https://docs.microsoft.com/en-us/powershell/module/az.frontdoor/new-azfrontdoorwafmanagedruleobject
+online version: https://learn.microsoft.com/powershell/module/Az.FrontDoor/new-azfrontdoorwafmanagedruleobject
 schema: 2.0.0
 ---
 
 # New-AzFrontDoorWafManagedRuleObject
 
 ## SYNOPSIS
-Create ManagedRule Object for WAF policy creation
+Create an in-memory object for ManagedRuleSet.
 
 ## SYNTAX
 
 ```
-New-AzFrontDoorWafManagedRuleObject -Type <String> -Version <String>
- [-RuleGroupOverride <PSAzureRuleGroupOverride[]>] [-Exclusion <PSManagedRuleExclusion[]>]
- [-DefaultProfile <IAzureContextContainer>] [<CommonParameters>]
+New-AzFrontDoorWafManagedRuleObject -Type <String> -Version <String> [-Exclusion <IManagedRuleExclusion[]>]
+ [-RuleGroupOverride <IManagedRuleGroupOverride[]>] [-RuleSetAction <String>] [-Action <String>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Create ManagedRule Object for WAF policy creation
+Create an in-memory object for ManagedRuleSet.
 
 ## EXAMPLES
 
-### Example 1
+### Example 1: Create ManagedRule Object for WAF policy creation
 ```powershell
-PS C:\> $ruleOverride1 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "942250" -Action Log
-PS C:\> $ruleOverride2 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "942251" -Action Log
-PS C:\> $override1 = New-AzFrontDoorWafRuleGroupOverrideObject -RuleGroupName SQLI -ManagedRuleOverride $ruleOverride1,$ruleOverride2
+$ruleOverride1 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "942250" -Action Log
+$ruleOverride2 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "942251" -Action Log
+$override1 = New-AzFrontDoorWafRuleGroupOverrideObject -RuleGroupName SQLI -ManagedRuleOverride $ruleOverride1,$ruleOverride2
 
-PS C:\> $ruleOverride3 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "941280" -Action Log
-PS C:\> $override2 = New-AzFrontDoorWafRuleGroupOverrideObject -RuleGroupName XSS -ManagedRuleOverride $ruleOverride3
+$ruleOverride3 = New-AzFrontDoorWafManagedRuleOverrideObject -RuleId "941280" -Action Log
+$override2 = New-AzFrontDoorWafRuleGroupOverrideObject -RuleGroupName XSS -ManagedRuleOverride $ruleOverride3
 
-PS C:\> New-AzFrontDoorWafManagedRuleObject -Type DefaultRuleSet -Version "preview-0.1" -RuleGroupOverride $override1,$override2
+New-AzFrontDoorWafManagedRuleObject -Type DefaultRuleSet -Version "preview-0.1" -RuleGroupOverride $override1,$override2
+```
 
-RuleGroupOverrides RuleSetType    RuleSetVersion
------------------- -----------    --------------
-{SQLI, XSS}        DefaultRuleSet preview-0.1
+```output
+Exclusion         :
+RuleGroupOverride : {{
+                      "ruleGroupName": "SQLI",
+                      "rules": [
+                        {
+                          "ruleId": "942250",
+                          "action": "Log"
+                        },
+                        {
+                          "ruleId": "942251",
+                          "action": "Log"
+                        }
+                      ]
+                    }, {
+                      "ruleGroupName": "XSS",
+                      "rules": [
+                        {
+                          "ruleId": "941280",
+                          "action": "Log"
+                        }
+                      ]
+                    }}
+RuleSetAction     :
+Type              : DefaultRuleSet
+Version           : preview-0.1
 ```
 
 Create a ManagedRule Object
 
 ## PARAMETERS
 
-### -DefaultProfile
-The credentials, account, tenant, and subscription used for communication with Azure.
+### -Action
 
 ```yaml
-Type: Microsoft.Azure.Commands.Common.Authentication.Abstractions.Core.IAzureContextContainer
+Type: System.String
 Parameter Sets: (All)
-Aliases: AzContext, AzureRmContext, AzureCredential
+Aliases:
 
 Required: False
 Position: Named
@@ -59,10 +82,10 @@ Accept wildcard characters: False
 ```
 
 ### -Exclusion
-Exclusion
+Describes the exclusions that are applied to all rules in the set.
 
 ```yaml
-Type: Microsoft.Azure.Commands.FrontDoor.Models.PSManagedRuleExclusion[]
+Type: Microsoft.Azure.PowerShell.Cmdlets.FrontDoor.Models.IManagedRuleExclusion[]
 Parameter Sets: (All)
 Aliases:
 
@@ -74,10 +97,25 @@ Accept wildcard characters: False
 ```
 
 ### -RuleGroupOverride
-List of azure managed provider override configuration
+Defines the rule group overrides to apply to the rule set.
 
 ```yaml
-Type: Microsoft.Azure.Commands.FrontDoor.Models.PSAzureRuleGroupOverride[]
+Type: Microsoft.Azure.PowerShell.Cmdlets.FrontDoor.Models.IManagedRuleGroupOverride[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -RuleSetAction
+Defines the rule set action.
+
+```yaml
+Type: System.String
 Parameter Sets: (All)
 Aliases:
 
@@ -89,7 +127,7 @@ Accept wildcard characters: False
 ```
 
 ### -Type
-Type of the ruleset
+Defines the rule set type to use.
 
 ```yaml
 Type: System.String
@@ -104,7 +142,7 @@ Accept wildcard characters: False
 ```
 
 ### -Version
-Version of the ruleset
+Defines the version of the rule set to use.
 
 ```yaml
 Type: System.String
@@ -123,16 +161,10 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## INPUTS
 
-### None
-
 ## OUTPUTS
 
-### Microsoft.Azure.Commands.FrontDoor.Models.PSAzureManagedRule
+### Microsoft.Azure.PowerShell.Cmdlets.FrontDoor.Models.ManagedRuleSet
 
 ## NOTES
 
 ## RELATED LINKS
-
-[New-AzFrontDoorWafPolicy](./New-AzFrontDoorWafPolicy.md)
-[Update-AzFrontDoorWafPolicy](./Update-AzFrontDoorWafPolicy.md)
-[New-AzFrontDoorWafRuleGroupOverrideObject](./New-AzFrontDoorWafRuleGroupOverrideObject.md)

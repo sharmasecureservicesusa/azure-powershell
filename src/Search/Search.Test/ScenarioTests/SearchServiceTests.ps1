@@ -14,15 +14,52 @@
 
 <#
 .SYNOPSIS
+Test Serverless creation and knowledge retrieval billing-plan updates
+#>
+function Test-NewAzSearchServiceServerless
+{
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+
+	try
+	{
+		New-AzResourceGroup -Name $rgname -Location $loc
+
+		$service = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku Serverless -Location $loc -KnowledgeRetrievalMode Free
+		Assert-NotNull $service
+		Assert-AreEqual "Serverless" $service.Sku
+		Assert-AreEqual "Free" $service.KnowledgeRetrievalMode
+
+		Set-AzSearchService -ResourceId $service.Id -KnowledgeRetrievalMode Standard
+		$service = Get-AzSearchService -ResourceId $service.Id
+		Assert-AreEqual "Standard" $service.KnowledgeRetrievalMode
+
+		$service | Set-AzSearchService -PublicNetworkAccess Enabled
+		$service = Get-AzSearchService -ResourceId $service.Id
+		Assert-AreEqual "Standard" $service.KnowledgeRetrievalMode
+
+		Set-AzSearchService -ResourceGroupName $rgname -Name $svcName -KnowledgeRetrievalMode Free
+		$service = Get-AzSearchService -ResourceId $service.Id
+		Assert-AreEqual "Free" $service.KnowledgeRetrievalMode
+	}
+	finally
+	{
+		Clean-ResourceGroup $rgname
+	}
+}
+
+<#
+.SYNOPSIS
 Test New-AzSearchService
 #>
 function Test-NewAzSearchService
 {
 	# Arrange
 	$rgname = getAssetName
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
-	$sku = "Standard"
+	$sku = "standard"
 	$partitionCount = 1
 	$replicaCount = 1
 	$hostingMode = "Default"
@@ -52,6 +89,46 @@ function Test-NewAzSearchService
 
 <#
 .SYNOPSIS
+Test New-AzSearchServiceComputeType
+#>
+function Test-NewAzSearchServiceComputeType
+{
+	# Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "standard"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$computeType = "default"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -ComputeType $computeType
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-AreEqual $computeType $newSearchService.ComputeType
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
 Test New-AzSearchServiceBasic
 #>
 function Test-NewAzSearchServiceBasic
@@ -59,7 +136,7 @@ function Test-NewAzSearchServiceBasic
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -91,6 +168,245 @@ function Test-NewAzSearchServiceBasic
 
 <#
 .SYNOPSIS
+Test NewAzSearchServiceDisableLocalAuth
+#>
+function Test-NewAzSearchServiceDisableLocalAuth
+{
+	# Arrange
+	$rgname = getAssetName
+	$rgname = $rgname
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$disableLocalAuth = $true
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -DisableLocalAuth $disableLocalAuth
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-AreEqual $disableLocalAuth $newSearchService.DisableLocalAuth
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test New-AzSearchServiceSemanticDisabled
+#>
+function Test-NewAzSearchServiceSemanticDisabled
+{
+	# Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Standard"
+	$partitionCount = 1
+	$replicaCount = 1
+	$semanticSearchMode = "disabled"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -SemanticSearchMode $semanticSearchMode
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $semanticSearchMode $newSearchService.SemanticSearchMode
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test New-AzSearchServiceSemanticStandard
+#>
+function Test-NewAzSearchServiceSemanticStandard
+{
+	# Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Standard"
+	$partitionCount = 1
+	$replicaCount = 1
+	$semanticSearchMode = "standard"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -SemanticSearchMode $semanticSearchMode
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $semanticSearchMode $newSearchService.SemanticSearchMode
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test New-AzSearchServiceSemanticFree
+#>
+function Test-NewAzSearchServiceSemanticFree
+{
+	# Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Standard"
+	$partitionCount = 1
+	$replicaCount = 1
+	$semanticSearchMode = "free"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -SemanticSearchMode $semanticSearchMode
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $semanticSearchMode $newSearchService.SemanticSearchMode
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test NewAzSearchServiceApiKeyOnlyAuth
+#>
+function Test-NewAzSearchServiceApiKeyOnlyAuth
+{
+	# Arrange
+	$rgname = getAssetName
+	$rgname = $rgname
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$authOption = "ApiKeyOnly" 
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -AuthOption $authOption
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-NotNull $newSearchService.AuthOptions.ApiKeyOnly
+		Assert-Null $newSearchService.AuthOptions.AadOrApiKey
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test NewAzSearchServiceAadOrApiKeyAuth
+#>
+function Test-NewAzSearchServiceAadOrApiKeyAuth
+{
+	# Arrange
+	$rgname = getAssetName
+	$rgname = $rgname
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$authOption = "AadOrApiKey" 
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -AuthOption $authOption
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-NotNull $newSearchService.AuthOptions.AadOrApiKey
+		Assert-Null $newSearchService.AuthOptions.ApiKeyOnly
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
 Test New-AzSearchServiceL1
 #>
 function Test-NewAzSearchServiceL1
@@ -98,7 +414,7 @@ function Test-NewAzSearchServiceL1
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Storage_Optimized_L1"
 	$partitionCount = 1
@@ -137,7 +453,7 @@ function Test-NewAzSearchServiceIdentity
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -178,7 +494,7 @@ function Test-NewAzSearchServicePublicNetworkAccessDisabled
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -219,7 +535,7 @@ function Test-NewAzSearchServiceIpRules
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -245,7 +561,184 @@ function Test-NewAzSearchServiceIpRules
 		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
 		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
 		Assert-AreEqual $hostingMode $newSearchService.HostingMode
-		Assert-AreEqual 3 $newSearchService.NetworkRuleSet.Count
+		Assert-AreEqual 3 $newSearchService.NetworkRuleSet.IpRules.Count
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test New-AzSearchServiceIpRulesWithBypass
+#>
+function Test-NewAzSearchServiceIpRulesWithBypass
+{
+	# Arrange
+	$rgname = getAssetName
+	$rgname = $rgname
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$ipRules = 
+		@([pscustomobject]@{Value="55.5.64.73"},
+		[pscustomobject]@{Value="52.228.216.197"},
+		[pscustomobject]@{Value="101.37.222.205"})
+	$bypass = "AzureServices"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -IpRuleList $ipRules -Bypass $bypass
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-AreEqual 3 $newSearchService.NetworkRuleSet.IpRules.Count
+		Assert-AreEqual $bypass $newSearchService.NetworkRuleSet.Bypass
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test New-AzSearchServiceDataExfiltrationProtection
+#>
+function Test-NewAzSearchServiceDataExfiltrationProtection
+{
+	# Arrange
+	$rgname = getAssetName
+	$rgname = $rgname
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+	$dataExfiltrationProtections = @("BlockAll")
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode -DataExfiltrationProtectionList $dataExfiltrationProtections
+		
+		# Assert
+		Assert-NotNull $newSearchService
+		Assert-AreEqual $svcName $newSearchService.Name 
+		Assert-AreEqual $sku $newSearchService.Sku
+		Assert-AreEqual $loc $newSearchService.Location
+		Assert-AreEqual $partitionCount $newSearchService.PartitionCount
+		Assert-AreEqual $replicaCount $newSearchService.ReplicaCount
+		Assert-AreEqual $hostingMode $newSearchService.HostingMode
+		Assert-AreEqual 1 $newSearchService.DataExfiltrationProtections.Count
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
+Test Get-AzSearchNetworkSecurityPerimeterConfiguration
+#>
+function Test-GetAzSearchNetworkSecurityPerimeterConfiguration
+{
+    # Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US"
+	$svcName = $rgname + "-service"
+	$sku = "Basic"
+	$nsp = @{ 
+        Name = $rgname + '-nsp' 
+        location = "East US" 
+        ResourceGroupName = $rgname
+        }
+
+	$nspProfile = @{ 
+        Name = 'nsp-profile' 
+        ResourceGroupName = $rgname
+        SecurityPerimeterName = $nsp.Name 
+        }
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# Act
+		$testNSP = New-AzNetworkSecurityPerimeter @nsp
+		$nspId = $testNSP.Id
+
+		$testProfileNSP = New-AzNetworkSecurityPerimeterProfile @nspprofile
+
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $svcName -Sku $sku -Location $loc
+
+		$nspAssociation = @{ 
+			AssociationName = 'nspassociation' 
+			ResourceGroupName = $rgname 
+			SecurityPerimeterName = $nsp.Name 
+			AccessMode = 'Learning'  
+			ProfileId = $testProfileNSP.Id 
+			PrivateLinkResourceId = $newSearchService.Id
+        }
+
+		$testassociation = New-AzNetworkSecurityPerimeterAssociation @nspassociation
+
+		$nspConfigName = $testNSP.PerimeterGuid + "." + $nspAssociation.AssociationName
+
+		$stopwatch =  [system.diagnostics.stopwatch]::StartNew()
+		while ($true)
+		{
+			if ($stopwatch.Elapsed.TotalMinutes -gt 10)
+			{
+				throw [System.InvalidOperationException] "Took too long to create network security perimeter resource association"
+			}
+
+			$association = Get-AzNetworkSecurityPerimeterAssociation -Name $nspAssociation.AssociationName -ResourceGroupName $rgname -SecurityPerimeterName $nsp.Name
+			if ($association.ProvisioningState -ne "Succeeded")
+			{
+				Start-TestSleep -Seconds 60
+			}
+			else
+			{
+				break
+			}
+		}$stopwatch.Stop()
+
+		#Get
+		$retrievedNSPConfiguration = Get-AzSearchNetworkSecurityPerimeterConfiguration -ResourceGroupName $rgname -ServiceName $svcName -Name $nspConfigName
+
+		#List
+		$retrievedNSPConfigurations = Get-AzSearchNetworkSecurityPerimeterConfiguration -ResourceGroupName $rgname -ServiceName $svcName
+		
+		# Assert
+		Assert-NotNull $retrievedNSPConfiguration
+		Assert-AreEqual $retrievedNSPConfiguration.Name $nspConfigName
+		Assert-AreEqual $retrievedNSPConfiguration.Profile.Name $nspProfile.Name
+		Assert-AreEqual $retrievedNSPConfiguration.ResourceAssociation.Name $nspAssociation.AssociationName
+
+		Assert-NotNull $retrievedNSPConfigurations
+		Assert-AreEqual 1 $retrievedNSPConfigurations.Count
+
 	}
 	finally
     {
@@ -262,7 +755,7 @@ function Test-GetAzSearchService
 {
     # Arrange
 	$rgname = getAssetName
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Standard"
 
@@ -317,7 +810,7 @@ function Test-RemoveAzSearchService
 {
     # Arrange
 	$rgname = getAssetName
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$sku = "Standard"
 
 	try
@@ -384,7 +877,7 @@ function Test-SetAzSearchService
 {
     # Arrange
 	$rgname = getAssetName
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$sku = "Standard"
 	$partitionCount = 1
 	$replicaCount = 1
@@ -436,6 +929,65 @@ function Test-SetAzSearchService
 
 <#
 .SYNOPSIS
+Test Set-AzSearchServiceAuthOptions
+#>
+function Test-SetAzSearchServiceAuthOptions
+{
+    # Arrange
+	$rgname = getAssetName
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
+	$sku = "Basic"
+	$partitionCount = 1
+	$replicaCount = 1
+	$hostingMode = "Default"
+
+	try
+    {
+		New-AzResourceGroup -Name $rgname -Location $loc
+		
+		# 1. Act - Create
+		$newSearchService = New-AzSearchService -ResourceGroupName $rgname -Name $($rgname + "-service1") -Sku $sku -Location $loc -PartitionCount $partitionCount -ReplicaCount $replicaCount -HostingMode $hostingMode
+
+		# Set by InputObject
+		$newSearchService | Set-AzSearchService -DisableLocalAuth $true
+
+		# Assert Get
+		$retrievedSvc = Get-AzSearchService -ResourceId $newSearchService.Id
+		Assert-True { $retrievedSvc.DisableLocalAuth }
+		Assert-Null $retrievedSvc.AuthOptions
+
+		Set-AzSearchService -ResourceId $newSearchService.Id -DisableLocalAuth $false -AuthOption "AadOrApiKey" -AadAuthFailureMode "Http403"
+
+		$retrievedSvc = Get-AzSearchService -ResourceId $newSearchService.Id
+		Assert-False { $retrievedSvc.DisableLocalAuth }
+		Assert-Null $retrievedSvc.AuthOptions.ApiKeyOnly
+		Assert-NotNull $retrievedSvc.AuthOptions.AadOrApiKey
+		Assert-AreEqual "Http403" $retrievedSvc.AuthOptions.AadOrApiKey.AadAuthFailureMode
+
+		Set-AzSearchService -ResourceId $newSearchService.Id -DisableLocalAuth $false -AuthOption "AadOrApiKey" -AadAuthFailureMode "Http401WithBearerChallenge"
+
+		$retrievedSvc = Get-AzSearchService -ResourceId $newSearchService.Id
+		Assert-False { $retrievedSvc.DisableLocalAuth }
+		Assert-Null $retrievedSvc.AuthOptions.ApiKeyOnly
+		Assert-NotNull $retrievedSvc.AuthOptions.AadOrApiKey
+		Assert-AreEqual "Http401WithBearerChallenge" $retrievedSvc.AuthOptions.AadOrApiKey.AadAuthFailureMode
+
+		Set-AzSearchService -ResourceId $newSearchService.Id -DisableLocalAuth $false -AuthOption "ApiKeyOnly"
+
+		$retrievedSvc = Get-AzSearchService -ResourceId $newSearchService.Id
+		Assert-False { $retrievedSvc.DisableLocalAuth }
+		Assert-NotNull $retrievedSvc.AuthOptions.ApiKeyOnly
+		Assert-Null $retrievedSvc.AuthOptions.AadOrApiKey
+	}
+	finally
+    {
+        # Cleanup
+        Clean-ResourceGroup $rgname
+    }
+}
+
+<#
+.SYNOPSIS
 Test ManageAzSearchServiceAdminKey
 #>
 function Test-ManageAzSearchServiceAdminKey
@@ -443,7 +995,7 @@ function Test-ManageAzSearchServiceAdminKey
     # Arrange
 	$rgname = getAssetName
 	$svcName = $rgname + "-service"
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$sku = "Standard"
 	$partitionCount = 1
 	$replicaCount = 1
@@ -477,24 +1029,16 @@ function Test-ManageAzSearchServiceAdminKey
 		$newKeyPair2 = New-AzSearchAdminKey -ParentResourceId $newSearchService.Id -KeyKind Secondary -Force
 		$newKeyPair3 = New-AzSearchAdminKey -ResourceGroupName $rgname -ServiceName $svcName -KeyKind Primary -Force
 
+		# Do not compare keys themselves after rotation - they are stored in the JSON file as "Sanitized"
+		# so this test would only pass in Record mode
 		# 1
 		Assert-NotNull $newKeyPair1
-		Assert-AreNotEqual $newKeyPair1.Primary $adminKeyPair1.Primary
-		Assert-AreEqual $newKeyPair1.Secondary $adminKeyPair1.Secondary
 
 		# 2
 		Assert-NotNull $newKeyPair2
-		Assert-AreEqual $newKeyPair2.Primary $newKeyPair1.Primary
-		
-		Assert-AreNotEqual $newKeyPair2.Secondary $adminKeyPair1.Secondary
-		Assert-AreNotEqual $newKeyPair2.Primary $adminKeyPair1.Primary
 
 		# 3
 		Assert-NotNull $newKeyPair3
-		Assert-AreEqual $newKeyPair3.Secondary $newKeyPair2.Secondary
-
-		Assert-AreNotEqual $newKeyPair3.Secondary $adminKeyPair3.Secondary
-		Assert-AreNotEqual $newKeyPair3.Primary $adminKeyPair3.Primary
 	}
 	finally
     {
@@ -512,7 +1056,7 @@ function Test-ManageAzSearchServiceQueryKey
     # Arrange
 	$rgname = getAssetName
 	$svcName = $rgname + "-service"
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "West US"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$sku = "Standard"
 	$partitionCount = 1
 	$replicaCount = 1
@@ -580,7 +1124,7 @@ function Test-GetAzSearchPrivateLinkResource
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -619,7 +1163,7 @@ function Test-GetAzSearchPrivateLinkResourcePipeline
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -661,7 +1205,7 @@ function Test-ManageAzSearchSharedPrivateLinkResources
 	# Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -673,13 +1217,13 @@ function Test-ManageAzSearchSharedPrivateLinkResources
 		New-AzResourceGroup -Name $rgname -Location $loc
 
 		$resource1 = "blob-pe"
-		$storageAccount1 = "pssweanzmd"
-		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation)
+		$storageAccount1 = $rgname + "sa1"
+		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation) -AllowSharedKeyAccess $false
 		$resourceId1 = $resourceObj1.Id
 
 		$resource2 = "blob-pe2"
-		$storageAccount2 = "pslnuvtdhp"
-		$resourceObj2 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount2 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation)
+		$storageAccount2 = $rgname + "sa2"
+		$resourceObj2 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount2 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation) -AllowSharedKeyAccess $false
 		$resourceId2 = $resourceObj2.Id
 
 		$groupId = "blob"
@@ -764,7 +1308,18 @@ function Test-ManageAzSearchSharedPrivateLinkResources
 	finally
     {
         # Cleanup
-        Clean-ResourceGroup $rgname
+        try
+        {
+            if ($newSearchService)
+            {
+                Get-AzSearchSharedPrivateLinkResource -ResourceGroupName $rgname -ServiceName $svcName -ErrorAction Stop `
+                | Remove-AzSearchSharedPrivateLinkResource -Force -ErrorAction Stop
+            }
+        }
+        finally
+        {
+            Clean-ResourceGroup $rgname
+        }
     }
 }
 
@@ -777,7 +1332,7 @@ function Test-ManageAzSearchSharedPrivateLinkResourcePipeline
 # Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -789,13 +1344,13 @@ function Test-ManageAzSearchSharedPrivateLinkResourcePipeline
 		New-AzResourceGroup -Name $rgname -Location $loc
 
 		$resource1 = "blob-pe"
-		$storageAccount1 = "pstalexsmn"
-		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation)
+		$storageAccount1 = $rgname + "sa1"
+		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation) -AllowSharedKeyAccess $false
 		$resourceId1 = $resourceObj1.Id
 
 		$resource2 = "blob-pe2"
-		$storageAccount2 = "psotjpehnm"
-		$resourceObj2 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount2 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation)
+		$storageAccount2 = $rgname + "sa2"
+		$resourceObj2 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount2 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation) -AllowSharedKeyAccess $false
 		$resourceId2 = $resourceObj2.Id
 
 		$groupId = "blob"
@@ -878,7 +1433,7 @@ function Test-ManageAzSearchSharedPrivateLinkResourceJob
 # Arrange
 	$rgname = getAssetName
 	$rgname = $rgname
-	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "Central US EUAP"
+	$loc = Get-Location -providerNamespace "Microsoft.Search" -resourceType "searchServices" -preferredLocation "East US 2 EUAP"
 	$svcName = $rgname + "-service"
 	$sku = "Basic"
 	$partitionCount = 1
@@ -891,9 +1446,8 @@ function Test-ManageAzSearchSharedPrivateLinkResourceJob
 
 		$resource1 = "blob-pe"
 
-		# A random name
-		$storageAccount1 = "psjiuxstbg"
-		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation)
+		$storageAccount1 = $rgname + "sa1"
+		$resourceObj1 = New-AzStorageAccount -ResourceGroupName $rgname -StorageAccountName $storageAccount1 -SkuName Standard_LRS -Kind StorageV2 -Location (Get-StorageLocation) -AllowSharedKeyAccess $false
 		$resourceId1 = $resourceObj1.Id
 
 		$groupId = "blob"
@@ -924,7 +1478,7 @@ function Test-ManageAzSearchSharedPrivateLinkResourceJob
 			if ($createState -ne "Completed")
 			{
 				Write-Verbose "Job still running waiting for 30 seconds before trying again"
-				Start-Sleep -Seconds 30
+				Start-TestSleep -Seconds 30
 			}
 			else
 			{
@@ -932,6 +1486,7 @@ function Test-ManageAzSearchSharedPrivateLinkResourceJob
 				break
 			}
 		} 
+
 		$stopwatch.Stop()
 
 		# List all the shared private link resources of the service
@@ -958,7 +1513,7 @@ function Test-ManageAzSearchSharedPrivateLinkResourceJob
 			if ($deleteState -ne "Completed")
 			{
 				Write-Verbose "Job still running waiting for 30 seconds before trying again"
-				Start-Sleep -Seconds 30
+				Start-TestSleep -Seconds 30
 			}
 			else
 			{

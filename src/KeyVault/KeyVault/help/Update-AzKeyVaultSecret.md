@@ -1,7 +1,7 @@
 ---
 external help file: Microsoft.Azure.PowerShell.Cmdlets.KeyVault.dll-Help.xml
 Module Name: Az.KeyVault
-online version: https://docs.microsoft.com/en-us/powershell/module/az.keyvault/update-azkeyvaultsecret
+online version: https://learn.microsoft.com/powershell/module/az.keyvault/update-azkeyvaultsecret
 schema: 2.0.0
 ---
 
@@ -16,14 +16,24 @@ Updates attributes of a secret in a key vault.
 ```
 Update-AzKeyVaultSecret [-VaultName] <String> [-Name] <String> [[-Version] <String>] [-Enable <Boolean>]
  [-Expires <DateTime>] [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>] [-PassThru]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+### BySecretUri
+```
+Update-AzKeyVaultSecret [-Id] <String> [[-Version] <String>] [-Enable <Boolean>] [-Expires <DateTime>]
+ [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>] [-PassThru]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### InputObject
 ```
 Update-AzKeyVaultSecret [-InputObject] <PSKeyVaultSecretIdentityItem> [[-Version] <String>] [-Enable <Boolean>]
  [-Expires <DateTime>] [-NotBefore <DateTime>] [-ContentType <String>] [-Tag <Hashtable>] [-PassThru]
- [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-DefaultProfile <IAzureContextContainer>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -33,12 +43,14 @@ The **Update-AzKeyVaultSecret** cmdlet updates editable attributes of a secret i
 
 ### Example 1: Modify the attributes of a secret
 ```powershell
-PS C:\> $Expires = (Get-Date).AddYears(2).ToUniversalTime()
-PS C:\> $Nbf = (Get-Date).ToUniversalTime()
-PS C:\> $Tags = @{ 'Severity' = 'medium'; 'HR' = 'true'}
-PS C:\> $ContentType= 'xml'
-PS C:\> Update-AzKeyVaultSecret -VaultName 'ContosoVault' -Name 'HR' -Expires $Expires -NotBefore $Nbf -ContentType $ContentType -Enable $True -Tag $Tags -PassThru
+$Expires = (Get-Date).AddYears(2).ToUniversalTime()
+$Nbf = (Get-Date).ToUniversalTime()
+$Tags = @{ 'Severity' = 'medium'; 'HR' = 'true'}
+$ContentType= 'xml'
+Update-AzKeyVaultSecret -VaultName 'ContosoVault' -Name 'HR' -Expires $Expires -NotBefore $Nbf -ContentType $ContentType -Enable $True -Tag $Tags -PassThru
+```
 
+```output
 Vault Name   : ContosoVault
 Name         : HR
 Version      : d476edfcd3544017a03bc49c1f3abec0
@@ -60,18 +72,18 @@ The final command modifies the attributes for the secret named HR in the key vau
 ContosoVault, using the stored variables.
 
 ### Example 2: Delete the tags and content type for a secret
-```
-PS C:\> Update-AzKeyVaultSecret -VaultName 'ContosoVault' -Name 'HR' -Version '9EEA45C6EE50490B9C3176A80AC1A0DF' -ContentType '' -Tag -@{}
+```powershell
+Update-AzKeyVaultSecret -VaultName 'ContosoVault' -Name 'HR' -Version '9EEA45C6EE50490B9C3176A80AC1A0DF' -ContentType '' -Tag @{}
 ```
 
 This command deletes the tags and the content type for the specified version of the secret named HR
 in the key vault named Contoso.
 
 ### Example 3: Disable the current version of secrets whose name begins with IT
-```
-PS C:\> $Vault = 'ContosoVault'
-PS C:\> $Prefix = 'IT'
-PS C:\> Get-AzKeyVaultSecret $Vault | Where-Object {$_.Name -like $Prefix + '*'} | Update-AzKeyVaultSecret -Enable $False
+```powershell
+$Vault = 'ContosoVault'
+$Prefix = 'IT'
+Get-AzKeyVaultSecret $Vault | Where-Object {$_.Name -like $Prefix + '*'} | Update-AzKeyVaultSecret -Enable $False
 ```
 
 The first command stores the string value Contoso in the $Vault variable.
@@ -82,17 +94,25 @@ filters the secrets for names that begin with the characters IT. The command pip
 match the filter to the Update-AzKeyVaultSecret cmdlet, which disables them.
 
 ### Example 4: Set the ContentType for all versions of a secret
-```
-PS C:\> $VaultName = 'ContosoVault'
-PS C:\> $Name = 'HR'
-PS C:\> $ContentType = 'xml'
-PS C:\> Get-AzKeyVaultKey -VaultName $VaultName -Name $Name -IncludeVersions | Update-AzKeyVaultSecret -ContentType $ContentType
+```powershell
+$VaultName = 'ContosoVault'
+$Name = 'HR'
+$ContentType = 'xml'
+Get-AzKeyVaultKey -VaultName $VaultName -Name $Name -IncludeVersions | Update-AzKeyVaultSecret -ContentType $ContentType
 ```
 
 The first three commands define string variables to use for the *VaultName*, *Name*, and
 *ContentType* parameters. The fourth command uses the Get-AzKeyVaultKey cmdlet to get the
 specified keys, and pipes the keys to the Update-AzKeyVaultSecret cmdlet to set their
 content type to XML.
+
+### Example 5: Delete the tags and content type for a secret (using Uri)
+```powershell
+Update-AzKeyVaultSecret -Id 'https://ContosoVault.vault.azure.net:443/secrets/HR/9EEA45C6EE50490B9C3176A80AC1A0DF'  -ContentType '' -Tag @{}
+```
+
+This command deletes the tags and the content type for the specified version of the secret named HR
+in the key vault named Contoso.
 
 ## PARAMETERS
 
@@ -156,6 +176,22 @@ Aliases:
 
 Required: False
 Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Id
+The HTTPS URI of the secret, optionally including a version, for example `https://<vault-name>.vault.azure.net/secrets/<secret-name>/<version>` in Azure public cloud.
+The host should match the Key Vault DNS suffix of the active Azure environment. If it does not, the command writes a warning and uses the vault with the same name in the active environment. A mismatch will be blocked in a future release.
+
+```yaml
+Type: System.String
+Parameter Sets: BySecretUri
+Aliases: SecretId
+
+Required: True
+Position: 0
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
